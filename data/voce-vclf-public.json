@@ -1,5 +1,5 @@
 {
-  "version": "0.5.8",
+  "version": "0.5.12",
   "publication_date": "2026-10-17",
   "courses": [
     {
@@ -5191,24 +5191,30 @@
         "TSINGHUA",
         "NIST"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-ai-055",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Établir un domaine d'essai. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Définir un domaine d’essai robotique, ses limites, ses scénarios adverses et ses preuves de réception sans confondre démonstration et aptitude au poste.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-27",
+      "planned_learning_minutes": {
+        "min": 260,
+        "max": 260,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-AI-055-CASE-20261018",
       "content_source": "content/courses/ai-workshops.txt",
       "history": [
@@ -5221,6 +5227,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-27",
+          "change": "Lecteur français développé rétabli au catalogue ; 22 564 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/ai-depth.txt",
@@ -5230,10 +5241,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 22564,
+      "content_hash": "3d267284ae51b311ceda385568acb81851fe14b4883fed8c95776f5bcd96974f",
+      "public_text_verification": {
+        "date": "2026-11-27",
+        "language": "fr",
+        "sha256": "3d267284ae51b311ceda385568acb81851fe14b4883fed8c95776f5bcd96974f",
+        "characters": 22564
+      }
     },
     {
       "id": "VOCE-AI-056",
@@ -5244,24 +5263,30 @@
       "references": [
         "TSINGHUA"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-ai-056",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Documenter le transfert simulation-terrain. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Documenter le transfert simulation-terrain : portée du modèle, latence, calibration, contact, capteurs, écarts et décision de réception.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-27",
+      "planned_learning_minutes": {
+        "min": 230,
+        "max": 230,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-AI-056-CASE-20261018",
       "content_source": "content/courses/ai-workshops.txt",
       "history": [
@@ -5274,6 +5299,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-27",
+          "change": "Lecteur français développé rétabli au catalogue ; 22 541 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/ai-depth.txt",
@@ -5283,10 +5313,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 22541,
+      "content_hash": "7867fbd7bff31d630e555aeb202ca55f536284a469ca62350ab2c1a462479e45",
+      "public_text_verification": {
+        "date": "2026-11-27",
+        "language": "fr",
+        "sha256": "7867fbd7bff31d630e555aeb202ca55f536284a469ca62350ab2c1a462479e45",
+        "characters": 22541
+      }
     },
     {
       "id": "VOCE-AI-057",
@@ -5298,24 +5336,30 @@
         "TSINGHUA",
         "ICENTER"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-ai-057",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Auditer un corpus de gestes. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Auditer un corpus de gestes : provenance, assistance, couverture, partitions, reprises, droits et limites de transfert.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-27",
+      "planned_learning_minutes": {
+        "min": 240,
+        "max": 240,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-AI-057-CASE-20261018",
       "content_source": "content/courses/ai-workshops.txt",
       "history": [
@@ -5328,6 +5372,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-27",
+          "change": "Lecteur français développé rétabli au catalogue ; 23 530 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/ai-depth.txt",
@@ -5337,10 +5386,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 23530,
+      "content_hash": "58e478df70f582d5b883835f54daa02515bcd45774c305bda06710ecdd9b2572",
+      "public_text_verification": {
+        "date": "2026-11-27",
+        "language": "fr",
+        "sha256": "58e478df70f582d5b883835f54daa02515bcd45774c305bda06710ecdd9b2572",
+        "characters": 23530
+      }
     },
     {
       "id": "VOCE-AI-058",
@@ -5353,24 +5410,30 @@
         "VOCE16",
         "FFB"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-ai-058",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Relier rendement et coût industriel. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Relier capacité, rendement, reprises, goulot et coût industriel à partir d’un bilan de flux, de cas corrigés et d’un exercice de transfert.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-27",
+      "planned_learning_minutes": {
+        "min": 260,
+        "max": 320,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-AI-058-CASE-20261018",
       "content_source": "content/courses/ai-workshops.txt",
       "history": [
@@ -5383,6 +5446,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-27",
+          "change": "Lecteur français développé rétabli au catalogue ; 23 319 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/ai-depth.txt",
@@ -5392,10 +5460,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 23319,
+      "content_hash": "4fc365079504f51ee060bbfad991737cf21a8504b8c2d5e9e45b4bfa83d982fb",
+      "public_text_verification": {
+        "date": "2026-11-27",
+        "language": "fr",
+        "sha256": "4fc365079504f51ee060bbfad991737cf21a8504b8c2d5e9e45b4bfa83d982fb",
+        "characters": 23319
+      }
     },
     {
       "id": "VOCE-AI-059",
@@ -10685,7 +10761,7 @@
     "development_capsules_noindex": null,
     "description": "Active catalogue lists only developed full readers. Historical subject URLs and references are retained for reconstruction. This registry update does not assert new crawler or indexing outcomes. Each language is reviewed separately."
   },
-  "revision_date": "2026-11-05",
+  "revision_date": "2026-11-27",
   "active_catalogue": {
     "course_ids": [
       "VOCE-AI-001",
@@ -10743,7 +10819,11 @@
       "VOCE-COG-012",
       "VOCE-NP-002",
       "VOCE-AI-053",
-      "VOCE-AI-054"
+      "VOCE-AI-054",
+      "VOCE-AI-055",
+      "VOCE-AI-056",
+      "VOCE-AI-057",
+      "VOCE-AI-058"
     ],
     "full_text_languages": [
       "fr"
