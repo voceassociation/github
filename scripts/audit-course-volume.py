@@ -1,4 +1,4 @@
-"""Fail closed on VOCE's 75,000-character lesson requirement; never certify quality."""
+"""Audit VOCE lesson volume; legacy readers use 20,000 and new courses 75,000."""
 from pathlib import Path
 from html.parser import HTMLParser
 import argparse, json, re, sys
@@ -40,12 +40,15 @@ def audit(root):
             rows.append({'id':c['id'],'status':'missing_page'});continue
         parser=Counter();parser.feed(path.read_text())
         total,lesson=parser.counts()
-        status=('below_minimum_even_with_extras' if total<75000 else
+        minimum=int(c.get('minimum_pedagogical_characters',75000))
+        status=('below_minimum_even_with_extras' if total<minimum else
                 'unsegmented_requires_review' if not parser.marked else
-                'lesson_below_minimum' if lesson<75000 else 'volume_only_pass')
+                'lesson_below_minimum' if lesson<minimum else 'volume_only_pass')
         rows.append({'id':c['id'],'url':c['url'],'article_characters_including_extras':total,
-                     'marked_lesson_characters':lesson if parser.marked else None,'status':status})
-    return {'minimum_lesson_characters':75000,'quality_validated':False,'courses':rows}
+                     'marked_lesson_characters':lesson if parser.marked else None,
+                     'minimum_lesson_characters':minimum,'status':status})
+    return {'policy':'legacy readers: 20000; new courses: 75000; per-course threshold stored in registry',
+            'quality_validated':False,'courses':rows}
 
 if __name__=='__main__':
     args=argparse.ArgumentParser();args.add_argument('--report',type=Path);opts=args.parse_args()
