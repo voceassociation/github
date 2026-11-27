@@ -1,6 +1,6 @@
 # VOCE repository working rules
 
-For course authoring or revision, read docs/education/COURSE-ACCEPTANCE.md before editing. The confirmed course mandate is at least 75,000 characters of actual teaching per course, excluding bibliography, navigation, metadata, exercises and corrections. Technical courses target engineers and professional VVIC readers. Article/social-post length limits do not apply to these courses.
+For course authoring or revision, read docs/education/COURSE-ACCEPTANCE.md before editing. Historical courses must contain at least 20,000 characters of actual teaching; longer editions must not be shortened. New courses created after the historical catalogue has been rebuilt must contain at least 75,000 characters of actual teaching. Bibliography, navigation, metadata, exercises and corrections are excluded. Technical courses target engineers and professional VVIC readers. Article/social-post length limits do not apply to these courses.
 
 Do not claim that a successful build, a timer, a character counter or source-link presence demonstrates pedagogical or scientific quality. Record the specific checks performed for each course. Do not claim completion of all 120 courses from a sample review.
 
