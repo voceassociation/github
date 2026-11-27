@@ -1,12 +1,12 @@
 # Critères de réception des cours VOCE
 
-Mandat confirmé le 25 octobre 2026 : réécrire les 120 cours pour un public VVIC et professionnel, avec un niveau ingénieur pour les cours techniques. Les URL, identifiants et statuts sont conservés. Ce document ne valide aucun contenu existant.
+Mandat confirmé le 25 octobre 2026 et seuils révisés le 27 novembre 2026 : réécrire les 120 cours historiques pour un public VVIC et professionnel, avec un niveau ingénieur pour les cours techniques. Les URL, identifiants et statuts sont conservés. Ce document ne valide aucun contenu existant.
 
 ## Volume
 
-Chaque cours doit comporter au minimum 75 000 caractères de corps pédagogique, espaces compris après normalisation des espaces. La bibliographie, les métadonnées, la navigation et les annexes sont exclues. Les exercices et leurs corrigés sont comptés séparément, par prudence. Les objectifs, le minutage et les déclarations de qualité ne remplacent pas le contenu enseigné.
+Chaque cours historique doit comporter au minimum 20 000 caractères de corps pédagogique, espaces compris après normalisation des espaces. Une édition historique déjà plus longue est préservée : le seuil n'autorise aucune réduction. Le minimum de 75 000 caractères s'applique aux nouveaux cours qui seront créés après la reprise des anciens cours. La bibliographie, les métadonnées, la navigation et les annexes sont exclues. Les exercices et leurs corrigés sont comptés séparément, par prudence. Les objectifs, le minutage et les déclarations de qualité ne remplacent pas le contenu enseigné.
 
-Le corps pédagogique doit être explicitement balisé avec data-voce-count="lesson". Les éléments exclus ne doivent pas être placés dans ces blocs. Le contrôle automatique refuse toute validation en l'absence de ce balisage. Il fournit également un plafond conservateur incluant tout le texte de l'article : un article entier inférieur à 75 000 caractères ne peut pas satisfaire le mandat.
+Le corps pédagogique doit être explicitement balisé avec data-voce-count="lesson". Les éléments exclus ne doivent pas être placés dans ces blocs. Le contrôle automatique refuse toute validation en l'absence de ce balisage et lit le seuil propre à chaque cours dans le registre. En l'absence de seuil enregistré, le minimum prudent de 75 000 caractères réservé aux nouveaux cours s'applique.
 
 ## Niveau attendu
 

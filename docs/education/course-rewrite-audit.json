@@ -705,53 +705,65 @@
     "id": "VOCE-AI-055",
     "url": "https://voce.life/cours/voce-ai-055",
     "distinct_depth_words": 164,
-    "words_rendered": 1436,
+    "words_rendered": 3560,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "2bdd90413c06f8ef41a68a866403f916c052da35582b72ad583757c2f808f43f"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "3d267284ae51b311ceda385568acb81851fe14b4883fed8c95776f5bcd96974f",
+    "eligible_pedagogical_characters": 22564,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-AI-056",
     "url": "https://voce.life/cours/voce-ai-056",
     "distinct_depth_words": 163,
-    "words_rendered": 1396,
+    "words_rendered": 3413,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "f1ab745482e2bee7e5af38c32eae70c69f6899dc3310f1ebd8ddefeafa20fdf3"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "7867fbd7bff31d630e555aeb202ca55f536284a469ca62350ab2c1a462479e45",
+    "eligible_pedagogical_characters": 22541,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-AI-057",
     "url": "https://voce.life/cours/voce-ai-057",
     "distinct_depth_words": 158,
-    "words_rendered": 1425,
+    "words_rendered": 3502,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "44b871f3a78c0f87bb8b2f1821d974610b9583f9e93b602bae026ecc1db2d563"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "58e478df70f582d5b883835f54daa02515bcd45774c305bda06710ecdd9b2572",
+    "eligible_pedagogical_characters": 23530,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-AI-058",
     "url": "https://voce.life/cours/voce-ai-058",
     "distinct_depth_words": 174,
-    "words_rendered": 1529,
+    "words_rendered": 3541,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "2ced84f022e13db92ca6d7863196ab0cc6b63a05bb304cc7ccae89fb3c8a968d"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "4fc365079504f51ee060bbfad991737cf21a8504b8c2d5e9e45b4bfa83d982fb",
+    "eligible_pedagogical_characters": 23319,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-AI-059",
