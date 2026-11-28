@@ -1,5 +1,5 @@
 {
-  "version": "0.5.12",
+  "version": "0.5.13",
   "publication_date": "2026-10-17",
   "courses": [
     {
@@ -5483,24 +5483,30 @@
         "SJTU",
         "DOE"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-ai-059",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Construire un protocole de disponibilité. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Concevoir un protocole de disponibilité pour une flotte électrique en reliant mission, énergie, recharge, occupation, saison, infrastructure et continuité de service.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-28",
+      "planned_learning_minutes": {
+        "min": 260,
+        "max": 330,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-AI-059-CASE-20261018",
       "content_source": "content/courses/ai-workshops.txt",
       "history": [
@@ -5513,6 +5519,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-28",
+          "change": "Lecteur français développé rétabli au catalogue ; 20269 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/ai-depth.txt",
@@ -5522,10 +5533,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 20269,
+      "content_hash": "9415cf9d88d294f66dcc39db4bb5e284ed01705d3d9c72db0ec29e2c0b34ffa3",
+      "public_text_verification": {
+        "date": "2026-11-28",
+        "language": "fr",
+        "sha256": "9415cf9d88d294f66dcc39db4bb5e284ed01705d3d9c72db0ec29e2c0b34ffa3",
+        "characters": 20269
+      }
     },
     {
       "id": "VOCE-AI-060",
@@ -5537,24 +5556,30 @@
         "NIST",
         "VOCE16"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-ai-060",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Assembler une décision de déploiement. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Assembler un dossier de décision contradictoire qui relie preuves, erreurs critiques, droits, coûts, capacité humaine, options et conditions d’arrêt.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-28",
+      "planned_learning_minutes": {
+        "min": 270,
+        "max": 340,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-AI-060-CASE-20261018",
       "content_source": "content/courses/ai-workshops.txt",
       "history": [
@@ -5567,6 +5592,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-28",
+          "change": "Lecteur français développé rétabli au catalogue ; 21354 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/ai-depth.txt",
@@ -5576,10 +5606,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 21354,
+      "content_hash": "fba8052677fbec78bb8b03dc967da8d629af2d260cb5a6291c68b7c9f06c723f",
+      "public_text_verification": {
+        "date": "2026-11-28",
+        "language": "fr",
+        "sha256": "fba8052677fbec78bb8b03dc967da8d629af2d260cb5a6291c68b7c9f06c723f",
+        "characters": 21354
+      }
     },
     {
       "id": "VOCE-ART-001",
@@ -5592,24 +5630,30 @@
         "NGTECH",
         "GETTYPROV"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-001",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Distinguer auteur, atelier et attribution. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Construire une attribution révisable en distinguant observation, provenance, matériau, style, hypothèses concurrentes et notice publique.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-11-28",
+      "planned_learning_minutes": {
+        "min": 250,
+        "max": 320,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-ART-001-CASE-20261018",
       "content_source": "content/courses/art-workshops.txt",
       "history": [
@@ -5622,6 +5666,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-11-28",
+          "change": "Lecteur français développé rétabli au catalogue ; 21463 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5631,10 +5680,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 21463,
+      "content_hash": "e9d93723792517545f65d53a69a2fe4fb36b957b1e495fb80298b31c0d4cfcb2",
+      "public_text_verification": {
+        "date": "2026-11-28",
+        "language": "fr",
+        "sha256": "e9d93723792517545f65d53a69a2fe4fb36b957b1e495fb80298b31c0d4cfcb2",
+        "characters": 21463
+      }
     },
     {
       "id": "VOCE-ART-002",
@@ -10761,7 +10818,7 @@
     "development_capsules_noindex": null,
     "description": "Active catalogue lists only developed full readers. Historical subject URLs and references are retained for reconstruction. This registry update does not assert new crawler or indexing outcomes. Each language is reviewed separately."
   },
-  "revision_date": "2026-11-27",
+  "revision_date": "2026-11-28",
   "active_catalogue": {
     "course_ids": [
       "VOCE-AI-001",
@@ -10823,7 +10880,10 @@
       "VOCE-AI-055",
       "VOCE-AI-056",
       "VOCE-AI-057",
-      "VOCE-AI-058"
+      "VOCE-AI-058",
+      "VOCE-AI-059",
+      "VOCE-AI-060",
+      "VOCE-ART-001"
     ],
     "full_text_languages": [
       "fr"
