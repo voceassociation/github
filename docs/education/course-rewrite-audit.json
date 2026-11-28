@@ -769,40 +769,49 @@
     "id": "VOCE-AI-059",
     "url": "https://voce.life/cours/voce-ai-059",
     "distinct_depth_words": 162,
-    "words_rendered": 1459,
+    "words_rendered": 2934,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "7e1af7262dc0a2e096b78dadcbf87c749a3759f48adfac2f69a6dd80e7a15a35"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "9415cf9d88d294f66dcc39db4bb5e284ed01705d3d9c72db0ec29e2c0b34ffa3",
+    "eligible_pedagogical_characters": 20269,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-AI-060",
     "url": "https://voce.life/cours/voce-ai-060",
     "distinct_depth_words": 177,
-    "words_rendered": 1487,
+    "words_rendered": 3095,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "b9df84ff890d016d7322a76ca5855756d65fcb55d408fa32ea40393ea6eac963"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "fba8052677fbec78bb8b03dc967da8d629af2d260cb5a6291c68b7c9f06c723f",
+    "eligible_pedagogical_characters": 21354,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-ART-001",
     "url": "https://voce.life/cours/voce-art-001",
     "distinct_depth_words": 168,
-    "words_rendered": 1476,
+    "words_rendered": 3013,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "04942a226162c9b5df152a5e5188316e55b71881616d3b11745052198325ea17"
+    "reference_review": "existing scope preserved; independent review pending",
+    "sha256": "e9d93723792517545f65d53a69a2fe4fb36b957b1e495fb80298b31c0d4cfcb2",
+    "eligible_pedagogical_characters": 21463,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-ART-002",
