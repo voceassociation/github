@@ -2,14 +2,14 @@ name: VOCE Health research checks
 on:
   pull_request:
     branches: [main]
-    paths: ['health-agent.html', 'fr/health-agent.html', 'it/health-agent.html', 'health-agent.css', 'health-agent-ui.mjs', 'index.html', 'applied.html', 'fr/applied.html', 'it/applied.html', 'health-agent-models.mjs', 'tests/health-agent.test.mjs', '.github/workflows/health-agent-checks.yml']
+    paths: ['health-agent.html', 'fr/health-agent.html', 'it/health-agent.html', 'health-agent.css', 'health-agent-ui.mjs', 'index.html', 'applied.html', 'fr/applied.html', 'it/applied.html', 'health-agent-models.mjs', 'tests/health-agent.test.mjs', 'tests/health-agent-browser.mjs', '.github/workflows/health-agent-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Test deterministic retrieval and guarded model orchestration
@@ -18,3 +18,19 @@ jobs:
         env:
           VOCE_HEALTH_LIVE: '1'
         run: node tests/health-agent.test.mjs
+
+      - name: Install Chromium test tooling
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install chromium
+      - name: Render health pages and verify responsive VOCE design
+        run: |
+          python3 -m http.server 8765 >/tmp/voce-health-http.log 2>&1 &
+          node tests/health-agent-browser.mjs
+      - name: Save visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-health-visual-review
+          path: /tmp/voce-health-screens
+          retention-days: 3
