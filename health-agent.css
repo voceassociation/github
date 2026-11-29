@@ -1,0 +1,20 @@
+/* VOCE Health: inherit the site's editorial design tokens. */
+.health-page .health-workspace{padding:clamp(32px,6vw,80px) 0;border-top:1px solid var(--line)}
+.health-page .health-boundary{max-width:850px;font-size:.86rem;color:var(--muted)}
+.health-page .health-form{margin-top:0}
+.health-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:18px;align-items:end}
+.health-fields select{display:block;width:100%;min-height:50px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;padding:0 10px}
+.health-fields button{white-space:normal}
+.health-page :focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.health-trace{padding:24px 0;border-top:1px solid var(--line);margin:30px 0 0}
+.health-trace p{font-family:var(--serif);font-size:1.35rem;line-height:1.3;color:var(--forest)}
+.health-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.health-panel{padding:26px;border:1px solid var(--line);min-width:0;background:rgba(255,255,255,.3)}
+.health-panel h2{font-family:var(--serif);font-size:2.1rem;font-weight:400;line-height:1.1;color:var(--forest);margin:0}
+.health-results{margin-top:20px;overflow-wrap:anywhere}
+.health-results article{border-top:1px solid var(--line);padding:14px 0}
+.health-results article a{font-family:var(--serif);font-size:1.25rem;line-height:1.25;color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.health-results small{display:block;color:var(--muted);font-size:.76rem;margin-top:5px}
+.health-links{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px}
+.health-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:850px){.health-fields,.health-columns{grid-template-columns:1fr}.health-panel{padding:20px}.health-fields button{width:100%}}

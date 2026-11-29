@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {runHealthAgents} from '../health-agent-models.mjs';
 const html=await readFile(new URL('../health-agent.html',import.meta.url),'utf8');
-const js=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+const js=await readFile(new URL('../health-agent-ui.mjs',import.meta.url),'utf8');
 const nodes=new Map();
 function element(){return {children:[],textContent:'',value:'',disabled:false,replaceChildren(){this.children=[]},append(...v){this.children.push(...v)},addEventListener(k,fn){this[k]=fn}}}
 const get=id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id)};

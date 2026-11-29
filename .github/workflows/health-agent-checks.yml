@@ -2,7 +2,7 @@ name: VOCE Health research checks
 on:
   pull_request:
     branches: [main]
-    paths: ['health-agent.html', 'health-agent-models.mjs', 'tests/health-agent.test.mjs', '.github/workflows/health-agent-checks.yml']
+    paths: ['health-agent.html', 'fr/health-agent.html', 'it/health-agent.html', 'health-agent.css', 'health-agent-ui.mjs', 'index.html', 'applied.html', 'fr/applied.html', 'it/applied.html', 'health-agent-models.mjs', 'tests/health-agent.test.mjs', '.github/workflows/health-agent-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
