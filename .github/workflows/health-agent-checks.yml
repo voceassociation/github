@@ -1,0 +1,20 @@
+name: VOCE Health research checks
+on:
+  pull_request:
+    branches: [main]
+    paths: ['health-agent.html', 'health-agent-models.mjs', 'tests/health-agent.test.mjs', '.github/workflows/health-agent-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test deterministic retrieval and guarded model orchestration
+        run: node tests/health-agent.test.mjs
+      - name: Live public sources smoke test
+        env:
+          VOCE_HEALTH_LIVE: '1'
+        run: node tests/health-agent.test.mjs
