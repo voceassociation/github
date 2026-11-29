@@ -3,7 +3,7 @@
 // DeepSeek is deliberately local-only (optional injected adapter).
 export const MODELS=Object.freeze({qwen:'@cf/qwen/qwen3.8-27b',gpt:'@cf/openai/gpt-oss-20b',deepseek:'deepseek-r1:8b'});
 export const TOPICS=Object.freeze(['liquid','neuro','rehab','workflow']);
-function textResult(x){return typeof x==='string'?x:x?.response||x?.choices?.[0]?.message?.content||x?.result?.response||''}
+function textResult(x){return typeof x==='string'?x:x?.response||x?.message?.content||x?.choices?.[0]?.message?.content||x?.result?.response||''}
 function parseIds(raw,allowed){const s=textResult(raw);if(typeof s!=='string')return null;try{const ids=JSON.parse(s.trim());if(!Array.isArray(ids)||ids.length>8||ids.some(x=>typeof x!=='string'||!allowed.has(x)))return null;return [...new Set(ids)]}catch{return null}}
 export async function runHealthAgents({topic,records,cloudAI,localDeepSeek,freePlanConfirmed=false}={}){
  if(!TOPICS.includes(topic)||!Array.isArray(records))throw Error('Invalid predefined topic or records');
