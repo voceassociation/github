@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-01T14:46:15.845321+00:00",
+  "updated_at": "2026-12-01T15:51:40.972Z",
   "complete": false,
   "window": {
     "from": "2026-03-01",
@@ -5777,7 +5777,7 @@
     },
     "discovery_authority_2026_12_01": {
       "status": "deployed_verified_with_access_and_catalogue_limits",
-      "checked_at": "2026-12-01T14:46:15.845321+00:00",
+      "checked_at": "2026-12-01T15:51:40.972Z",
       "report": "backfill/reports/discovery-authority-2026-12-01.json",
       "source_commit": "90ea68d0a1fae9ff5c9957248c04a0ee288c6b14",
       "language_followup_commit": "363994421b24bd2d61e5f19dd1dd5cd559cda25b",
@@ -5787,13 +5787,14 @@
       "nightly_archive_enabled": false,
       "actual_google_indexing_not_verified": true,
       "r2_original_corpus_backup_verified": true,
-      "new_derived_layout_full_backup_not_verified": true,
       "resume": [
         "Select the Search Console property to inspect actual index verdicts and reconnect Google Ads to inspect the approved account",
         "Reconcile LinkedIn coverage since the last verified boundary before any completeness claim; nightly archive remains disabled",
-        "The two catalogue checks that also fail on baseline need a separate metadata/indexing-policy review",
-        "Recheck the R2 manifest before claiming that the new derived layout has completed a full backup cycle; the 1,859-source-text backup was verified before deployment"
-      ]
+        "The two catalogue checks that also fail on baseline need a separate metadata/indexing-policy review"
+      ],
+      "r2_derived_manifest_complete": true,
+      "r2_new_editorial_context_sample_verified": true,
+      "cloudflare_access_restored": true
     }
   },
   "facebook_daily_scans": {},
