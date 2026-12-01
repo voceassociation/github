@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-01T14:39:56.080075+00:00",
-  "status": "tested_pending_deployment",
+  "checked_at": "2026-12-01T14:46:15.845321+00:00",
+  "status": "deployed_verified_with_access_and_catalogue_limits",
   "base_commit": "ad5e19fb2db2785980cf252428b8ea4aad44f122",
   "scope": [
     "Crawlable contextual links to eleven existing editorial originals from selected institutional pages, courses and related archive articles",
@@ -27,7 +27,7 @@
     "not_a_completeness_claim": true
   },
   "checks": {
-    "node_targeted_tests_passed": 37,
+    "node_targeted_tests_passed": 38,
     "syntax_checks_passed": [
       "worker.js",
       "reader-context.js",
@@ -44,7 +44,9 @@
         "reevaluer-agent: existing missing/duplicate og:image metadata; validation fails before the intended draft assertion"
       ]
     },
-    "full_browser_visual_review": false
+    "full_browser_visual_review": false,
+    "selected_desktop_visual_review": true,
+    "mobile_visual_review": false
   },
   "access_limits": {
     "search_console": "Connected sites exist but none selected in HYPD; no actual Google index verdict obtained",
@@ -58,13 +60,87 @@
     "changed_by_this_task": false
   },
   "resume": [
-    "Check production build and representative page output after publication",
-    "Select Search Console property and reconnect Ads/Cloudflare to verify indexing, account and current R2 manifest",
-    "Reconcile LinkedIn coverage since the last verified boundary before any completeness claim; do not invent missing texts"
+    "Select the Search Console property to inspect actual index verdicts and reconnect Google Ads to inspect the approved account",
+    "Reconcile LinkedIn coverage since the last verified boundary before any completeness claim; nightly archive remains disabled",
+    "The two catalogue checks that also fail on baseline need a separate metadata/indexing-policy review",
+    "Recheck the R2 manifest before claiming that the new derived layout has completed a full backup cycle; the 1,859-source-text backup was verified before deployment"
   ],
   "primary_technical_references": [
     "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
     "https://developers.google.com/search/docs/appearance/structured-data/article",
     "https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/"
-  ]
+  ],
+  "source_commit": "90ea68d0a1fae9ff5c9957248c04a0ee288c6b14",
+  "live_inventory": {
+    "observed_via_public_browser": true,
+    "corpus_items": 1859,
+    "unique_ids": 1859,
+    "generated_at": "2026-11-05T22:13:13.662628+00:00",
+    "latest_source_date": "2026-11-05"
+  },
+  "r2_manifest_before_this_deployment": {
+    "status": "ok",
+    "synced_at": "2026-12-01T14:39:53.490Z",
+    "corpus_items": 1859,
+    "article_routes_synced": 1859,
+    "source_snapshot_complete": true,
+    "backup_complete": true,
+    "objects_synced": 1994,
+    "total_objects_target": 1994,
+    "derived_backup_complete": true,
+    "derived_objects_synced": 1983,
+    "total_derived_objects": 1983,
+    "derived_article_pages_synced": 1859,
+    "not_a_claim_of_new_layout_backup": true
+  },
+  "language_followup_commit": "363994421b24bd2d61e5f19dd1dd5cd559cda25b",
+  "deployment": {
+    "source_commit": "90ea68d0a1fae9ff5c9957248c04a0ee288c6b14",
+    "worker_check_id": 142723005758,
+    "worker_build_status": "success",
+    "worker_version": "ae95846f-a5ad-4f14-bebb-067b95505417",
+    "indexnow_check_id": 142722508940,
+    "indexnow_workflow_status": "success",
+    "not_proof_of_indexing": true,
+    "language_followup": {
+      "commit": "363994421b24bd2d61e5f19dd1dd5cd559cda25b",
+      "worker_check_id": 142725606371,
+      "worker_build_status": "success",
+      "indexnow_check_id": 142724994302,
+      "indexnow_workflow_status": "success",
+      "production_behavior_observed": true
+    },
+    "indexnow_http_status": 200,
+    "indexnow_submitted_urls": 420
+  },
+  "live_checks": {
+    "observed_via_public_browser": true,
+    "canonical_paths_verified": [
+      "/about",
+      "/archive",
+      "/fr/governance",
+      "/it/cours",
+      "/research"
+    ],
+    "one_context_per_checked_page": true,
+    "related_links_present_in_dom": true,
+    "desktop_horizontal_overflow": false,
+    "about_editorial_method_anchor": true,
+    "language_switch_click_verified": true,
+    "persisted_language_issue_fixed_by_followup": true,
+    "sample_article": {
+      "id": "linkedin:7520605361419067393",
+      "body_utf16_length": 2922,
+      "body_fnv1a32_matches_source": "24529f71",
+      "jsonld_headline_date_canonical_match": true,
+      "author_is_organization": true,
+      "context_outside_original_article": true,
+      "og_locale": "fr_FR",
+      "self_not_in_related_cards": true
+    },
+    "cache_note": "The browser initially reused a pre-deployment document. A normal cache-busting query served the new HTML with the original query-free canonical preserved. The saved French preference was then restored on a new Academy navigation with exactly one French context panel.",
+    "persisted_language_fix_verified_in_production": true,
+    "restored_french_page_language": "fr",
+    "restored_french_context_language": "fr"
+  }
 }
