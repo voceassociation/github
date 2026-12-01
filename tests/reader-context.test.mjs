@@ -1,12 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import {READINGS} from '../reader-context-data.js';
 import {readerContextForPath, renderReaderContext, archiveReaderContext} from '../reader-context.js';
 import worker from '../worker.js';
 
 const corpus = JSON.parse(fs.readFileSync(new URL('../data/corpus.json', import.meta.url)));
 const routes = JSON.parse(fs.readFileSync(new URL('../data/article-routes.json', import.meta.url)));
+
+test('supporting language follows both restored page language and subsequent language changes', () => {
+  const panels = ['fr','en','it'].map(lang => ({dataset:{readerLanguage:lang}, hidden:lang!=='en'}));
+  const html = {lang:'fr'};let changed, clicked;
+  const document = {documentElement:html,querySelectorAll:()=>panels,addEventListener:(name,callback)=>{clicked=callback;}};
+  vm.runInNewContext(fs.readFileSync(new URL('../reader-context-ui.js',import.meta.url),'utf8'), {
+    document,MutationObserver:class {constructor(callback){changed=callback;} observe(){}}
+  });
+  assert.deepEqual(panels.filter(x=>!x.hidden).map(x=>x.dataset.readerLanguage),['fr']);
+  html.lang='it';changed();
+  assert.deepEqual(panels.filter(x=>!x.hidden).map(x=>x.dataset.readerLanguage),['it']);
+  clicked({target:{closest:()=>({dataset:{lang:'en'}})}});
+  assert.deepEqual(panels.filter(x=>!x.hidden).map(x=>x.dataset.readerLanguage),['en']);
+});
 
 test('curated links refer to distinct original records with permanent routes and exact dates', () => {
   assert.equal(new Set(READINGS.map(r => r.id)).size, READINGS.length);
