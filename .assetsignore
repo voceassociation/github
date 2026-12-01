@@ -7,6 +7,8 @@ legis-worker.js
 art-vault-worker.js
 public-page-cache.js
 atlas-editorial.js
+reader-context.js
+reader-context-data.js
 scripts
 tests
 migrations

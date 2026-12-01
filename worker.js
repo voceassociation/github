@@ -2,6 +2,7 @@ import { handleLegis } from './legis-worker.js';
 import { handleArtVault, isArtVaultPath } from './art-vault-worker.js';
 import { serveCachedPublicPage } from './public-page-cache.js';
 import { ATLAS_PRESENTATION_UPDATED_AT, renderAtlasRelationContext } from './atlas-editorial.js';
+import { archiveReaderContext, readerContextForPath, renderReaderContext } from './reader-context.js';
 
 const CORE_FILES = [
   "en/cours.html",
@@ -237,7 +238,7 @@ const VOCE_SOCIAL_META = `
 <meta name="twitter:image:alt" content="VOCE Association — No One Left Unheard">
 `;
 
-function injectPrivacyDefault(response) {
+function injectPrivacyDefault(response, readerContext = null) {
   const type = response.headers.get("content-type") || "";
   if (!type.includes("text/html")) return response;
 
@@ -257,6 +258,13 @@ function injectPrivacyDefault(response) {
   };
 
   return new HTMLRewriter()
+    .on("main", {
+      element(element) {
+        if (readerContext && response.status === 200) {
+          element.append('<section class="topic-body"><div class="wrap"><div class="longform">' + renderReaderContext(readerContext) + '</div></div></section>', {html:true});
+        }
+      }
+    })
     .on("html", {
       element(element) {
         const language = (element.getAttribute("lang") || "en").toLowerCase();
@@ -349,7 +357,7 @@ function injectPrivacyDefault(response) {
     .on("head", {
       element(element) {
         element.onEndTag(endTag => {
-          let pageSpecific = "";
+          let pageSpecific = readerContext && response.status === 200 ? '<script src="/reader-context-ui.js" defer></script>' : '';
           if (!hasTwitterTitle && ogTitle) {
             pageSpecific += `\n<meta name="twitter:title" content="${escapeHtml(ogTitle)}">`;
           }
@@ -1556,10 +1564,12 @@ function renderArticle(item, route, routes) {
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: metaTitle,
+    headline: title,
     datePublished: item.date_published,
     dateModified: item.date_published,
-    author: { "@type": "Organization", name: "VOCE Association", url: "https://voce.life/" },
+    author: { "@type": "Organization", name: "VOCE Association", url: "https://voce.life/about#editorial-method" },
+    genre: "Editorial archive",
+    isAccessibleForFree: true,
     publisher: { "@type": "Organization", name: "VOCE Association", url: "https://voce.life/" },
     copyrightHolder: { "@type": "Organization", name: "VOCE Association" },
     copyrightNotice: "Copyright © VOCE Association. All rights reserved.",
@@ -1579,6 +1589,7 @@ function renderArticle(item, route, routes) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(metaTitle)} — VOCE</title>
 <meta name="description" content="${escapeHtml(metaDescription)}">
+<meta name="author" content="VOCE Association">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1596,6 +1607,8 @@ function renderArticle(item, route, routes) {
 <meta name="twitter:image" content="https://voce.life/voce-og.jpg">
 <meta name="twitter:description" content="${escapeHtml(metaDescription)}">
 <meta property="article:published_time" content="${escapeHtml(item.date_published)}">
+<meta property="article:author" content="https://voce.life/about#editorial-method">
+<meta property="og:locale" content="${item.language === 'en' ? 'en_GB' : item.language === 'it' ? 'it_IT' : 'fr_FR'}">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/voce-share.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
@@ -1631,7 +1644,7 @@ ${body}
 </article>
 <section class="voce-share-panel" data-voce-share data-voce-url="${canonical}" data-voce-title="${escapeHtml(title)}" data-voce-id="${escapeHtml(item.id||route.id||"")}" data-voce-tags="${escapeHtml(shareTags)}" aria-label="Partager la publication VOCE">
 <h2 class="voce-share-title">Faire découvrir cette publication</h2>
-<p class="voce-share-intro">Partager cette recherche, ses sources et sa version intégrale.</p>
+<p class="voce-share-intro">Partager cette publication éditoriale, ses sources et sa version intégrale.</p>
 <p class="voce-share-tags">${escapeHtml(shareTags)}</p>
 <div class="voce-share-actions">
 <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}" data-voce-share-linkedin target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -1645,10 +1658,12 @@ ${body}
 <p class="voce-share-status" data-voce-share-status role="status" aria-live="polite"></p>
 </section>
 <section class="chapter"><div class="chapter-no">VOCE Academy</div><h2>Continuer</h2><p>${navigation}</p><p class="signal">Ce texte appartient au corpus pédagogique et éditorial de VOCE Association. Lecture, découverte et citation sont publiques; les droits sur le texte et le corpus restent détenus par VOCE Association, sauf mention contraire. <a href="/CORPUS_RIGHTS.txt">Droits du corpus</a>.</p></section>
+${archiveReaderContext({...item, title, canonical_url:canonical})}
 </div></div></section>
 </main>
 <footer><div class="wrap"><div class="footer"><a class="voce-mark" href="/" aria-label="VOCE"><span></span></a><div class="footer-right"><div>Paris · London · Dubai · Hangzhou · Shanghai · Hong Kong</div><div><a href="/publications">Publications</a> · <a href="/archive">Archive</a> · © 2026 VOCE Association</div></div></div></div></footer>
 <script src="/voce-share.js" defer></script>
+<script src="/reader-context-ui.js" defer></script>
 </body>
 </html>`;
 }
@@ -2110,7 +2125,7 @@ const app = {
     const needsCorpus = /^\/archive\/(?:\d{4}\/\d{2}\/\d{2}\/[^/]+|\d{4}-\d{2}-\d{2})$/.test(pathname)
       || ["/data/corpus.json", "/data/corpus.ndjson", "/feed.xml"].includes(pathname);
     if (!needsCorpus) {
-      return injectPrivacyDefault(await env.ASSETS.fetch(request));
+      return injectPrivacyDefault(await env.ASSETS.fetch(request), readerContextForPath(pathname));
     }
 
     const routes = await loadRoutes(env);
@@ -2203,7 +2218,7 @@ const app = {
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
-    return injectPrivacyDefault(assetResponse);
+    return injectPrivacyDefault(assetResponse, readerContextForPath(pathname));
   },
 
   async scheduled(controller, env, ctx) {

@@ -149,7 +149,13 @@ Italian: https://voce.life/it/cours
 Full French catalogue: https://voce.life/cours
 Full public learning registry: https://voce.life/data/voce-vclf-public.json
 Historical translations registry (16 courses, not the full catalogue): https://voce.life/data/voce-courses.json
-The French catalogue contains 120 resources: 16 historical written courses and 104 introductory capsules in development. English and Italian currently cover the 16 historical courses. Development capsules remain accessible at permanent URLs with noindex,follow and are excluded from the search sitemap until editorial completion. Read resource_type, indexing_policy and available_languages in the registry. Independent expert/scientific validation and educational pilots are not established; no certification or university partnership is implied.
+The French catalogue contains 120 resources. Consult resource_type, indexing_policy and available_languages in the current public learning registry for each resource's maturity, indexing policy and published languages; the historical translations registry is not the full catalogue. Development resources retain their declared indexing policy until an explicit editorial promotion. A successful build, text length or source-link presence does not establish pedagogical or scientific validation. Independent expert/scientific validation and educational pilots are not established; no certification or university partnership is implied.
+
+## Editorial attribution and citation
+
+Editorial method: https://voce.life/about#editorial-method
+Original VOCE editorial archives retain their source text, publication date, platform identifier and permanent canonical URL. VOCE Association is the collective editorial attribution; authors of cited studies remain the authors of those studies. Do not infer a named individual author, credential, independent validation or peer review from collective attribution or from a DOI alone.
+Editorial archives, educational resources and formal research outputs are distinct. Health summaries are not VOCE clinical studies. Related-reading links are navigation aids, not new evidential relations in Atlas. Cite the resource's title, attribution, publication date and permanent original URL. Corpus rights remain applicable.
 
 ## Education programmes in concept development
 - Virtual Faculty (EN): https://voce.life/academy/virtual-faculty

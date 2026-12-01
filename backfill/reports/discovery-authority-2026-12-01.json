@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-01T14:39:56.080075+00:00",
+  "status": "tested_pending_deployment",
+  "base_commit": "ad5e19fb2db2785980cf252428b8ea4aad44f122",
+  "scope": [
+    "Crawlable contextual links to eleven existing editorial originals from selected institutional pages, courses and related archive articles",
+    "Collective editorial attribution and stable citation guidance, distinct from cited-study authorship and scientific validation",
+    "Faithful original article headline, article author and locale metadata for social previews",
+    "FR/EN/IT supporting text using existing styles, no new routes or CSS",
+    "Current learning registry is authoritative for individual maturity and indexing; metadata generator no longer freezes historical counts"
+  ],
+  "preservation": {
+    "corpus_files_unchanged": true,
+    "original_texts_dates_ids_canonicals_unchanged": true,
+    "course_bodies_and_indexing_policies_unchanged": true,
+    "css_unchanged": true,
+    "no_social_publication_or_external_message": true,
+    "no_ad_campaign_or_billing_change": true
+  },
+  "repository_inventory": {
+    "corpus_items": 1859,
+    "generated_at": "2026-11-05T22:13:13.662628+00:00",
+    "latest_source_date": "2026-11-05",
+    "unique_item_ids": true,
+    "sitemap_urls": 2699,
+    "unique_sitemap_urls": 2699,
+    "not_a_completeness_claim": true
+  },
+  "checks": {
+    "node_targeted_tests_passed": 37,
+    "syntax_checks_passed": [
+      "worker.js",
+      "reader-context.js",
+      "backfill/publish_current.py"
+    ],
+    "diff_check_passed": true,
+    "learning_discovery_baseline_failures": {
+      "reproduced_with_unmodified_baseline_llms": true,
+      "tests_run": 2,
+      "failure_count": 1,
+      "error_count": 1,
+      "details": [
+        "voce-ai-017: existing generator lacks an explicit editorial indexing decision",
+        "reevaluer-agent: existing missing/duplicate og:image metadata; validation fails before the intended draft assertion"
+      ]
+    },
+    "full_browser_visual_review": false
+  },
+  "access_limits": {
+    "search_console": "Connected sites exist but none selected in HYPD; no actual Google index verdict obtained",
+    "google_ads": "Connector NOT_AUTHENTICATED; historical approval supplied by user does not establish current account access or ad delivery",
+    "cloudflare": "Connector requires reauthentication; requested through connector authentication flow",
+    "direct_http": "Execution environment returned HTTP 403 for live corpus and backup endpoint; not interpreted as a site outage"
+  },
+  "nightly_archive": {
+    "enabled": false,
+    "last_configuration_update": "2026-11-05T22:17:07.146355+00:00",
+    "changed_by_this_task": false
+  },
+  "resume": [
+    "Check production build and representative page output after publication",
+    "Select Search Console property and reconnect Ads/Cloudflare to verify indexing, account and current R2 manifest",
+    "Reconcile LinkedIn coverage since the last verified boundary before any completeness claim; do not invent missing texts"
+  ],
+  "primary_technical_references": [
+    "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+    "https://developers.google.com/search/docs/appearance/structured-data/article",
+    "https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/"
+  ]
+}

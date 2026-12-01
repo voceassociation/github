@@ -81,7 +81,9 @@ def article_html(item, day):
         "headline": title,
         "datePublished": published,
         "dateModified": published,
-        "author": {"@type": "Organization", "name": "VOCE Association", "url": "https://voce.life/"},
+        "author": {"@type": "Organization", "name": "VOCE Association", "url": "https://voce.life/about#editorial-method"},
+        "genre": "Editorial archive",
+        "isAccessibleForFree": True,
         "publisher": {"@type": "Organization", "name": "VOCE Association", "url": "https://voce.life/"},
         "copyrightHolder": {"@type": "Organization", "name": "VOCE Association"},
         "copyrightNotice": "Copyright © VOCE Association. All rights reserved.",
@@ -102,6 +104,7 @@ def article_html(item, day):
     return f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} — VOCE</title><meta name="description" content="{html.escape(excerpt, quote=True)}">
+<meta name="author" content="VOCE Association"><meta property="article:author" content="https://voce.life/about#editorial-method">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large"><link rel="canonical" href="{html.escape(canonical, quote=True)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="VOCE"><meta property="og:title" content="{html.escape(title, quote=True)}">
 <meta property="og:description" content="{html.escape(excerpt, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}">

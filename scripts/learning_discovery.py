@@ -157,9 +157,10 @@ def update(root=ROOT):
                "Full French catalogue: https://voce.life/cours\n"
                f"Full public learning registry: {REGISTRY}\n"
                "Historical translations registry (16 courses, not the full catalogue): https://voce.life/data/voce-courses.json\n"
-               "The French catalogue contains 120 resources: 16 historical written courses and 104 introductory capsules in development. "
-               "English and Italian currently cover the 16 historical courses. Development capsules remain accessible at permanent URLs with noindex,follow "
-               "and are excluded from the search sitemap until editorial completion. Read resource_type, indexing_policy and available_languages in the registry. "
+               "The French catalogue contains 120 resources. Consult resource_type, indexing_policy and available_languages in the current public learning registry "
+               "for each resource's maturity, indexing policy and published languages; the historical translations registry is not the full catalogue. "
+               "Development resources retain their declared indexing policy until an explicit editorial promotion. "
+               "A successful build, text length or source-link presence does not establish pedagogical or scientific validation. "
                "Independent expert/scientific validation and educational pilots are not established; no certification or university partnership is implied.\n")
     llms_path.write_text(llms.rstrip() + section)
     sitemap = root / "sitemap.xml"
