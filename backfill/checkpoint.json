@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-01T15:51:40.972Z",
+  "updated_at": "2026-12-02T13:57:55.023Z",
   "complete": false,
   "window": {
     "from": "2026-03-01",
@@ -5795,6 +5795,31 @@
       "r2_derived_manifest_complete": true,
       "r2_new_editorial_context_sample_verified": true,
       "cloudflare_access_restored": true
+    },
+    "archive_resumption_2026_12_02": {
+      "status": "nightly_archive_reenabled_access_verified_backfill_pending",
+      "checked_at": "2026-12-02T13:57:55.023Z",
+      "report": "backfill/reports/archive-resumption-2026-12-02.json",
+      "nightly_archive_enabled": true,
+      "next_run_time": "2026-12-02T23:00:00+01:00",
+      "timezone": "Europe/Podgorica",
+      "linkedin_posts_access_verified": true,
+      "pending_intervals": [
+        {
+          "from": "2026-11-06",
+          "through": "2026-12-02",
+          "status": "pending_source_capture_and_verification",
+          "continue_with_new_local_days": true
+        }
+      ],
+      "newly_archived": 0,
+      "coverage_complete": false,
+      "resume": [
+        "Use the existing nightly task at 23:00 Europe/Podgorica, with the current repository checkpoint and pending interval queue",
+        "Capture original full text, exact LinkedIn identifiers, individually observed permalinks and verified dates before ingestion",
+        "Preserve old originals, aliases and conflicts; maintain discovery resources and verify the current R2 counts after actual ingestion",
+        "Report any new sign-in, restriction or bot block; no bypass, stealth, subscription or credit purchase"
+      ]
     }
   },
   "facebook_daily_scans": {},
