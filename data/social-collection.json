@@ -1,0 +1,352 @@
+[
+  {
+    "path": "agents.html",
+    "lang": "en",
+    "key": "en-agents",
+    "section": "Agents",
+    "headline": "Research. Knowledge.\nHuman oversight.",
+    "sub": "Six public tools · EN / FR / IT",
+    "title": "VOCE Agents | Research, health and governance",
+    "description": "Six tools to explore research, health, cognition, AI governance, Post-SaaS and access to rights."
+  },
+  {
+    "path": "fr/agents.html",
+    "lang": "fr",
+    "key": "fr-agents",
+    "section": "Agents",
+    "headline": "Recherche. Connaissances.\nSupervision humaine.",
+    "sub": "Six outils publics · FR / EN / IT",
+    "title": "VOCE Agents | Recherche, santé et gouvernance",
+    "description": "Six outils pour explorer la recherche, la santé, la cognition, la gouvernance de l’IA, le post-SaaS et l’accès aux droits."
+  },
+  {
+    "path": "it/agents.html",
+    "lang": "it",
+    "key": "it-agents",
+    "section": "Agenti",
+    "headline": "Ricerca. Conoscenza.\nSupervisione umana.",
+    "sub": "Sei strumenti pubblici · IT / EN / FR",
+    "title": "VOCE Agenti | Ricerca, salute e governance",
+    "description": "Sei strumenti per esplorare ricerca, salute, cognizione, governance dell’IA, post-SaaS e accesso ai diritti."
+  },
+  {
+    "path": "philanthropy.html",
+    "lang": "en",
+    "key": "en-philanthropy",
+    "section": "Philanthropy",
+    "headline": "Expertise. Technology.\nAccess to care.",
+    "sub": "Albania · Kosovo · North Macedonia · Montenegro",
+    "title": "VOCE Philanthropy | Health partnerships in the Balkans",
+    "description": "Support health projects in Albania, Kosovo, North Macedonia and Montenegro through funding, technology, training and expertise."
+  },
+  {
+    "path": "fr/philanthropy.html",
+    "lang": "fr",
+    "key": "fr-philanthropy",
+    "section": "Philanthropie",
+    "headline": "Expertise. Technologie.\nAccès aux soins.",
+    "sub": "Albanie · Kosovo · Macédoine du Nord · Monténégro",
+    "title": "VOCE Philanthropie | Santé et technologies dans les Balkans",
+    "description": "Soutenir les projets de santé dans les Balkans occidentaux par le financement, les technologies, la formation et l’expertise."
+  },
+  {
+    "path": "it/philanthropy.html",
+    "lang": "it",
+    "key": "it-philanthropy",
+    "section": "Filantropia",
+    "headline": "Competenze. Tecnologia.\nAccesso alle cure.",
+    "sub": "Albania · Kosovo · Macedonia del Nord · Montenegro",
+    "title": "VOCE Filantropia | Salute e tecnologia nei Balcani",
+    "description": "Sostenere i progetti sanitari nei Balcani occidentali con finanziamenti, tecnologia, formazione e competenze."
+  },
+  {
+    "path": "applied/post-saas.html",
+    "lang": "en",
+    "key": "en-applied-post-saas",
+    "section": "Applied",
+    "headline": "Post-SaaS",
+    "sub": "Architecture · Costs · Reversibility",
+    "title": "VOCE Post-SaaS | Rethinking business systems",
+    "description": "Examine ERP and CRM dependencies, compare 36-month costs and plan controlled agentic systems."
+  },
+  {
+    "path": "fr/applied/post-saas.html",
+    "lang": "fr",
+    "key": "fr-applied-post-saas",
+    "section": "Applied",
+    "headline": "Post-SaaS",
+    "sub": "Architecture · Coûts · Réversibilité",
+    "title": "VOCE Post-SaaS | Repenser les systèmes métiers",
+    "description": "Examiner les dépendances ERP et CRM, comparer les coûts sur 36 mois et préparer des systèmes métiers avec des agents contrôlés."
+  },
+  {
+    "path": "it/applied/post-saas.html",
+    "lang": "it",
+    "key": "it-applied-post-saas",
+    "section": "Applied",
+    "headline": "Post-SaaS",
+    "sub": "Architettura · Costi · Reversibilità",
+    "title": "VOCE Post-SaaS | Ripensare i sistemi aziendali",
+    "description": "Esaminare dipendenze ERP e CRM, confrontare i costi su 36 mesi e progettare sistemi con agenti controllati."
+  },
+  {
+    "path": "legis.html",
+    "lang": "en",
+    "key": "en-legis",
+    "section": "LÉGIS",
+    "headline": "Understand a contract\nbefore committing.",
+    "sub": "France · European Union · Beta",
+    "title": "LÉGIS by VOCE | Contract review preparation",
+    "description": "Prepare a source-linked checklist for contract review. A beta tool for France and the EU, not legal advice."
+  },
+  {
+    "path": "fr/legis.html",
+    "lang": "fr",
+    "key": "fr-legis",
+    "section": "LÉGIS",
+    "headline": "Comprendre un contrat\navant de s’engager.",
+    "sub": "France · Union européenne · Bêta",
+    "title": "LÉGIS by VOCE | Préparer l’examen d’un contrat",
+    "description": "Préparer une grille documentaire sourcée pour examiner un contrat. Bêta France et Union européenne, sans avis juridique."
+  },
+  {
+    "path": "it/legis.html",
+    "lang": "it",
+    "key": "it-legis",
+    "section": "LÉGIS",
+    "headline": "Comprendere un contratto\nprima di impegnarsi.",
+    "sub": "Francia · Unione europea · Beta",
+    "title": "LÉGIS by VOCE | Preparare l’esame di un contratto",
+    "description": "Preparare una lista di controllo basata su fonti per esaminare un contratto. Beta Francia e UE, non consulenza legale."
+  },
+  {
+    "path": "legis/help.html",
+    "lang": "en",
+    "key": "en-legis-help",
+    "section": "LÉGIS",
+    "headline": "Access to rights",
+    "sub": "France · Practical guidance",
+    "title": "VOCE LÉGIS | Access to rights",
+    "description": "Prepare documents and next steps and find legal support in France. No legal representation."
+  },
+  {
+    "path": "fr/legis/aide.html",
+    "lang": "fr",
+    "key": "fr-legis-help",
+    "section": "LÉGIS",
+    "headline": "Accès aux droits",
+    "sub": "France · Aide aux démarches",
+    "title": "VOCE LÉGIS | Accès aux droits",
+    "description": "Préparer ses documents et ses démarches, puis trouver une aide juridique adaptée en France. Sans représentation juridique."
+  },
+  {
+    "path": "it/legis/aiuto.html",
+    "lang": "it",
+    "key": "it-legis-help",
+    "section": "LÉGIS",
+    "headline": "Accesso ai diritti",
+    "sub": "Francia · Orientamento pratico",
+    "title": "VOCE LÉGIS | Accesso ai diritti",
+    "description": "Preparare documenti e pratiche e trovare assistenza legale in Francia. Senza rappresentanza legale."
+  },
+  {
+    "path": "atlas.html",
+    "lang": "en",
+    "key": "en-atlas",
+    "section": "Atlas",
+    "headline": "Connecting knowledge\nand evidence.",
+    "sub": "Concepts · Relations · Sources",
+    "title": "VOCE Atlas | Connecting knowledge and evidence",
+    "description": "Explore documented links between AI, work, health and culture, and follow the sources."
+  },
+  {
+    "path": "fr/atlas.html",
+    "lang": "fr",
+    "key": "fr-atlas",
+    "section": "Atlas",
+    "headline": "Relier connaissances\net preuves.",
+    "sub": "Concepts · Relations · Sources",
+    "title": "VOCE Atlas | Relier connaissances et preuves",
+    "description": "Explorer les liens documentés entre IA, travail, santé et culture, et retrouver les sources."
+  },
+  {
+    "path": "it/atlas.html",
+    "lang": "it",
+    "key": "it-atlas",
+    "section": "Atlas",
+    "headline": "Collegare conoscenze\ned evidenze.",
+    "sub": "Concetti · Relazioni · Fonti",
+    "title": "VOCE Atlas | Collegare conoscenze ed evidenze",
+    "description": "Esplorare i legami documentati tra IA, lavoro, salute e cultura e consultare le fonti."
+  },
+  {
+    "path": "agent-conformance.html",
+    "lang": "en",
+    "key": "en-agent-conformance",
+    "section": "Governance",
+    "headline": "Agent Conformance",
+    "sub": "48 documented controls",
+    "title": "VOCE Agent Conformance | Agentic system assurance",
+    "description": "Examine permissions, identity, data, observability and governance through 48 documented controls."
+  },
+  {
+    "path": "fr/agent-conformance.html",
+    "lang": "fr",
+    "key": "fr-agent-conformance",
+    "section": "Gouvernance",
+    "headline": "Agent Conformance",
+    "sub": "48 contrôles documentés",
+    "title": "VOCE Agent Conformance | Assurance des systèmes agentiques",
+    "description": "Examiner les autorisations, l’identité, les données, l’observabilité et la gouvernance à travers 48 contrôles documentés."
+  },
+  {
+    "path": "it/agent-conformance.html",
+    "lang": "it",
+    "key": "it-agent-conformance",
+    "section": "Governance",
+    "headline": "Agent Conformance",
+    "sub": "48 controlli documentati",
+    "title": "VOCE Agent Conformance | Valutazione dei sistemi agentici",
+    "description": "Esaminare autorizzazioni, identità, dati, osservabilità e governance attraverso 48 controlli documentati."
+  },
+  {
+    "path": "health-agent.html",
+    "lang": "en",
+    "key": "en-health-agent",
+    "section": "Health Task Force",
+    "headline": "Health research",
+    "sub": "Oncology · Rehabilitation · Hospital AI",
+    "title": "VOCE Health | Biomedical literature search",
+    "description": "Explore the public VOCE corpus and biomedical literature through Europe PMC. Research prototype, not a clinical tool."
+  },
+  {
+    "path": "fr/health-agent.html",
+    "lang": "fr",
+    "key": "fr-health-agent",
+    "section": "Health Task Force",
+    "headline": "Recherche en santé",
+    "sub": "Oncologie · Réhabilitation · IA hospitalière",
+    "title": "VOCE Health | Recherche biomédicale",
+    "description": "Explorer le corpus public VOCE et la littérature biomédicale via Europe PMC. Prototype documentaire, sans usage clinique."
+  },
+  {
+    "path": "it/health-agent.html",
+    "lang": "it",
+    "key": "it-health-agent",
+    "section": "Health Task Force",
+    "headline": "Ricerca sanitaria",
+    "sub": "Oncologia · Riabilitazione · IA ospedaliera",
+    "title": "VOCE Health | Ricerca biomedica",
+    "description": "Esplorare il corpus pubblico VOCE e la letteratura biomedica tramite Europe PMC. Prototipo documentario, non clinico."
+  },
+  {
+    "path": "human-cognitive-assurance.html",
+    "lang": "en",
+    "key": "en-human-cognitive-assurance",
+    "section": "Cognitive assurance",
+    "headline": "Human Cognitive\nAssurance",
+    "sub": "Attention · Cognition · Oversight",
+    "title": "VOCE Cognitive | Human Cognitive Assurance",
+    "description": "Explore technoference, cognitive risk and human oversight of agentic systems."
+  },
+  {
+    "path": "fr/human-cognitive-assurance.html",
+    "lang": "fr",
+    "key": "fr-human-cognitive-assurance",
+    "section": "Assurance cognitive",
+    "headline": "Human Cognitive\nAssurance",
+    "sub": "Attention · Cognition · Supervision",
+    "title": "VOCE Cognitive | Cognition et supervision humaine",
+    "description": "Explorer la technoférence, les risques cognitifs et la supervision humaine des systèmes agentiques."
+  },
+  {
+    "path": "it/human-cognitive-assurance.html",
+    "lang": "it",
+    "key": "it-human-cognitive-assurance",
+    "section": "Assurance cognitiva",
+    "headline": "Human Cognitive\nAssurance",
+    "sub": "Attenzione · Cognizione · Supervisione",
+    "title": "VOCE Cognitive | Cognizione e supervisione umana",
+    "description": "Esplorare interferenze digitali, rischi cognitivi e supervisione umana dei sistemi agentici."
+  },
+  {
+    "path": "argos.html",
+    "lang": "en",
+    "key": "en-argos",
+    "section": "Governance",
+    "headline": "ARGOS",
+    "sub": "Evaluation · Evidence · Reassessment",
+    "title": "VOCE ARGOS | Continuous AI assurance",
+    "description": "Explore evaluation, evidence and change-triggered reassessment of AI systems."
+  },
+  {
+    "path": "fr/argos.html",
+    "lang": "fr",
+    "key": "fr-argos",
+    "section": "Gouvernance",
+    "headline": "ARGOS",
+    "sub": "Évaluation · Preuves · Réévaluation",
+    "title": "VOCE ARGOS | Assurance continue de l’IA",
+    "description": "Explorer l’évaluation, les preuves et la réévaluation des systèmes IA lorsqu’ils évoluent."
+  },
+  {
+    "path": "it/argos.html",
+    "lang": "it",
+    "key": "it-argos",
+    "section": "Governance",
+    "headline": "ARGOS",
+    "sub": "Valutazione · Evidenze · Rivalutazione",
+    "title": "VOCE ARGOS | Assurance continua dell’IA",
+    "description": "Esplorare valutazione, evidenze e rivalutazione dei sistemi IA quando cambiano."
+  },
+  {
+    "path": "applied.html",
+    "lang": "en",
+    "key": "en-applied",
+    "section": "Applied",
+    "headline": "From research\nto systems.",
+    "sub": "Documented architectures · Use cases",
+    "title": "VOCE Applied | From research to systems",
+    "description": "Explore documented systems, architectures and use cases across the VOCE research ecosystem."
+  },
+  {
+    "path": "fr/applied.html",
+    "lang": "fr",
+    "key": "fr-applied",
+    "section": "Applied",
+    "headline": "De la recherche\naux systèmes.",
+    "sub": "Architectures documentées · Cas d’usage",
+    "title": "VOCE Applied | De la recherche aux systèmes",
+    "description": "Explorer les systèmes documentés, les architectures et les cas d’usage de l’écosystème de recherche VOCE."
+  },
+  {
+    "path": "it/applied.html",
+    "lang": "it",
+    "key": "it-applied",
+    "section": "Applied",
+    "headline": "Dalla ricerca\nai sistemi.",
+    "sub": "Architetture documentate · Casi d’uso",
+    "title": "VOCE Applied | Dalla ricerca ai sistemi",
+    "description": "Esplorare sistemi documentati, architetture e casi d’uso dell’ecosistema di ricerca VOCE."
+  },
+  {
+    "path": "cours.html",
+    "lang": "fr",
+    "key": "fr-cours",
+    "section": "COURS VOCE®",
+    "headline": "Le savoir en partage.",
+    "sub": "Intelligence artificielle · Art · Cognition",
+    "title": "COURS VOCE® | Le savoir en partage",
+    "description": "Accéder aux cours en libre lecture, avec explications, cas pratiques et corrigés. Le catalogue évolue avec les travaux de VOCE."
+  },
+  {
+    "path": "it/cours.html",
+    "lang": "it",
+    "key": "it-cours",
+    "section": "COURS VOCE®",
+    "headline": "Il sapere condiviso.",
+    "sub": "Intelligenza artificiale · Arte · Cognizione",
+    "title": "COURS VOCE® | Il sapere condiviso",
+    "description": "Accedere ai corsi in libera lettura con spiegazioni, casi pratici e soluzioni. Il catalogo evolve con i lavori di VOCE."
+  }
+]
