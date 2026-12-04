@@ -8,7 +8,9 @@ for(const p of prefixes)for(const s of ['agents','health-agent'])assert.ok(sitem
 await mkdir('/tmp/voce-agents-screens',{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{for(const width of [375,768,1440]){const page=await browser.newPage({viewport:{width,height:900}});for(const p of prefixes){
- await page.goto(site+p+'/agents.html',{waitUntil:'domcontentloaded'});
+ await page.goto(site+p+'/agents.html',{waitUntil:'load'});
+ await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--forest').trim()==='#123e33' && getComputedStyle(document.querySelector('.agents-grid')).display==='grid');
+ await page.evaluate(()=>document.fonts.ready);
  assert.equal(await page.locator('h1').count(),1);
  assert.equal(await page.locator('.agents-card').count(),6);
  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),base+p+'/agents');
