@@ -4,15 +4,18 @@ import {readFile} from 'node:fs/promises';
 import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import {handlePublicMcp} from '../voce-public-mcp.mjs';
+import production from '../art-vault-private-download-entry.js';
+import baseWorker from '../worker.js';
 const live=process.env.VOCE_MCP_LIVE==='1';
 let server;
-let url=new URL('https://voce.life/mcp');
+let url=new URL(process.env.VOCE_MCP_URL||'https://voce.life/mcp');
 if(!live){
  const index=await readFile(new URL('../data/mcp-public-index.json',import.meta.url));
  const env={ASSETS:{fetch:async()=>new Response(index,{headers:{'content-type':'application/json'}})}};
  server=createServer(async(req,res)=>{
   try{const chunks=[];for await(const c of req)chunks.push(c);
-   const r=await handlePublicMcp(new Request('http://127.0.0.1'+req.url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env);
+   const handler=req.url.startsWith('/api/mcp')?baseWorker:production;
+   const r=await handler.fetch(new Request('http://127.0.0.1'+req.url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env,{});
    res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
   }catch{res.writeHead(500);res.end()}
  });
@@ -29,5 +32,9 @@ try{
  const fetched=await client.callTool({name:'fetch',arguments:{id:hits[0].id}});
  const record=fetched.structuredContent||JSON.parse(fetched.content[0].text);assert.equal(record.id,hits[0].id);assert(record.url.startsWith('https://voce.life/'));assert(record.text.length>0);
  console.log('PASS actual MCP SDK client:',live?'production':'local',record.title,record.url);
+ if(!live){
+  const alt=new Client({name:'voce-alias-test',version:'1.0.0'});
+  try{await alt.connect(new StreamableHTTPClientTransport(new URL('/api/mcp',url)));assert.deepEqual((await alt.listTools()).tools.map(t=>t.name),['search','fetch']);console.log('PASS base Worker /api/mcp route');}finally{await alt.close();}
+ }
  }finally{await client.close()}
 }finally{if(server)await new Promise(r=>server.close(r))}

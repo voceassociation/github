@@ -1,3 +1,4 @@
+import {handlePublicMcp} from './voce-public-mcp.mjs';
 import { handleLegis } from './legis-worker.js';
 import { handleArtVault, isArtVaultPath } from './art-vault-worker.js';
 import { serveCachedPublicPage } from './public-page-cache.js';
@@ -1898,6 +1899,8 @@ const app = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+    // Public, read-only MCP route; do not expose credentials, R2, D1 or AI bindings.
+    if (pathname === "/mcp" || pathname === "/api/mcp") return handlePublicMcp(request, {ASSETS:env.ASSETS});
     if (isArtVaultPath(url.pathname)) return handleArtVault(request, env);
     // Financial assumptions stay in browser memory. Do not inject analytics/audio.
     if (/^\/(?:fr\/|it\/)?applied\/post-saas(?:\.html)?$/.test(pathname)) {
