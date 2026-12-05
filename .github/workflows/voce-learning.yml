@@ -2,7 +2,7 @@ name: VOCE learning data gates
 on:
   pull_request:
     branches: [main]
-    paths: ['scripts/voce_learning_*.py','tests/test_voce_learning.py','docs/voce-learning/**','voce-intelligence-*','**/intelligence.html','intelligence.html','tests/voce-intelligence.mjs','voce-intelligence.css']
+    paths: ['scripts/voce_learning_*.py','tests/test_voce_learning*.py','docs/voce-learning/**','voce-intelligence-*','**/intelligence.html','intelligence.html','tests/voce-intelligence*.mjs','voce-intelligence.css']
 permissions:
   contents: read
 jobs:
@@ -17,3 +17,10 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/voce-intelligence.mjs
+
+      - run: python3 tests/test_voce_learning_evaluate.py
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/voce-intelligence-http.log 2>&1 &
+          node tests/voce-intelligence-browser.mjs
