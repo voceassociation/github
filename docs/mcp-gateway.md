@@ -7,4 +7,13 @@ Two tools: search (keyword query, eight maximum results) and fetch (exact ID of 
 
 The index is derived from the verified public corpus and canonical route mapping. Rebuild with python3 scripts/build-mcp-public-index.py; the ingestion workflow updates the derived index. Unit tests: node tests/mcp-gateway.mjs. SDK test: npm install --no-save --no-package-lock @modelcontextprotocol/sdk@1 && node tests/mcp-sdk.mjs. Live: VOCE_MCP_LIVE=1 node tests/mcp-sdk.mjs.
 
-Compatible clients may configure a custom server using the endpoint. Actual platform registration requires their own connection/approval process. No marketplace or endorsement claim. Pricing or free-tier suitability must be checked with the hosting plan.
+Compatible clients may configure a custom server using the endpoint. Actual platform registration requires their own connection/approval process. Official MCP Registry registration verified: io.github.voceassociation/voce-research, version 1.0.1. Public JSON-RPC initialization, search and fetch were verified via GitHub Actions run 47568084630. This is not a marketplace approval or a connection in any individual user's account. Pricing or free-tier suitability must be checked with the hosting plan.
+
+## Platform connection and review
+
+- ChatGPT: https://chatgpt.com/plugins → + → Add custom MCP server → VOCE Public Research → https://voce.life/mcp → no authentication. Documentation: https://developers.openai.com/plugins/deploy/connect-chatgpt
+- Claude: https://claude.ai/customize/connectors → add custom web connector, same name and URL, no sign-in. Documentation: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
+- Copilot Studio: add new MCP tool, same URL, no authentication. Documentation: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+- Codex CLI: `codex mcp add voce --url https://voce.life/mcp`
+
+Public registry: https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research
