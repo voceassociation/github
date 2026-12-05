@@ -1,0 +1,45 @@
+name: VOCE MCP gateway
+on:
+  pull_request:
+    branches: [main]
+    paths: ['voce-public-mcp.mjs','art-vault-private-download-entry.js','data/mcp-topics.json','data/mcp-public-index.json','scripts/build-mcp-public-index.py','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
+  push:
+    branches: [main]
+    paths: ['voce-public-mcp.mjs','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/build-mcp-public-index.py
+      - run: node tests/mcp-gateway.mjs
+      - run: npm install --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - run: node tests/mcp-sdk.mjs
+      - name: Save generated index to VOCE feature branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/voce-mcp-gateway'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mcp-public-index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate public VOCE citation index"
+            git push origin HEAD:refs/heads/feature/voce-mcp-gateway
+          fi
+      - name: Verify live MCP after Cloudflare deployment
+        if: github.event_name == 'push'
+        run: |
+          for i in $(seq 1 12); do
+            if VOCE_MCP_LIVE=1 timeout 20s node tests/mcp-sdk.mjs; then exit 0; fi
+            sleep 10
+          done
+          exit 1

@@ -34,6 +34,9 @@ jobs:
       - name: Publish permanent corpus routes
         run: python3 backfill/publish_current.py
 
+      - name: Refresh public MCP citation index
+        run: python3 scripts/build-mcp-public-index.py
+
       - name: Refresh VOCE Applied Solutions evidence
         run: python3 backfill/update_applied_solutions.py
 
