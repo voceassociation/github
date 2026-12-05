@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.voceassociation/voce-research",
+  "title": "VOCE Public Research",
+  "description": "Search public VOCE research citations on health, education, AI governance and society.",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/voceassociation/github",
+    "source": "github"
+  },
+  "websiteUrl": "https://voce.life/mcp-connect",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://voce.life/mcp"
+    }
+  ]
+}

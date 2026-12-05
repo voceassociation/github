@@ -2,16 +2,16 @@ name: VOCE MCP gateway
 on:
   pull_request:
     branches: [main]
-    paths: ['voce-public-mcp.mjs','art-vault-private-download-entry.js','data/mcp-topics.json','data/mcp-public-index.json','scripts/build-mcp-public-index.py','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
+    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-topics.json','data/mcp-public-index.json','scripts/build-mcp-public-index.py','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
   push:
     branches: [main]
-    paths: ['voce-public-mcp.mjs','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json']
+    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json','server.json']
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     permissions:
       contents: write
     steps:
@@ -38,8 +38,9 @@ jobs:
       - name: Verify live MCP after Cloudflare deployment
         if: github.event_name == 'push'
         run: |
-          for i in $(seq 1 12); do
-            if VOCE_MCP_LIVE=1 timeout 20s node tests/mcp-sdk.mjs; then exit 0; fi
+          for i in $(seq 1 16); do
+            if node tests/mcp-public-probe.mjs && VOCE_MCP_LIVE=1 timeout 30s node tests/mcp-sdk.mjs; then exit 0; fi
+            node tests/mcp-public-probe.mjs https://voce.life/api/mcp || true
             sleep 10
           done
           exit 1

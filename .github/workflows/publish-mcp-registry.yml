@@ -1,0 +1,47 @@
+name: Publish VOCE to the official MCP Registry
+on:
+  push:
+    branches: [main]
+    paths: ['server.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: voce-mcp-registry-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - name: Require production MCP initialization, search and citation retrieval
+        run: |
+          for i in $(seq 1 20); do
+            if node tests/mcp-public-probe.mjs && VOCE_MCP_LIVE=1 timeout 30s node tests/mcp-sdk.mjs; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Download official publisher and verify checksum
+        run: |
+          curl -fsSL --retry 2 -o /tmp/mcp-publisher.tar.gz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+          echo 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  /tmp/mcp-publisher.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/mcp-publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+      - name: Publish using GitHub OIDC (no stored credentials)
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish server.json
+      - name: Verify the public registry record
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS --max-time 10 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.voceassociation%2Fvoce-research/versions/1.0.1' -o /tmp/voce-registry.json && node -e "const x=JSON.parse(require('fs').readFileSync('/tmp/voce-registry.json','utf8')); const s=x.server||x; if(s.name!=='io.github.voceassociation/voce-research'||s.version!=='1.0.1'||!s.remotes?.some(r=>r.url==='https://voce.life/mcp'&&r.type==='streamable-http')) process.exit(1); console.log('PASS official MCP Registry',s.name,s.version,s.remotes)"; then exit 0; fi
+            sleep 8
+          done
+          exit 1
