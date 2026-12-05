@@ -1,0 +1,162 @@
+[
+  {
+    "id": "topic:agents",
+    "title": "VOCE Agents",
+    "url": "https://voce.life/agents",
+    "text": "Public catalogue of six tools and frameworks: Guide, Health, Cognitive Agent, LÉGIS, Applied Post-SaaS and ARGOS. Not all are generative agents.",
+    "keywords": "agents outils strumenti tools research recherche ricerca",
+    "lang": "en"
+  },
+  {
+    "id": "topic:academy",
+    "title": "VOCE Academy · public archive",
+    "url": "https://voce.life/archive",
+    "text": "Public research and editorial corpus. Entries preserve publication dates and source provenance. The publications are not automatically peer-reviewed clinical evidence.",
+    "keywords": "academy education pédagogie formazione corsi cours archives publications",
+    "lang": "en"
+  },
+  {
+    "id": "topic:atlas",
+    "title": "VOCE Atlas",
+    "url": "https://voce.life/atlas",
+    "text": "Documented concept relationships and evidence boundaries. Graph paths do not imply causal relationships.",
+    "keywords": "atlas graph relations preuves evidenze connaissances",
+    "lang": "en"
+  },
+  {
+    "id": "topic:health",
+    "title": "VOCE Health · documentary research",
+    "url": "https://voce.life/health-agent",
+    "text": "Research prototype for public VOCE corpus and Europe PMC literature retrieval. No diagnosis, treatment or patient data.",
+    "keywords": "health santé salute oncology oncologie oncologia literature scientific medical",
+    "lang": "en"
+  },
+  {
+    "id": "topic:health-fr",
+    "title": "VOCE Santé · recherche documentaire",
+    "url": "https://voce.life/fr/health-agent",
+    "text": "Prototype documentaire : corpus public VOCE et littérature biomédicale Europe PMC. Aucune donnée patient ni décision clinique.",
+    "keywords": "health santé salute recherche oncologie mammographie DXA biomarqueurs",
+    "lang": "fr"
+  },
+  {
+    "id": "topic:health-it",
+    "title": "VOCE Salute · ricerca documentaria",
+    "url": "https://voce.life/it/health-agent",
+    "text": "Prototipo documentario sul corpus pubblico VOCE e la letteratura biomedica Europe PMC. Nessuna decisione clinica.",
+    "keywords": "health santé salute ricerca oncologia mammografia DXA biomarcatori",
+    "lang": "it"
+  },
+  {
+    "id": "topic:tech-fr",
+    "title": "VOCE · Technologies médicales & prévention",
+    "url": "https://voce.life/fr/health-agent#medical-technologies",
+    "text": "Sept axes documentaires : mammographie et thermographie, DXA/TBS/QCT et P1NP/β-CTX/BALP, génomique et oncologie prédictive, rétine et IA embarquée, robotique de réhabilitation, biomarqueurs épigénétiques et capteurs métaboliques, parcours cliniques post-SaaS. Fabricants cités à titre de référence, non comme partenaires. Examiner indications, preuves et autorisations locales. Thermographie non substitutive à la mammographie.",
+    "keywords": "United Imaging uMammo Hesenna Hologic Osteoboost GeneMind MGI Guardant GRAIL NIRAMAI Remidio Syrebo Fourier Genrobotics TruDiagnostic Chine Inde États-Unis mammographie os exosquelette FHIR DICOM MCP API QCT DXA",
+    "lang": "fr"
+  },
+  {
+    "id": "topic:tech-en",
+    "title": "VOCE · Medical technology & prevention",
+    "url": "https://voce.life/health-agent#medical-technologies",
+    "text": "Seven documentary themes covering breast imaging, bone density and turnover, genomics and cancer screening, retinal AI, robotics, ageing biomarkers and metabolic sensors, and proposed clinical Post-SaaS interoperability. Review indications, evidence, local authorisations and deployment conditions. No VOCE clinical deployment or endorsement is claimed.",
+    "keywords": "United Imaging Hesenna Hologic Osteoboost GeneMind MGI Guardant GRAIL NIRAMAI Remidio Syrebo Fourier Genrobotics TruDiagnostic mammography tomosynthesis bone P1NP CTX BALP DXA QCT exoskeletons FHIR DICOM MCP API China India United States",
+    "lang": "en"
+  },
+  {
+    "id": "topic:tech-it",
+    "title": "VOCE · Tecnologie mediche e prevenzione",
+    "url": "https://voce.life/it/health-agent#medical-technologies",
+    "text": "Sette temi documentari: imaging mammario, salute ossea, genomica, retina, robotica riabilitativa, biomarcatori e monitoraggio metabolico, percorsi clinici post-SaaS. Valutare indicazioni, autorizzazioni ed evidenze. Nessuna implementazione clinica dichiarata.",
+    "keywords": "mammografia DXA QCT TBS oncologia retina robotica esoscheletri biomarcatori P1NP CTX BALP FHIR DICOM MCP Cina India",
+    "lang": "it"
+  },
+  {
+    "id": "topic:cognitive",
+    "title": "VOCE Human Cognitive Assurance",
+    "url": "https://voce.life/human-cognitive-assurance",
+    "text": "Framework for examining cognitive risk and human oversight of agentic systems. Documentary controls and evidence, not certification.",
+    "keywords": "cognition cognitive technoférence technoference attention supervision humaine assurance cognitiva",
+    "lang": "en"
+  },
+  {
+    "id": "topic:applied",
+    "title": "VOCE Applied",
+    "url": "https://voce.life/applied",
+    "text": "Documented architectures, systems and use cases for institutional decision preparation. Evaluate permissions, dependencies and operating responsibilities.",
+    "keywords": "applied architecture solutions enterprises organisations health technology",
+    "lang": "en"
+  },
+  {
+    "id": "topic:post-saas",
+    "title": "VOCE Post-SaaS",
+    "url": "https://voce.life/applied/post-saas",
+    "text": "Examine ERP/CRM dependencies, costs and reversibility in controlled agentic systems.",
+    "keywords": "post saas mcp rag api ERP CRM cost light workforce architecture",
+    "lang": "en"
+  },
+  {
+    "id": "topic:conformance",
+    "title": "VOCE Agent Conformance",
+    "url": "https://voce.life/agent-conformance",
+    "text": "48 documented controls for evidence, permissions, identity, data, observability and governance. Not formal certification.",
+    "keywords": "agent conformance gouvernance conformité controls risk audit assurance IAM",
+    "lang": "en"
+  },
+  {
+    "id": "topic:argos",
+    "title": "VOCE ARGOS",
+    "url": "https://voce.life/argos",
+    "text": "Continuous assurance framework: evaluation, evidence and reassessment as systems change. Not regulatory approval.",
+    "keywords": "argos assurance governance evaluation risk lifecycle audit",
+    "lang": "en"
+  },
+  {
+    "id": "topic:legis",
+    "title": "VOCE LÉGIS",
+    "url": "https://voce.life/legis",
+    "text": "Documentary preparation for contract review; France and EU beta. Not a legal opinion.",
+    "keywords": "legis contract contrat legal juridique droit compliance",
+    "lang": "en"
+  },
+  {
+    "id": "topic:rights",
+    "title": "VOCE LÉGIS · access to rights",
+    "url": "https://voce.life/fr/legis/aide",
+    "text": "Public orientation pathway for France, local browser preparation and official referrals. Not legal representation.",
+    "keywords": "droits aide juridique France access rights accès aux droits orientation",
+    "lang": "fr"
+  },
+  {
+    "id": "topic:philanthropy",
+    "title": "VOCE Philanthropy",
+    "url": "https://voce.life/philanthropy",
+    "text": "Regional health cooperation proposals linking defined institutional needs, technologies, expertise, training and funding. Projects and partners require confirmation.",
+    "keywords": "philanthropy philanthropie health task force humanitarian balkans albania kosovo montenegro macedonia",
+    "lang": "en"
+  },
+  {
+    "id": "topic:standards",
+    "title": "VOCE Standards",
+    "url": "https://voce.life/standards",
+    "text": "Institutional orchestration and documented governance principles: specialist authority, evidence, segregation of duties, independence and reversibility.",
+    "keywords": "standards normes governance professional evidence governance",
+    "lang": "en"
+  },
+  {
+    "id": "topic:research",
+    "title": "VOCE Research",
+    "url": "https://voce.life/research",
+    "text": "Public research resources and publications. Consult individual source and methodological limits.",
+    "keywords": "research recherche ricerca scientific evidence science",
+    "lang": "en"
+  },
+  {
+    "id": "topic:infrastructure",
+    "title": "VOCE Agent Infrastructure Reference",
+    "url": "https://voce.life/agent-infrastructure",
+    "text": "Documented architectural reference for agent infrastructure, maturity and institutional evidence. Not certification.",
+    "keywords": "agent infrastructure IAM MCP RAG governance architecture",
+    "lang": "en"
+  }
+]
