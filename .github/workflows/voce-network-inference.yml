@@ -1,0 +1,21 @@
+name: VOCE international model inference
+on:
+  workflow_dispatch:
+  push:
+    branches: [voce-agent-router-prototype-20261206]
+    paths: ['.github/workflows/voce-network-inference.yml', 'tests/voce_regional_inference.sh']
+permissions:
+  contents: read
+jobs:
+  cpu:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash tests/voce_regional_inference.sh

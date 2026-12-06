@@ -217,6 +217,16 @@
       "license": "MIT",
       "status": "candidate",
       "source": "https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M"
+    },
+    {
+      "id": "tiny-swallow-jp",
+      "name": "TinySwallow 1.5B Instruct",
+      "team": "Sakana AI",
+      "task": "japanese-dialogue",
+      "model": "SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+      "license": "See publisher licence and notice",
+      "status": "candidate",
+      "source": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF"
     }
   ]
 }
