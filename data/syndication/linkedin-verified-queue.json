@@ -1,0 +1,9 @@
+{
+  "schema": "voce.linkedin-secondary-syndication.v1",
+  "source": "VOCE archived and verified LinkedIn original publications only",
+  "linkedin_profile": "https://fr.linkedin.com/in/voce-association-0030763b6",
+  "window_days": 7,
+  "state": "blocked_no_recent_verified_linkedin_sources",
+  "posts": [],
+  "note": "Not a publication log: ChatGPT checks Metricool for duplicates and final publication status."
+}
