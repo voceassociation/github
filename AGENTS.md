@@ -13,3 +13,7 @@ The 120-course rewrite remains incomplete until the individual course records de
 ## VOCE Intelligence — common research and execution doctrine
 
 Before developing, changing, testing or operating any VOCE agent or technical solution, read [docs/VOCE-LIVING-LAB.md](docs/VOCE-LIVING-LAB.md). Apply its model-agnostic post-LLM/post-SaaS execution contract, independent evaluation, failure recovery, regression testing, reproducible CPU/GPU and scientific research principles, and evidence requirements. Preserve all existing domain-specific safeguards and missions. Record actual adoption and verification per component; do not confuse documentation with deployment, training or scientific validation.
+
+## International discovery and adoption
+
+Every VOCE agent and technical solution inherits [the Global Agent Network mandate](docs/VOCE-GLOBAL-AGENT-NETWORK.md) as appropriate to its mission. Contribute verified, authorised public knowledge, multilingual accessibility and legitimate discovery while preserving user intent and confidentiality. Never insert unsolicited advertising into assistance, use fake accounts or engagement, or publish beyond existing permissions. Report actual adoption and outcomes separately from plans.
