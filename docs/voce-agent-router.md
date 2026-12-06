@@ -1,9 +1,13 @@
-# VOCE Agent Router — prototype
-Status: offline routing prototype; no production deployment, model integration, training or benchmark superiority claimed.
+# VOCE Agent Router
 
-The router selects from explicitly enabled, allowlisted providers by task class, priority and declared per-attempt cost cap. Default budget is zero, failure caps are conservatively reserved, and responses carry provider/model and attempt latency. A local OpenAI-compatible adapter targets only loopback (e.g. a locally installed compatible model server); there is no automatic cloud connection, download or billing. The caller must enforce the declared cap at the provider and verify billing independently. Zero API cost does not mean zero total cost.
+VOCE can route public or synthetic tasks to configured inference servers by task, language, compute backend and priority. Each worker has an exact model alias. The local adapter connects to loopback; an authorised remote worker can be attached through an existing SSH identity. Status checks query the advertised model list. The task trace records attempts and timing. The default API budget is zero. The operator remains responsible for the costs of hardware, hosting and any underlying service.
 
-Run synthetic checks: node tests/voce_agent_router.mjs
-The tests use fake adapters only; they do not prove model quality or inference throughput. For a real pilot, install a licensed, reviewed model and local server separately, configure the exact model identifier and explicit provider allowlist. No medical or private data; classification is caller-declared, not automatic DLP. Local adapter still requires integration testing on the target host. No external actions, tenant isolation, SLA or commercial API are available yet.
+[Configure and run the network](voce-multimodal-pilot.md#international-worker-network). The bilingual dossier command also checks that each requested point has a verbatim source quotation. Human review establishes whether the quotation supports the interpretation.
 
-Next gates: retrieve Kaggle evidence JSON with GPU name/VRAM, timing and training status; run pinned local models on actual hardware; evaluate blinded holdout tasks, citation support, measured latency and complete costs versus Mistral on equal conditions; then consider authenticated multi-tenant API and licensing. Do not publish unsupported superiority claims. Preserve VOCE's existing visual identity.
+## Execution evidence
+
+- [Bilingual CPU pilot](https://github.com/voceassociation/github/actions/runs/47640660950): four paired synthetic dossiers per system. The mechanical number-and-citation check passed for Ministral on four, Qwen on three and the language-based VOCE pilot on three. The current per-question evidence check was added after that experiment.
+- [International CPU inference](https://github.com/voceassociation/github/actions/runs/47677064464): IBM Granite 3.3 2B Instruct and Sakana AI TinySwallow 1.5B Instruct served on distinct ports and both extracted the expected day from a single synthetic sentence, in English and Japanese respectively. Both ran temporarily on a GitHub-hosted CPU.
+- [Regional CPU language tools](https://github.com/voceassociation/github/actions/runs/47676911853): five source texts processed by Jieba, PyCantonese, SudachiPy, Indic NLP Library and NLTK, with offsets verified against the input.
+
+GPU model execution, commercial readiness and comparative quality on held-out client workflows require separate evidence. Research entries in the catalogue identify candidate technologies. Kaggle runs private batch jobs separately from local serving.

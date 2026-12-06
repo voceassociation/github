@@ -186,7 +186,13 @@
       "model": "ibm-granite/granite-3.3-2b-instruct",
       "license": "Apache-2.0",
       "status": "candidate",
-      "source": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct"
+      "source": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct",
+      "evaluation": {
+        "scope": "one synthetic date-extraction task on CPU via local chat adapter",
+        "outcome": "passed",
+        "date": "2026-12-06",
+        "run": "https://github.com/voceassociation/github/actions/runs/47677064464"
+      }
     },
     {
       "id": "cantonese-hk",
@@ -226,7 +232,13 @@
       "model": "SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
       "license": "See publisher licence and notice",
       "status": "candidate",
-      "source": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF"
+      "source": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+      "evaluation": {
+        "scope": "one synthetic date-extraction task on CPU via local chat adapter",
+        "outcome": "passed",
+        "date": "2026-12-06",
+        "run": "https://github.com/voceassociation/github/actions/runs/47677064464"
+      }
     }
   ]
 }
