@@ -177,6 +177,46 @@
       "status": "candidate",
       "license": null,
       "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+    },
+    {
+      "id": "granite-us",
+      "name": "Granite 3.3 2B Instruct",
+      "team": "IBM",
+      "task": "document-analysis",
+      "model": "ibm-granite/granite-3.3-2b-instruct",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "source": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct"
+    },
+    {
+      "id": "cantonese-hk",
+      "name": "CantoneseLLMChat v1.0 7B",
+      "team": "hon9kon9ize",
+      "task": "cantonese-dialogue",
+      "model": "hon9kon9ize/CantoneseLLMChat-v1.0-7B",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "source": "https://huggingface.co/hon9kon9ize/CantoneseLLMChat-v1.0-7B"
+    },
+    {
+      "id": "llm-jp",
+      "name": "LLM-jp 3 3.7B Instruct",
+      "team": "LLM-jp",
+      "task": "japanese-dialogue",
+      "model": "llm-jp/llm-jp-3-3.7b-instruct",
+      "license": null,
+      "status": "candidate",
+      "source": "https://huggingface.co/llm-jp/llm-jp-3-3.7b-instruct"
+    },
+    {
+      "id": "indictrans2",
+      "name": "IndicTrans2 English to Indic distilled 200M",
+      "team": "AI4Bharat",
+      "task": "translation-en-to-indic",
+      "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+      "license": "MIT",
+      "status": "candidate",
+      "source": "https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M"
     }
   ]
 }

@@ -37,3 +37,19 @@ Start one loopback-only server per model. For example, on a host listing CUDA0 a
     python scripts/voce_local_gpu.py serve --device CUDA1 --port 8082 --alias Qwen3-8B-Q4_K_M --model /models/qwen.gguf
 
 Use IDs printed by each installation. Each process selects one card. Other backends require compatible hardware, drivers and a matching build. The launcher requests layer offload; check the model load logs for the actual layers placed on the GPU. It neither provisions hardware nor downloads weights. The video worker retains its CUDA path. The following catalogue entries are evaluation candidates: Qwen3-VL-8B-Instruct for temporal video references, GLM-OCR for document tables and DeepSeek-R1-0528-Qwen3-8B for challenging interpretations of supplied evidence.
+
+## International worker network
+
+Set VOCE_WORKERS_FILE to a local JSON file containing the worker inventory. An example for a model already served on port 8082:
+
+    [{"id":"qwen-local","model":"Qwen3-8B-Q4_K_M","port":8082,"priority":1,"kinds":["general","research"],"languages":["en","fr","zh"],"backend":"cpu"}]
+
+Each worker declares its model alias, loopback port, priority, task kinds, supported languages and backend (cpu, cuda, rocm or metal). Use the alias advertised by the server. Record only hardware and languages you have verified on that installation. No account, weight download or paid API is activated by editing the inventory.
+
+Run `node scripts/voce_network.mjs status` to check which configured servers currently list the expected alias. Run `node scripts/voce_network.mjs run task.json` with a task such as:
+
+    {"kind":"research","dataClass":"synthetic","languages":["en"],"backend":"cpu","prompt":"Summarise: the exhibition opens on Friday."}
+
+The language and backend filters are optional, match exactly and refer to operator-declared capabilities. Lower numeric priority runs first. The next eligible worker can handle an outage within the original two-attempt limit. The bilingual source-checking command reads the same inventory and requires both fr and en. Without an inventory the original two-server defaults remain available.
+
+For CPU preprocessing, install `scripts/voce-segmentation-requirements.txt` and run `python scripts/voce_segment.py document.json`. Input is an object with dataClass (public or synthetic), language (zh, yue, ja, hi or en) and text. Offsets are Unicode code points in the original source. Tokenisation is distinct from translation, OCR, verification and inference. The regional model catalogue lists additional candidates and their official model cards.
