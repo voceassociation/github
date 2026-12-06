@@ -4,10 +4,18 @@ from importlib.metadata import version
 from pathlib import Path
 import sys
 
-PACKAGES = {"zh":"jieba","yue":"pycantonese","ja":"SudachiPy","hi":"indic-nlp-library","en":"nltk"}
+PACKAGES = {"zh":"jieba","yue":"pycantonese","ja":"SudachiPy","hi":"indic-nlp-library","en":"nltk",
+            "ru":"razdel","uk":"tokenize-uk"}
 
 
 def surfaces(language, text):
+    if language == "ru":
+        from razdel import tokenize
+        return [token.text for token in tokenize(text)]
+    if language == "uk":
+        from tokenize_uk import tokenize_words_with_spans
+        # The tokenizer may canonicalize an apostrophe. Preserve the source spelling.
+        return [text[start:end] for _, start, end in tokenize_words_with_spans(text)]
     if language == "zh":
         import jieba
         return jieba.lcut(text)

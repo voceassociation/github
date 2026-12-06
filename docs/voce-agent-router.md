@@ -11,3 +11,24 @@ VOCE can route public or synthetic tasks to configured inference servers by task
 - [Regional CPU language tools](https://github.com/voceassociation/github/actions/runs/47676911853): five source texts processed by Jieba, PyCantonese, SudachiPy, Indic NLP Library and NLTK, with offsets verified against the input.
 
 GPU model execution, commercial readiness and comparative quality on held-out client workflows require separate evidence. Research entries in the catalogue identify candidate technologies. Kaggle runs private batch jobs separately from local serving.
+
+## Regional publication checks
+
+Run `node scripts/voce_network.mjs check-copy copy.json` after installing `scripts/voce-segmentation-requirements.txt`. For example, use this UTF-8 input:
+
+    {"dataClass":"synthetic","language":"uk","text":"Прем’єра 17 грудня.","approved":"19 грудня","superseded":"17 грудня"}
+
+The checker reports each literal occurrence with its original quotation and zero-based Unicode code-point offsets (exclusive end). Exit 0 means the approved wording was found and no superseded wording was found. Exit 2 requests editorial review. Case, punctuation, whitespace and inflection matter. Matches must start and end at tokenizer boundaries. A historical reference to a superseded date is also flagged for human review. Supply localized wording separately for each asset.
+
+Supported codes are zh, yue, ja, hi, en, ru and uk. Russian uses [Razdel](https://github.com/natasha/razdel). Ukrainian uses the original source slices from [tokenize-uk](https://github.com/lang-uk/tokenize-uk), preserving typographic apostrophes.
+
+### Mistral comparison
+
+Include a named Mistral-family reference in every VOCE Intelligence benchmark. Record the exact model, inputs, rubric, compute and failures. If a modality has no comparable reference, identify the uncovered part and withhold a comparative score for it. For the regional copy task, run `bash scripts/voce_cpu_pilot.sh --check-copy` with the segmentation dependencies installed. The pull-request workflow runs this comparison for changes to the listed router, regional language tools and benchmark files. It uses a pinned, quantized Ministral 3 8B Instruct on CPU against the production VOCE CLI. Nine fixed synthetic cases are scored for occurrence counts and exact quoted spans. Both arms receive identical document fields, the model also receives the task and output specification. Timings include per-case CLI startup for VOCE and exclude model download and server startup for Ministral. These public regression cases measure literal copy checking.
+
+### Regional candidates for evaluation
+
+- India: [AI4Bharat IndicXlit](https://github.com/AI4Bharat/IndicXlit). Test whether a curator can find the same name in Latin and Indic scripts. Score candidate recall and false name matches.
+- China and Hong Kong Cantonese: [SenseVoice](https://github.com/QwenAudio/SenseVoice). Pair a licensed recording with a human transcript and test changed dates in speech. The [LSHK pronunciation table](https://github.com/lshk-org/jyutping-table) could supply candidate Cantonese readings for editorial review.
+- United States: [Allen Institute for AI olmOCR](https://github.com/allenai/olmocr). Test a scanned exhibition catalogue with a two-column reading order and captions; compare extracted names and dates with a human transcription.
+- Belgium: [Ghent University's Panako](https://github.com/JorenSix/Panako). Test identification of a known audio excerpt in edited trailers with a speed change, including clips from other recordings as negative controls.

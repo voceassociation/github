@@ -12,6 +12,10 @@ on:
       - 'scripts/voce-segmentation-requirements.txt'
       - 'tests/voce_network.mjs'
       - 'tests/voce_segment.py'
+      - 'scripts/voce_check_copy.py'
+      - 'tests/voce_check_copy.py'
+      - 'scripts/voce_cpu_pilot.sh'
+      - 'scripts/voce_copy_benchmark.py'
       - '.github/workflows/voce-agent-router.yml'
   workflow_dispatch:
 
@@ -47,3 +51,28 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r scripts/voce-segmentation-requirements.txt
       - run: python tests/voce_segment.py
+      - run: python tests/voce_check_copy.py
+
+  ministral-reference:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r scripts/voce-segmentation-requirements.txt
+      - name: Compare VOCE and the pinned Ministral reference on the same copy
+        run: bash scripts/voce_cpu_pilot.sh --check-copy
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('copy-benchmark.jsonl') != ''
+        with:
+          name: regional-copy-benchmark
+          path: copy-benchmark.jsonl
+          retention-days: 30

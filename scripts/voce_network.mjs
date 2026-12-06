@@ -56,8 +56,9 @@ async function inspectWorker(row) {
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [mode,file] = process.argv.slice(2);
-  if (mode === "segment" && file) {
-    const worker = fileURLToPath(new URL("./voce_segment.py", import.meta.url));
+  if ((mode === "segment" || mode === "check-copy") && file) {
+    const script = mode === "segment" ? "./voce_segment.py" : "./voce_check_copy.py";
+    const worker = fileURLToPath(new URL(script, import.meta.url));
     const child = spawnSync(process.env.PYTHON || "python3",[worker,file],{stdio:"inherit"});
     if (child.error) throw child.error;
     process.exitCode = child.status ?? 1;
@@ -70,5 +71,5 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     const result = await routeTask(task,selected.map(makeAdapter),{allowedProviders:selected.map(r=>r.id)});
     console.log(JSON.stringify(result,null,2));
     if (result.status !== "ok") process.exitCode = 1;
-  } else throw Error("Use status, run TASK.json or segment DOCUMENT.json");
+  } else throw Error("Use status, run TASK.json segment DOCUMENT.json or check-copy DOCUMENT.json");
 }
