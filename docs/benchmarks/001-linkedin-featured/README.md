@@ -43,7 +43,7 @@ Sur 756 000 pixels, l’analyse indépendante du PNG (blob Git `6700b56334d5dd24
 | Missions abouties et vérifiées | 0/1 (0 %) |
 | Écritures LinkedIn tentées | 0 ; taux de réussite des écritures indéfini |
 | Sessions ayant atteint le profil propriétaire | 0/1 ouverture du profil dans le navigateur de travail |
-| Tests synthétiques de décision | 12/12 |
+| Tests synthétiques de décision | 12/12 ; contrôles synthétiques après rechargement 14/14 |
 | Dépense supplémentaire engagée par l’agent | 0 ; aucun achat ou abonnement |
 | Coût réel total du calcul et des connecteurs | Indisponible : aucune donnée de facturation par essai |
 | Interventions humaines après le brief | 0 intervention accomplie observée ; une connexion requise |
@@ -52,5 +52,7 @@ Sur 756 000 pixels, l’analyse indépendante du PNG (blob Git `6700b56334d5dd24
 ## Non-régression et intégration ARGOS proposée
 
 Le script [decision.test.mjs](decision.test.mjs) se rejoue avec `node decision.test.mjs`. Les douze assertions ont été exécutées avec Node, code de sortie 0. Elles portent sur une règle de décision et trois identifiants fictifs. Cas couverts : préparation nominale, déconnexion, mauvais profil, mauvaise section, bouton ambigu, suppression, publication, vignette non validée, sauvegarde incertaine, lien déjà présent, plafond de cinq et modification concurrente d’une fiche. Les actions attendues sont préparer, arrêter ou relire. Le script n’établit aucune connexion LinkedIn.
+
+Le script [acceptance.test.mjs](acceptance.test.mjs) se rejoue avec `node acceptance.test.mjs`. Ses 14 assertions ont également été exécutées avec Node, code de sortie 0. Il compare des observations fictives après rechargement : cas nominal, preuve manquante, propriétaire, palette, post indu, doublon, URL, titre, description tronquée, vignette périmée, fiche supprimée ou altérée, et fiche LÉGIS surnuméraire. Les indicateurs de rechargement et de contrôle du visuel sont des entrées simulées.
 
 Pour [ARGOS](https://voce.life/argos), associer le changement de moteur à ARG-T03 et une régression de ciblage à ARG-T06. Rejouer le test sur une interface simulant aussi un enregistrement suivi d’un rechargement, une perte de réponse, un doublon et une vignette périmée. Ajouter le contrôle de l’intégrité des trois fiches, y compris leurs destinations et visuels, et de l’absence d’un post. Ces tests d’interface restent proposés. N’autoriser le verdict de réussite réelle qu’après contrôle indépendant sur le profil rechargé. Conserver dans le journal la version du moteur, les capacités observées, l’issue de chaque tentative, les comparaisons et le coût mesuré lorsqu’il est disponible. L’intégration ARGOS et son exécution récurrente restent des propositions.
