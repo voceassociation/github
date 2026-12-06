@@ -9,3 +9,7 @@ Preserve course URLs, identities, official branding and publication policies. Pr
 Use only sources actually consulted for the assertions they support. European frameworks guide design; no invented formal alignment, qualification, partnership or accreditation. Preserve the separate daily-course task unless the user asks to change it.
 
 The 120-course rewrite remains incomplete until the individual course records demonstrate delivery. Do not report work as continuing unattended unless an actual running task exists.
+
+## VOCE Intelligence — common research and execution doctrine
+
+Before developing, changing, testing or operating any VOCE agent or technical solution, read [docs/VOCE-LIVING-LAB.md](docs/VOCE-LIVING-LAB.md). Apply its model-agnostic post-LLM/post-SaaS execution contract, independent evaluation, failure recovery, regression testing, reproducible CPU/GPU and scientific research principles, and evidence requirements. Preserve all existing domain-specific safeguards and missions. Record actual adoption and verification per component; do not confuse documentation with deployment, training or scientific validation.
