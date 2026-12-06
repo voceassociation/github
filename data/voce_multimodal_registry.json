@@ -1,0 +1,244 @@
+{
+  "reviewed": "2026-12-06",
+  "technologies": [
+    {
+      "id": "wan-t2v",
+      "name": "Wan 2.1 T2V 1.3B",
+      "team": "Wan-AI",
+      "task": "text-to-video",
+      "status": "local-adapter",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+    },
+    {
+      "id": "cogvideox-2b",
+      "name": "CogVideoX 2B",
+      "team": "Z.ai / THUDM",
+      "task": "text-to-video",
+      "status": "local-adapter",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/zai-org/CogVideoX-2b",
+      "model": "zai-org/CogVideoX-2b"
+    },
+    {
+      "id": "wan-vace",
+      "name": "Wan VACE 1.3B",
+      "team": "Wan-AI",
+      "task": "reference-to-video",
+      "status": "local-adapter",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers",
+      "model": "Wan-AI/Wan2.1-VACE-1.3B-diffusers"
+    },
+    {
+      "id": "seedance",
+      "name": "Seedance",
+      "team": "ByteDance",
+      "task": "video-generation",
+      "status": "metered-api-excluded",
+      "license": null,
+      "source": "https://seed.bytedance.com/en/seedance-enterprise/api"
+    },
+    {
+      "id": "seedvr2",
+      "name": "SeedVR2 3B",
+      "team": "ByteDance Seed",
+      "task": "video-restoration",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B"
+    },
+    {
+      "id": "rife",
+      "name": "RIFE",
+      "team": "Megvii Research / hzwer",
+      "task": "frame-interpolation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/hzwer/ECCV2022-RIFE"
+    },
+    {
+      "id": "skyreels",
+      "name": "SkyReels V2",
+      "team": "Skywork",
+      "task": "long-video-generation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/SkyworkAI/SkyReels-V2"
+    },
+    {
+      "id": "opensora",
+      "name": "Open-Sora",
+      "team": "HPC-AI Tech",
+      "task": "video-generation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/hpcaitech/Open-Sora"
+    },
+    {
+      "id": "hunyuan",
+      "name": "HunyuanVideo 1.5",
+      "team": "Tencent",
+      "task": "video-generation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5"
+    },
+    {
+      "id": "internvideo",
+      "name": "InternVideo",
+      "team": "OpenGVLab",
+      "task": "video-understanding",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/OpenGVLab/InternVideo"
+    },
+    {
+      "id": "vbench",
+      "name": "VBench",
+      "team": "Vchitect",
+      "task": "video-evaluation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/Vchitect/VBench"
+    },
+    {
+      "id": "sensevoice",
+      "name": "SenseVoiceSmall",
+      "team": "FunAudioLLM",
+      "task": "speech-recognition",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+    },
+    {
+      "id": "paddleocr",
+      "name": "PP-OCRv5 server recognition",
+      "team": "PaddlePaddle",
+      "task": "text-recognition",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec"
+    },
+    {
+      "id": "bge",
+      "name": "BGE-M3",
+      "team": "BAAI",
+      "task": "multilingual-retrieval",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/BAAI/bge-m3"
+    },
+    {
+      "id": "ktransformers",
+      "name": "KTransformers",
+      "team": "KTransformers team",
+      "task": "heterogeneous-inference",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/kvcache-ai/ktransformers"
+    },
+    {
+      "id": "ncnn",
+      "name": "ncnn",
+      "team": "Tencent",
+      "task": "edge-inference",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/Tencent/ncnn"
+    },
+    {
+      "id": "qwen3-vl-8b",
+      "name": "Qwen3-VL-8B-Instruct",
+      "team": "Qwen",
+      "task": "timestamped-video-understanding",
+      "model": "Qwen/Qwen3-VL-8B-Instruct",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct"
+    },
+    {
+      "id": "glm-ocr",
+      "name": "GLM-OCR",
+      "team": "Z.ai",
+      "task": "document-layout-and-table-recognition",
+      "model": "zai-org/GLM-OCR",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/zai-org/GLM-OCR"
+    },
+    {
+      "id": "deepseek-r1-0528-qwen3-8b",
+      "name": "DeepSeek-R1-0528-Qwen3-8B",
+      "team": "DeepSeek",
+      "task": "reasoning-and-counterexamples",
+      "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+    },
+    {
+      "id": "granite-us",
+      "name": "Granite 3.3 2B Instruct",
+      "team": "IBM",
+      "task": "document-analysis",
+      "model": "ibm-granite/granite-3.3-2b-instruct",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "source": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct",
+      "evaluation": {
+        "scope": "one synthetic date-extraction task on CPU via local chat adapter",
+        "outcome": "passed",
+        "date": "2026-12-06",
+        "run": "https://github.com/voceassociation/github/actions/runs/47677064464"
+      }
+    },
+    {
+      "id": "cantonese-hk",
+      "name": "CantoneseLLMChat v1.0 7B",
+      "team": "hon9kon9ize",
+      "task": "cantonese-dialogue",
+      "model": "hon9kon9ize/CantoneseLLMChat-v1.0-7B",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "source": "https://huggingface.co/hon9kon9ize/CantoneseLLMChat-v1.0-7B"
+    },
+    {
+      "id": "llm-jp",
+      "name": "LLM-jp 3 3.7B Instruct",
+      "team": "LLM-jp",
+      "task": "japanese-dialogue",
+      "model": "llm-jp/llm-jp-3-3.7b-instruct",
+      "license": null,
+      "status": "candidate",
+      "source": "https://huggingface.co/llm-jp/llm-jp-3-3.7b-instruct"
+    },
+    {
+      "id": "indictrans2",
+      "name": "IndicTrans2 English to Indic distilled 200M",
+      "team": "AI4Bharat",
+      "task": "translation-en-to-indic",
+      "model": "ai4bharat/indictrans2-en-indic-dist-200M",
+      "license": "MIT",
+      "status": "candidate",
+      "source": "https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M"
+    },
+    {
+      "id": "tiny-swallow-jp",
+      "name": "TinySwallow 1.5B Instruct",
+      "team": "Sakana AI",
+      "task": "japanese-dialogue",
+      "model": "SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+      "license": "See publisher licence and notice",
+      "status": "candidate",
+      "source": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+      "evaluation": {
+        "scope": "one synthetic date-extraction task on CPU via local chat adapter",
+        "outcome": "passed",
+        "date": "2026-12-06",
+        "run": "https://github.com/voceassociation/github/actions/runs/47677064464"
+      }
+    }
+  ]
+}

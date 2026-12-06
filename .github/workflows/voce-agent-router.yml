@@ -1,0 +1,49 @@
+name: VOCE agent router checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_agent_router.mjs'
+      - 'tests/voce_agent_router.mjs'
+      - 'scripts/voce_network.mjs'
+      - 'scripts/voce_synthesise.mjs'
+      - 'scripts/voce_segment.py'
+      - 'scripts/voce-segmentation-requirements.txt'
+      - 'tests/voce_network.mjs'
+      - 'tests/voce_segment.py'
+      - '.github/workflows/voce-agent-router.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  router:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run offline synthetic routing checks
+        run: node tests/voce_agent_router.mjs
+
+      - name: Exercise local HTTP routing and model replacement
+        run: node tests/voce_network.mjs
+
+  regional-language-tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r scripts/voce-segmentation-requirements.txt
+      - run: python tests/voce_segment.py
