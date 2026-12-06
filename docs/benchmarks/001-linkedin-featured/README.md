@@ -36,6 +36,8 @@ La [source de la page](https://github.com/voceassociation/github/blob/main/agent
 
 Sur 756 000 pixels, l’analyse indépendante du PNG (blob Git `6700b56334d5dd24059d804ba436647c71c94eb2`) relève 732 923 pixels de fond `#FBFAF6` et 9 564 pixels `#123E33`. Aucun pixel ne correspond exactement à `#054B36` ou `#EFEAE0`. Le rendu LinkedIn demeure inconnu. La reprise exige de vérifier la vignette réelle et, si nécessaire, de fournir une composition institutionnelle qui conserve le logo original et utilise les deux teintes prescrites. [Charte des supports sociaux](https://github.com/voceassociation/github/blob/main/docs/voce-linkedin-multireseaux.md)
 
+Une [vignette préparée pour LinkedIn](voce-agents-linkedin.png) est jointe au benchmark. Les deux aplats ont été vérifiés aux valeurs RVB (5, 75, 54) et (239, 234, 224). La découpe du mot-symbole de la couverture officielle a été comparée pixel à pixel après rendu du PNG de 1 200 × 630 pixels. Les textes utilisent Cormorant Garamond et Inter, les deux familles du générateur VOCE. La vignette reste à sélectionner et contrôler dans LinkedIn.
+
 ## Mesures
 
 | Mesure | Valeur à ce stade |
