@@ -58,3 +58,17 @@ Le script [decision.test.mjs](decision.test.mjs) se rejoue avec `node decision.t
 Le script [acceptance.test.mjs](acceptance.test.mjs) se rejoue avec `node acceptance.test.mjs`. Ses 14 assertions ont également été exécutées avec Node, code de sortie 0. Il compare des observations fictives après rechargement : cas nominal, preuve manquante, propriétaire, palette, post indu, doublon, URL, titre, description tronquée, vignette périmée, fiche supprimée ou altérée, et fiche LÉGIS surnuméraire. Les indicateurs de rechargement et de contrôle du visuel sont des entrées simulées.
 
 Pour [ARGOS](https://voce.life/argos), associer le changement de moteur à ARG-T03 et une régression de ciblage à ARG-T06. Rejouer le test sur une interface simulant aussi un enregistrement suivi d’un rechargement, une perte de réponse, un doublon et une vignette périmée. Ajouter le contrôle de l’intégrité des trois fiches, y compris leurs destinations et visuels, et de l’absence d’un post. Ces tests d’interface restent proposés. N’autoriser le verdict de réussite réelle qu’après contrôle indépendant sur le profil rechargé. Conserver dans le journal la version du moteur, les capacités observées, l’issue de chaque tentative, les comparaisons et le coût mesuré lorsqu’il est disponible. L’intégration ARGOS et son exécution récurrente restent des propositions.
+
+## Recontrôle du lettrage et exercice sur le site public
+
+Le contrôle indépendant a comparé le cartouche VOCE au fichier maître `assets/philanthropy/voce-philanthropy.png` : 42 780 pixels identiques sur 42 780. Le mot-symbole est un extrait du dessin officiel ; aucun caractère n’a été recomposé. L’audit des tracés du titre a identifié une divergence que la simple lecture du PNG ne révélait pas. Le fichier variable Cormorant Garamond appliquait par défaut la graisse 300, alors que le générateur VOCE demande 400 pour les titres.
+
+Le titre « Agents » a été recomposé en **Cormorant Garamond 400**, avec sélection explicite de l’axe de graisse. Le sous-titre « Post-LLM · Post-SaaS » utilise **Inter 400** (axe optique 14). Le rectangle de différences avec la version précédente est limité au titre, aux coordonnées (71, 332) à (465, 466) exclusives. Le logo et le sous-titre ont ainsi été contrôlés également après correction. Le PNG final contient 269 682 pixels `#054B36` et 438 709 pixels `#EFEAE0`.
+
+| Élément vérifié | SHA-256 |
+| --- | --- |
+| Fichier de fonte Cormorant Garamond | `b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0` |
+| Fichier de fonte Inter | `29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031` |
+| [Vignette PNG corrigée](voce-agents-linkedin.png) | `5e35da893576f67ea9df94e06d4636697ece1ef815f73cd313d27d2c3c94ff12` |
+
+Exercice de parcours : lecture du HTML servi sur le [catalogue](https://voce.life/agents), extraction des sept destinations et ouverture de chacune par GET. Les sept destinations ont retourné HTTP 200 et un titre cohérent ; les ancres `guide` et `cognitive-agent` existent dans les pages cibles. Un premier client HTTP a reçu sept réponses 403 ; une seconde lecture avec curl a permis de distinguer ces réponses d’une indisponibilité des destinations. Il s’agit d’un contrôle de navigation. Le verdict LinkedIn exige toujours une preuve du profil rechargé.
