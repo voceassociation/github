@@ -53,3 +53,13 @@ Run `node scripts/voce_network.mjs status` to check which configured servers cur
 The language and backend filters are optional, match exactly and refer to operator-declared capabilities. Lower numeric priority runs first. The next eligible worker can handle an outage within the original two-attempt limit. The bilingual source-checking command reads the same inventory and requires both fr and en. Without an inventory the original two-server defaults remain available.
 
 For CPU preprocessing, install `scripts/voce-segmentation-requirements.txt` and run `python scripts/voce_segment.py document.json`. Input is an object with dataClass (public or synthetic), language (zh, yue, ja, hi or en) and text. Offsets are Unicode code points in the original source. Tokenisation is distinct from translation, OCR, verification and inference. The regional model catalogue lists additional candidates and their official model cards.
+
+The unified CLI also accepts `node scripts/voce_network.mjs segment document.json` (Python 3 with the segmentation requirements installed). For extraction across documents this preserves offsets within each original language.
+
+To include a server on another authorised machine, forward a local port to that host's loopback inference port using its existing SSH configuration. For example, if your approved SSH alias is voce-worker and the remote model listens on port 8080:
+
+    ssh -NT -o BatchMode=yes -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes -L 127.0.0.1:8083:127.0.0.1:8080 voce-worker
+
+Register port 8083 and the model's exact alias in the inventory, then use the status command. Keep the tunnel running for the duration of the session. This example requires an already trusted host, an authorised identity and working SSH access. For Kaggle use the existing private batch notebook workflow. The integration tests use temporary local servers and do not provision persistent remote nodes.
+
+For a real regional routing check on Ubuntu x86-64, run `bash tests/voce_regional_inference.sh`. It verifies the published model hashes, starts the US IBM Granite and Japanese Sakana TinySwallow CPU servers and sends each its language-specific question through the same network CLI.

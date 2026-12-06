@@ -1,3 +1,6 @@
+import json
+import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
@@ -10,7 +13,14 @@ for language, source in {
     "hi":"प्रदर्शनी शुक्रवार को खुलेगी।",
     "en":"The exhibition opens on Friday."
 }.items():
-    output = segment({"dataClass":"synthetic","text":source,"language":language})
+    doc = {"dataClass":"synthetic","text":source,"language":language}
+    if language == "en":
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"source.json"
+            path.write_text(json.dumps(doc),encoding="utf-8")
+            output = json.loads(subprocess.check_output(["node","scripts/voce_network.mjs","segment",str(path)]))
+    else:
+        output = segment(doc)
     spans = output["spans"]
     assert len(spans)>1 and all(source[s["start"]:s["end"]]==s["text"] for s in spans)
     print(language,output["engine"],output["version"],len(spans),"aligned spans")
