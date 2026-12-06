@@ -20,3 +20,7 @@ For CogVideoX use cogvideox-2b. For a reference-conditioned clip use wan-vace an
 ## Coverage
 
 The first selection spans video generation, guided editing, restoration, frame interpolation, speech recognition, multilingual retrieval, OCR, edge inference, video understanding and evaluation. Reviewed upstreams include Wan, Z.ai, ByteDance Seed, Skywork, Tencent, OpenGVLab, HPC-AI Tech, Vchitect, FunAudioLLM, PaddlePaddle and BAAI. Assess the exact checkpoint, licence, task and hardware before promoting any further candidate.
+
+## Run a new bilingual dossier
+
+Start the two loopback model servers under the aliases above, then run `node scripts/voce_synthesise.mjs dossier.json`. Provide a JSON object with dataClass (public or synthetic), questions (array of strings) and documents (array of objects with id and text). Split compound questions into individual points. The runner requires one bilingual response and one exact source quotation per question. It tries Ministral first, then Qwen if the first attempt fails, and returns needs_review when both attempts fail. A matching quotation establishes provenance. Whether it answers the question still requires semantic review. This policy postdates the four-case pilot and has no comparative score yet.
