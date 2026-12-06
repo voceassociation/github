@@ -24,3 +24,16 @@ The first selection spans video generation, guided editing, restoration, frame i
 ## Run a new bilingual dossier
 
 Start the two loopback model servers under the aliases above, then run `node scripts/voce_synthesise.mjs dossier.json`. Provide a JSON object with dataClass (public or synthetic), questions (array of strings) and documents (array of objects with id and text). Split compound questions into individual points. The runner requires one bilingual response and one exact source quotation per question. It tries Ministral first, then Qwen if the first attempt fails, and returns needs_review when both attempts fail. A matching quotation establishes provenance. Whether it answers the question still requires semantic review. This policy postdates the four-case pilot and has no comparative score yet.
+
+## Place text models on separate local accelerators
+
+With an existing CUDA, ROCm or Metal build of llama.cpp and compatible GGUF weights, list the actual device IDs on the host:
+
+    python scripts/voce_local_gpu.py list
+
+Start one loopback-only server per model. For example, on a host listing CUDA0 and CUDA1, run these in separate terminals:
+
+    python scripts/voce_local_gpu.py serve --device CUDA0 --port 8081 --alias Ministral-3-8B-Instruct-2512-Q4_K_M --model /models/ministral.gguf
+    python scripts/voce_local_gpu.py serve --device CUDA1 --port 8082 --alias Qwen3-8B-Q4_K_M --model /models/qwen.gguf
+
+Use IDs printed by each installation. Each process selects one card. Other backends require compatible hardware, drivers and a matching build. The launcher requests layer offload; check the model load logs for the actual layers placed on the GPU. It neither provisions hardware nor downloads weights. The video worker retains its CUDA path. The following catalogue entries are evaluation candidates: Qwen3-VL-8B-Instruct for temporal video references, GLM-OCR for document tables and DeepSeek-R1-0528-Qwen3-8B for challenging interpretations of supplied evidence.
