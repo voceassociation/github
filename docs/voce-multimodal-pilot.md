@@ -1,0 +1,22 @@
+# VOCE multimodal pilot
+
+The text pilot runs four paired synthetic dossiers through Ministral 3 8B Instruct, Qwen3 8B and the VOCE router. Each receives the same input, one attempt and a ceiling of 512 output tokens. The router selects Ministral for French source material and Qwen for English. This deliberately simple rule is fixed before evaluation. Each source pack contains a correction or a limit on what can be reported. The numeric values, document identifiers, source order and arm order are sampled anew. Each run preserves the source pack, answer key and prompt hashes to support inspection.
+
+A public standard Linux runner runs two pinned Q4_K_M CPU models with llama.cpp b8500. The script verifies the runtime and weight hashes. Each case is tested once per system. Run `bash scripts/voce_cpu_pilot.sh` on Ubuntu x86-64 with sufficient RAM for both weights, about 11 GB of free disk for the downloads, Node 22+, curl, tar and sha256sum. Existing compatible servers can be evaluated with `node scripts/voce_bilingual_pilot.mjs NEW_DIRECTORY`. Ports default to 8081 and 8082. The required served aliases are in the script.
+
+Mechanical success checks the final figure and expected source marker in both output fields, and rejects the superseded figure. The reviewer should use review-blind.json and rubric.json without the run key. Check each language for semantic support, uncertainty, faithful units, omissions and invented claims before consulting run-key.json. Public templates, four cases, warm caches and one trial per arm limit conclusions. Unknown total costs are unmeasured. CI artifacts expire after seven days.
+
+## Video on a GPU
+
+The executable catalogue lives in data/voce_multimodal_registry.json. Existing vendor references for the public site remain in data/applied-solutions.json. List the local and research entries with `python scripts/voce_video.py list`. Each exact model has its own source and status. Regional adoption has not been measured. Entries marked candidate have no runtime adapter. The Seedance hosted endpoint is metered and excluded from execution.
+
+Use an existing CUDA machine with a confirmed free allocation and Python, CUDA-compatible PyTorch, diffusers, transformers, accelerate, sentencepiece, protobuf, huggingface_hub, Pillow, imageio and imageio-ffmpeg. Preparing public weights needs internet and disk. Rendering reads only the pinned local snapshot. GPU rental, electricity and storage are separate from API fees.
+
+    python scripts/voce_video.py prepare wan-t2v
+    python scripts/voce_video.py render wan-t2v --revision FULL_SHA_FROM_PREPARE --prompt "A blue ceramic sphere rolls across a pale wooden table in one continuous shot." --output sphere.mp4
+
+For CogVideoX use cogvideox-2b. For a reference-conditioned clip use wan-vace and supply --reference with a local image. The renderer reports the hardware, revision, frame count, time, peak allocated CUDA memory and MP4 SHA-256. The adapter uses CUDA with CPU offload. Video quality needs a rendered clip and review for temporal consistency and prompt adherence. CPU text tests and catalogue checks do not evaluate video quality.
+
+## Coverage
+
+The first selection spans video generation, guided editing, restoration, frame interpolation, speech recognition, multilingual retrieval, OCR, edge inference, video understanding and evaluation. Reviewed upstreams include Wan, Z.ai, ByteDance Seed, Skywork, Tencent, OpenGVLab, HPC-AI Tech, Vchitect, FunAudioLLM, PaddlePaddle and BAAI. Assess the exact checkpoint, licence, task and hardware before promoting any further candidate.

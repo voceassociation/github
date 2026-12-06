@@ -1,0 +1,152 @@
+{
+  "reviewed": "2026-12-06",
+  "technologies": [
+    {
+      "id": "wan-t2v",
+      "name": "Wan 2.1 T2V 1.3B",
+      "team": "Wan-AI",
+      "task": "text-to-video",
+      "status": "local-adapter",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
+    },
+    {
+      "id": "cogvideox-2b",
+      "name": "CogVideoX 2B",
+      "team": "Z.ai / THUDM",
+      "task": "text-to-video",
+      "status": "local-adapter",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/zai-org/CogVideoX-2b",
+      "model": "zai-org/CogVideoX-2b"
+    },
+    {
+      "id": "wan-vace",
+      "name": "Wan VACE 1.3B",
+      "team": "Wan-AI",
+      "task": "reference-to-video",
+      "status": "local-adapter",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers",
+      "model": "Wan-AI/Wan2.1-VACE-1.3B-diffusers"
+    },
+    {
+      "id": "seedance",
+      "name": "Seedance",
+      "team": "ByteDance",
+      "task": "video-generation",
+      "status": "metered-api-excluded",
+      "license": null,
+      "source": "https://seed.bytedance.com/en/seedance-enterprise/api"
+    },
+    {
+      "id": "seedvr2",
+      "name": "SeedVR2 3B",
+      "team": "ByteDance Seed",
+      "task": "video-restoration",
+      "status": "candidate",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B"
+    },
+    {
+      "id": "rife",
+      "name": "RIFE",
+      "team": "Megvii Research / hzwer",
+      "task": "frame-interpolation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/hzwer/ECCV2022-RIFE"
+    },
+    {
+      "id": "skyreels",
+      "name": "SkyReels V2",
+      "team": "Skywork",
+      "task": "long-video-generation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/SkyworkAI/SkyReels-V2"
+    },
+    {
+      "id": "opensora",
+      "name": "Open-Sora",
+      "team": "HPC-AI Tech",
+      "task": "video-generation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/hpcaitech/Open-Sora"
+    },
+    {
+      "id": "hunyuan",
+      "name": "HunyuanVideo 1.5",
+      "team": "Tencent",
+      "task": "video-generation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5"
+    },
+    {
+      "id": "internvideo",
+      "name": "InternVideo",
+      "team": "OpenGVLab",
+      "task": "video-understanding",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/OpenGVLab/InternVideo"
+    },
+    {
+      "id": "vbench",
+      "name": "VBench",
+      "team": "Vchitect",
+      "task": "video-evaluation",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/Vchitect/VBench"
+    },
+    {
+      "id": "sensevoice",
+      "name": "SenseVoiceSmall",
+      "team": "FunAudioLLM",
+      "task": "speech-recognition",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+    },
+    {
+      "id": "paddleocr",
+      "name": "PP-OCRv5 server recognition",
+      "team": "PaddlePaddle",
+      "task": "text-recognition",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/PaddlePaddle/PP-OCRv5_server_rec"
+    },
+    {
+      "id": "bge",
+      "name": "BGE-M3",
+      "team": "BAAI",
+      "task": "multilingual-retrieval",
+      "status": "candidate",
+      "license": null,
+      "source": "https://huggingface.co/BAAI/bge-m3"
+    },
+    {
+      "id": "ktransformers",
+      "name": "KTransformers",
+      "team": "KTransformers team",
+      "task": "heterogeneous-inference",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/kvcache-ai/ktransformers"
+    },
+    {
+      "id": "ncnn",
+      "name": "ncnn",
+      "team": "Tencent",
+      "task": "edge-inference",
+      "status": "candidate",
+      "license": null,
+      "source": "https://github.com/Tencent/ncnn"
+    }
+  ]
+}
