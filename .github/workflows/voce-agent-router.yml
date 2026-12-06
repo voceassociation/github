@@ -1,0 +1,27 @@
+name: VOCE agent router checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_agent_router.mjs'
+      - 'tests/voce_agent_router.mjs'
+      - '.github/workflows/voce-agent-router.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  router:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run offline synthetic routing checks
+        run: node tests/voce_agent_router.mjs
