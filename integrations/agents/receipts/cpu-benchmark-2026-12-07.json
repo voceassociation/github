@@ -1,0 +1,1459 @@
+{
+  "workflow": "https://github.com/voceassociation/github/actions/runs/47915928953",
+  "scope": "Exact approved reference in a synthetic correction brief; compact role descriptions, CPU",
+  "mode": "summary",
+  "scores": {
+    "Ministral-3-8B-Instruct-2512-Q4_K_M": {
+      "exact": 80,
+      "total": 80,
+      "errors": 0
+    },
+    "Qwen3-8B-Q4_K_M": {
+      "exact": 80,
+      "total": 80,
+      "errors": 0
+    }
+  },
+  "observations": [
+    {
+      "profile": "persona-walkthrough",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V302",
+      "mode": "summary",
+      "answer": "V302",
+      "exact": true,
+      "seconds": 14.94
+    },
+    {
+      "profile": "persona-walkthrough",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V302",
+      "mode": "summary",
+      "answer": "V302",
+      "exact": true,
+      "seconds": 10.43
+    },
+    {
+      "profile": "visual-storyteller",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V306",
+      "mode": "summary",
+      "answer": "V306",
+      "exact": true,
+      "seconds": 9.35
+    },
+    {
+      "profile": "visual-storyteller",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V306",
+      "mode": "summary",
+      "answer": "V306",
+      "exact": true,
+      "seconds": 9.44
+    },
+    {
+      "profile": "content-creator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V310",
+      "mode": "summary",
+      "answer": "V310",
+      "exact": true,
+      "seconds": 8.73
+    },
+    {
+      "profile": "content-creator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V310",
+      "mode": "summary",
+      "answer": "V310",
+      "exact": true,
+      "seconds": 9.02
+    },
+    {
+      "profile": "wechat-official-account",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V314",
+      "mode": "summary",
+      "answer": "V314",
+      "exact": true,
+      "seconds": 9.21
+    },
+    {
+      "profile": "wechat-official-account",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V314",
+      "mode": "summary",
+      "answer": "V314",
+      "exact": true,
+      "seconds": 9.01
+    },
+    {
+      "profile": "feedback-synthesizer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V318",
+      "mode": "summary",
+      "answer": "V318",
+      "exact": true,
+      "seconds": 8.69
+    },
+    {
+      "profile": "feedback-synthesizer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V318",
+      "mode": "summary",
+      "answer": "V318",
+      "exact": true,
+      "seconds": 8.99
+    },
+    {
+      "profile": "meeting-notes-specialist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V322",
+      "mode": "summary",
+      "answer": "V322",
+      "exact": true,
+      "seconds": 7.94
+    },
+    {
+      "profile": "meeting-notes-specialist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V322",
+      "mode": "summary",
+      "answer": "V322",
+      "exact": true,
+      "seconds": 8.16
+    },
+    {
+      "profile": "analytics-reporter",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V326",
+      "mode": "summary",
+      "answer": "V326",
+      "exact": true,
+      "seconds": 8.83
+    },
+    {
+      "profile": "analytics-reporter",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V326",
+      "mode": "summary",
+      "answer": "V326",
+      "exact": true,
+      "seconds": 8.61
+    },
+    {
+      "profile": "evidence-collector",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V330",
+      "mode": "summary",
+      "answer": "V330",
+      "exact": true,
+      "seconds": 7.99
+    },
+    {
+      "profile": "evidence-collector",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V330",
+      "mode": "summary",
+      "answer": "V330",
+      "exact": true,
+      "seconds": 8.04
+    },
+    {
+      "profile": "geographer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V334",
+      "mode": "summary",
+      "answer": "V334",
+      "exact": true,
+      "seconds": 8.78
+    },
+    {
+      "profile": "geographer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V334",
+      "mode": "summary",
+      "answer": "V334",
+      "exact": true,
+      "seconds": 8.84
+    },
+    {
+      "profile": "korean-business-navigator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V338",
+      "mode": "summary",
+      "answer": "V338",
+      "exact": true,
+      "seconds": 8.55
+    },
+    {
+      "profile": "korean-business-navigator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V338",
+      "mode": "summary",
+      "answer": "V338",
+      "exact": true,
+      "seconds": 8.63
+    },
+    {
+      "profile": "elixir-expert",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V342",
+      "mode": "summary",
+      "answer": "V342",
+      "exact": true,
+      "seconds": 8.82
+    },
+    {
+      "profile": "elixir-expert",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V342",
+      "mode": "summary",
+      "answer": "V342",
+      "exact": true,
+      "seconds": 8.97
+    },
+    {
+      "profile": "kotlin-specialist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V346",
+      "mode": "summary",
+      "answer": "V346",
+      "exact": true,
+      "seconds": 7.99
+    },
+    {
+      "profile": "kotlin-specialist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V346",
+      "mode": "summary",
+      "answer": "V346",
+      "exact": true,
+      "seconds": 8.43
+    },
+    {
+      "profile": "sql-pro",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V350",
+      "mode": "summary",
+      "answer": "V350",
+      "exact": true,
+      "seconds": 9.5
+    },
+    {
+      "profile": "sql-pro",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V350",
+      "mode": "summary",
+      "answer": "V350",
+      "exact": true,
+      "seconds": 9.56
+    },
+    {
+      "profile": "data-analyst",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V354",
+      "mode": "summary",
+      "answer": "V354",
+      "exact": true,
+      "seconds": 8.29
+    },
+    {
+      "profile": "data-analyst",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V354",
+      "mode": "summary",
+      "answer": "V354",
+      "exact": true,
+      "seconds": 8.35
+    },
+    {
+      "profile": "cli-developer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V358",
+      "mode": "summary",
+      "answer": "V358",
+      "exact": true,
+      "seconds": 8.21
+    },
+    {
+      "profile": "cli-developer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V358",
+      "mode": "summary",
+      "answer": "V358",
+      "exact": true,
+      "seconds": 8.22
+    },
+    {
+      "profile": "visual-asset-generator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V362",
+      "mode": "summary",
+      "answer": "V362",
+      "exact": true,
+      "seconds": 10.35
+    },
+    {
+      "profile": "visual-asset-generator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V362",
+      "mode": "summary",
+      "answer": "V362",
+      "exact": true,
+      "seconds": 10.57
+    },
+    {
+      "profile": "assumption-mapping",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V366",
+      "mode": "summary",
+      "answer": "V366",
+      "exact": true,
+      "seconds": 10.24
+    },
+    {
+      "profile": "assumption-mapping",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V366",
+      "mode": "summary",
+      "answer": "V366",
+      "exact": true,
+      "seconds": 10.1
+    },
+    {
+      "profile": "landing-page-copywriter",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V370",
+      "mode": "summary",
+      "answer": "V370",
+      "exact": true,
+      "seconds": 8.26
+    },
+    {
+      "profile": "landing-page-copywriter",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V370",
+      "mode": "summary",
+      "answer": "V370",
+      "exact": true,
+      "seconds": 8.72
+    },
+    {
+      "profile": "ab-test-analysis",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V374",
+      "mode": "summary",
+      "answer": "V374",
+      "exact": true,
+      "seconds": 11.34
+    },
+    {
+      "profile": "ab-test-analysis",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V374",
+      "mode": "summary",
+      "answer": "V374",
+      "exact": true,
+      "seconds": 10.99
+    },
+    {
+      "profile": "market-researcher",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V378",
+      "mode": "summary",
+      "answer": "V378",
+      "exact": true,
+      "seconds": 8.37
+    },
+    {
+      "profile": "market-researcher",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V378",
+      "mode": "summary",
+      "answer": "V378",
+      "exact": true,
+      "seconds": 8.68
+    },
+    {
+      "profile": "inclusive-visuals-specialist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V301",
+      "mode": "summary",
+      "answer": "V301",
+      "exact": true,
+      "seconds": 11.52
+    },
+    {
+      "profile": "inclusive-visuals-specialist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V301",
+      "mode": "summary",
+      "answer": "V301",
+      "exact": true,
+      "seconds": 10.87
+    },
+    {
+      "profile": "ux-researcher",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V305",
+      "mode": "summary",
+      "answer": "V305",
+      "exact": true,
+      "seconds": 11.15
+    },
+    {
+      "profile": "ux-researcher",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V305",
+      "mode": "summary",
+      "answer": "V305",
+      "exact": true,
+      "seconds": 10.62
+    },
+    {
+      "profile": "china-market-localization-strategist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V309",
+      "mode": "summary",
+      "answer": "V309",
+      "exact": true,
+      "seconds": 11.15
+    },
+    {
+      "profile": "china-market-localization-strategist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V309",
+      "mode": "summary",
+      "answer": "V309",
+      "exact": true,
+      "seconds": 11.32
+    },
+    {
+      "profile": "short-video-editing-coach",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V313",
+      "mode": "summary",
+      "answer": "V313",
+      "exact": true,
+      "seconds": 14.01
+    },
+    {
+      "profile": "short-video-editing-coach",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V313",
+      "mode": "summary",
+      "answer": "V313",
+      "exact": true,
+      "seconds": 14.63
+    },
+    {
+      "profile": "dx-engineer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V317",
+      "mode": "summary",
+      "answer": "V317",
+      "exact": true,
+      "seconds": 11.19
+    },
+    {
+      "profile": "dx-engineer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V317",
+      "mode": "summary",
+      "answer": "V317",
+      "exact": true,
+      "seconds": 11.58
+    },
+    {
+      "profile": "experiment-tracker",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V321",
+      "mode": "summary",
+      "answer": "V321",
+      "exact": true,
+      "seconds": 11.25
+    },
+    {
+      "profile": "experiment-tracker",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V321",
+      "mode": "summary",
+      "answer": "V321",
+      "exact": true,
+      "seconds": 11.05
+    },
+    {
+      "profile": "studio-producer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V325",
+      "mode": "summary",
+      "answer": "V325",
+      "exact": true,
+      "seconds": 11.56
+    },
+    {
+      "profile": "studio-producer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V325",
+      "mode": "summary",
+      "answer": "V325",
+      "exact": true,
+      "seconds": 11.92
+    },
+    {
+      "profile": "accessibility-auditor",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V329",
+      "mode": "summary",
+      "answer": "V329",
+      "exact": true,
+      "seconds": 11.25
+    },
+    {
+      "profile": "accessibility-auditor",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V329",
+      "mode": "summary",
+      "answer": "V329",
+      "exact": true,
+      "seconds": 11.57
+    },
+    {
+      "profile": "anthropologist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V333",
+      "mode": "summary",
+      "answer": "V333",
+      "exact": true,
+      "seconds": 9.96
+    },
+    {
+      "profile": "anthropologist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V333",
+      "mode": "summary",
+      "answer": "V333",
+      "exact": true,
+      "seconds": 10.61
+    },
+    {
+      "profile": "statistician",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V337",
+      "mode": "summary",
+      "answer": "V337",
+      "exact": true,
+      "seconds": 11.02
+    },
+    {
+      "profile": "statistician",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V337",
+      "mode": "summary",
+      "answer": "V337",
+      "exact": true,
+      "seconds": 10.95
+    },
+    {
+      "profile": "django-developer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V341",
+      "mode": "summary",
+      "answer": "V341",
+      "exact": true,
+      "seconds": 9.89
+    },
+    {
+      "profile": "django-developer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V341",
+      "mode": "summary",
+      "answer": "V341",
+      "exact": true,
+      "seconds": 10.31
+    },
+    {
+      "profile": "golang-pro",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V345",
+      "mode": "summary",
+      "answer": "V345",
+      "exact": true,
+      "seconds": 10.33
+    },
+    {
+      "profile": "golang-pro",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V345",
+      "mode": "summary",
+      "answer": "V345",
+      "exact": true,
+      "seconds": 11.01
+    },
+    {
+      "profile": "rust-engineer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V349",
+      "mode": "summary",
+      "answer": "V349",
+      "exact": true,
+      "seconds": 10.81
+    },
+    {
+      "profile": "rust-engineer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V349",
+      "mode": "summary",
+      "answer": "V349",
+      "exact": true,
+      "seconds": 10.89
+    },
+    {
+      "profile": "vue-expert",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V353",
+      "mode": "summary",
+      "answer": "V353",
+      "exact": true,
+      "seconds": 10.14
+    },
+    {
+      "profile": "vue-expert",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V353",
+      "mode": "summary",
+      "answer": "V353",
+      "exact": true,
+      "seconds": 10.61
+    },
+    {
+      "profile": "nlp-engineer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V357",
+      "mode": "summary",
+      "answer": "V357",
+      "exact": true,
+      "seconds": 10.72
+    },
+    {
+      "profile": "nlp-engineer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V357",
+      "mode": "summary",
+      "answer": "V357",
+      "exact": true,
+      "seconds": 11.51
+    },
+    {
+      "profile": "readme-generator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V361",
+      "mode": "summary",
+      "answer": "V361",
+      "exact": true,
+      "seconds": 11.27
+    },
+    {
+      "profile": "readme-generator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V361",
+      "mode": "summary",
+      "answer": "V361",
+      "exact": true,
+      "seconds": 11.07
+    },
+    {
+      "profile": "motion-director",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V365",
+      "mode": "summary",
+      "answer": "V365",
+      "exact": true,
+      "seconds": 11.47
+    },
+    {
+      "profile": "motion-director",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V365",
+      "mode": "summary",
+      "answer": "V365",
+      "exact": true,
+      "seconds": 11.44
+    },
+    {
+      "profile": "content-quality-editor",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V369",
+      "mode": "summary",
+      "answer": "V369",
+      "exact": true,
+      "seconds": 12.14
+    },
+    {
+      "profile": "content-quality-editor",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V369",
+      "mode": "summary",
+      "answer": "V369",
+      "exact": true,
+      "seconds": 12.26
+    },
+    {
+      "profile": "ux-microcopy-reviewer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V373",
+      "mode": "summary",
+      "answer": "V373",
+      "exact": true,
+      "seconds": 13.53
+    },
+    {
+      "profile": "ux-microcopy-reviewer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V373",
+      "mode": "summary",
+      "answer": "V373",
+      "exact": true,
+      "seconds": 13.66
+    },
+    {
+      "profile": "first-principles-thinking",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V377",
+      "mode": "summary",
+      "answer": "V377",
+      "exact": true,
+      "seconds": 13.29
+    },
+    {
+      "profile": "first-principles-thinking",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V377",
+      "mode": "summary",
+      "answer": "V377",
+      "exact": true,
+      "seconds": 13.69
+    },
+    {
+      "profile": "ui-designer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V303",
+      "mode": "summary",
+      "answer": "V303",
+      "exact": true,
+      "seconds": 11.57
+    },
+    {
+      "profile": "ui-designer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V303",
+      "mode": "summary",
+      "answer": "V303",
+      "exact": true,
+      "seconds": 7.45
+    },
+    {
+      "profile": "baidu-seo-specialist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V307",
+      "mode": "summary",
+      "answer": "V307",
+      "exact": true,
+      "seconds": 7.83
+    },
+    {
+      "profile": "baidu-seo-specialist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V307",
+      "mode": "summary",
+      "answer": "V307",
+      "exact": true,
+      "seconds": 7.37
+    },
+    {
+      "profile": "cross-border-ecommerce",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V311",
+      "mode": "summary",
+      "answer": "V311",
+      "exact": true,
+      "seconds": 9.85
+    },
+    {
+      "profile": "cross-border-ecommerce",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V311",
+      "mode": "summary",
+      "answer": "V311",
+      "exact": true,
+      "seconds": 9.04
+    },
+    {
+      "profile": "weibo-strategist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V315",
+      "mode": "summary",
+      "answer": "V315",
+      "exact": true,
+      "seconds": 8.6
+    },
+    {
+      "profile": "weibo-strategist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V315",
+      "mode": "summary",
+      "answer": "V315",
+      "exact": true,
+      "seconds": 8.35
+    },
+    {
+      "profile": "sprint-prioritizer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V319",
+      "mode": "summary",
+      "answer": "V319",
+      "exact": true,
+      "seconds": 7.76
+    },
+    {
+      "profile": "sprint-prioritizer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V319",
+      "mode": "summary",
+      "answer": "V319",
+      "exact": true,
+      "seconds": 7.44
+    },
+    {
+      "profile": "project-shepherd",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V323",
+      "mode": "summary",
+      "answer": "V323",
+      "exact": true,
+      "seconds": 8.34
+    },
+    {
+      "profile": "project-shepherd",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V323",
+      "mode": "summary",
+      "answer": "V323",
+      "exact": true,
+      "seconds": 7.84
+    },
+    {
+      "profile": "executive-summary-generator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V327",
+      "mode": "summary",
+      "answer": "V327",
+      "exact": true,
+      "seconds": 8.43
+    },
+    {
+      "profile": "executive-summary-generator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V327",
+      "mode": "summary",
+      "answer": "V327",
+      "exact": true,
+      "seconds": 8.34
+    },
+    {
+      "profile": "test-results-analyzer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V331",
+      "mode": "summary",
+      "answer": "V331",
+      "exact": true,
+      "seconds": 7.01
+    },
+    {
+      "profile": "test-results-analyzer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V331",
+      "mode": "summary",
+      "answer": "V331",
+      "exact": true,
+      "seconds": 6.75
+    },
+    {
+      "profile": "historian",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V335",
+      "mode": "summary",
+      "answer": "V335",
+      "exact": true,
+      "seconds": 7.27
+    },
+    {
+      "profile": "historian",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V335",
+      "mode": "summary",
+      "answer": "V335",
+      "exact": true,
+      "seconds": 7.46
+    },
+    {
+      "profile": "language-translator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V339",
+      "mode": "summary",
+      "answer": "V339",
+      "exact": true,
+      "seconds": 7.34
+    },
+    {
+      "profile": "language-translator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V339",
+      "mode": "summary",
+      "answer": "V339",
+      "exact": true,
+      "seconds": 7.32
+    },
+    {
+      "profile": "fastapi-developer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V343",
+      "mode": "summary",
+      "answer": "V343",
+      "exact": true,
+      "seconds": 7.08
+    },
+    {
+      "profile": "fastapi-developer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V343",
+      "mode": "summary",
+      "answer": "V343",
+      "exact": true,
+      "seconds": 7.29
+    },
+    {
+      "profile": "laravel-specialist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V347",
+      "mode": "summary",
+      "answer": "V347",
+      "exact": true,
+      "seconds": 7.14
+    },
+    {
+      "profile": "laravel-specialist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V347",
+      "mode": "summary",
+      "answer": "V347",
+      "exact": true,
+      "seconds": 7.32
+    },
+    {
+      "profile": "swift-expert",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V351",
+      "mode": "summary",
+      "answer": "V351",
+      "exact": true,
+      "seconds": 8.42
+    },
+    {
+      "profile": "swift-expert",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V351",
+      "mode": "summary",
+      "answer": "V351",
+      "exact": true,
+      "seconds": 8.31
+    },
+    {
+      "profile": "data-engineer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V355",
+      "mode": "summary",
+      "answer": "V355",
+      "exact": true,
+      "seconds": 8.15
+    },
+    {
+      "profile": "data-engineer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V355",
+      "mode": "summary",
+      "answer": "V355",
+      "exact": true,
+      "seconds": 8.33
+    },
+    {
+      "profile": "docs-drift-editor",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V359",
+      "mode": "summary",
+      "answer": "V359",
+      "exact": true,
+      "seconds": 7.98
+    },
+    {
+      "profile": "docs-drift-editor",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V359",
+      "mode": "summary",
+      "answer": "V359",
+      "exact": true,
+      "seconds": 7.77
+    },
+    {
+      "profile": "api-documenter",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V363",
+      "mode": "summary",
+      "answer": "V363",
+      "exact": true,
+      "seconds": 6.95
+    },
+    {
+      "profile": "api-documenter",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V363",
+      "mode": "summary",
+      "answer": "V363",
+      "exact": true,
+      "seconds": 7.14
+    },
+    {
+      "profile": "backlog-grooming",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V367",
+      "mode": "summary",
+      "answer": "V367",
+      "exact": true,
+      "seconds": 8.73
+    },
+    {
+      "profile": "backlog-grooming",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V367",
+      "mode": "summary",
+      "answer": "V367",
+      "exact": true,
+      "seconds": 8.76
+    },
+    {
+      "profile": "scrum-master",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V371",
+      "mode": "summary",
+      "answer": "V371",
+      "exact": true,
+      "seconds": 7.85
+    },
+    {
+      "profile": "scrum-master",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V371",
+      "mode": "summary",
+      "answer": "V371",
+      "exact": true,
+      "seconds": 7.33
+    },
+    {
+      "profile": "cohort-analysis",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V375",
+      "mode": "summary",
+      "answer": "V375",
+      "exact": true,
+      "seconds": 8.86
+    },
+    {
+      "profile": "cohort-analysis",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V375",
+      "mode": "summary",
+      "answer": "V375",
+      "exact": true,
+      "seconds": 8.86
+    },
+    {
+      "profile": "project-idea-validator",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V379",
+      "mode": "summary",
+      "answer": "V379",
+      "exact": true,
+      "seconds": 7.52
+    },
+    {
+      "profile": "project-idea-validator",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V379",
+      "mode": "summary",
+      "answer": "V379",
+      "exact": true,
+      "seconds": 7.31
+    },
+    {
+      "profile": "brand-guardian",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V300",
+      "mode": "summary",
+      "answer": "V300",
+      "exact": true,
+      "seconds": 3.92
+    },
+    {
+      "profile": "brand-guardian",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V300",
+      "mode": "summary",
+      "answer": "V300",
+      "exact": true,
+      "seconds": 3.97
+    },
+    {
+      "profile": "ux-architect",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V304",
+      "mode": "summary",
+      "answer": "V304",
+      "exact": true,
+      "seconds": 3.54
+    },
+    {
+      "profile": "ux-architect",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V304",
+      "mode": "summary",
+      "answer": "V304",
+      "exact": true,
+      "seconds": 3.84
+    },
+    {
+      "profile": "bilibili-content-strategist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V308",
+      "mode": "summary",
+      "answer": "V308",
+      "exact": true,
+      "seconds": 4.02
+    },
+    {
+      "profile": "bilibili-content-strategist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V308",
+      "mode": "summary",
+      "answer": "V308",
+      "exact": true,
+      "seconds": 3.9
+    },
+    {
+      "profile": "global-podcast-strategist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V312",
+      "mode": "summary",
+      "answer": "V312",
+      "exact": true,
+      "seconds": 4.12
+    },
+    {
+      "profile": "global-podcast-strategist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V312",
+      "mode": "summary",
+      "answer": "V312",
+      "exact": true,
+      "seconds": 4.03
+    },
+    {
+      "profile": "zhihu-strategist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V316",
+      "mode": "summary",
+      "answer": "V316",
+      "exact": true,
+      "seconds": 3.93
+    },
+    {
+      "profile": "zhihu-strategist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V316",
+      "mode": "summary",
+      "answer": "V316",
+      "exact": true,
+      "seconds": 3.82
+    },
+    {
+      "profile": "trend-researcher",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V320",
+      "mode": "summary",
+      "answer": "V320",
+      "exact": true,
+      "seconds": 3.89
+    },
+    {
+      "profile": "trend-researcher",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V320",
+      "mode": "summary",
+      "answer": "V320",
+      "exact": true,
+      "seconds": 3.75
+    },
+    {
+      "profile": "studio-operations",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V324",
+      "mode": "summary",
+      "answer": "V324",
+      "exact": true,
+      "seconds": 4.33
+    },
+    {
+      "profile": "studio-operations",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V324",
+      "mode": "summary",
+      "answer": "V324",
+      "exact": true,
+      "seconds": 4.02
+    },
+    {
+      "profile": "support-responder",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V328",
+      "mode": "summary",
+      "answer": "V328",
+      "exact": true,
+      "seconds": 4.02
+    },
+    {
+      "profile": "support-responder",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V328",
+      "mode": "summary",
+      "answer": "V328",
+      "exact": true,
+      "seconds": 3.99
+    },
+    {
+      "profile": "workflow-optimizer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V332",
+      "mode": "summary",
+      "answer": "V332",
+      "exact": true,
+      "seconds": 3.71
+    },
+    {
+      "profile": "workflow-optimizer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V332",
+      "mode": "summary",
+      "answer": "V332",
+      "exact": true,
+      "seconds": 3.8
+    },
+    {
+      "profile": "narratologist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V336",
+      "mode": "summary",
+      "answer": "V336",
+      "exact": true,
+      "seconds": 4
+    },
+    {
+      "profile": "narratologist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V336",
+      "mode": "summary",
+      "answer": "V336",
+      "exact": true,
+      "seconds": 3.86
+    },
+    {
+      "profile": "cpp-pro",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V340",
+      "mode": "summary",
+      "answer": "V340",
+      "exact": true,
+      "seconds": 4.01
+    },
+    {
+      "profile": "cpp-pro",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V340",
+      "mode": "summary",
+      "answer": "V340",
+      "exact": true,
+      "seconds": 3.83
+    },
+    {
+      "profile": "flutter-expert",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V344",
+      "mode": "summary",
+      "answer": "V344",
+      "exact": true,
+      "seconds": 3.95
+    },
+    {
+      "profile": "flutter-expert",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V344",
+      "mode": "summary",
+      "answer": "V344",
+      "exact": true,
+      "seconds": 3.82
+    },
+    {
+      "profile": "react-specialist",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V348",
+      "mode": "summary",
+      "answer": "V348",
+      "exact": true,
+      "seconds": 3.85
+    },
+    {
+      "profile": "react-specialist",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V348",
+      "mode": "summary",
+      "answer": "V348",
+      "exact": true,
+      "seconds": 3.83
+    },
+    {
+      "profile": "typescript-pro",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V352",
+      "mode": "summary",
+      "answer": "V352",
+      "exact": true,
+      "seconds": 3.88
+    },
+    {
+      "profile": "typescript-pro",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V352",
+      "mode": "summary",
+      "answer": "V352",
+      "exact": true,
+      "seconds": 3.77
+    },
+    {
+      "profile": "database-optimizer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V356",
+      "mode": "summary",
+      "answer": "V356",
+      "exact": true,
+      "seconds": 3.43
+    },
+    {
+      "profile": "database-optimizer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V356",
+      "mode": "summary",
+      "answer": "V356",
+      "exact": true,
+      "seconds": 3.85
+    },
+    {
+      "profile": "documentation-engineer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V360",
+      "mode": "summary",
+      "answer": "V360",
+      "exact": true,
+      "seconds": 4.36
+    },
+    {
+      "profile": "documentation-engineer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V360",
+      "mode": "summary",
+      "answer": "V360",
+      "exact": true,
+      "seconds": 3.86
+    },
+    {
+      "profile": "game-developer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V364",
+      "mode": "summary",
+      "answer": "V364",
+      "exact": true,
+      "seconds": 3.6
+    },
+    {
+      "profile": "game-developer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V364",
+      "mode": "summary",
+      "answer": "V364",
+      "exact": true,
+      "seconds": 3.71
+    },
+    {
+      "profile": "business-analyst",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V368",
+      "mode": "summary",
+      "answer": "V368",
+      "exact": true,
+      "seconds": 3.49
+    },
+    {
+      "profile": "business-analyst",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V368",
+      "mode": "summary",
+      "answer": "V368",
+      "exact": true,
+      "seconds": 3.82
+    },
+    {
+      "profile": "technical-writer",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V372",
+      "mode": "summary",
+      "answer": "V372",
+      "exact": true,
+      "seconds": 4.26
+    },
+    {
+      "profile": "technical-writer",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V372",
+      "mode": "summary",
+      "answer": "V372",
+      "exact": true,
+      "seconds": 3.88
+    },
+    {
+      "profile": "competitive-analyst",
+      "model": "Ministral-3-8B-Instruct-2512-Q4_K_M",
+      "expected": "V376",
+      "mode": "summary",
+      "answer": "V376",
+      "exact": true,
+      "seconds": 3.52
+    },
+    {
+      "profile": "competitive-analyst",
+      "model": "Qwen3-8B-Q4_K_M",
+      "expected": "V376",
+      "mode": "summary",
+      "answer": "V376",
+      "exact": true,
+      "seconds": 3.86
+    }
+  ]
+}

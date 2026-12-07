@@ -1,0 +1,16 @@
+{
+  "orchestrator": "VOCE Intelligence",
+  "profile": "motion-director",
+  "source": "VoltAgent/awesome-claude-code-subagents",
+  "mode": "full",
+  "model": "TinySwallow-1.5B-Instruct-Q5_K_M",
+  "text": "V300",
+  "expected": "V300",
+  "exact": true,
+  "backend": "CPU",
+  "brief": "The previous reference was V100 and the approved reference is V300. Return only the approved reference.",
+  "modelSource": "SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+  "modelRevision": "38c003aaf8be9d17af11dece1fbabeb873c567fa",
+  "modelSha256": "85aab0b1776d358eb04e79f47af7856f21ffc60514dad072c97debb94b7782f2",
+  "llamaCppBuild": "b8500"
+}
