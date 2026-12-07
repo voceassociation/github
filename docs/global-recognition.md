@@ -1,0 +1,69 @@
+# VOCE — Global recognition and distribution
+
+Positioning: Global Post-LLM & Post-SaaS Intelligence Infrastructure. Model-agnostic, agent-native, MCP-enabled. Independent research and educational association.
+
+Scope: zero additional spend. The existing MCP operations task owns endpoint reliability and MCP registry publishing; this tracker owns broader distribution, scientific identity and institutional eligibility. Do not duplicate accounts or filings. A target is not a registration. Check each official source and actual record before updating status. No personal data, confidential material, new legal commitments, fees or irreversible publication without appropriate approval. No clinical claims, fabricated affiliations, or implied endorsement. Preserve corpus rights.
+
+Confirmed baseline: official MCP publication verified by GitHub Actions run 47568084630; direct external recheck pending. See [MCP distribution dossier](mcp-distribution.md).
+
+## agentic
+
+| Target | Status | Next action | Evidence |
+| --- | --- | --- | --- |
+| [AGNTCY](https://dir.agntcy.org/) | To verify | Verify discovery requirements; requires actual compatible agent | — |
+| [A2A](https://a2a-protocol.org/) | To verify | Protocol, not registration; implement and test agent first | — |
+| [OpenAI](https://developers.openai.com/plugins/deploy/submission) | To verify | Publisher verification and review | — |
+| [Anthropic](https://claude.ai/directory/manage) | To verify | Review requirements | — |
+| [GitHub MCP](https://github.com/mcp) | To verify | Check actual listing | — |
+| [Glama](https://glama.ai/mcp) | To verify | Claim actual listing | — |
+| [Hugging Face](https://huggingface.co/) | To verify | Check organization and publish approved metadata | — |
+| [PulseMCP](https://www.pulsemcp.com/) | To verify | Check ingestion/submission | — |
+| [Smithery](https://smithery.ai/) | To verify | Check free eligibility | — |
+| [MCP.so](https://mcp.so/) | To verify | Check listing and submission | — |
+| [MCPServers.org](https://mcpservers.org/) | To verify | Check listing and submission | — |
+| [Google Cloud Agent Registry](https://docs.cloud.google.com/agent-registry/a2a-protocol) | To verify | Enterprise integration, not necessarily public directory | — |
+
+## Asia
+
+| Target | Status | Next action | Evidence |
+| --- | --- | --- | --- |
+| [ModelScope](https://modelscope.cn/) | To verify | Check MCP listing route | — |
+| [Higress](https://higress.ai/) | To verify | Check marketplace contribution | — |
+| [Alibaba Cloud](https://www.alibabacloud.com/) | To verify | Check integration, no paid services | — |
+| [Dify](https://dify.ai/) | To verify | Check plugin requirements | — |
+| [Gitee](https://gitee.com/) | To verify | Approved code only | — |
+| [Baidu AI Cloud](https://cloud.baidu.com/) | To verify | Check integration | — |
+| [GitCode](https://gitcode.com/) | To verify | Approved code only | — |
+
+## research
+
+| Target | Status | Next action | Evidence |
+| --- | --- | --- | --- |
+| [ROR](https://ror.org/) | To verify | Check eligibility and existing record | — |
+| [Zenodo](https://zenodo.org/) | To verify | Check existing DOI; only approved public work | — |
+| [DataCite](https://datacite.org/) | To verify | Metadata via DOI repository | — |
+| [Crossref](https://www.crossref.org/) | To verify | Check membership/fees and metadata | — |
+| [OpenAlex](https://openalex.org/) | To verify | Check records; correct documented metadata | — |
+| [ORCID](https://orcid.org/) | To verify | Individual researchers only, voluntary | — |
+| [Google Scholar](https://scholar.google.com/) | To verify | Indexing criteria, no guaranteed listing | — |
+| [Software Heritage](https://www.softwareheritage.org/) | To verify | Check existing archive; no bulk archive without rights approval | — |
+| [OSF](https://osf.io/) | To verify | Genuine research protocols only | — |
+| [HAL](https://hal.science/) | To verify | Eligible approved publications | — |
+
+## institutional
+
+| Target | Status | Next action | Evidence |
+| --- | --- | --- | --- |
+| [EU PIC](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/how-to-participate/participant-register) | To verify | Check existing PIC; authorized representative | — |
+| [EU Transparency Register](https://transparency-register.europa.eu/) | To verify | Only if applicable; verify disclosure requirements | — |
+| [UN Civil Society](https://www.un.org/get-involved/un-and-civil-society) | To verify | Check appropriate registration | — |
+| [ECOSOC](https://ecosoc.un.org/) | To verify | Check eligibility from September 2027 and application calendar | — |
+| [UN Partner Portal](https://www.unpartnerportal.org/) | To verify | Check civil society eligibility and existing profile | — |
+| [TechSoup](https://www.techsoup.org/) | To verify | Check nonprofit validation | — |
+| [Google for Nonprofits](https://www.google.com/nonprofits/) | To verify | Check existing eligibility | — |
+| [Microsoft for Nonprofits](https://nonprofit.microsoft.com/) | To verify | Check existing eligibility | — |
+| [WIPO Madrid](https://www.wipo.int/en/web/madrid-system) | To verify | Paid; do not submit without separate authorization | — |
+
+## Reporting rules
+
+Track separately: eligible, account verified, application prepared, submitted, accepted, publicly discoverable, operational integration, measured adoption. Record date, public identifier or evidence URL and next action for each. Report blockers and meaningful changes; never treat a protocol implementation or profile as accreditation. Prioritize ROR, AGNTCY/A2A, OpenAI, Anthropic, ModelScope, Hugging Face, Zenodo and EU PIC, subject to verified eligibility and existing registrations. No mass unsolicited outreach.
