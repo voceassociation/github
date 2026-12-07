@@ -72,3 +72,9 @@ Le titre « Agents » a été recomposé en **Cormorant Garamond 400**, avec sé
 | [Vignette PNG corrigée](voce-agents-linkedin.png) | `5e35da893576f67ea9df94e06d4636697ece1ef815f73cd313d27d2c3c94ff12` |
 
 Exercice de parcours : lecture du HTML servi sur le [catalogue](https://voce.life/agents), extraction des sept destinations et ouverture de chacune par GET. Les sept destinations ont retourné HTTP 200 et un titre cohérent ; les ancres `guide` et `cognitive-agent` existent dans les pages cibles. Un premier client HTTP a reçu sept réponses 403 ; une seconde lecture avec curl a permis de distinguer ces réponses d’une indisponibilité des destinations. Il s’agit d’un contrôle de navigation. Le verdict LinkedIn exige toujours une preuve du profil rechargé.
+
+## Exercice fonctionnel VOCE Intelligence
+
+Les deux modules JavaScript servis par [VOCE Intelligence](https://voce.life/intelligence) ont été exécutés sans modification dans un DOM de test avec la passerelle publique réelle. Pour la requête « ARGOS », le formulaire a émis zéro requête avant consentement. Après activation, l’initialisation a répondu 200, la notification 202, la recherche 200 et chacune des deux lectures 200. Le paquet de 1 284 caractères contenait [VOCE ARGOS](https://voce.life/argos) sous S1 et [VOCE Agents](https://voce.life/agents) sous S2.
+
+Le vérificateur a reconnu S1, signalé S99 comme inconnu et détecté le texte sans citation. Il a également accepté un identifiant S1 apposé à une affirmation sans rapport avec sa source. ARGOS doit distinguer la présence de la référence dans le paquet et le soutien de l’affirmation par cette référence. Aucun résultat de modèle externe n’est validé par cet essai. Empreintes SHA-256 des modules servis : `30bda256a4cd56cb846ce15b1f59e196a7b7b8a595f25dffbe9c7f341b51d6fc` (core) et `c308fc7a4790a0672de213d729d398623d9d5a78f8a9649eb2cc9b5cf811bde3` (interface).
