@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {check} from '../announcement-check/logic.mjs';
+assert.equal(check('19 décembre','19 décembre','17 décembre').status,'pass');
+assert.equal(check('le 17 décembre','19 décembre','17 décembre').status,'review');
+assert.deepEqual(check('開幕禮喺12月17日。','12月19日','12月17日').stale,[[4,10]]);
+assert.equal(check('17 December and 19 December','19 December','17 December').status,'review');
+assert.equal(check('V117','17','19').approved.length,0);
+assert.equal(check('nothing relevant','19 December','17 December').status,'review');
+assert.equal(check('ok','same','same').status,'invalid');
+assert.equal(check('  ','now','then').status,'invalid');
+assert.equal(check('<img src=x>','<img src=x>','old').status,'pass');
