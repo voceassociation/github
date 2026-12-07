@@ -1,0 +1,218 @@
+{
+  "name": "VOCE Global Agent Network",
+  "version": 1,
+  "publisher": "VOCE Association",
+  "mission": "No one left unheard.",
+  "target": {
+    "configurations": 800,
+    "countries": 157
+  },
+  "status": "regional-configurations-validated; persistent-runtime-and-country-integrations-unverified",
+  "configurationCount": 800,
+  "baseProfileCount": 80,
+  "cohortCount": 10,
+  "profileCatalog": "https://voce.life/voce-connect/catalog.json",
+  "profileCatalogBlobSha": "c0c16147f1912672b62a8f62c951d9993b6ea32c",
+  "profileIdTemplate": "{cohort}--{profileId}",
+  "cohorts": [
+    {
+      "id": "africa-north-west",
+      "languages": [
+        "ar",
+        "fr",
+        "en",
+        "pt"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "africa-east-south",
+      "languages": [
+        "en",
+        "sw",
+        "am",
+        "pt"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "gcc-mena",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "latin-america-caribbean",
+      "languages": [
+        "es",
+        "pt",
+        "en",
+        "fr"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "europe-balkans",
+      "languages": [
+        "en",
+        "fr",
+        "it",
+        "de",
+        "sq",
+        "hr",
+        "uk",
+        "ru"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "north-america",
+      "languages": [
+        "en",
+        "fr",
+        "es"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "china",
+      "languages": [
+        "zh",
+        "yue"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "south-asia",
+      "languages": [
+        "en",
+        "hi",
+        "bn"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "east-asia",
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ],
+      "configurationCount": 80
+    },
+    {
+      "id": "southeast-asia-oceania",
+      "languages": [
+        "en",
+        "id",
+        "vi",
+        "th"
+      ],
+      "configurationCount": 80
+    }
+  ],
+  "profileIds": [
+    "brand-guardian",
+    "inclusive-visuals-specialist",
+    "persona-walkthrough",
+    "ui-designer",
+    "ux-architect",
+    "ux-researcher",
+    "visual-storyteller",
+    "baidu-seo-specialist",
+    "bilibili-content-strategist",
+    "china-market-localization-strategist",
+    "content-creator",
+    "cross-border-ecommerce",
+    "global-podcast-strategist",
+    "short-video-editing-coach",
+    "wechat-official-account",
+    "weibo-strategist",
+    "zhihu-strategist",
+    "dx-engineer",
+    "feedback-synthesizer",
+    "sprint-prioritizer",
+    "trend-researcher",
+    "experiment-tracker",
+    "meeting-notes-specialist",
+    "project-shepherd",
+    "studio-operations",
+    "studio-producer",
+    "analytics-reporter",
+    "executive-summary-generator",
+    "support-responder",
+    "accessibility-auditor",
+    "evidence-collector",
+    "test-results-analyzer",
+    "workflow-optimizer",
+    "anthropologist",
+    "geographer",
+    "historian",
+    "narratologist",
+    "statistician",
+    "korean-business-navigator",
+    "language-translator",
+    "cpp-pro",
+    "django-developer",
+    "elixir-expert",
+    "fastapi-developer",
+    "flutter-expert",
+    "golang-pro",
+    "kotlin-specialist",
+    "laravel-specialist",
+    "react-specialist",
+    "rust-engineer",
+    "sql-pro",
+    "swift-expert",
+    "typescript-pro",
+    "vue-expert",
+    "data-analyst",
+    "data-engineer",
+    "database-optimizer",
+    "nlp-engineer",
+    "cli-developer",
+    "docs-drift-editor",
+    "documentation-engineer",
+    "readme-generator",
+    "visual-asset-generator",
+    "api-documenter",
+    "game-developer",
+    "motion-director",
+    "assumption-mapping",
+    "backlog-grooming",
+    "business-analyst",
+    "content-quality-editor",
+    "landing-page-copywriter",
+    "scrum-master",
+    "technical-writer",
+    "ux-microcopy-reviewer",
+    "ab-test-analysis",
+    "cohort-analysis",
+    "competitive-analyst",
+    "first-principles-thinking",
+    "market-researcher",
+    "project-idea-validator"
+  ],
+  "execution": {
+    "mode": "operator-hosted model, on demand",
+    "coordinator": "https://github.com/voceassociation/github/blob/main/scripts/voce_global_slots.mjs",
+    "remoteHostedInference": false,
+    "externalActions": false,
+    "permissions": [
+      "public-or-synthetic",
+      "draft-only"
+    ]
+  },
+  "evidence": {
+    "configurationCI": "https://github.com/voceassociation/github/actions/runs/47936982515",
+    "realCpuPilot": "https://github.com/voceassociation/github/actions/runs/47937757157",
+    "scope": "The CPU trial uses temporary workers and one profile per cohort; not a persistent fleet."
+  },
+  "discovery": {
+    "publicResearchMcp": "https://voce.life/mcp",
+    "guide": "https://voce.life/connect-agents"
+  },
+  "policy": "No automatic publication, no new spending, no implied partnerships. Language labels are planning metadata. Country reach, active runtimes and genuine adoption require separate proof."
+}
