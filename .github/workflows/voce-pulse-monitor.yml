@@ -1,0 +1,21 @@
+name: VOCE Pulse Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public services and produce evidence report
+        run: python3 pulse/check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voce-pulse-report
+          path: pulse-report.json
+          retention-days: 7
