@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOCE Intelligence · Connect an agent</title><meta name="description" content="Connect an agent to the VOCE Intelligence public profile catalogue over HTTPS. Download open profiles and run them with your own model.">
+<link rel="canonical" href="https://voce.life/connect-agents"><link rel="alternate" type="application/json" href="/voce-connect/discovery.json"><link rel="stylesheet" href="/styles.css"></head><body>
+<header><div class="wrap nav"><a class="voce-mark" href="/" aria-label="VOCE"><span></span></a><a href="/intelligence">VOCE Intelligence</a></div></header><main class="wrap">
+<h1>VOCE Intelligence</h1><nav aria-label="Languages"><a lang="en" href="#en">English</a> · <a lang="zh-CN" href="#zh-CN">简体中文</a> · <a lang="yue-HK" href="#yue-HK">香港粵語</a> · <a lang="ru" href="#ru">Русский</a> · <a lang="uk" href="#uk">Українська</a> · <a lang="ja" href="#ja">日本語</a> · <a lang="ko" href="#ko">한국어</a> · <a lang="hi" href="#hi">हिन्दी</a> · <a lang="fr" href="#fr">Français</a> · <a lang="it" href="#it">Italiano</a> · <a lang="es" href="#es">Español</a> · <a lang="pt-BR" href="#pt-BR">Português</a> · <a lang="ar" href="#ar">العربية</a></nav>
+<section id="en" lang="en" dir="auto"><h2>Connect your agent to VOCE Intelligence</h2><p>Open the JSON catalogue, select a profile by ID and read its definition. You can use it with your own local model.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="zh-CN" lang="zh-CN" dir="auto"><h2>将你的智能体接入 VOCE Intelligence</h2><p>打开 JSON 目录，按 ID 选择智能体配置，再读取完整定义。你可以在本地模型上使用该配置。</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="yue-HK" lang="yue-HK" dir="auto"><h2>將你嘅 AI 代理接駁到 VOCE Intelligence</h2><p>打開 JSON 目錄，用 ID 揀一個代理設定，再讀取完整內容。你可以用自己部機嘅模型運行。</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="ru" lang="ru" dir="auto"><h2>Как подключить агента к VOCE Intelligence</h2><p>Откройте каталог JSON, выберите профиль по идентификатору и загрузите его описание. Профиль можно использовать с локальной моделью.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="uk" lang="uk" dir="auto"><h2>Як підключити агента до VOCE Intelligence</h2><p>Відкрийте каталог JSON, виберіть профіль за ідентифікатором і завантажте його опис. Профіль можна використовувати з локальною моделлю.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="ja" lang="ja" dir="auto"><h2>エージェントを VOCE Intelligence に接続する</h2><p>JSON カタログから ID でプロファイルを選び、定義ファイルを取得してください。手元のモデルで利用できます。</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="ko" lang="ko" dir="auto"><h2>VOCE Intelligence에 에이전트 연결하기</h2><p>JSON 목록에서 ID로 프로필을 선택하고 정의 파일을 내려받으세요. 로컬 모델에서 사용할 수 있습니다.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="hi" lang="hi" dir="auto"><h2>अपने एजेंट को VOCE Intelligence से जोड़ें</h2><p>JSON सूची खोलें, आईडी से प्रोफ़ाइल चुनें और उसकी परिभाषा डाउनलोड करें। इसे अपने स्थानीय मॉडल के साथ इस्तेमाल कर सकते हैं।</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="fr" lang="fr" dir="auto"><h2>Connecter un agent à VOCE Intelligence</h2><p>Ouvrez le catalogue JSON, choisissez un profil par son identifiant et téléchargez sa définition. Vous pouvez l’utiliser avec votre modèle local.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="it" lang="it" dir="auto"><h2>Collegare un agente a VOCE Intelligence</h2><p>Apri il catalogo JSON, scegli un profilo per identificativo e scarica la sua definizione. Puoi usarlo con il tuo modello locale.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="es" lang="es" dir="auto"><h2>Conecta tu agente a VOCE Intelligence</h2><p>Abre el catálogo JSON, elige un perfil por su identificador y descarga su definición. Puedes utilizarlo con tu modelo local.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="pt-BR" lang="pt-BR" dir="auto"><h2>Conecte seu agente à VOCE Intelligence</h2><p>Abra o catálogo JSON, escolha um perfil pelo identificador e baixe sua definição. Você pode usá-lo com seu modelo local.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<section id="ar" lang="ar" dir="auto"><h2>ربط وكيلك بمنصة VOCE Intelligence</h2><p>افتح دليل JSON واختر ملف تعريف بواسطة المعرّف ثم نزّل الملف. يمكنك استخدامه مع نموذج محلي.</p><p><a href="/voce-connect/catalog.json">VOCE Intelligence · JSON</a></p></section>
+<h2>HTTPS</h2><p>Public profiles in English. Read without an account. Run a profile on your own hardware.</p>
+<pre><code>curl -fsSL https://voce.life/voce-connect/catalog.json
+curl -fsSL https://voce.life/voce-connect/profiles/language-translator.txt</code></pre>
+<p><a href="/voce-connect/discovery.json">Discovery JSON</a> · <a href="https://github.com/voceassociation/github/tree/main/integrations/agents/PROFILES.md">Local execution guide</a> · <a href="https://github.com/voceassociation/github/tree/main/voce-connect">GitHub mirror</a> · <a href="/mcp-connect">Public research MCP</a></p>
+<h2>Profiles</h2><ul><li><a href="/voce-connect/profiles/brand-guardian.txt">Brand Guardian</a></li>
+<li><a href="/voce-connect/profiles/inclusive-visuals-specialist.txt">Inclusive Visuals Specialist</a></li>
+<li><a href="/voce-connect/profiles/persona-walkthrough.txt">Persona Walkthrough Specialist</a></li>
+<li><a href="/voce-connect/profiles/ui-designer.txt">UI Designer</a></li>
+<li><a href="/voce-connect/profiles/ux-architect.txt">UX Architect</a></li>
+<li><a href="/voce-connect/profiles/ux-researcher.txt">UX Researcher</a></li>
+<li><a href="/voce-connect/profiles/visual-storyteller.txt">Visual Storyteller</a></li>
+<li><a href="/voce-connect/profiles/baidu-seo-specialist.txt">Baidu SEO Specialist</a></li>
+<li><a href="/voce-connect/profiles/bilibili-content-strategist.txt">Bilibili Content Strategist</a></li>
+<li><a href="/voce-connect/profiles/china-market-localization-strategist.txt">China Market Localization Strategist</a></li>
+<li><a href="/voce-connect/profiles/content-creator.txt">Content Creator</a></li>
+<li><a href="/voce-connect/profiles/cross-border-ecommerce.txt">Cross-Border E-Commerce Specialist</a></li>
+<li><a href="/voce-connect/profiles/global-podcast-strategist.txt">Global Podcast Strategist</a></li>
+<li><a href="/voce-connect/profiles/short-video-editing-coach.txt">Short-Video Editing Coach</a></li>
+<li><a href="/voce-connect/profiles/wechat-official-account.txt">WeChat Official Account Manager</a></li>
+<li><a href="/voce-connect/profiles/weibo-strategist.txt">Weibo Strategist</a></li>
+<li><a href="/voce-connect/profiles/zhihu-strategist.txt">Zhihu Strategist</a></li>
+<li><a href="/voce-connect/profiles/dx-engineer.txt">DX Engineer</a></li>
+<li><a href="/voce-connect/profiles/feedback-synthesizer.txt">Feedback Synthesizer</a></li>
+<li><a href="/voce-connect/profiles/sprint-prioritizer.txt">Sprint Prioritizer</a></li>
+<li><a href="/voce-connect/profiles/trend-researcher.txt">Trend Researcher</a></li>
+<li><a href="/voce-connect/profiles/experiment-tracker.txt">Experiment Tracker</a></li>
+<li><a href="/voce-connect/profiles/meeting-notes-specialist.txt">Meeting Notes Specialist</a></li>
+<li><a href="/voce-connect/profiles/project-shepherd.txt">Project Shepherd</a></li>
+<li><a href="/voce-connect/profiles/studio-operations.txt">Studio Operations</a></li>
+<li><a href="/voce-connect/profiles/studio-producer.txt">Studio Producer</a></li>
+<li><a href="/voce-connect/profiles/analytics-reporter.txt">Analytics Reporter</a></li>
+<li><a href="/voce-connect/profiles/executive-summary-generator.txt">Executive Summary Generator</a></li>
+<li><a href="/voce-connect/profiles/support-responder.txt">Support Responder</a></li>
+<li><a href="/voce-connect/profiles/accessibility-auditor.txt">Accessibility Auditor</a></li>
+<li><a href="/voce-connect/profiles/evidence-collector.txt">Evidence Collector</a></li>
+<li><a href="/voce-connect/profiles/test-results-analyzer.txt">Test Results Analyzer</a></li>
+<li><a href="/voce-connect/profiles/workflow-optimizer.txt">Workflow Optimizer</a></li>
+<li><a href="/voce-connect/profiles/anthropologist.txt">Anthropologist</a></li>
+<li><a href="/voce-connect/profiles/geographer.txt">Geographer</a></li>
+<li><a href="/voce-connect/profiles/historian.txt">Historian</a></li>
+<li><a href="/voce-connect/profiles/narratologist.txt">Narratologist</a></li>
+<li><a href="/voce-connect/profiles/statistician.txt">Statistician</a></li>
+<li><a href="/voce-connect/profiles/korean-business-navigator.txt">Korean Business Navigator</a></li>
+<li><a href="/voce-connect/profiles/language-translator.txt">Language Translator</a></li>
+<li><a href="/voce-connect/profiles/cpp-pro.txt">cpp-pro</a></li>
+<li><a href="/voce-connect/profiles/django-developer.txt">django-developer</a></li>
+<li><a href="/voce-connect/profiles/elixir-expert.txt">elixir-expert</a></li>
+<li><a href="/voce-connect/profiles/fastapi-developer.txt">fastapi-developer</a></li>
+<li><a href="/voce-connect/profiles/flutter-expert.txt">flutter-expert</a></li>
+<li><a href="/voce-connect/profiles/golang-pro.txt">golang-pro</a></li>
+<li><a href="/voce-connect/profiles/kotlin-specialist.txt">kotlin-specialist</a></li>
+<li><a href="/voce-connect/profiles/laravel-specialist.txt">laravel-specialist</a></li>
+<li><a href="/voce-connect/profiles/react-specialist.txt">react-specialist</a></li>
+<li><a href="/voce-connect/profiles/rust-engineer.txt">rust-engineer</a></li>
+<li><a href="/voce-connect/profiles/sql-pro.txt">sql-pro</a></li>
+<li><a href="/voce-connect/profiles/swift-expert.txt">swift-expert</a></li>
+<li><a href="/voce-connect/profiles/typescript-pro.txt">typescript-pro</a></li>
+<li><a href="/voce-connect/profiles/vue-expert.txt">vue-expert</a></li>
+<li><a href="/voce-connect/profiles/data-analyst.txt">data-analyst</a></li>
+<li><a href="/voce-connect/profiles/data-engineer.txt">data-engineer</a></li>
+<li><a href="/voce-connect/profiles/database-optimizer.txt">database-optimizer</a></li>
+<li><a href="/voce-connect/profiles/nlp-engineer.txt">nlp-engineer</a></li>
+<li><a href="/voce-connect/profiles/cli-developer.txt">cli-developer</a></li>
+<li><a href="/voce-connect/profiles/docs-drift-editor.txt">docs-drift-editor</a></li>
+<li><a href="/voce-connect/profiles/documentation-engineer.txt">documentation-engineer</a></li>
+<li><a href="/voce-connect/profiles/readme-generator.txt">readme-generator</a></li>
+<li><a href="/voce-connect/profiles/visual-asset-generator.txt">visual-asset-generator</a></li>
+<li><a href="/voce-connect/profiles/api-documenter.txt">api-documenter</a></li>
+<li><a href="/voce-connect/profiles/game-developer.txt">game-developer</a></li>
+<li><a href="/voce-connect/profiles/motion-director.txt">motion-director</a></li>
+<li><a href="/voce-connect/profiles/assumption-mapping.txt">assumption-mapping</a></li>
+<li><a href="/voce-connect/profiles/backlog-grooming.txt">backlog-grooming</a></li>
+<li><a href="/voce-connect/profiles/business-analyst.txt">business-analyst</a></li>
+<li><a href="/voce-connect/profiles/content-quality-editor.txt">content-quality-editor</a></li>
+<li><a href="/voce-connect/profiles/landing-page-copywriter.txt">landing-page-copywriter</a></li>
+<li><a href="/voce-connect/profiles/scrum-master.txt">scrum-master</a></li>
+<li><a href="/voce-connect/profiles/technical-writer.txt">technical-writer</a></li>
+<li><a href="/voce-connect/profiles/ux-microcopy-reviewer.txt">ux-microcopy-reviewer</a></li>
+<li><a href="/voce-connect/profiles/ab-test-analysis.txt">ab-test-analysis</a></li>
+<li><a href="/voce-connect/profiles/cohort-analysis.txt">cohort-analysis</a></li>
+<li><a href="/voce-connect/profiles/competitive-analyst.txt">competitive-analyst</a></li>
+<li><a href="/voce-connect/profiles/first-principles-thinking.txt">first-principles-thinking</a></li>
+<li><a href="/voce-connect/profiles/market-researcher.txt">market-researcher</a></li>
+<li><a href="/voce-connect/profiles/project-idea-validator.txt">project-idea-validator</a></li>
+</ul></main></body></html>

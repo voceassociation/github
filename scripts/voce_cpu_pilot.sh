@@ -36,4 +36,8 @@ if [[ ${1:-} == --check-copy ]]; then
 fi
 fetch_verified "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/$q.gguf" "$q.gguf" d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
 start_server "$q" 8082
+if [[ ${1:-} == --profiles ]]; then
+  python3 tests/voce_world_profiles.py --shard "$2"
+  exit
+fi
 node scripts/voce_bilingual_pilot.mjs "${1:-pilot-evidence}"

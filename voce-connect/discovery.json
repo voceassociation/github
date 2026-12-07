@@ -1,0 +1,34 @@
+{
+  "name": "VOCE Intelligence",
+  "version": 1,
+  "publisher": "VOCE Association",
+  "guide": "https://voce.life/connect-agents",
+  "guideLanguages": [
+    "en",
+    "zh-CN",
+    "yue-HK",
+    "ru",
+    "uk",
+    "ja",
+    "ko",
+    "hi",
+    "fr",
+    "it",
+    "es",
+    "pt-BR",
+    "ar"
+  ],
+  "profileLanguage": "en",
+  "catalog": "https://voce.life/voce-connect/catalog.json",
+  "profileTemplate": "https://voce.life/voce-connect/profiles/{id}.txt",
+  "authentication": "none",
+  "methods": [
+    "GET",
+    "HEAD"
+  ],
+  "mirrors": [
+    "https://github.com/voceassociation/github/tree/main/voce-connect"
+  ],
+  "publicResearchMcp": "https://voce.life/mcp",
+  "execution": "Operator-hosted model; text-only, no external tools."
+}
