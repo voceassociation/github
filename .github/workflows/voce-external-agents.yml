@@ -1,0 +1,66 @@
+name: VOCE external agent interoperability
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/voce_agent_tools.py'
+      - 'scripts/voce_check_copy.py'
+      - 'scripts/voce_segment.py'
+      - 'scripts/voce-segmentation-requirements.txt'
+      - 'integrations/agents/**'
+      - 'tests/voce_external_agents.py'
+      - '.github/workflows/voce-external-agents.yml'
+permissions:
+  contents: read
+jobs:
+  client:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [openai, mistral, qwen, claude]
+    env:
+      HOST: ${{ matrix.host }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r integrations/agents/requirements.txt
+      - name: Verify the host against the local server
+        shell: bash
+        run: |
+          set -euo pipefail
+          script="$GITHUB_WORKSPACE/scripts/voce_agent_tools.py"
+          python_bin=$(command -v python)
+          case "$HOST" in
+            openai)
+              python -m pip install openai-agents 'mcp<2'
+              python tests/voce_external_agents.py openai ;;
+            mistral)
+              python -m pip install mistralai 'mcp<2'
+              python tests/voce_external_agents.py mistral ;;
+            qwen)
+              npm install --global @qwen-code/qwen-code
+              cd "$RUNNER_TEMP"
+              qwen --version
+              qwen mcp add voce-intelligence "$python_bin" "$script"
+              qwen mcp list > qwen-status.txt 2>&1
+              cat qwen-status.txt
+              grep -Ei 'voce-intelligence.*(✓|✔|connected)|(✓|✔| connected).*voce-intelligence' qwen-status.txt | grep -vi disconnected ;;
+            claude)
+              npm install --global @anthropic-ai/claude-code
+              cd "$RUNNER_TEMP"
+              claude --version
+              claude mcp add --scope local --transport stdio voce-intelligence -- "$python_bin" "$script"
+              claude mcp get voce-intelligence > claude-status.txt 2>&1
+              cat claude-status.txt
+              grep -Ei 'Status:.*(✓|✔|Connected)' claude-status.txt | grep -vi disconnected ;;
+          esac

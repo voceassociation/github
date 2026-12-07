@@ -1,0 +1,138 @@
+{
+  "publisher": "VOCE Association",
+  "workflows": [
+    {
+      "task": "Localised copy checking",
+      "projects": [
+        {
+          "name": "Razdel",
+          "source": "https://github.com/natasha/razdel"
+        },
+        {
+          "name": "tokenize-uk",
+          "source": "https://github.com/lang-uk/tokenize-uk"
+        },
+        {
+          "name": "Jieba",
+          "source": "https://github.com/fxsjy/jieba"
+        },
+        {
+          "name": "PyCantonese",
+          "source": "https://github.com/jacksonllee/pycantonese"
+        },
+        {
+          "name": "SudachiPy",
+          "source": "https://github.com/WorksApplications/SudachiPy"
+        },
+        {
+          "name": "Indic NLP Library",
+          "source": "https://github.com/anoopkunchukuttan/indic_nlp_library"
+        },
+        {
+          "name": "NLTK",
+          "source": "https://github.com/nltk/nltk"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47896117104",
+      "observed": "Nine fixed synthetic cases in seven languages. VOCE returned exact spans in nine, Ministral 3 8B in one.",
+      "entry_point": "MCP: voce_check_copy"
+    },
+    {
+      "task": "Cantonese recording and subtitle",
+      "projects": [
+        {
+          "name": "SenseVoice",
+          "source": "https://github.com/FunAudioLLM/SenseVoice"
+        },
+        {
+          "name": "sherpa-onnx",
+          "source": "https://github.com/k2-fsa/sherpa-onnx"
+        },
+        {
+          "name": "Mistral Voxtral reference",
+          "source": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47899302765",
+      "observed": "SenseVoice detected Friday in a ferry recording. Voxtral missed Friday. Both missed the day in the synthetic calendar clip.",
+      "entry_point": "check-media: speech-copy"
+    },
+    {
+      "task": "Hindi catalogue spellings",
+      "projects": [
+        {
+          "name": "AI4Bharat IndicXlit",
+          "source": "https://github.com/AI4Bharat/IndicXlit"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47899302765",
+      "observed": "Three names matched their catalogue spellings in a list of four. Identity requires separate verification.",
+      "entry_point": "check-media: hindi-name"
+    },
+    {
+      "task": "Scanned page reading order",
+      "projects": [
+        {
+          "name": "Allen Institute for AI olmOCR",
+          "source": "https://github.com/allenai/olmocr"
+        },
+        {
+          "name": "Mistral Ministral reference",
+          "source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47899302765",
+      "observed": "Both models found both dates on one synthetic page. olmOCR preserved the printed name-date order.",
+      "entry_point": "check-media: page-copy"
+    },
+    {
+      "task": "Soundtrack identification",
+      "projects": [
+        {
+          "name": "Panako, Joren Six",
+          "source": "https://github.com/JorenSix/Panako"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47899302765",
+      "observed": "Matched an original excerpt and a 3% faster version. An unrelated synthetic piece returned no match.",
+      "entry_point": "check-media: audio-match"
+    },
+    {
+      "task": "English and Japanese model routing",
+      "projects": [
+        {
+          "name": "IBM Granite",
+          "source": "https://huggingface.co/ibm-granite/granite-3.3-2b-instruct"
+        },
+        {
+          "name": "Sakana AI TinySwallow",
+          "source": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47677064464",
+      "observed": "Each model extracted the day from one synthetic sentence on CPU.",
+      "entry_point": "voce_network.mjs run"
+    },
+    {
+      "task": "Bilingual document routing",
+      "projects": [
+        {
+          "name": "Qwen3-8B",
+          "source": "https://huggingface.co/Qwen/Qwen3-8B"
+        },
+        {
+          "name": "Mistral Ministral",
+          "source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512"
+        },
+        {
+          "name": "llama.cpp",
+          "source": "https://github.com/ggml-org/llama.cpp"
+        }
+      ],
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47640660950",
+      "observed": "On four synthetic dossiers the mechanical check passed for Ministral on four, Qwen on three and the VOCE router on three.",
+      "entry_point": "voce_network.mjs run"
+    }
+  ],
+  "scope": "Upstream attribution and VOCE-run CPU trials. Local operator setup is required for CLI media and routing workflows."
+}
