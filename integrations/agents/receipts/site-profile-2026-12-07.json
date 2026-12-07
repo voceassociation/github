@@ -1,0 +1,150 @@
+{
+  "target": "https://voce.life/voce-connect/profiles/motion-director.txt",
+  "checks": [
+    {
+      "requested": "CN",
+      "url": "https://api.globalping.io/v1/measurements/2mFnwgTLX2hAM2YCK00021dxi",
+      "city": "Beijing",
+      "country": "CN",
+      "created": "2026-12-07T20:58:13.122Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "HK",
+      "url": "https://api.globalping.io/v1/measurements/2ljRwaBkkHBtJt8GB00021dxi",
+      "city": "Hong Kong",
+      "country": "HK",
+      "created": "2026-12-07T20:58:13.122Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "RU",
+      "url": "https://api.globalping.io/v1/measurements/2BwSrIpyhJnB5Of4r00021dxi",
+      "city": "Moscow",
+      "country": "RU",
+      "created": "2026-12-07T20:58:13.295Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "UA",
+      "url": "https://api.globalping.io/v1/measurements/2yDA5ZpXJNS7zLKdu00021dxi",
+      "city": "Kyiv",
+      "country": "UA",
+      "created": "2026-12-07T20:58:13.325Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "JP",
+      "url": "https://api.globalping.io/v1/measurements/2fuR0jVKq7BZMk7Ms00021dxi",
+      "city": "Tokyo",
+      "country": "JP",
+      "created": "2026-12-07T20:58:13.294Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "KR",
+      "url": "https://api.globalping.io/v1/measurements/2infvGHNjGssfWA0q00021dxi",
+      "city": "Chuncheon",
+      "country": "KR",
+      "created": "2026-12-07T20:58:13.122Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "US",
+      "url": "https://api.globalping.io/v1/measurements/2ZxO2htoynV2o6LV100021dxi",
+      "city": "Buffalo",
+      "country": "US",
+      "created": "2026-12-07T20:58:24.448Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "IN",
+      "url": "https://api.globalping.io/v1/measurements/2v7mHc3KRfkdmaHRW00021dxi",
+      "city": "Mumbai",
+      "country": "IN",
+      "created": "2026-12-07T20:58:24.626Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "FR",
+      "url": "https://api.globalping.io/v1/measurements/2H6OfNeaLKP23grzj00021dxi",
+      "city": "Roubaix",
+      "country": "FR",
+      "created": "2026-12-07T20:58:24.446Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "BR",
+      "url": "https://api.globalping.io/v1/measurements/2ER74uqrrfYVq9gor00021dxi",
+      "city": "Sao Paulo",
+      "country": "BR",
+      "created": "2026-12-07T20:58:24.408Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "ZA",
+      "url": "https://api.globalping.io/v1/measurements/2hPrCd7579fZUiprq00021dxi",
+      "city": "Johannesburg",
+      "country": "ZA",
+      "created": "2026-12-07T20:58:24.613Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "AU",
+      "url": "https://api.globalping.io/v1/measurements/2tOMVmp1XVVyaKboE00021dxi",
+      "city": "Sydney",
+      "country": "AU",
+      "created": "2026-12-07T20:58:24.536Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "AE",
+      "url": "https://api.globalping.io/v1/measurements/2JweFw9A9vXpUcQU700021dxi",
+      "city": "Dubai",
+      "country": "AE",
+      "created": "2026-12-07T20:58:35.341Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "ID",
+      "url": "https://api.globalping.io/v1/measurements/2XaIytdEXUAR91sRO00021dxi",
+      "city": "Jakarta",
+      "country": "ID",
+      "created": "2026-12-07T20:58:35.338Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "CA",
+      "url": "https://api.globalping.io/v1/measurements/2ue1GypmE1rShdBj000021dxi",
+      "city": "Saint-Laurent",
+      "country": "CA",
+      "created": "2026-12-07T20:58:35.341Z",
+      "http": 200,
+      "bodyMatches": true
+    },
+    {
+      "requested": "DE",
+      "url": "https://api.globalping.io/v1/measurements/24mMFbIGEwSqsoT1w00021dxi",
+      "city": "Falkenstein",
+      "country": "DE",
+      "created": "2026-12-07T20:58:35.342Z",
+      "http": 200,
+      "bodyMatches": true
+    }
+  ],
+  "expectedSha256": "4057a9f59c17949da49a04b5ca9e01bdb32dc6c0c9be18db0f82ede6683a7d4b"
+}

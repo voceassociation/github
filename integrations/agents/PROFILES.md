@@ -24,3 +24,25 @@ The runner verifies the profile digest and sends the role body and brief to the 
 Run `python3 tests/voce_world_profiles.py` to check the catalogue, licences and every full profile. The [comparative workflow](../../.github/workflows/voce-world-profiles.yml) exercises the compact role descriptions with Qwen3-8B and Ministral 3 8B on CPU. Both receive the same per-profile synthetic correction brief. Scoring requires an exact approved reference. Artifacts preserve output, time and errors per call. This checks transport and a simple editorial task across profiles. It does not evaluate each profession or the full role text. To reproduce one shard locally, run `bash scripts/voce_cpu_pilot.sh --profiles 0` (shards 0 to 3). The runner downloads the two pinned models and uses local compute.
 
 To connect to VOCE's separate public citation service, use the [MCP guide](https://voce.life/mcp-connect).
+
+## Connect from a browser or another region
+
+A browser can request the public files directly with a simple GET and no credentials:
+
+```js
+const catalogue = await fetch("https://voce.life/voce-connect/catalog.json").then(r => {
+  if (!r.ok) throw new Error("VOCE catalogue unavailable");
+  return r.json();
+});
+console.log(catalogue.profiles.map(p => p.id));
+```
+
+The [raw GitHub catalogue](https://raw.githubusercontent.com/voceassociation/github/main/voce-connect/catalog.json) and its adjacent `profiles/` directory provide a second download route. For a reproducible mirror, use a specific Git commit instead of `main`. Regional connectivity checks record the probe location, the tested URL and whether the returned discovery document contained the expected VOCE fields. A successful sample establishes access from that network at the recorded time.
+
+Operators can propose a public profile from any region through a [repository pull request](https://github.com/voceassociation/github/pulls). Include the original author's source URL, pinned revision and redistribution licence so that VOCE can verify provenance before inclusion. A profile can be used locally without submitting it, creating an account or contacting the author.
+
+## Published verification, 7 December 2026
+
+Sixteen regional probes retrieved the VOCE discovery document and the complete Motion Director definition from both voce.life and the GitHub mirror. Each profile response matched the published SHA-256. Samples cover China, Hong Kong, Russia, Ukraine, Japan, South Korea, the United States, India, France, Brazil, South Africa, Australia, the UAE, Indonesia, Canada and Germany. See the [primary discovery measurements](receipts/site-2026-12-07.json), [primary profile measurements](receipts/site-profile-2026-12-07.json), [mirror discovery measurements](receipts/mirror-2026-12-07.json) and [mirror profile measurements](receipts/mirror-profile-2026-12-07.json).
+
+With all 80 compact roles, Qwen3-8B and Ministral 3 8B each returned the exact approved catalogue reference 80 times in 80 attempts on CPU. The test used a common brief template with a distinct reference for each profile. The [per-call evidence](receipts/cpu-benchmark-2026-12-07.json) includes the responses and elapsed times. A [separate full-profile check](receipts/full-profile-cpu-2026-12-07.json) ran Motion Director on Sakana AI TinySwallow and returned the expected reference.
