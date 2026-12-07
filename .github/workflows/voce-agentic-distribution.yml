@@ -1,0 +1,21 @@
+name: VOCE agentic distribution checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/voce-agentic-distribution.json'
+      - 'scripts/voce_discover_services.mjs'
+      - 'tests/voce_agentic_distribution.mjs'
+      - '.github/workflows/voce-agentic-distribution.yml'
+permissions:
+  contents: read
+jobs:
+  discovery:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/voce_agentic_distribution.mjs
