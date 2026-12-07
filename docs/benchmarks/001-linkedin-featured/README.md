@@ -1,6 +1,30 @@
 # VOCE Intelligence — Agentic Execution & Self-Correction Benchmark #001
 
-## Résultat de l’essai du 6 décembre 2026
+## Résultat final du 7 décembre 2026
+
+**Une quatrième vitrine, VOCE Agents, a été ajoutée puis vérifiée après rechargement du profil propriétaire.** La section contient un seul lien vers https://voce.life/agents. Le titre, la description intégrale et la miniature personnalisée ont été contrôlés. Le carrousel affiche la nouvelle vitrine en première position. [Capture de la section rechargée](selection-verifiee.jpg)
+
+| Indicateur final | Résultat |
+| --- | --- |
+| Missions de bout en bout | 1/1, après reprise du premier essai bloqué |
+| Écritures LinkedIn | 1 enregistrement tenté, 1 ajout persisté |
+| Fiches avant / après | 3 / 4, sous le plafond de 5 |
+| Intégrité des fiches précédentes | 3/3 titres, textes et destinations identiques après rechargement, dans le même ordre |
+| Publications, suppressions, nouvelles tâches automatiques | 0 |
+| Intervention humaine | Une demande de connexion. Session propriétaire constatée à la reprise. Nombre de gestes de connexion non observable. |
+| Coût | Aucun achat ni abonnement supplémentaire. Coût total du calcul et des connecteurs non fourni. |
+
+### Incident résolu et contrôle sur le profil
+
+1. Le compte actif a été identifié dans la navigation et sur le profil VOCE Association. L’écran de détail de Sélection contenait VOCE Philanthropie, COURS VOCE® et VOCE Agent Conformance. Leurs contenus et destinations ont été relevés avant l’ajout.
+2. Dans « Ajouter un lien », LinkedIn a refusé de charger l’aperçu et désactivé « Enregistrer ». La cause interne reste inconnue.
+3. Le Post Inspector officiel a relu l’adresse exacte, affiché le titre et la miniature du site et signalé HTTP 200 pour l’URL canonique. Après cette actualisation, une seule utilisation de « Réessayer » a rendu les champs de titre, description et miniature disponibles. L’avertissement de l’inspecteur sur la longueur de la description du site n’a pas empêché l’enregistrement.
+4. L’opérateur a rempli les champs convenus et importé le PNG dont l’empreinte figure ci-dessous. Après inspection de la miniature et comparaison des trois champs, un seul clic sur « Enregistrer » a créé la fiche.
+5. Après rechargement du profil, le contrôle a retrouvé les quatre cartes, une seule occurrence de la destination exacte, le titre et la description convenus. Un contrôleur indépendant a relu la capture et confirmé la composition du cartouche, le lettrage et les deux aplats sur la première fiche. La capture est cadrée sur la section publique. Le carrousel tronque visuellement les textes longs ; la comparaison a porté sur leur contenu intégral.
+
+Le scénario de non-régression supplémentaire pour ARGOS est de simuler un refus initial d’aperçu, une actualisation réussie des métadonnées et une seule sauvegarde suivie d’une relecture. Le cas réel a été observé sur le profil. Le rejeu automatique de ce scénario reste proposé.
+
+## Journal du premier essai, 6 décembre 2026
 
 **Bloqué avant écriture LinkedIn.** Le navigateur a ouvert le profil demandé et LinkedIn a présenté son écran de connexion. L’identité active, les permissions d’édition et les trois vitrines déclarées par l’opérateur restent à établir. Aucun ajout, retrait ou post n’a été effectué durant l’essai. Aucune capture de résultat final n’est disponible.
 
@@ -38,7 +62,7 @@ Sur 756 000 pixels, l’analyse indépendante du PNG (blob Git `6700b56334d5dd24
 
 Une [vignette préparée pour LinkedIn](voce-agents-linkedin.png) est jointe au benchmark. Les deux aplats ont été vérifiés aux valeurs RVB (5, 75, 54) et (239, 234, 224). La découpe du mot-symbole de la couverture officielle a été comparée pixel à pixel après rendu du PNG de 1 200 × 630 pixels. Les textes utilisent Cormorant Garamond et Inter, les deux familles du générateur VOCE. La vignette reste à sélectionner et contrôler dans LinkedIn.
 
-## Mesures
+## Mesures du premier essai, avant reprise
 
 | Mesure | Valeur à ce stade |
 | --- | --- |
@@ -71,7 +95,7 @@ Le titre « Agents » a été recomposé en **Cormorant Garamond 400**, avec sé
 | Fichier de fonte Inter | `29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031` |
 | [Vignette PNG corrigée](voce-agents-linkedin.png) | `5e35da893576f67ea9df94e06d4636697ece1ef815f73cd313d27d2c3c94ff12` |
 
-Exercice de parcours : lecture du HTML servi sur le [catalogue](https://voce.life/agents), extraction des sept destinations et ouverture de chacune par GET. Les sept destinations ont retourné HTTP 200 et un titre cohérent ; les ancres `guide` et `cognitive-agent` existent dans les pages cibles. Un premier client HTTP a reçu sept réponses 403 ; une seconde lecture avec curl a permis de distinguer ces réponses d’une indisponibilité des destinations. Il s’agit d’un contrôle de navigation. Le verdict LinkedIn exige toujours une preuve du profil rechargé.
+Exercice de parcours : lecture du HTML servi sur le [catalogue](https://voce.life/agents), extraction des sept destinations et ouverture de chacune par GET. Les sept destinations ont retourné HTTP 200 et un titre cohérent ; les ancres `guide` et `cognitive-agent` existent dans les pages cibles. Un premier client HTTP a reçu sept réponses 403 ; une seconde lecture avec curl a permis de distinguer ces réponses d’une indisponibilité des destinations. Il s’agit d’un contrôle de navigation. La preuve du profil rechargé figure dans le résultat final du 7 décembre.
 
 ## Exercice fonctionnel VOCE Intelligence
 
