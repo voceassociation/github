@@ -1,8 +1,9 @@
 name: VOCE external agent interoperability
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
+  push:
+    branches: [main, 'voce-cross-agent-*']
+    paths: &integration_paths
       - 'scripts/voce_agent_tools.py'
       - 'scripts/voce_check_copy.py'
       - 'scripts/voce_segment.py'
@@ -10,6 +11,9 @@ on:
       - 'integrations/agents/**'
       - 'tests/voce_external_agents.py'
       - '.github/workflows/voce-external-agents.yml'
+  pull_request:
+    branches: [main]
+    paths: *integration_paths
 permissions:
   contents: read
 jobs:
