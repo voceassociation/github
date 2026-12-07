@@ -1,0 +1,49 @@
+name: Regional media integration
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_media.py'
+      - 'tests/voce_media*'
+      - '.github/workflows/voce-media.yml'
+jobs:
+  trial:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [speech, voxtral, names, soundtrack, olmocr, ministral]
+    env:
+      ARM: ${{ matrix.arm }}
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.arm == 'names' && '3.10' || '3.11' }}
+      - uses: actions/setup-java@v4
+        if: matrix.arm == 'soundtrack'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install media utilities
+        if: matrix.arm == 'speech' || matrix.arm == 'voxtral' || matrix.arm == 'soundtrack'
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng
+      - name: Run regional adapter
+        run: bash tests/voce_media_trial.sh
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('media-evidence/*-report.json') != ''
+        with:
+          name: media-${{ matrix.arm }}
+          path: |
+            media-evidence/*.json
+            media-evidence/page.png
+            media-evidence/date.wav
+          retention-days: 30
