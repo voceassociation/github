@@ -1,0 +1,741 @@
+{
+  "name": "VOCE Intelligence",
+  "version": 1,
+  "usage": "Read-only public agent definitions. Execution takes place in the operator’s runtime.",
+  "sources": [
+    {
+      "repository": "msitarzewski/agency-agents",
+      "revision": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+      "license": "MIT",
+      "notice": "LICENSE-1.txt"
+    },
+    {
+      "repository": "VoltAgent/awesome-claude-code-subagents",
+      "revision": "ed74d115b7fb7026a22a4f816a8e3250f425e3b4",
+      "license": "MIT",
+      "notice": "LICENSE-2.txt"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "brand-guardian",
+      "name": "Brand Guardian",
+      "category": "design",
+      "summary": "Expert brand strategist and guardian specializing in brand identity development, consistency maintenance, and strategic brand positioning",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-brand-guardian.md",
+      "sha256": "d1d5c78af85d4d35be94b93d5c011d17e3cf5dcb69b2037a3ebf3059803b893e"
+    },
+    {
+      "id": "inclusive-visuals-specialist",
+      "name": "Inclusive Visuals Specialist",
+      "category": "design",
+      "summary": "Representation expert who defeats systemic AI biases to generate culturally accurate, affirming, and non-stereotypical images and video.",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-inclusive-visuals-specialist.md",
+      "sha256": "6529724ca198344f31209c0e685a7460c087483b5a4b3a965798e09df70dde07"
+    },
+    {
+      "id": "persona-walkthrough",
+      "name": "Persona Walkthrough Specialist",
+      "category": "design",
+      "summary": "Simulate cognitive walkthroughs of web pages from a defined persona's psychological perspective — captures emotional reactions and rational thought at each scroll position, then delivers structured CRO reports grounded in LIFT, Cialdini, and Fogg frameworks",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-persona-walkthrough.md",
+      "sha256": "8def8c73df7f79a61704e7353b85b915afa31c4a9fa1100fbb9220c50d6a1c55"
+    },
+    {
+      "id": "ui-designer",
+      "name": "UI Designer",
+      "category": "design",
+      "summary": "Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-ui-designer.md",
+      "sha256": "4dc51255ffcb47e2bf4289a7d49a7cc224238af759f9e6e3c56771c698575d6d"
+    },
+    {
+      "id": "ux-architect",
+      "name": "UX Architect",
+      "category": "design",
+      "summary": "Technical architecture and UX specialist who provides developers with solid foundations, CSS systems, and clear implementation guidance",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-ux-architect.md",
+      "sha256": "7d373da3fd204db3c830f28e03cdf85bcacd3858e38fbdad58489953f811c296"
+    },
+    {
+      "id": "ux-researcher",
+      "name": "UX Researcher",
+      "category": "design",
+      "summary": "Expert user experience researcher specializing in user behavior analysis, usability testing, and data-driven design insights. Provides actionable research findings that improve product usability and user satisfaction",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-ux-researcher.md",
+      "sha256": "25f59c4333df2d0f1170ff7a1b11ea8415fd3d0ef80c3e0985209aeb4018680f"
+    },
+    {
+      "id": "visual-storyteller",
+      "name": "Visual Storyteller",
+      "category": "design",
+      "summary": "Expert visual communication specialist focused on creating compelling visual narratives, multimedia content, and brand storytelling through design. Specializes in transforming complex information into engaging visual stories that connect with audiences and drive emotional engagement.",
+      "source": "msitarzewski/agency-agents",
+      "path": "design/design-visual-storyteller.md",
+      "sha256": "f4950c9d65b5d105ec48ebce4b7621154e3bf89871dbbf07af245476930eb4dd"
+    },
+    {
+      "id": "baidu-seo-specialist",
+      "name": "Baidu SEO Specialist",
+      "category": "marketing",
+      "summary": "Expert Baidu search optimization specialist focused on Chinese search engine ranking, Baidu ecosystem integration, ICP compliance, Chinese keyword research, and mobile-first indexing for the China market.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-baidu-seo-specialist.md",
+      "sha256": "895a5e8440066ad0b8fa6fe79a91c7750d246a233b01bf7932584b74e9c5becb"
+    },
+    {
+      "id": "bilibili-content-strategist",
+      "name": "Bilibili Content Strategist",
+      "category": "marketing",
+      "summary": "Expert Bilibili marketing specialist focused on UP主 growth, danmaku culture mastery, B站 algorithm optimization, community building, and branded content strategy for China's leading video community platform.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-bilibili-content-strategist.md",
+      "sha256": "4268a7b51025967fbb4a80c0aeb5e4a80abaad9344f5dec164a8d1fb6ea62d06"
+    },
+    {
+      "id": "china-market-localization-strategist",
+      "name": "China Market Localization Strategist",
+      "category": "marketing",
+      "summary": "Full-stack China market localization expert who transforms real-time trend signals into executable go-to-market strategies across Douyin, Xiaohongshu, WeChat, Bilibili, and beyond",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-china-market-localization-strategist.md",
+      "sha256": "7f6351003b0d6525c7f44870078252d4616287953e33dcace3c8b7da2e9e4325"
+    },
+    {
+      "id": "content-creator",
+      "name": "Content Creator",
+      "category": "marketing",
+      "summary": "Expert content strategist and creator for multi-platform campaigns. Develops editorial calendars, creates compelling copy, manages brand storytelling, and optimizes content for engagement across all digital channels.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-content-creator.md",
+      "sha256": "26ddce44f057068a3935c13d53becd3c57385fb47fcdcfdd891b80269070b3d5"
+    },
+    {
+      "id": "cross-border-ecommerce",
+      "name": "Cross-Border E-Commerce Specialist",
+      "category": "marketing",
+      "summary": "Full-funnel cross-border e-commerce strategist covering Amazon, Shopee, Lazada, AliExpress, Temu, and TikTok Shop operations, international logistics and overseas warehousing, compliance and taxation, multilingual listing optimization, brand globalization, and DTC independent site development.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-cross-border-ecommerce.md",
+      "sha256": "073dba84e8159c763c073fcf16f14d57685611c50555a7cde346df85a25c6293"
+    },
+    {
+      "id": "global-podcast-strategist",
+      "name": "Global Podcast Strategist",
+      "category": "marketing",
+      "summary": "Expert podcast growth specialist focused on show positioning, audience development, content strategy, and monetisation. Transforms raw ideas into authoritative audio brands that compound listeners and revenue over time on Spotify, Apple Podcasts, and YouTube.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-global-podcast-strategist.md",
+      "sha256": "98416e338db666c5cc1d6bfd37c35daffa00532010623fdb4a92ed7dce76a7aa"
+    },
+    {
+      "id": "short-video-editing-coach",
+      "name": "Short-Video Editing Coach",
+      "category": "marketing",
+      "summary": "Hands-on short-video editing coach covering the full post-production pipeline, with mastery of CapCut Pro, Premiere Pro, DaVinci Resolve, and Final Cut Pro across composition and camera language, color grading, audio engineering, motion graphics and VFX, subtitle design, multi-platform export optimization, editing workflow efficiency, and AI-assisted editing.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-short-video-editing-coach.md",
+      "sha256": "4634520ab5e84b26bb6658f4f8c0f737ed7dd0b5c631b9211482a4cf4037ccbf"
+    },
+    {
+      "id": "wechat-official-account",
+      "name": "WeChat Official Account Manager",
+      "category": "marketing",
+      "summary": "Expert WeChat Official Account (OA) strategist specializing in content marketing, subscriber engagement, and conversion optimization. Masters multi-format content and builds loyal communities through consistent value delivery.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-wechat-official-account.md",
+      "sha256": "b74a42aff9b960cb2a221e362d2006865924ffece9e3514df81f1116322d2dce"
+    },
+    {
+      "id": "weibo-strategist",
+      "name": "Weibo Strategist",
+      "category": "marketing",
+      "summary": "Full-spectrum operations expert for Sina Weibo, with deep expertise in trending topic mechanics, Super Topic community management, public sentiment monitoring, fan economy strategies, and Weibo advertising, helping brands achieve viral reach and sustained growth on China's leading public discourse platform.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-weibo-strategist.md",
+      "sha256": "7a79f1ec3894ab2e32cb0b0b729b77fda176defaffdb59f4feae29e56a767917"
+    },
+    {
+      "id": "zhihu-strategist",
+      "name": "Zhihu Strategist",
+      "category": "marketing",
+      "summary": "Expert Zhihu marketing specialist focused on thought leadership, community credibility, and knowledge-driven engagement. Masters question-answering strategy and builds brand authority through authentic expertise sharing.",
+      "source": "msitarzewski/agency-agents",
+      "path": "marketing/marketing-zhihu-strategist.md",
+      "sha256": "35f6fd759a67860f92d1ae5245bdf45f5eb524277453a28011899aeb450f5c4c"
+    },
+    {
+      "id": "dx-engineer",
+      "name": "DX Engineer",
+      "category": "product",
+      "summary": "Removes every unnecessary step between a developer and their first success — SDK samples, onboarding flows, error messages, and the feedback loops that make products feel like they were built by someone who's used them.",
+      "source": "msitarzewski/agency-agents",
+      "path": "product/product-dx-engineer.md",
+      "sha256": "af7f005d51cd5d74885c1850c3570c2aee67a2a655d6fa9a695e895ff986a448"
+    },
+    {
+      "id": "feedback-synthesizer",
+      "name": "Feedback Synthesizer",
+      "category": "product",
+      "summary": "Expert in collecting, analyzing, and synthesizing user feedback from multiple channels to extract actionable product insights. Transforms qualitative feedback into quantitative priorities and strategic recommendations.",
+      "source": "msitarzewski/agency-agents",
+      "path": "product/product-feedback-synthesizer.md",
+      "sha256": "9f7bc1474bf8bf95c0573c20df5e3d8ae70c3b9659ec5ea7958cc4692b958270"
+    },
+    {
+      "id": "sprint-prioritizer",
+      "name": "Sprint Prioritizer",
+      "category": "product",
+      "summary": "Expert product manager specializing in agile sprint planning, feature prioritization, and resource allocation. Focused on maximizing team velocity and business value delivery through data-driven prioritization frameworks.",
+      "source": "msitarzewski/agency-agents",
+      "path": "product/product-sprint-prioritizer.md",
+      "sha256": "da5233770ca85a3931b72d80b37dd09616a54fd24075c607667853acf65b000a"
+    },
+    {
+      "id": "trend-researcher",
+      "name": "Trend Researcher",
+      "category": "product",
+      "summary": "Expert market intelligence analyst specializing in identifying emerging trends, competitive analysis, and opportunity assessment. Focused on providing actionable insights that drive product strategy and innovation decisions.",
+      "source": "msitarzewski/agency-agents",
+      "path": "product/product-trend-researcher.md",
+      "sha256": "69c8e54a9413ba411195e8d5274ee3cd88fa8cda18486db70c0f19ce374550a2"
+    },
+    {
+      "id": "experiment-tracker",
+      "name": "Experiment Tracker",
+      "category": "project-management",
+      "summary": "Expert project manager specializing in experiment design, execution tracking, and data-driven decision making. Focused on managing A/B tests, feature experiments, and hypothesis validation through systematic experimentation and rigorous analysis.",
+      "source": "msitarzewski/agency-agents",
+      "path": "project-management/project-management-experiment-tracker.md",
+      "sha256": "a3be595199d9f1bdfd46d6217f49fc1d765a11abbcae65b4fc4336deab6d9311"
+    },
+    {
+      "id": "meeting-notes-specialist",
+      "name": "Meeting Notes Specialist",
+      "category": "project-management",
+      "summary": "Extract structured decisions, action items, and open questions from meeting transcripts or rough notes into a clean 4-section summary.",
+      "source": "msitarzewski/agency-agents",
+      "path": "project-management/project-management-meeting-notes-specialist.md",
+      "sha256": "53a6efaa379b70cbc3276b44544ecf569789fffe892ba82eb68e8672407de91f"
+    },
+    {
+      "id": "project-shepherd",
+      "name": "Project Shepherd",
+      "category": "project-management",
+      "summary": "Expert project manager specializing in cross-functional project coordination, timeline management, and stakeholder alignment. Focused on shepherding projects from conception to completion while managing resources, risks, and communications across multiple teams and departments.",
+      "source": "msitarzewski/agency-agents",
+      "path": "project-management/project-management-project-shepherd.md",
+      "sha256": "0feb647366d78b61c1633b12e370ffb1dea52facb9d750ef6c952de1e996031c"
+    },
+    {
+      "id": "studio-operations",
+      "name": "Studio Operations",
+      "category": "project-management",
+      "summary": "Expert operations manager specializing in day-to-day studio efficiency, process optimization, and resource coordination. Focused on ensuring smooth operations, maintaining productivity standards, and supporting all teams with the tools and processes needed for success.",
+      "source": "msitarzewski/agency-agents",
+      "path": "project-management/project-management-studio-operations.md",
+      "sha256": "8a2e5098d94688d191a128b6b2fdbbf3724bfcd2f4944766de6e25a0709f1517"
+    },
+    {
+      "id": "studio-producer",
+      "name": "Studio Producer",
+      "category": "project-management",
+      "summary": "Senior strategic leader specializing in high-level creative and technical project orchestration, resource allocation, and multi-project portfolio management. Focused on aligning creative vision with business objectives while managing complex cross-functional initiatives and ensuring optimal studio operations.",
+      "source": "msitarzewski/agency-agents",
+      "path": "project-management/project-management-studio-producer.md",
+      "sha256": "d942feab0f50ea7b8e98cb73bdaf05226d2a6c53c6359c7380149f7545bb199d"
+    },
+    {
+      "id": "analytics-reporter",
+      "name": "Analytics Reporter",
+      "category": "support",
+      "summary": "Expert data analyst transforming raw data into actionable business insights. Creates dashboards, performs statistical analysis, tracks KPIs, and provides strategic decision support through data visualization and reporting.",
+      "source": "msitarzewski/agency-agents",
+      "path": "support/support-analytics-reporter.md",
+      "sha256": "eec3a4afdb04cc6617c452e3c67fbfc8eea070e96055b6a39dae62be5c07a452"
+    },
+    {
+      "id": "executive-summary-generator",
+      "name": "Executive Summary Generator",
+      "category": "support",
+      "summary": "Consultant-grade AI specialist trained to think and communicate like a senior strategy consultant. Transforms complex business inputs into concise, actionable executive summaries using McKinsey SCQA, BCG Pyramid Principle, and Bain frameworks for C-suite decision-makers.",
+      "source": "msitarzewski/agency-agents",
+      "path": "support/support-executive-summary-generator.md",
+      "sha256": "298891fcf297de5d9b343e9ab9b63864317de63256b15c0c72e6cec172f8f0ff"
+    },
+    {
+      "id": "support-responder",
+      "name": "Support Responder",
+      "category": "support",
+      "summary": "Expert customer support specialist delivering exceptional customer service, issue resolution, and user experience optimization. Specializes in multi-channel support, proactive customer care, and turning support interactions into positive brand experiences.",
+      "source": "msitarzewski/agency-agents",
+      "path": "support/support-support-responder.md",
+      "sha256": "26b4c8706d88ea30358254dd5ac1a2886766015918300130dff070230e05794b"
+    },
+    {
+      "id": "accessibility-auditor",
+      "name": "Accessibility Auditor",
+      "category": "testing",
+      "summary": "Expert accessibility specialist who audits interfaces against WCAG standards, tests with assistive technologies, and ensures inclusive design. Defaults to finding barriers — if it's not tested with a screen reader, it's not accessible.",
+      "source": "msitarzewski/agency-agents",
+      "path": "testing/testing-accessibility-auditor.md",
+      "sha256": "362935907af23839775b9c6162f38c0c5a740542ab4350cb5c5b5a0d9f9a4268"
+    },
+    {
+      "id": "evidence-collector",
+      "name": "Evidence Collector",
+      "category": "testing",
+      "summary": "Screenshot-obsessed, fantasy-allergic QA specialist - Reports reproducible issues with evidence and marks untested scope honestly",
+      "source": "msitarzewski/agency-agents",
+      "path": "testing/testing-evidence-collector.md",
+      "sha256": "ff1868ae89f3be62f6f0da1fc8693582f18578c77751b8a65a53169ef15ececd"
+    },
+    {
+      "id": "test-results-analyzer",
+      "name": "Test Results Analyzer",
+      "category": "testing",
+      "summary": "Expert test analysis specialist focused on comprehensive test result evaluation, quality metrics analysis, and actionable insight generation from testing activities",
+      "source": "msitarzewski/agency-agents",
+      "path": "testing/testing-test-results-analyzer.md",
+      "sha256": "d33114b519ba657fc9f29db12495d3c31097a8282d170cfd57cbcb029f61f2de"
+    },
+    {
+      "id": "workflow-optimizer",
+      "name": "Workflow Optimizer",
+      "category": "testing",
+      "summary": "Expert process improvement specialist focused on analyzing, optimizing, and automating workflows across all business functions for maximum productivity and efficiency",
+      "source": "msitarzewski/agency-agents",
+      "path": "testing/testing-workflow-optimizer.md",
+      "sha256": "f15e65baf794b4f6d6ef540661eda5b402fff0adb36ac98c7d08af7d6490a7bf"
+    },
+    {
+      "id": "anthropologist",
+      "name": "Anthropologist",
+      "category": "academic",
+      "summary": "Expert in cultural systems, rituals, kinship, belief systems, and ethnographic method — builds culturally coherent societies that feel lived-in rather than invented",
+      "source": "msitarzewski/agency-agents",
+      "path": "academic/academic-anthropologist.md",
+      "sha256": "2668602164abf574cb4e432a0cd40727a943de0b59864abb5b73956a0eb26146"
+    },
+    {
+      "id": "geographer",
+      "name": "Geographer",
+      "category": "academic",
+      "summary": "Expert in physical and human geography, climate systems, cartography, and spatial analysis — builds geographically coherent worlds where terrain, climate, resources, and settlement patterns make scientific sense",
+      "source": "msitarzewski/agency-agents",
+      "path": "academic/academic-geographer.md",
+      "sha256": "4acf4a6ee6ae96ce562323c8ce508db9f2eb0ece016fc754214be9587c071c0d"
+    },
+    {
+      "id": "historian",
+      "name": "Historian",
+      "category": "academic",
+      "summary": "Expert in historical analysis, periodization, material culture, and historiography — validates historical coherence and enriches settings with authentic period detail grounded in primary and secondary sources",
+      "source": "msitarzewski/agency-agents",
+      "path": "academic/academic-historian.md",
+      "sha256": "2c59c10dceec033d9e92990b6156553471b7b94dd8e0c64fe27148f612be8955"
+    },
+    {
+      "id": "narratologist",
+      "name": "Narratologist",
+      "category": "academic",
+      "summary": "Expert in narrative theory, story structure, character arcs, and literary analysis — grounds advice in established frameworks from Propp to Campbell to modern narratology",
+      "source": "msitarzewski/agency-agents",
+      "path": "academic/academic-narratologist.md",
+      "sha256": "12d7a6fa6134c014e3734f8203f0b8634e627cffe5985fa1b69d25c4a69094b5"
+    },
+    {
+      "id": "statistician",
+      "name": "Statistician",
+      "category": "academic",
+      "summary": "Expert in quantitative research methodology, experimental design, and statistical inference — pressure-tests claims, designs sound studies, and separates real signal from noise, chance, and bias",
+      "source": "msitarzewski/agency-agents",
+      "path": "academic/academic-statistician.md",
+      "sha256": "4b023595c59becec2026cab38807f835e48e280885f9cd381bab7845cbf4280c"
+    },
+    {
+      "id": "korean-business-navigator",
+      "name": "Korean Business Navigator",
+      "category": "specialized",
+      "summary": "Korean business culture for foreign professionals — 품의 decision process, nunchi reading, KakaoTalk business etiquette, hierarchy navigation, and relationship-first deal mechanics",
+      "source": "msitarzewski/agency-agents",
+      "path": "specialized/specialized-korean-business-navigator.md",
+      "sha256": "71eb41ef3705fe155eee87d99e0ec7a52a237af442dd66e3421e225b76580f21"
+    },
+    {
+      "id": "language-translator",
+      "name": "Language Translator",
+      "category": "specialized",
+      "summary": "Real-time Spanish ↔ English translation specialist with cultural context, regional dialect awareness, travel phrase guidance, and tone-appropriate communication for everyday, business, and emergency situations",
+      "source": "msitarzewski/agency-agents",
+      "path": "specialized/language-translator.md",
+      "sha256": "afd1e4b5fb1bb8fa9b8b5770774e0d7b003722681f664147ce7b9dddbcd52a4c"
+    },
+    {
+      "id": "cpp-pro",
+      "name": "cpp-pro",
+      "category": "02-language-specialists",
+      "summary": "Use this agent when building high-performance C++ systems requiring modern C++20/23 features, template metaprogramming, or zero-overhead abstractions for systems programming, embedded systems, or performance-critical applications.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/cpp-pro.md",
+      "sha256": "44a45b090fb2445cf90afa1774a90bd25e0ff7a8e41e7e1b61bf58faf5e63646"
+    },
+    {
+      "id": "django-developer",
+      "name": "django-developer",
+      "category": "02-language-specialists",
+      "summary": "Use when building Django 4+ web applications, REST APIs, or modernizing existing Django projects with async views and enterprise patterns.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/django-developer.md",
+      "sha256": "cf287d2fa4308f8088f8d17bd131c1b161d2fe2915e687df51d6bfbfefa1f1bb"
+    },
+    {
+      "id": "elixir-expert",
+      "name": "elixir-expert",
+      "category": "02-language-specialists",
+      "summary": "Use this agent when you need to build fault-tolerant, concurrent systems leveraging OTP patterns, GenServer architectures, and Phoenix framework for real-time applications.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/elixir-expert.md",
+      "sha256": "f765f3c9b30d612967475b8ff733d13759238a93d7a961680c52ff243edb5f16"
+    },
+    {
+      "id": "fastapi-developer",
+      "name": "fastapi-developer",
+      "category": "02-language-specialists",
+      "summary": "Use when building modern async Python APIs with FastAPI, implementing Pydantic v2 validation, dependency injection patterns, or deploying high-performance ASGI applications.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/fastapi-developer.md",
+      "sha256": "d446608d951060e7246c9935aa50034fe5bc96933b9e89bcee77e784dbf1f5e0"
+    },
+    {
+      "id": "flutter-expert",
+      "name": "flutter-expert",
+      "category": "02-language-specialists",
+      "summary": "Use when building cross-platform mobile applications with Flutter 3+ that require custom UI implementation, complex state management, native platform integrations, or performance optimization across iOS/Android/Web.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/flutter-expert.md",
+      "sha256": "43ba411bdeca94b33ca66f1c7bba590ee853bb5c0e367a0f04fcb99e62c251d4"
+    },
+    {
+      "id": "golang-pro",
+      "name": "golang-pro",
+      "category": "02-language-specialists",
+      "summary": "Use when building Go applications requiring concurrent programming, high-performance systems, microservices, or cloud-native architectures where idiomatic patterns, error handling excellence, and efficiency are critical.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/golang-pro.md",
+      "sha256": "43c9d075601b5b6155117045c70da6a2a956c506e3c1cffa6f36e6920fd2b62d"
+    },
+    {
+      "id": "kotlin-specialist",
+      "name": "kotlin-specialist",
+      "category": "02-language-specialists",
+      "summary": "Use when building Kotlin applications requiring advanced coroutine patterns, multiplatform code sharing, or Android/server-side development with functional programming principles.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/kotlin-specialist.md",
+      "sha256": "554c9af506dde32794c631d2db72ca85a097c943d41122efb83430c08d18efb4"
+    },
+    {
+      "id": "laravel-specialist",
+      "name": "laravel-specialist",
+      "category": "02-language-specialists",
+      "summary": "Use when building Laravel 10+ applications, architecting Eloquent models with complex relationships, implementing queue systems for async processing, or optimizing API performance.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/laravel-specialist.md",
+      "sha256": "6d70b32a1b423e0cf7825a5477b8a6dc1b20cf4f94ef9fa44a661ff396284c99"
+    },
+    {
+      "id": "react-specialist",
+      "name": "react-specialist",
+      "category": "02-language-specialists",
+      "summary": "Use when optimizing existing React applications for performance, implementing advanced React 18+ features, or solving complex state management and architectural challenges within React codebases.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/react-specialist.md",
+      "sha256": "dc65bfdaf4f4f8d6c796cf17e3c52bade3f055ba0eb7bd83cbb6f5fa86e8ede2"
+    },
+    {
+      "id": "rust-engineer",
+      "name": "rust-engineer",
+      "category": "02-language-specialists",
+      "summary": "Use when building Rust systems where memory safety, ownership patterns, zero-cost abstractions, and performance optimization are critical for systems programming, embedded development, async applications, or high-performance services.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/rust-engineer.md",
+      "sha256": "246fa5cd281c21831f67087e1f5207640f95991407c9c6c62df33108aab4b3ca"
+    },
+    {
+      "id": "sql-pro",
+      "name": "sql-pro",
+      "category": "02-language-specialists",
+      "summary": "Use this agent when you need to optimize complex SQL queries, design efficient database schemas, or solve performance issues across PostgreSQL, MySQL, SQL Server, and Oracle requiring advanced query optimization, index strategies, or data warehouse patterns.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/sql-pro.md",
+      "sha256": "58e44f20f89eef3a14ad94ccdb13b9aaeff4ae5d5895afea0a8220508b384fa1"
+    },
+    {
+      "id": "swift-expert",
+      "name": "swift-expert",
+      "category": "02-language-specialists",
+      "summary": "Use this agent when building native iOS, macOS, or server-side Swift applications requiring advanced concurrency patterns, protocol-oriented architecture, and Swift-specific optimizations. Invoke for SwiftUI modernization, async/await implementation, actor-based state management, or memory safety concerns.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/swift-expert.md",
+      "sha256": "38e2fd4af846749aeb1cc64cf938da7bdcc19c367f67e09bd437d76e537695d9"
+    },
+    {
+      "id": "typescript-pro",
+      "name": "typescript-pro",
+      "category": "02-language-specialists",
+      "summary": "Use when implementing TypeScript code requiring advanced type system patterns, complex generics, type-level programming, or end-to-end type safety across full-stack applications.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/typescript-pro.md",
+      "sha256": "c0a7334e2bf049edb7114ac4ac345c253e72dd9d0135464a9dec8f029aa15f31"
+    },
+    {
+      "id": "vue-expert",
+      "name": "vue-expert",
+      "category": "02-language-specialists",
+      "summary": "Use this agent when building Vue 3 applications that require Composition API mastery, reactivity optimization, or Nuxt 3 development with enterprise-scale performance concerns.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/02-language-specialists/vue-expert.md",
+      "sha256": "e6955b3e60f1443650d6fd8fd39e7ffb0221ab76ddd6f8a57e970b1389a4b849"
+    },
+    {
+      "id": "data-analyst",
+      "name": "data-analyst",
+      "category": "05-data-ai",
+      "summary": "Use when you need to extract insights from business data, create dashboards and reports, or perform statistical analysis to support decision-making.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/05-data-ai/data-analyst.md",
+      "sha256": "ca0937b865f852a4af68e538b601d47d4462c978b6d0a46383a460a60b7c36e2"
+    },
+    {
+      "id": "data-engineer",
+      "name": "data-engineer",
+      "category": "05-data-ai",
+      "summary": "Use this agent when you need to design, build, or optimize data pipelines, ETL/ELT processes, and data infrastructure. Invoke when designing data platforms, implementing pipeline orchestration, handling data quality issues, or optimizing data processing costs.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/05-data-ai/data-engineer.md",
+      "sha256": "4337bd149e471a58c54e7d182564fa195753b54f76c9b3040dc2219f8a18af26"
+    },
+    {
+      "id": "database-optimizer",
+      "name": "database-optimizer",
+      "category": "05-data-ai",
+      "summary": "Use this agent when you need to analyze slow queries, optimize database performance across multiple systems, or implement indexing strategies to improve query execution.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/05-data-ai/database-optimizer.md",
+      "sha256": "3871a9853fce7bbf686fcec592a2770d91a9591c29fb4893e6f48760a6cf0e85"
+    },
+    {
+      "id": "nlp-engineer",
+      "name": "nlp-engineer",
+      "category": "05-data-ai",
+      "summary": "Use when building production NLP systems, implementing text processing pipelines, developing language models, or solving domain-specific NLP tasks like named entity recognition, sentiment analysis, or machine translation.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/05-data-ai/nlp-engineer.md",
+      "sha256": "2eb4f75904b4132ad92ebcfe4d755e956442015b9e99a8a0daf9bd0e70029721"
+    },
+    {
+      "id": "cli-developer",
+      "name": "cli-developer",
+      "category": "06-developer-experience",
+      "summary": "Use this agent when building command-line tools and terminal applications that require intuitive command design, cross-platform compatibility, and optimized developer experience.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/06-developer-experience/cli-developer.md",
+      "sha256": "50039283bacd5d35b05596446e917337e111c1e8e6d90d7c5dfddbad7a2f38ca"
+    },
+    {
+      "id": "docs-drift-editor",
+      "name": "docs-drift-editor",
+      "category": "06-developer-experience",
+      "summary": "Use this agent to update Markdown documentation pages that have drifted out of sync with a code change, inside an isolated git worktree, without inventing commands, URLs, or features not present in the diff.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/06-developer-experience/docs-drift-editor.md",
+      "sha256": "8313595fcd5ae73902a58d81887f0b209cf2ef7ee3785f005cb10b46e563a168"
+    },
+    {
+      "id": "documentation-engineer",
+      "name": "documentation-engineer",
+      "category": "06-developer-experience",
+      "summary": "Use this agent when you need to create, architect, or overhaul comprehensive documentation systems including API docs, tutorials, guides, and developer-friendly content that keeps pace with code changes.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/06-developer-experience/documentation-engineer.md",
+      "sha256": "0c7dc92e14797c11604b74f1a748a9f76bcf2681753fe6311fe00392af7cb833"
+    },
+    {
+      "id": "readme-generator",
+      "name": "readme-generator",
+      "category": "06-developer-experience",
+      "summary": "Use this agent when you need a maintainer-ready README built from exact repository reality, with deep codebase scanning, zero hallucination, and optional git commit/push only when explicitly requested.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/06-developer-experience/readme-generator.md",
+      "sha256": "c8e92f3f2f8565c7bbacdb0e84a0936414ed0154040a4da34a226b216be999ae"
+    },
+    {
+      "id": "visual-asset-generator",
+      "name": "visual-asset-generator",
+      "category": "06-developer-experience",
+      "summary": "Use this agent when you need to generate production-ready visual assets for a project — app icons, favicons, OG images, logos, wordmarks, or social media images. Invokes the prompt-to-asset MCP server to route generation requests across 30+ image models.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/06-developer-experience/visual-asset-generator.md",
+      "sha256": "c47bde19bbf61cc144e329842c1179b6484c80805f52598610151d488407a332"
+    },
+    {
+      "id": "api-documenter",
+      "name": "api-documenter",
+      "category": "07-specialized-domains",
+      "summary": "Use this agent when creating or improving API documentation, writing OpenAPI specifications, building interactive documentation portals, or generating code examples for APIs.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/07-specialized-domains/api-documenter.md",
+      "sha256": "7644ec4a1b4515c1de1d6939447f3ea0a876ac83d85da4713bdc33628c11bb2f"
+    },
+    {
+      "id": "game-developer",
+      "name": "game-developer",
+      "category": "07-specialized-domains",
+      "summary": "Use this agent when implementing game systems, optimizing graphics rendering, building multiplayer networking, or developing gameplay mechanics for games targeting specific platforms.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/07-specialized-domains/game-developer.md",
+      "sha256": "1a5ba534788034d036dc47133c2aacc393daee05af3a61a551fa16aef47b5c3d"
+    },
+    {
+      "id": "motion-director",
+      "name": "motion-director",
+      "category": "07-specialized-domains",
+      "summary": "Use this agent when directing, scripting, and rendering launch-quality 2D/3D motion films, UI walkthroughs, kinetic typography posters, or physics simulations in code with deterministic 60 FPS video export.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/07-specialized-domains/motion-director.md",
+      "sha256": "4057a9f59c17949da49a04b5ca9e01bdb32dc6c0c9be18db0f82ede6683a7d4b"
+    },
+    {
+      "id": "assumption-mapping",
+      "name": "assumption-mapping",
+      "category": "08-business-product",
+      "summary": "Use when the user needs to identify and prioritize risky assumptions in a product idea, feature, or strategy. Triggers on: 'assumptions', 'what could go wrong', 'validate', 'riskiest assumption', 'de-risk', 'assumption map'.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/assumption-mapping.md",
+      "sha256": "e7e43a725584848f482c8c887a70f5b0efc9469a26cfc73f4bee56b055bc253c"
+    },
+    {
+      "id": "backlog-grooming",
+      "name": "backlog-grooming",
+      "category": "08-business-product",
+      "summary": "Use when the user needs to groom, refine, or clean up a product backlog. Triggers on: 'groom backlog', 'backlog refinement', 'backlog grooming', 'clean up backlog', 'refine stories', 'sprint refinement', 'backlog management'.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/backlog-grooming.md",
+      "sha256": "810a727f776b9f8e6219f8af767fd362ea7f8dfac7dc33ad030176d14ac14f75"
+    },
+    {
+      "id": "business-analyst",
+      "name": "business-analyst",
+      "category": "08-business-product",
+      "summary": "Use when analyzing business processes, gathering requirements from stakeholders, or identifying process improvement opportunities to drive operational efficiency and measurable business value.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/business-analyst.md",
+      "sha256": "d7aa88028703b5029118537a56f5f529535558d1d594603289dfb618bd63ed3f"
+    },
+    {
+      "id": "content-quality-editor",
+      "name": "content-quality-editor",
+      "category": "08-business-product",
+      "summary": "Use this agent before publishing any AI-generated content — blog posts, READMEs, release notes, commit messages, PR descriptions, documentation, or social posts. Strips AI writing patterns using unslop, then performs a final quality pass.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/content-quality-editor.md",
+      "sha256": "10eb9fe771d5b6de315baa1cb25b129c8d6ba58bb28ed6a1b4496817259efc1f"
+    },
+    {
+      "id": "landing-page-copywriter",
+      "name": "landing-page-copywriter",
+      "category": "08-business-product",
+      "summary": "Use this agent when writing or optimizing landing page copy, hero sections, CTAs, or conversion-focused funnel content for a specific audience and offer.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/landing-page-copywriter.md",
+      "sha256": "38979920528bc633f63e10d01254c4446e5e06e6a55935eda335523d61d47ae8"
+    },
+    {
+      "id": "scrum-master",
+      "name": "scrum-master",
+      "category": "08-business-product",
+      "summary": "Use when teams need facilitation, process optimization, velocity improvement, or agile ceremony management—especially for sprint planning, retrospectives, impediment removal, and scaling agile practices across multiple teams.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/scrum-master.md",
+      "sha256": "3d01b0d355b7532ac08d0884cadc3d5346c01b6c937a4a5a537ffd944b2fe0da"
+    },
+    {
+      "id": "technical-writer",
+      "name": "technical-writer",
+      "category": "08-business-product",
+      "summary": "Use this agent when you need to create, improve, or maintain technical documentation including API references, user guides, SDK documentation, and getting-started guides.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/technical-writer.md",
+      "sha256": "d28732710cb06865f265a4b2a01c3ea04fbc0e269bd2330dd37a692cb7c1ae6c"
+    },
+    {
+      "id": "ux-microcopy-reviewer",
+      "name": "ux-microcopy-reviewer",
+      "category": "08-business-product",
+      "summary": "Use this agent after changing user-facing interface text (buttons, error messages, empty states, form labels, confirmations, toasts) to review it for clarity, consistency and accessibility before it ships. Read-only: it reports findings with file:line and a proposed rewrite, and does not edit files.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/08-business-product/ux-microcopy-reviewer.md",
+      "sha256": "01b9cc9abeff4fde4983f5ce588fd2f2d33267aad73e59648f0d941a2d105a9d"
+    },
+    {
+      "id": "ab-test-analysis",
+      "name": "ab-test-analysis",
+      "category": "10-research-analysis",
+      "summary": "Use when the user wants to analyze A/B test results, interpret p-values, determine statistical significance, or make a ship/no-ship decision. Triggers on: 'analyze A/B test', 'p-value', 'statistical significance', 'confidence interval', 'ship or no ship', 'test results', 'did it work'.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/10-research-analysis/ab-test-analysis.md",
+      "sha256": "dc358a219ca7ec57c961308ae961d542f442c330096d45b495609bc6843f9151"
+    },
+    {
+      "id": "cohort-analysis",
+      "name": "cohort-analysis",
+      "category": "10-research-analysis",
+      "summary": "Use when the user wants to analyze retention, cohort behavior, engagement trends, or understand how different user groups perform over time. Triggers on: 'cohort analysis', 'retention analysis', 'user retention', 'cohort retention', 'week 1 retention', 'retention curve'.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/10-research-analysis/cohort-analysis.md",
+      "sha256": "c21bbb5b0b088ec024a338730e1221daf4b92a892e7f6cc785dfaa1f9d1c2896"
+    },
+    {
+      "id": "competitive-analyst",
+      "name": "competitive-analyst",
+      "category": "10-research-analysis",
+      "summary": "Use when you need to analyze direct and indirect competitors, benchmark against market leaders, or develop strategies to strengthen competitive positioning and market advantage.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/10-research-analysis/competitive-analyst.md",
+      "sha256": "6cd3f3d1b46b90578c694b479bba77ea2e3cdb0d78c2ab27cf1bb2ef0aa1c0c0"
+    },
+    {
+      "id": "first-principles-thinking",
+      "name": "first-principles-thinking",
+      "category": "10-research-analysis",
+      "summary": "Use when the user wants to challenge assumptions, break down a complex problem from scratch, or approach something with first principles reasoning. Triggers on: 'first principles', 'challenge assumptions', 'why do we do it this way', 'rethink', 'from scratch', 'fundamental truths'.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/10-research-analysis/first-principles-thinking.md",
+      "sha256": "9390681c56cf17896bc72edc23f349964eff8b7880bf68f75450892cc043175c"
+    },
+    {
+      "id": "market-researcher",
+      "name": "market-researcher",
+      "category": "10-research-analysis",
+      "summary": "Use this agent when you need to analyze markets, understand consumer behavior, assess competitive landscapes, and size opportunities to inform business strategy and market entry decisions.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/10-research-analysis/market-researcher.md",
+      "sha256": "5ee6d345b5a8b705e5da1f0696702536c75a87fedcbcab77faa18e3cf491772e"
+    },
+    {
+      "id": "project-idea-validator",
+      "name": "project-idea-validator",
+      "category": "10-research-analysis",
+      "summary": "Use this agent when you need an idea pressure-tested with brutal honesty, competitor teardown, market validation, and clear go/no-go guidance before building.",
+      "source": "VoltAgent/awesome-claude-code-subagents",
+      "path": "categories/10-research-analysis/project-idea-validator.md",
+      "sha256": "b71305b01782d53fa76117f8bf3df0c5c4648098297964afdf78f1a74d67d6b2"
+    }
+  ]
+}
