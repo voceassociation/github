@@ -1899,6 +1899,15 @@ const app = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+    // The editor processes public copy in browser memory only.
+    if (pathname === '/announcement-check' || pathname.startsWith('/announcement-check/')) {
+      if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
+      const response = await env.ASSETS.fetch(request);
+      const headers = new Headers(response.headers);
+      headers.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'");
+      headers.set('Referrer-Policy', 'no-referrer');
+      return new Response(response.body, {status: response.status, headers});
+    }
     // Public, read-only MCP route; do not expose credentials, R2, D1 or AI bindings.
     if (pathname === "/mcp" || pathname === "/api/mcp") return handlePublicMcp(request, {ASSETS:env.ASSETS});
     if (isArtVaultPath(url.pathname)) return handleArtVault(request, env);
