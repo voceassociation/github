@@ -112,13 +112,20 @@ def run(job, root):
         engine, extracted = read_image(path)
     else:
         raise ValueError("Unsupported media task or speech language")
-    if not extracted:
-        return {"engine": engine, "extracted": "", "status": "review", "issues": ["empty_extraction"]}
-    return {"engine": engine, "extracted": extracted, "copy": check_copy({**job, "text": extracted})}
+    copy = (check_copy({**job, "text": extracted}) if extracted else
+            {"status": "review", "issues": ["empty_extraction"], "approved_matches": [], "superseded_matches": []})
+    result = {"engine": engine, "extracted": extracted, "copy": copy}
+    if "subtitleText" in job:
+        if kind != "speech-copy":
+            raise ValueError("Provide subtitleText only for speech-copy")
+        subtitle = check_copy({**job, "text": job["subtitleText"]})
+        result["subtitle"] = subtitle
+        result["status"] = "review" if "review" in (copy["status"], subtitle["status"]) else "pass"
+    return result
 
 
 if __name__ == "__main__":
     source = Path(sys.argv[1])
     result = run(json.loads(source.read_text(encoding="utf-8")), source.resolve().parent)
     print(json.dumps(result, ensure_ascii=False))
-    sys.exit(2 if result.get("copy", result).get("status") == "review" else 0)
+    sys.exit(2 if result.get("status", result.get("copy", {}).get("status")) == "review" else 0)

@@ -35,7 +35,19 @@ case "$ARM" in
   soundtrack)
     git clone --quiet https://github.com/JorenSix/Panako.git "$RUNNER_TEMP/panako"
     git -C "$RUNNER_TEMP/panako" checkout -q f1248f7a35a06af449f02f7df33c4cfdc1aeedc1
-    (cd "$RUNNER_TEMP/panako" && bash gradlew --no-daemon shadowJar)
+    # Prefer the public Google Maven Central mirror on shared CI egress.
+    cat > "$RUNNER_TEMP/central.gradle" <<'GRADLE'
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        gradlePluginPortal()
+    }
+}
+allprojects {
+    repositories { maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' } }
+}
+GRADLE
+    (cd "$RUNNER_TEMP/panako" && bash gradlew --no-daemon -I "$RUNNER_TEMP/central.gradle" shadowJar)
     export VOCE_PANAKO_JAR=$(find "$RUNNER_TEMP/panako/build/libs" -name '*-all.jar' -print -quit)
     python -m pip install numpy scipy
     python tests/voce_media_pilot.py soundtrack ;;

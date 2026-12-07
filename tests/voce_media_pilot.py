@@ -49,9 +49,12 @@ def speech():
     # Upstream human reference: the ferry adds a night sailing starting Friday.
     clip = directory / "test_wavs/yue-8.wav"
     job = dict(kind="speech-copy", asset=str(clip), language="yue", dataClass="public",
-               approved="星期六", superseded="星期五")
+               approved="星期六", superseded="星期五", subtitleText="星期六開始增設夜間航班。")
     report = check_recording("ferry", job)
     print("FERRY Friday detected:", bool(report["copy"].get("superseded_matches")), flush=True)
+    if not os.environ.get("VOCE_VOXTRAL_BIN"):
+        assert report["subtitle"]["status"] == "pass" and report["status"] == "review"
+        assert report["copy"]["superseded_matches"], report
     # Calendar date, distinct from the natural recording's weekday.
     subprocess.run(["espeak-ng", "-v", "yue", "-s", "125", "-w", str(ROOT / "date-original.wav"),
                     "十二月十七號。"], check=True)
