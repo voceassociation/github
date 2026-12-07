@@ -1,6 +1,10 @@
 name: VOCE Pulse Monitor
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'pulse/**'
+      - '.github/workflows/voce-pulse-monitor.yml'
   schedule:
     - cron: '17 * * * *'
 permissions:
