@@ -1,0 +1,70 @@
+name: VOCE MCP public health
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-mcp-public-health
+  cancel-in-progress: false
+jobs:
+  public-health:
+    if: github.repository == 'voceassociation/github'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify registry and public protocol without credentials
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          const manifest=JSON.parse(await readFile('server.json','utf8'));
+          const endpoint=manifest.remotes.find(r=>r.type==='streamable-http').url;
+          assert.equal(endpoint,'https://voce.life/mcp');
+          const registry='https://registry.modelcontextprotocol.io/v0.1/servers/'+encodeURIComponent(manifest.name)+'/versions/'+encodeURIComponent(manifest.version);
+          async function request(url,options={}){
+            const response=await fetch(url,{...options,redirect:'error',signal:AbortSignal.timeout(15000)});
+            assert(response.ok,'HTTP '+response.status+' from '+url);
+            return response;
+          }
+          const entry=await (await request(registry)).json();
+          const published=entry.server||entry;
+          assert.equal(published.name,manifest.name);
+          assert.equal(published.version,manifest.version);
+          assert(published.remotes.some(r=>r.type==='streamable-http'&&r.url===endpoint));
+          console.log('PASS registry',manifest.name,manifest.version);
+          let id=0;
+          let version;
+          async function rpc(method,params){
+            const headers={'content-type':'application/json','accept':'application/json, text/event-stream'};
+            if(version)headers['mcp-protocol-version']=version;
+            const response=await request(endpoint,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:++id,method,params})});
+            const data=await response.json();
+            assert(!data.error,JSON.stringify(data.error));
+            assert.equal(data.id,id);
+            return data.result;
+          }
+          const init=await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'voce-registry-health',version:'1.0.0'}});
+          version=init.protocolVersion;
+          assert.equal(init.serverInfo.version,manifest.version);
+          await request(endpoint,{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream','mcp-protocol-version':version},body:JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})});
+          const {tools}=await rpc('tools/list',{});
+          assert.deepEqual(tools.map(t=>t.name).sort(),['fetch','search']);
+          for(const tool of tools){assert.equal(tool.annotations.readOnlyHint,true);assert.equal(tool.annotations.destructiveHint,false);}
+          const search=await rpc('tools/call',{name:'search',arguments:{query:'mammographie DXA'}});
+          assert(!search.isError);
+          const hits=search.structuredContent.results;
+          assert(hits.length>0&&hits.length<=8);
+          const fetched=await rpc('tools/call',{name:'fetch',arguments:{id:hits[0].id}});
+          assert(!fetched.isError);
+          const record=fetched.structuredContent;
+          assert.equal(record.id,hits[0].id);
+          assert(record.url.startsWith('https://voce.life/'));
+          assert(record.text.length>0);
+          console.log('PASS public protocol, read-only tools, search and citation retrieval');
+          NODE
