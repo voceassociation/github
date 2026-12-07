@@ -1,0 +1,46 @@
+name: VOCE PULSE — global control
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_pulse.mjs'
+      - '.github/workflows/voce-pulse.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/voce_pulse.mjs'
+      - '.github/workflows/voce-pulse.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-pulse-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/voce_pulse.mjs --self-test
+  public-health:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Observe public endpoints and prepare review-only handoff
+        run: node scripts/voce_pulse.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('voce-pulse-report.json') != ''
+        with:
+          name: voce-pulse-report
+          path: voce-pulse-report.json
+          retention-days: 7
