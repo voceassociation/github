@@ -22,6 +22,8 @@
 4. L’opérateur a rempli les champs convenus et importé le PNG dont l’empreinte figure ci-dessous. Après inspection de la miniature et comparaison des trois champs, un seul clic sur « Enregistrer » a créé la fiche.
 5. Après rechargement du profil, le contrôle a retrouvé les quatre cartes, une seule occurrence de la destination exacte, le titre et la description convenus. Un contrôleur indépendant a relu la capture et confirmé la composition du cartouche, le lettrage et les deux aplats sur la première fiche. La capture est cadrée sur la section publique. Le carrousel tronque visuellement les textes longs ; la comparaison a porté sur leur contenu intégral.
 
+Un second agent a ensuite chargé le profil dans un onglet distinct : quatre liens dans le même ordre, adresse canonique décodée, titre et description complets conformes, trois fiches précédentes intactes et aucune vitrine LÉGIS indépendante.
+
 Le scénario de non-régression supplémentaire pour ARGOS est de simuler un refus initial d’aperçu, une actualisation réussie des métadonnées et une seule sauvegarde suivie d’une relecture. Le cas réel a été observé sur le profil. Le rejeu automatique de ce scénario reste proposé.
 
 ## Journal du premier essai, 6 décembre 2026
