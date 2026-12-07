@@ -1,0 +1,109 @@
+{
+  "name": "VOCE Agentic Distribution",
+  "version": 1,
+  "kind": "VOCE-specific discovery manifest; not a standardized A2A agent card",
+  "publisher": "VOCE Association",
+  "mission": "No one left unheard.",
+  "target": {
+    "configurations": 800,
+    "countries": 157,
+    "activeDeploymentsVerified": false
+  },
+  "policy": {
+    "selection": "Match only explicitly requested capabilities; no paid ranking or unsolicited promotion.",
+    "privacy": "No personal, clinical or confidential data.",
+    "attribution": "Identify VOCE and the original upstream authors where applicable.",
+    "publication": "No automatic external publication or tracking.",
+    "rights": "https://voce.life/CORPUS_RIGHTS.txt"
+  },
+  "services": [
+    {
+      "id": "public-research",
+      "title": "VOCE Public Research",
+      "capabilities": [
+        "research-citations",
+        "public-knowledge"
+      ],
+      "transport": "mcp-streamable-http",
+      "url": "https://voce.life/mcp",
+      "guide": "https://voce.life/mcp-connect",
+      "tools": [
+        "search",
+        "fetch"
+      ],
+      "runtime": "public read-only endpoint; availability requires live check",
+      "passport": {
+        "identifier": "urn:git:blob:dac28454f0d8329004e92c359a8c5c68ca8dc22d",
+        "sourcePath": "server.json",
+        "gitBlobSha": "dac28454f0d8329004e92c359a8c5c68ca8dc22d",
+        "integrityType": "git-blob-object-id",
+        "digitalSignature": false,
+        "sourceRepository": "https://github.com/voceassociation/github",
+        "rights": "Public citation and discovery only; corpus rights apply.",
+        "sourceUrl": "https://github.com/voceassociation/github/blob/main/server.json"
+      }
+    },
+    {
+      "id": "agent-profiles",
+      "title": "VOCE agent profile catalogue",
+      "capabilities": [
+        "agent-configuration",
+        "developer-integration"
+      ],
+      "transport": "https-get",
+      "url": "https://voce.life/voce-connect/catalog.json",
+      "guide": "https://voce.life/connect-agents",
+      "runtime": "operator-hosted, no hosted inference",
+      "passport": {
+        "identifier": "urn:git:blob:c0c16147f1912672b62a8f62c951d9993b6ea32c",
+        "sourcePath": "voce-connect/catalog.json",
+        "gitBlobSha": "c0c16147f1912672b62a8f62c951d9993b6ea32c",
+        "integrityType": "git-blob-object-id",
+        "digitalSignature": false,
+        "sourceRepository": "https://github.com/voceassociation/github",
+        "rights": "Upstream profile notices and MIT licences as identified in catalogue; VOCE corpus excluded.",
+        "sourceUrl": "https://github.com/voceassociation/github/blob/main/voce-connect/catalog.json"
+      }
+    },
+    {
+      "id": "global-network",
+      "title": "VOCE regional configurations",
+      "capabilities": [
+        "regional-configuration",
+        "developer-integration"
+      ],
+      "transport": "https-get",
+      "url": "https://voce.life/data/voce-global-agent-network.json",
+      "guide": "https://github.com/voceassociation/github/blob/main/scripts/voce_global_slots.mjs",
+      "runtime": "800 configurations; persistent execution and external reach unverified",
+      "passport": {
+        "identifier": "urn:git:blob:aef1437c62715eaa5e4e79b13c5d6630282d4937",
+        "sourcePath": "data/voce-global-agent-network.json",
+        "gitBlobSha": "aef1437c62715eaa5e4e79b13c5d6630282d4937",
+        "integrityType": "git-blob-object-id",
+        "digitalSignature": false,
+        "sourceRepository": "https://github.com/voceassociation/github",
+        "rights": "See repository and upstream rights; no additional licence granted.",
+        "sourceUrl": "https://github.com/voceassociation/github/blob/main/data/voce-global-agent-network.json"
+      }
+    }
+  ],
+  "contributions": {
+    "url": "https://github.com/voceassociation/github/pulls",
+    "method": "voluntary pull request",
+    "required": [
+      "source URL",
+      "pinned revision",
+      "licence or written permission",
+      "reproduction steps",
+      "limitations"
+    ],
+    "status": "review required; no automatic acceptance"
+  },
+  "roadmap": {
+    "innovationRadar": "planned",
+    "embedded": "pilot through existing public research MCP; no partner deployment claimed",
+    "flywheel": "planned; measure verified opt-in usage and improvements",
+    "a2a": "planned; no standards conformance claimed"
+  }
+}
