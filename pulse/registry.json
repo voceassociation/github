@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "network": "VOCE Pulse Monitor",
+  "targets": {
+    "agents": 800,
+    "countries": 157,
+    "additional_budget_eur": 0
+  },
+  "services": [
+    {
+      "id": "voce-web",
+      "kind": "owned_service",
+      "url": "https://voce.life",
+      "probe": "http"
+    },
+    {
+      "id": "voce-mcp-guide",
+      "kind": "owned_service",
+      "url": "https://voce.life/mcp-connect",
+      "probe": "http"
+    },
+    {
+      "id": "voce-public-mcp",
+      "kind": "owned_service",
+      "url": "https://voce.life/mcp",
+      "probe": "mcp_initialize"
+    },
+    {
+      "id": "voce-archive",
+      "kind": "owned_service",
+      "url": "https://voce.life/archive",
+      "probe": "http"
+    }
+  ],
+  "agents": [],
+  "rules": {
+    "agent_connected": "Authorized integration and successful authenticated or public protocol test; distinct from discovery.",
+    "agent_active": "Connected and successful task evidence within 24h.",
+    "agent_productive": "Verified attributable output within 7 days.",
+    "country_coverage": "Country of at least one verified active relay; no inferred coverage.",
+    "no_unsolicited_broadcast": true,
+    "no_secrets_or_personal_data": true
+  }
+}
