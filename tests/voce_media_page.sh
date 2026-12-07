@@ -14,7 +14,7 @@ if [[ $VOCE_OCR_MODEL == olmocr ]]; then
   model=olmOCR-2-7B-1025-Q4_K_M.gguf
   proj=mmproj-olmOCR-2-7B-1025-F16.gguf
 else
-  base=https://huggingface.co/unsloth/Ministral-3-8B-Instruct-2512-GGUF/resolve/b124e4cf94e9c6283d27610671cb1d61da756696
+  base=https://huggingface.co/unsloth/Ministral-3-8B-Instruct-2512-GGUF/resolve/3731507ec3e867db16d620f73e14d689125758f4
   model=Ministral-3-8B-Instruct-2512-Q4_K_M.gguf
   proj=mmproj-F16.gguf
 fi
@@ -27,3 +27,4 @@ for ((i=0; i<150; i++)); do
   sleep 1
 done
 python tests/voce_media_pilot.py page
+if [[ $VOCE_OCR_MODEL == ministral ]]; then python tests/voce_media_pilot.py names; fi

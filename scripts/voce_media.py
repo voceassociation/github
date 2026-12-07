@@ -71,7 +71,11 @@ def hindi_candidates(job):
     candidates = [line.split("\t", 2)[2].replace(" ", "") for line in run.stdout.splitlines() if line.startswith("H-0\t")]
     if not candidates:
         raise ValueError("IndicXlit returned no candidates")
-    return {"engine": "IndicXlit", "word": word, "language": "hi", "candidates": candidates}
+    catalogue = job.get("catalogue", [])
+    if not isinstance(catalogue, list) or not all(isinstance(entry, str) for entry in catalogue):
+        raise ValueError("Provide catalogue spellings as a list of strings")
+    return {"engine": "IndicXlit", "word": word, "language": "hi", "candidates": candidates,
+            "catalogue_matches": [entry for entry in catalogue if entry in candidates]}
 
 
 def fingerprint(reference, query):

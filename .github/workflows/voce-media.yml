@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [speech, names, soundtrack, olmocr, ministral]
+        arm: [speech, voxtral, names, soundtrack, olmocr, ministral]
     env:
       ARM: ${{ matrix.arm }}
       OMP_NUM_THREADS: '2'
@@ -34,7 +34,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install media utilities
-        if: matrix.arm == 'speech' || matrix.arm == 'soundtrack'
+        if: matrix.arm == 'speech' || matrix.arm == 'voxtral' || matrix.arm == 'soundtrack'
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng
       - name: Run regional adapter
         run: bash tests/voce_media_trial.sh

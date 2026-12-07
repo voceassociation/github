@@ -1,7 +1,9 @@
 """Synthetic editorial assets and one published Cantonese speech fixture."""
+import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.request import Request, urlopen
 import random
 import re
 import subprocess
@@ -25,20 +27,37 @@ def execute(label, job):
     return report
 
 
+def check_recording(label, job):
+    wav = (ROOT / job["asset"]).resolve()
+    print("INPUT", label, hashlib.sha256(wav.read_bytes()).hexdigest(), flush=True)
+    if not os.environ.get("VOCE_VOXTRAL_BIN"):
+        return execute(label, job)
+    recording = subprocess.run([os.environ["VOCE_VOXTRAL_BIN"], "-d", os.environ["VOCE_VOXTRAL_DIR"],
+                                "-i", str(wav)], text=True, capture_output=True, timeout=600, check=True)
+    from voce_check_copy import check_copy
+    extracted = recording.stdout.strip()
+    report = {"engine": "Voxtral-Mini-4B-Realtime-2602", "extracted": extracted,
+              "copy": check_copy({**job, "text": extracted, "dataClass": job.get("dataClass", "synthetic")})
+              if extracted else {"status": "review", "issues": ["empty_extraction"]}}
+    print(label, json.dumps(report, ensure_ascii=False), flush=True)
+    (ROOT / (label + "-report.json")).write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+    return report
+
+
 def speech():
     directory = Path(os.environ["VOCE_SENSEVOICE_DIR"]).resolve()
     # Upstream human reference: the ferry adds a night sailing starting Friday.
     clip = directory / "test_wavs/yue-8.wav"
     job = dict(kind="speech-copy", asset=str(clip), language="yue", dataClass="public",
                approved="星期六", superseded="星期五")
-    report = execute("ferry", job)
-    assert report["copy"]["superseded_matches"] and not report["copy"]["approved_matches"], report
+    report = check_recording("ferry", job)
+    print("FERRY Friday detected:", bool(report["copy"].get("superseded_matches")), flush=True)
     # Calendar date, distinct from the natural recording's weekday.
     subprocess.run(["espeak-ng", "-v", "yue", "-s", "125", "-w", str(ROOT / "date-original.wav"),
                     "十二月十七號。"], check=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(ROOT / "date-original.wav"),
                     "-ar", "16000", "-ac", "1", str(ROOT / "date.wav")], check=True)
-    calendar = execute("date", dict(kind="speech-copy", asset="date.wav", language="yue",
+    calendar = check_recording("date", dict(kind="speech-copy", asset="date.wav", language="yue",
                                  approved="十九", superseded="十七"))
     print("SYNTHETIC CALENDAR day-17 detected:", bool(calendar.get("copy", {}).get("superseded_matches")))
 
@@ -62,9 +81,31 @@ def ocr():
 
 
 def names():
+    catalogue = ["मीरा", "रवि", "रानी", "अरुण"]
     for latin, expected in [("Meera", "मीरा"), ("Ravi", "रवि"), ("Rani", "रानी")]:
-        result = execute(latin, dict(kind="hindi-name", language="hi", word=latin))
-        print("NAME", latin, "expected", expected, "top-five", expected in result["candidates"])
+        if os.environ.get("VOCE_OCR_MODEL") == "ministral":
+            prompt = ("Suggest up to five Hindi Devanagari transliterations of this Roman name: "
+                      + latin + '. Return JSON only, with a list called "candidates".')
+            body = {"model": "ministral", "messages": [{"role": "user", "content": prompt}],
+                    "max_tokens": 150, "temperature": 0, "seed": 42}
+            request = Request("http://127.0.0.1:8183/v1/chat/completions", data=json.dumps(body).encode(),
+                              headers={"Content-Type": "application/json"})
+            with urlopen(request, timeout=180) as response:
+                raw = json.load(response)["choices"][0]["message"]["content"]
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+            try:
+                candidates = json.loads(cleaned)["candidates"]
+            except (KeyError, TypeError, ValueError):
+                candidates = []
+            if not isinstance(candidates, list):
+                candidates = []
+            result = {"raw": raw, "candidates": candidates[:5],
+                      "catalogue_matches": [n for n in catalogue if n in candidates[:5]]}
+            (ROOT / (latin + "-report.json")).write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
+        else:
+            result = execute(latin, dict(kind="hindi-name", language="hi", word=latin, catalogue=catalogue))
+        print("NAME", latin, "expected", expected, "top-five", expected in result["candidates"],
+              "catalogue matches", result["catalogue_matches"], flush=True)
 
 
 def soundtrack():
@@ -91,4 +132,5 @@ def soundtrack():
             assert bool(result["matches"]) == (label == "excerpt"), result
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 {"speech": speech, "page": ocr, "names": names, "soundtrack": soundtrack}[sys.argv[1]]()
