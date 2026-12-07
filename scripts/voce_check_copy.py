@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import unicodedata
 
 from voce_segment import segment
 
@@ -22,10 +23,14 @@ def check_copy(document):
 
     def occurrences(phrase):
         hits = []
+        # Regional segmenters can merge a Han term with the preceding Cantonese verb.
+        # Editors can explicitly search a multi-character Han label inside that compound.
+        han_label = (document["language"] in ("yue", "zh") and len(phrase) >= 2
+                     and all(unicodedata.name(c, "").startswith("CJK UNIFIED IDEOGRAPH-") for c in phrase))
         start = source.find(phrase)
         while start != -1:
             end = start + len(phrase)
-            if start in starts and end in ends:
+            if han_label or (start in starts and end in ends):
                 hits.append({"text": source[start:end], "start": start, "end": end})
             start = source.find(phrase, start + 1)
         return hits

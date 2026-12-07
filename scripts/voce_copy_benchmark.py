@@ -1,5 +1,6 @@
 """Paired CPU benchmark with fixed labels independent of the VOCE implementation."""
 import json
+import re
 import subprocess
 import tempfile
 import time
@@ -21,7 +22,8 @@ CASES = [
 ]
 INSTRUCTION = (
     'Check the supplied synthetic copy for exact, case-sensitive, whole-token phrases. '
-    'A match cannot begin inside a number or word. Return JSON with approved_matches and '
+    'For zh/yue, match an exact label of two or more Han ideographs even inside a compound. '
+    'For other phrases, a match cannot begin inside a number or word. Return JSON with approved_matches and '
     'superseded_matches, each an ordered list of every occurrence, empty if absent. Each item '
     'has text (verbatim), start (zero-based Unicode code points), end (exclusive). '
     'Judge only literal occurrences, even if negated. No explanation.'
@@ -50,7 +52,9 @@ def voce(document, path):
 
 def score(raw, expected):
     try:
-        parsed = json.loads(raw)
+        # Score the answer content. Accept one enclosing Markdown JSON fence for both arms.
+        fenced = re.fullmatch(r"```(?:json)?\s*\n(.*?)\n\s*```", raw.strip(), re.I | re.S)
+        parsed = json.loads(fenced.group(1) if fenced else raw)
     except (ValueError, TypeError):
         return False, False
     if not isinstance(parsed, dict) or any(not isinstance(parsed.get(k), list) for k in expected):
