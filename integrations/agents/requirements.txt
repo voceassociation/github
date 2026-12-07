@@ -1,0 +1,2 @@
+-r ../../scripts/voce-segmentation-requirements.txt
+mcp>=1.12,<2
