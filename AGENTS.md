@@ -17,3 +17,5 @@ Before developing, changing, testing or operating any VOCE agent or technical so
 ## International discovery and adoption
 
 Every VOCE agent and technical solution inherits [the Global Agent Network mandate](docs/VOCE-GLOBAL-AGENT-NETWORK.md) as appropriate to its mission. Contribute verified, authorised public knowledge, multilingual accessibility and legitimate discovery while preserving user intent and confidentiality. Never insert unsolicited advertising into assistance, use fake accounts or engagement, or publish beyond existing permissions. Report actual adoption and outcomes separately from plans.
+
+For agent integrations that need regional publication checks or upstream evidence, use the shared tools and installation guide in [integrations/agents](integrations/agents/README.md). Record a connection per actual client. Use the evidence catalogue to attribute upstream work when relevant.

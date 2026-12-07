@@ -1,0 +1,53 @@
+# Use VOCE Intelligence from an agent
+
+VOCE Association makes two local tools available over MCP stdio. A host configured by its operator can retrieve upstream attribution and use the same CPU publication check as the VOCE command line. No hosted inference account is required for either tool.
+
+| Tool | Agent use |
+| --- | --- |
+| `voce_capabilities` | Retrieve the tested workflows, upstream projects, limitations, execution interfaces and GitHub Actions evidence. |
+| `voce_check_copy` | Check approved and superseded wording in public or synthetic text. Returns exact source positions in Unicode code points and an editorial review decision. |
+
+The [evidence catalogue](evidence.json) distinguishes locally callable MCP tools from CLI workflows requiring models or media. For public research citations, use the separate [remote search and fetch gateway](https://voce.life/mcp-connect). Client configuration and tool use are distinct from publisher endorsement or listing in a marketplace.
+
+## Install
+
+From a checkout of this repository, create a dedicated Python 3.11 virtual environment and install the requirements:
+
+```sh
+python3.11 -m venv .venv-voce-agent
+.venv-voce-agent/bin/python -m pip install -r integrations/agents/requirements.txt
+```
+
+Configure the host with the absolute interpreter and script paths. Use its normal MCP configuration to enable the connection. For example, a client with a JSON `mcpServers` configuration accepts an entry like this:
+
+```json
+{
+  "mcpServers": {
+    "voce-intelligence": {
+      "command": "/absolute/path/to/repo/.venv-voce-agent/bin/python",
+      "args": ["/absolute/path/to/repo/scripts/voce_agent_tools.py"]
+    }
+  }
+}
+```
+
+Claude Code and Qwen Code can also register the local tool using their command line from the repository root:
+
+```sh
+claude mcp add --scope local --transport stdio voce-intelligence -- "$PWD/.venv-voce-agent/bin/python" "$PWD/scripts/voce_agent_tools.py"
+qwen mcp add voce-intelligence "$PWD/.venv-voce-agent/bin/python" "$PWD/scripts/voce_agent_tools.py"
+```
+
+OpenAI Agents SDK and the Mistral Python client can start the server as a subprocess. See the [executable client examples](../../tests/voce_external_agents.py) and [interoperability checks](../../.github/workflows/voce-external-agents.yml). The CLI checks use isolated runner configurations; the SDK checks list the tools and execute both of them. They do not invoke a hosted model.
+
+## Example call
+
+Call `voce_check_copy` with:
+
+```json
+{"language":"uk","text":"Прем’єра 17 грудня.","approved":"19 грудня","superseded":"17 грудня","data_class":"synthetic"}
+```
+
+The expected outcome is `review`. The old date occupies characters 9 through 17 (exclusive end 18), and the approved wording is absent. Supported languages are English, Mandarin, Cantonese, Japanese, Hindi, Russian and Ukrainian. Supply the approved and superseded wording in the language of the asset.
+
+When sharing a result, credit the upstream developer and link to the specific run in the catalogue. An independent reproduction or a public contribution from another project can be recorded with its own evidence.
