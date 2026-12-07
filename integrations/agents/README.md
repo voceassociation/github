@@ -38,7 +38,7 @@ claude mcp add --scope local --transport stdio voce-intelligence -- "$PWD/.venv-
 qwen mcp add voce-intelligence "$PWD/.venv-voce-agent/bin/python" "$PWD/scripts/voce_agent_tools.py"
 ```
 
-OpenAI Agents SDK and the Mistral Python client can start the server as a subprocess. See the [executable client examples](../../tests/voce_external_agents.py) and [interoperability checks](../../.github/workflows/voce-external-agents.yml). The CLI checks use isolated runner configurations; the SDK checks list the tools and execute both of them. They do not invoke a hosted model.
+OpenAI Agents SDK, the Mistral Python client, LangChain and Hugging Face smolagents can start this tool server as a subprocess. The example tests use separate client environments to accommodate different MCP SDK versions. See the [executable client examples](../../tests/voce_external_agents.py) and [interoperability checks](../../.github/workflows/voce-external-agents.yml). The CLI checks use isolated runner configurations; the SDK checks list the tools and execute both of them. They do not invoke a hosted model.
 
 ## Example call
 

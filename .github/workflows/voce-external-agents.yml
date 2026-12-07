@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [openai, mistral, qwen, claude]
+        host: [openai, mistral, langchain, smolagents, qwen, claude]
     env:
       HOST: ${{ matrix.host }}
     steps:
@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -46,21 +46,30 @@ jobs:
           python_bin=$(command -v python)
           case "$HOST" in
             openai)
-              python -m pip install openai-agents 'mcp<2'
+              python -m pip install 'openai-agents==0.26.2' 'mcp<2'
               python tests/voce_external_agents.py openai ;;
             mistral)
-              python -m pip install mistralai 'mcp<2'
-              python tests/voce_external_agents.py mistral ;;
+              python -m venv "$RUNNER_TEMP/mistral-host"
+              "$RUNNER_TEMP/mistral-host/bin/pip" install 'mistralai[mcp]==3.11.0'
+              VOCE_AGENT_PYTHON="$python_bin" "$RUNNER_TEMP/mistral-host/bin/python" tests/voce_external_agents.py mistral ;;
+            langchain|smolagents)
+              python -m venv "$RUNNER_TEMP/framework-host"
+              if [[ $HOST == langchain ]]; then
+                "$RUNNER_TEMP/framework-host/bin/pip" install 'langchain-mcp-adapters==0.3.2'
+              else
+                "$RUNNER_TEMP/framework-host/bin/pip" install 'smolagents[mcp]==1.26.0' 'mcp==1.30.0'
+              fi
+              VOCE_AGENT_PYTHON="$python_bin" "$RUNNER_TEMP/framework-host/bin/python" tests/voce_external_agents.py "$HOST" ;;
             qwen)
-              npm install --global @qwen-code/qwen-code
+              npm install --global @qwen-code/qwen-code@0.29.6
               cd "$RUNNER_TEMP"
               qwen --version
-              qwen mcp add voce-intelligence "$python_bin" "$script"
+              qwen mcp add --scope user voce-intelligence "$python_bin" "$script"
               qwen mcp list > qwen-status.txt 2>&1
               cat qwen-status.txt
               grep -Ei 'voce-intelligence.*(✓|✔|connected)|(✓|✔| connected).*voce-intelligence' qwen-status.txt | grep -vi disconnected ;;
             claude)
-              npm install --global @anthropic-ai/claude-code
+              npm install --global @anthropic-ai/claude-code@2.1.337
               cd "$RUNNER_TEMP"
               claude --version
               claude mcp add --scope local --transport stdio voce-intelligence -- "$python_bin" "$script"
