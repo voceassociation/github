@@ -1,6 +1,24 @@
 # VOCE Intelligence — Agentic Execution & Self-Correction Benchmark #001
 
-## Résultat final du 7 décembre 2026
+## Harmonisation vérifiée sur le profil le 7 décembre 2026
+
+Giovanni a signalé un beige différent et un bandeau foncé sur Agents, ainsi qu’un écart de taille sur COURS VOCE®. La comparaison du carrousel a aussi révélé un écart sur Agent Conformance. Le contrôle initial avait validé les couleurs du brief sur une seule image. Il n’avait pas détecté la différence de composition avec les cartes voisines.
+
+La référence retenue pour cette correction est la vignette Philanthropie effectivement affichée, rapprochée du [fichier maître VOCE](https://github.com/voceassociation/github/blob/main/assets/philanthropy/voce-philanthropy.png). Sur les trois nouvelles images de 1 200 × 630 px, le logo et le pied de page proviennent du maître. Le fond est ivoire `#FBFAF6`, le texte principal vert `#123E33`. Le titre utilise Cormorant Garamond 400 à 64 px sur deux lignes, alignées sur les mêmes lignes de base que Philanthropie. Les légendes utilisent Inter 400. Ces valeurs documentent le choix de correspondance visuelle demandé après le premier essai.
+
+| Contrôle de la correction | Observation |
+| --- | --- |
+| Exécution | ChatGPT Computer Use, contrôles LinkedIn du profil propriétaire. Trois modifications de miniature sur trois persistées. |
+| Vérification de la cible | Nom complet de la carte, dialogue « Modifier le média », aperçu de l’image et champs relus avant chaque enregistrement. |
+| Reprise | La liste d’édition s’est momentanément affichée vide après enregistrement. Relecture des quatre cartes avant de poursuivre. La cause interne est inconnue. |
+| Non-régression sur le profil rechargé | Quatre cartes avant et après. Identité des quatre titres, descriptions, destinations et de l’ordre. Aucun ajout, aucune suppression ni publication durant la correction. |
+| Contrôle du rendu | Deux positions du carrousel comparées avec Philanthropie visible dans les deux. L’opérateur a vérifié les captures. La seconde relecture indépendante de cette correction n’a pas abouti. |
+| Intervention et coût | Un retour graphique de Giovanni a déclenché la correction. Aucune intervention manuelle de sa part observée pendant les trois modifications. Aucun achat. Coût de calcul non communiqué. |
+| Proposition ARGOS | Ajouter un cas de rejet pour une miniature dont le logo est exact mais dont le fond, le bandeau, la taille des caractères ou les marges diffèrent de la référence choisie. Exiger deux vues du carrousel quand quatre cartes ne tiennent pas à l’écran. |
+
+[Capture après rechargement — Agents, Philanthropie et COURS](selection-harmonisee-1.jpg) · [Capture après rechargement — Philanthropie, COURS et Conformance](selection-harmonisee-2.jpg)
+
+## Ajout initial du 7 décembre 2026
 
 **Une quatrième vitrine, VOCE Agents, a été ajoutée puis vérifiée après rechargement du profil propriétaire.** La section contient un seul lien vers https://voce.life/agents. Le titre, la description intégrale et la miniature personnalisée ont été contrôlés. Le carrousel affiche la nouvelle vitrine en première position. [Capture de la section rechargée](selection-verifiee.jpg)
 
