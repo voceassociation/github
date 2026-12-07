@@ -11,6 +11,8 @@ for language, source in {
     "yue":"我哋星期五去睇展覽。",
     "ja":"展示会は金曜日に始まります。",
     "hi":"प्रदर्शनी शुक्रवार को खुलेगी।",
+    "ru":"Выставка в Москве откроется 19 декабря.",
+    "uk":"Прем’єра в Києві відбудеться 19 грудня.",
     "en":"The exhibition opens on Friday."
 }.items():
     doc = {"dataClass":"synthetic","text":source,"language":language}

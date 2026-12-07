@@ -4,3 +4,5 @@ SudachiPy==0.6.10
 SudachiDict-core==20250129
 indic-nlp-library==0.92
 nltk==3.9.2
+razdel==0.5.0
+tokenize-uk==2.0.0
