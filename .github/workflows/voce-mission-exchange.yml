@@ -1,0 +1,26 @@
+name: VOCE Mission Exchange — proof of intelligence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_mission_exchange.mjs'
+      - 'tests/fixtures/voce-missions.json'
+      - '.github/workflows/voce-mission-exchange.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/voce_mission_exchange.mjs --self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voce-mission-evidence
+          path: voce-mission-evidence.json
+          retention-days: 14
