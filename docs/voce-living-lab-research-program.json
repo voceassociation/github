@@ -1,0 +1,128 @@
+{
+  "schema": "voce.living-lab.research-program.v1",
+  "date": "2026-12-08",
+  "targetConfiguredSlots": 800,
+  "scope": "All configured regional profiles may contribute according to capability; initial queue assigns ten research missions, not a verified fleet or scientific result.",
+  "budgetAdditionalEUR": 0,
+  "policy": "Read the Living Lab doctrine; use authorised public or synthetic data only, local operator-approved runtimes, draft-only outputs, no automatic spending, publication, clinical action or training on user data.",
+  "acceptance": [
+    "Primary sources and access dates",
+    "Falsifiable hypothesis",
+    "Reproducible method and baseline",
+    "Results or explicitly labelled non-execution",
+    "Independent evaluation and limitations",
+    "Next experiment and cost ceiling"
+  ],
+  "missions": [
+    {
+      "id": "rd-001",
+      "slot": "africa-north-west--trend-researcher",
+      "cohort": "africa-north-west",
+      "profile": "trend-researcher",
+      "language": "fr",
+      "topic": "Low-cost diagnostics",
+      "brief": "Compare open evidence on affordable diagnostics and implementation barriers; identify one testable public-data research question.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-002",
+      "slot": "africa-east-south--accessibility-auditor",
+      "cohort": "africa-east-south",
+      "profile": "accessibility-auditor",
+      "language": "en",
+      "topic": "Accessible health and education",
+      "brief": "Design an accessibility experiment for a public VOCE educational tool with a measurable baseline.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-003",
+      "slot": "gcc-mena--market-researcher",
+      "cohort": "gcc-mena",
+      "profile": "market-researcher",
+      "language": "en",
+      "topic": "Translational health technology",
+      "brief": "Map research infrastructure and open collaboration opportunities from primary sources; propose a pilot with explicit evidence gates.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-004",
+      "slot": "latin-america-caribbean--statistician",
+      "cohort": "latin-america-caribbean",
+      "profile": "statistician",
+      "language": "es",
+      "topic": "Population health",
+      "brief": "Propose a reproducible public aggregate-data analysis of screening access, with confounding and missingness checks.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-005",
+      "slot": "europe-balkans--evidence-collector",
+      "cohort": "europe-balkans",
+      "profile": "evidence-collector",
+      "language": "en",
+      "topic": "Predictive oncology",
+      "brief": "Identify evidence gaps in early detection studies using public peer-reviewed records; draft a nonclinical validation protocol.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-006",
+      "slot": "north-america--data-analyst",
+      "cohort": "north-america",
+      "profile": "data-analyst",
+      "language": "en",
+      "topic": "Genomics and biomarkers",
+      "brief": "Identify lawfully reusable public datasets for a reproducible exploratory benchmark, with licences, limitations and external validation requirements.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-007",
+      "slot": "china--workflow-optimizer",
+      "cohort": "china",
+      "profile": "workflow-optimizer",
+      "language": "zh",
+      "topic": "Post-SaaS and agentic systems",
+      "brief": "Propose a synthetic end-to-end workflow benchmark comparing model routing with a single-model baseline.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-008",
+      "slot": "south-asia--competitive-analyst",
+      "cohort": "south-asia",
+      "profile": "competitive-analyst",
+      "language": "en",
+      "topic": "Affordable medical engineering",
+      "brief": "Compare primary-source evidence for noninvasive screening or rehabilitation devices; separate specifications from validated outcomes.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-009",
+      "slot": "east-asia--experiment-tracker",
+      "cohort": "east-asia",
+      "profile": "experiment-tracker",
+      "language": "ja",
+      "topic": "Robotics and rehabilitation",
+      "brief": "Design an offline or simulation-based assistive robotics experiment with safety, failure and usability metrics.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    },
+    {
+      "id": "rd-010",
+      "slot": "southeast-asia-oceania--data-engineer",
+      "cohort": "southeast-asia-oceania",
+      "profile": "data-engineer",
+      "language": "en",
+      "topic": "Climate and resilient infrastructure",
+      "brief": "Design a reproducible public-data climate exposure pipeline with provenance and uncertainty checks.",
+      "status": "planned-not-dispatched",
+      "dataClass": "public-or-synthetic"
+    }
+  ]
+}
