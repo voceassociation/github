@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "generated_at": "2026-11-05",
+  "generated_at": "2026-12-08",
   "name": "VOCE Applied Solutions",
   "description": "A decision-oriented registry connecting VOCE research on agents and LI!GHT WORKFORCE © to deployable software, platforms and infrastructure. Inclusion is documentary, not an endorsement.",
   "methodology": {
@@ -4679,6 +4679,38 @@
       "path": "/archive/2026/11/05/workday-lagent-rh-peut-agir-avant-meme-louverture-du-poste-7524108433646686208",
       "sectors": [
         "hr",
+        "it"
+      ],
+      "themes": [
+        "LI!GHT WORKFORCE ©",
+        "agents",
+        "work transformation"
+      ]
+    },
+    {
+      "id": "lw-auto-post-7535933074367201280",
+      "date": "2026-12-08",
+      "title": "Dans son rapport environnemental, BlackBerry présente deux calculs des émissions indirectes liées à l'électricité consommée. Le premier repose sur le mix énergétique du réseau local, le second tient compte des contrats d'approvisionnement.",
+      "path": "/archive/2026/12/08/dans-son-rapport-environnemental-blackberry-presente-deux-calculs-des-em-7535933074367201280",
+      "sectors": [
+        "legal",
+        "finance",
+        "it"
+      ],
+      "themes": [
+        "LI!GHT WORKFORCE ©",
+        "agents",
+        "work transformation"
+      ]
+    },
+    {
+      "id": "lw-auto-post-7535948154710695936",
+      "date": "2026-12-08",
+      "title": "Rivian: avec Amazon Bedrock et SAP, une procédure comptable écrite devient une instruction exécutable",
+      "path": "/archive/2026/12/08/rivian-avec-amazon-bedrock-et-sap-une-procedure-comptable-ecrite-devient-7535948154710695936",
+      "sectors": [
+        "legal",
+        "finance",
         "it"
       ],
       "themes": [
