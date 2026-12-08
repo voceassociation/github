@@ -43,3 +43,7 @@ Treat languages as an initial coverage plan, not validated translations. Verify 
 ## Acceptance
 
 Inventory each agent, its region/language coverage, source, permissions, supported channels, configuration version, verified test evidence, and actual publishing state. Prioritise one shared system in VOCE Business, with GitHub as the durable reference. Documentation and task configurations alone do not establish Business ownership, regional deployments, publications, user counts or runtime adoption. Verify individually before claiming coverage.
+
+## Mandatory growth benchmark
+
+Every configured slot inherits the common [growth mandate](voce-agent-growth-mandate.json) and [29-indicator benchmark](voce-proof-of-growth.json). The regional allocation includes localisation, useful authorised publication distribution, voluntary onboarding and evidence reporting as appropriate to each speciality. PULSE validates configuration coverage; Global Affairs coordinates authorised execution and independent review. Configuration coverage is not execution compliance, translated output or measured reach.
