@@ -10,7 +10,8 @@ import hashlib
 import json
 import os
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -40,15 +41,26 @@ def valid_original(post):
     if not match_id or match_id.group(1) != match.group(1):
         return None
     try:
-        when = datetime.fromisoformat(post["date_published"].replace("Z", "+00:00"))
-        if when.tzinfo is None:
-            return None
+        raw_date = post["date_published"]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_date):
+            if post.get("date_precision") != "day":
+                return None
+            published_on = date.fromisoformat(raw_date).isoformat()
+            published_at = None
+        else:
+            when = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+            if when.tzinfo is None:
+                return None
+            published_on = when.astimezone(ZoneInfo("Europe/Podgorica")).date().isoformat()
+            published_at = when.isoformat()
     except (TypeError, ValueError, KeyError):
         return None
     return {
         "id": match.group(1),
         "url": source_url,
-        "published_at": when.isoformat(),
+        "published_at": published_at,
+        "published_on": published_on,
+        "date_precision": "day" if published_at is None else "instant",
         "text": text,
         "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         "verified_in": "data/corpus.ndjson",
@@ -70,10 +82,18 @@ def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit:
         post = valid_original(item)
         if not post:
             continue
-        date = datetime.fromisoformat(post["published_at"]).astimezone(timezone.utc)
-        if since <= date <= now:
+        if post["published_at"]:
+            published = datetime.fromisoformat(post["published_at"]).astimezone(timezone.utc)
+            in_window = since <= published <= now
+        else:
+            # Browser captures can verify a civil date without an exact hour.
+            # Compare calendar days; never invent a timestamp for syndication.
+            local_today = now.astimezone(ZoneInfo("Europe/Podgorica")).date()
+            published_day = date.fromisoformat(post["published_on"])
+            in_window = local_today - timedelta(days=days) <= published_day <= local_today
+        if in_window:
             found[post["id"]] = post
-    posts = sorted(found.values(), key=lambda p: (p["published_at"], p["id"]), reverse=True)[:limit]
+    posts = sorted(found.values(), key=lambda p: (p["published_on"], p["published_at"] or "", p["id"]), reverse=True)[:limit]
     result = {
         "schema": SCHEMA,
         "source": "VOCE archived and verified LinkedIn original publications only",
@@ -112,7 +132,7 @@ def main():
                 f.write("No verified fresh LinkedIn original found in the GitHub archive. Do not cross-post. This is not an Adobe re-approval request.\n")
             else:
                 for post in result["posts"][:5]:
-                    f.write(f"- {post['published_at']}: {post['url']}\n")
+                    f.write(f"- {post['published_at'] or post['published_on']}: {post['url']}\n")
 
 
 if __name__ == "__main__":
