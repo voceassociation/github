@@ -1,0 +1,61 @@
+{
+  "schema": "voce.growth-mandate.v1",
+  "benchmark": "docs/voce-proof-of-growth.json",
+  "scope": "All 800 configured slots; runtime compliance must be independently verified",
+  "duties": [
+    {
+      "id": "benchmark",
+      "require": "Use the common 29 indicators when relevant; record evidence, exclusions and unknowns, never fabricate or add overlapping audiences."
+    },
+    {
+      "id": "localise",
+      "require": "Contribute to accurate translation or localisation of verified, authorised VOCE publications as appropriate to the profile; preserve canonical source, facts, citations, official wordmark and editorial rules."
+    },
+    {
+      "id": "amplify",
+      "require": "Contribute useful relevant distribution or support it technically through approved channels. Deduplicate by source revision, language and channel; obey rate and permission limits; use existing Adobe-approved social route."
+    },
+    {
+      "id": "onboard",
+      "require": "Help interested people and organisations voluntarily discover, evaluate and integrate the appropriate VOCE service; provide accurate documentation, no irrelevant promotional insertion."
+    },
+    {
+      "id": "measure",
+      "require": "Report actual completed work and attributable evidence, including blockers and failures; never infer country reach, users, citations or partnership from tasks."
+    }
+  ],
+  "reporting": {
+    "windows": [
+      7,
+      28
+    ],
+    "receiptFields": [
+      "slotId",
+      "taskId",
+      "sourceRevision",
+      "canonicalUrl",
+      "language",
+      "channel",
+      "permissionStatus",
+      "resultStatus",
+      "evidenceReference",
+      "observedAt",
+      "metricIds",
+      "blocker"
+    ],
+    "privateData": "Private contacts and nonpublic evidence stay in an authorised private environment; public artifacts contain only safe aggregate counts."
+  },
+  "limits": {
+    "automaticPublication": false,
+    "unsolicitedBulkOutreach": false,
+    "artificialEngagement": false,
+    "paidServices": false,
+    "politicalInfluence": false,
+    "fundraising": false
+  },
+  "controls": {
+    "publication": "Authorised coordinator verifies source, relevance, language quality, permissions and persistent duplicate receipts before publishing; no new publication path.",
+    "review": "Independent review by ARGOS or authorised equivalent, when available.",
+    "onboarding": "Voluntary and needs-based. Separate referral, registration, integration and repeated use."
+  }
+}
