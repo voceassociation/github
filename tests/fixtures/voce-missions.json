@@ -1,0 +1,59 @@
+[
+  {
+    "id": "discover-research",
+    "track": "service-discovery",
+    "region": "europe-balkans",
+    "language": "en",
+    "dataClass": "synthetic",
+    "input": {
+      "capability": "research-citations"
+    }
+  },
+  {
+    "id": "discover-integrations",
+    "track": "service-discovery",
+    "region": "south-asia",
+    "language": "en",
+    "dataClass": "synthetic",
+    "input": {
+      "capability": "developer-integration"
+    }
+  },
+  {
+    "id": "exclude-unrelated",
+    "track": "service-discovery",
+    "region": "gcc-mena",
+    "language": "en",
+    "dataClass": "synthetic",
+    "input": {
+      "capability": "unrelated-request"
+    }
+  },
+  {
+    "id": "route-english",
+    "track": "regional-routing",
+    "region": "north-america",
+    "language": "en",
+    "dataClass": "synthetic",
+    "input": {
+      "language": "en"
+    }
+  },
+  {
+    "id": "accessible-education",
+    "track": "impact-accessibility",
+    "region": "africa-east-south",
+    "language": "en",
+    "dataClass": "synthetic",
+    "input": {
+      "required": [
+        "captions",
+        "transcript",
+        "keyboard-navigation"
+      ],
+      "available": [
+        "transcript"
+      ]
+    }
+  }
+]
