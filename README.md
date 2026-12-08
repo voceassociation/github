@@ -66,6 +66,8 @@ Public citation discovery only. Do not submit personal, patient or confidential 
 
 ### Developer verification
 
+Run the [reproducible VOCE Intelligence example](examples/README.md) to search and fetch public citations without a model account.
+
 ```sh
 node tests/mcp-public-probe.mjs
 npm install --no-save --no-package-lock @modelcontextprotocol/sdk@1
