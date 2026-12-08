@@ -1,0 +1,21 @@
+{
+  "mission": "rd-007",
+  "date": "2026-12-08",
+  "slot": "china--workflow-optimizer",
+  "execution": "direct JavaScript simulation; no regional agent invoked",
+  "data": "original deterministic synthetic fixtures, no third-party data",
+  "hypothesis": "One fallback improves completion under the specified synthetic failure pattern",
+  "method": "For i=0..99 primary succeeds iff i%5 != 0; fallback succeeds iff i%7 != 0. Baseline uses primary only; router attempts fallback only on primary failure.",
+  "results": {
+    "n": 100,
+    "baselineCompleted": 80,
+    "routedCompleted": 97,
+    "baselineCalls": 100,
+    "routedCalls": 120
+  },
+  "limitations": "Constructed failure pattern, no real model inference, no latency or quality measurement, no independent ARGOS validation; not evidence of real-world superiority.",
+  "next": "Run held-out real authorised model tasks with quality and latency metrics; verify runtime access.",
+  "costAdditionalEUR": 0,
+  "status": "synthetic-test-executed-directly",
+  "publication": "internal research draft; not an article"
+}
