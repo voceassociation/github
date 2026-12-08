@@ -1,0 +1,220 @@
+{
+  "schema": "voce.proof-of-growth.v1",
+  "status": "measurement-contract; data connectors not verified",
+  "windows": [
+    "last-complete-day",
+    "7-complete-days",
+    "28-complete-days"
+  ],
+  "comparison": "preceding equal non-overlapping window; no growth percentage for missing or zero denominator",
+  "groups": [
+    {
+      "id": "audience",
+      "title": "Human audience and geography",
+      "source": "Cloudflare / authorised consent-compliant web analytics",
+      "definition": "Human-filtered estimated unique visitors per period; country by provider, unknown retained; exclude known bots, internal and synthetic monitors; do not infer people from IP or sum daily uniques.",
+      "metrics": [
+        {
+          "id": "human_unique_estimate",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "countries_with_observed_human_visits",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "engaged_visits",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "New and returning users",
+      "source": "Authorised first-party aggregate analytics or account statistics",
+      "definition": "Define new and returning under one provider and period; if no lawful durable identifier or cohort data, mark unavailable; do not equate browser sessions with people.",
+      "metrics": [
+        {
+          "id": "new_users",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "returning_users",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "returning_user_rate",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "30_day_cohort_retention",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "verified_external_active_users",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": "Search and AI discovery",
+      "source": "Verified Search Console / Bing exports; standard neutral prompt panel on accessible assistants",
+      "definition": "Track impressions, clicks, CTR, indexation by page/language; AI citation rate = cited answers / eligible sampled answers, record provider/model/date/prompt and canonical source; no guaranteed rankings, no automated artificial traffic.",
+      "metrics": [
+        {
+          "id": "organic_impressions",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "organic_clicks",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "indexed_pages",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "ai_citation_rate",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "ai_referral_visits",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "authority",
+      "title": "Qualified external links",
+      "source": "Verified independent referring pages and authorised backlink exports",
+      "definition": "Deduplicate independent domains, verify link and relevant editorial context, distinguish self-owned links, directories and spam; log public source URL and target.",
+      "metrics": [
+        {
+          "id": "qualified_referring_domains",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "qualified_backlinks",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "qualified_referral_visits",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "cooperation",
+      "title": "Scientific and industrial collaboration",
+      "source": "Authorised private inbox / CRM or explicit inbound form",
+      "definition": "Count unique inbound requests with relevant named organisation, legitimate need and next step; distinct from outbound prospects, spam or signed agreements.",
+      "metrics": [
+        {
+          "id": "qualified_scientific_requests",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "qualified_industrial_requests",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "confirmed_pilots",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "signed_collaborations",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "funders",
+      "title": "Qualified patron and funding interest",
+      "source": "Authorised private inbox / CRM",
+      "definition": "Count genuine inbound funding enquiries only after verifying identity, fit and stated interest; track meetings separately from commitments and received funds; no solicitation.",
+      "metrics": [
+        {
+          "id": "qualified_inbound_funders",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "funding_meetings",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "documented_commitments",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "funds_received_eur",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "title": "Actual use and impact",
+      "source": "Opt-in service aggregates, verified integration receipts, independent mission evaluation",
+      "definition": "Count distinct external integrations, completed useful tasks, satisfaction denominator, reliability and cost per completed task; separate internal tests, synthetic calls and bots.",
+      "metrics": [
+        {
+          "id": "verified_external_integrations",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "successful_external_tasks",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "task_success_rate",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "cost_per_success_eur",
+          "value": null,
+          "status": "unmeasured"
+        },
+        {
+          "id": "opt_in_satisfaction_rate",
+          "value": null,
+          "status": "unmeasured"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Aggregate data only; private lead details never in public GitHub.",
+    "Each measured value requires period, unit, source reference, collection timestamp, method, exclusions and verification status.",
+    "Unknown is not zero. Estimated is not verified. No additive cross-provider unique counts.",
+    "No causal attribution to an agent without a valid campaign or referral receipt; no artificial engagement or unsolicited outreach.",
+    "Funding enquiries inbound only; preserve no-fundraising mandate."
+  ]
+}
