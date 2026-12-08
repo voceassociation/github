@@ -23,7 +23,7 @@ No same-person funnel conversion rate is available without a lawful identity or 
 Use only fixed, non-identifying campaign strings in outbound approved URLs:
 
 ```
-https://voce.life/agents?utm_source=linkedin&utm_medium=organic_social&utm_campaign=voce-intelligence-2026q4&utm_content=fr-institutional
+https://voce.life/fr/intelligence?utm_source=linkedin&utm_medium=organic_social&utm_campaign=voce-intelligence-2026q4&utm_content=fr-institutional
 ```
 
 Allowed `utm_source`: actual approved platform (`linkedin`, `pinterest`, `bluesky`, `newsletter`, `partner`). Allowed `utm_medium`: `organic_social`, `email`, `referral`. `utm_campaign`: one stable published campaign ID. `utm_content`: language and broad public segment, never a person, organisation, health condition, legal issue, search query or confidential region-specific brief. The existing share component already produces UTM-tagged URLs for editorial sharing; preserve its canonical links and avoid parallel campaign IDs for the same publication. An UTM proves the URL's labeling, not that a click or conversion occurred.
