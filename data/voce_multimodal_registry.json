@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-06",
+  "reviewed": "2026-12-09",
   "technologies": [
     {
       "id": "wan-t2v",
@@ -238,6 +238,25 @@
         "outcome": "passed",
         "date": "2026-12-06",
         "run": "https://github.com/voceassociation/github/actions/runs/47677064464"
+      }
+    },
+    {
+      "id": "jais3-09b-gcc",
+      "name": "Jais 3 0.9B",
+      "team": "Inception42 / IFM (G42, UAE)",
+      "task": "arabic-text-inference",
+      "model": "inception42/Jais-3-0.9B",
+      "cohort": "gcc-mena",
+      "slot": "gcc-mena--language-translator",
+      "status": "candidate-local-runtime-unverified",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/inception42/Jais-3-0.9B",
+      "runtime": "operator-provided-loopback-openai-compatible",
+      "evaluation": {
+        "scope": "routing and synthetic local HTTP protocol mock",
+        "outcome": "passed",
+        "date": "2026-12-09",
+        "modelInferenceVerified": false
       }
     }
   ]
