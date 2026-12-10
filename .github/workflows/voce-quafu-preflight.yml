@@ -1,0 +1,62 @@
+name: VOCE Quantique — QUAFU bounded preflight
+on:
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Public synthetic graph
+        required: true
+        type: choice
+        options: [triangle, square]
+      target:
+        description: Named QUAFU real device for read-only capability check
+        required: true
+        type: choice
+        options: [Dongling, Baihua, Shenglian]
+permissions:
+  contents: read
+concurrency:
+  group: voce-quafu-preflight
+  cancel-in-progress: false
+jobs:
+  read-only-preflight:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    environment: quantum-access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test bounded adapter
+        run: python -m unittest discover -s tests -p 'test_quafu_preflight.py'
+      - name: Build fixed synthetic VOCE route
+        env:
+          BENCHMARK: ${{ inputs.benchmark }}
+        run: |
+          node --input-type=module <<'NODE' > /tmp/voce-quafu-route.json
+          import {routeQuantum} from './scripts/voce_quantum_gateway.mjs';
+          const graphs = {
+            triangle: {dataClass:'synthetic',vertices:3,edges:[[0,1],[1,2],[0,2]]},
+            square: {dataClass:'synthetic',vertices:4,edges:[[0,1],[1,2],[2,3],[0,3]]}
+          };
+          if (!Object.hasOwn(graphs, process.env.BENCHMARK)) process.exit(1);
+          console.log(JSON.stringify(routeQuantum('quafu', graphs[process.env.BENCHMARK])));
+          NODE
+      - name: Install pinned QUAFU SDK
+        run: python -m pip install --disable-pip-version-check --no-input quafu-sdk==0.3.0
+      - name: Read-only QUAFU preflight; no hardware submission
+        env:
+          QUAFU_API_KEY: ${{ secrets.QUAFU_API_KEY }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          if [[ -z "$QUAFU_API_KEY" ]]; then
+            echo "::error::QUAFU_API_KEY is not configured in quantum-access environment."
+            exit 1
+          fi
+          python scripts/voce_quafu_preflight.py /tmp/voce-quafu-route.json --target "$TARGET" --probe
