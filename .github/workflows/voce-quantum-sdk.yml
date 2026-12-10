@@ -1,0 +1,19 @@
+name: VOCE Quantum SDK
+on:
+  pull_request:
+    paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-sdk.yml']
+  push:
+    paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-sdk.yml']
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test quantum-sdk/sdk.test.mjs
+      - run: node quantum-sdk/voce_quantum_gateway.mjs local-cpu quantum-sdk/example.json
