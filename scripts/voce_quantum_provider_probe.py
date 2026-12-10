@@ -39,7 +39,14 @@ def quafu_probe():
 
     client = quafu.Client(api_key=key)
     client.whoami()
-    quota = client.stats().get("quota", {}).get("real", {})
+    quota = client.stats().get("quota", {}).get("real")
+    if not isinstance(quota, dict) or any(
+        isinstance(quota.get(field), bool) or
+        not isinstance(quota.get(field), (int, float)) or
+        quota[field] < 0
+        for field in ("remaining", "used", "hard_limit")
+    ):
+        raise RuntimeError("QUAFU real-device quota unavailable")
     return {
         "provider": "quafu",
         "status": "authenticated-read-only",
