@@ -11,7 +11,7 @@ Confirmed baseline: official MCP publication verified by GitHub Actions run 4756
 | Target | Status | Next action | Evidence |
 | --- | --- | --- | --- |
 | [AGNTCY](https://dir.agntcy.org/) | To verify | Verify discovery requirements; requires actual compatible agent | — |
-| [A2A](https://a2a-protocol.org/) | To verify | Protocol, not registration; implement and test agent first | — |
+| [A2A](https://a2a-protocol.org/) | Native conformance not verified | Implement and test a native A2A endpoint and Agent Card before claiming A2A support | — |
 | [OpenAI](https://developers.openai.com/plugins/deploy/submission) | To verify | Publisher verification and review | — |
 | [Anthropic](https://claude.ai/directory/manage) | To verify | Review requirements | — |
 | [GitHub MCP](https://github.com/mcp) | To verify | Check actual listing | — |
@@ -76,3 +76,5 @@ Track separately: eligible, account verified, application prepared, submitted, a
 - Additional targets: [A2A Registry](https://www.a2a-registry.org/), [A2A Cards](https://a2acards.com/), [OpenAIRE](https://www.openaire.eu/), [Product Hunt](https://www.producthunt.com/), [DevHunt](https://devhunt.org/), [Peerlist](https://peerlist.io/launchpad), [F6S](https://www.f6s.com/), [Crunchbase](https://www.crunchbase.com/), [Quantum Open Source Foundation](https://github.com/qosf/awesome-quantum-software), [The Quantum Insider](https://thequantuminsider.com/). Targets only; eligibility, submission and listing unverified. Use official free paths, no duplicate accounts. A2A requires actual conformant agents; no claims of quantum hardware results absent evidence.
 
 - MCP.so submission update (2026-12-10): after the earlier integration API authorization failure, the authenticated VOCE GitHub browser session successfully posted one request in the maintainer's official submission thread. [Public submission permalink](https://github.com/chatmcp/mcpso/issues/1#issuecomment-7602156409). Listing approval and public directory indexing remain unverified. No paid listing or recharge.
+
+- A2A Registry (2026-12-10): public submission UI supports MCP as well as A2A, but scanning https://voce.life/mcp and https://voce.life returned `No agent detected. If you own this domain, you can register it manually via the Dashboard.` No matching duplicate was found; no submission made. Next: verify organization access and domain ownership requirements, register the existing MCP service accurately through manual Dashboard if eligible, and separately implement/test native A2A before claiming protocol conformance. [Submission](https://www.a2a-registry.org/submit) · [Registration guide](https://www.a2a-registry.org/resources/guide/agents). No new paid listing or DNS change made.
