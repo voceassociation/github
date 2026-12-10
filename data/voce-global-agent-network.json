@@ -226,5 +226,20 @@
     "additionalProviderCost": 0,
     "clinicalUse": false,
     "docs": "docs/VOCE-QUANTUM-EVALUATION.md"
+  },
+  "worldEdgeResearchEvaluation": {
+    "id": "voce-world-edge-synthetic",
+    "mode": "operator-local-on-demand",
+    "availability": "research-demo-only; no live edge sites or hospital integration",
+    "command": "python3 research/world_edge_demo.py",
+    "input": "generated synthetic motion transitions; no patient data",
+    "backend": "local CPU, three simulated sites; local fit and sample-weighted parameter aggregation",
+    "evaluation": "held-out synthetic source and shifted synthetic target RMSE; Sim2Real proxy only",
+    "status": "synthetic_research_demo",
+    "configurationSha256": "bc3a08fecc66afcc5c669189920c16a35c311997240864d36a49c7919e98443c",
+    "evidence": "https://github.com/voceassociation/github/actions/runs/48669626330",
+    "clinicalUse": false,
+    "liveAgentDeployment": false,
+    "docs": "docs/VOCE-WORLD-EDGE-DEMO.md"
   }
 }
