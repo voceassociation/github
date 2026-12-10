@@ -13,6 +13,11 @@ const PROVIDERS={
     "documentation": "https://aws.amazon.com/braket/pricing/",
     "activation": "LocalSimulator is free; remote execution requires authorized account, explicit funding approval and cost controls. Cloud adapter not implemented."
   },
+  "quafu": {
+    "sdk": "quafu-sdk 0.3.0",
+    "documentation": "https://quafu.com.cn/en/docs/sdk",
+    "activation": "VOCE QUAFU access verified; hardware submission remains gated by price evidence, independent zero-cost cap, protected review and device quota."
+  },
   "origin-quantum": {
     "sdk": "pyqpanda3.qcloud",
     "documentation": "https://qcloud.originqc.com.cn/document/pyqpanda3-docs/en/tutorial/quantum-cloud-user-guide",
@@ -20,7 +25,7 @@ const PROVIDERS={
   }
 };
 function plan(provider,graph,reference){
- if(!["local-cpu","ibm-quantum","aws-braket","origin-quantum"].includes(provider))throw Error("Unknown provider");
+ if(!["local-cpu","ibm-quantum","aws-braket","origin-quantum","quafu"].includes(provider))throw Error("Unknown provider");
  const {vertices,edges}=reference;
  const {gamma,beta}=reference.quantum;
  const qasm=["OPENQASM 2.0;",'include "qelib1.inc";',`qreg q[${vertices}];`,`creg c[${vertices}];`];
