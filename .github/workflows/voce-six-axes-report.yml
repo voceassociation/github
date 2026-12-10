@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'data/voce-six-axes-state.json'
+      - 'data/voce-six-axes-schema.json'
       - 'scripts/voce_six_axes_report.py'
       - 'tests/test_voce_six_axes_report.py'
       - '.github/workflows/voce-six-axes-report.yml'
