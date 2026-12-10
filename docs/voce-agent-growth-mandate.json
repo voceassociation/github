@@ -68,5 +68,12 @@
       "https://voce.life/health-agent"
     ],
     "claimBoundary": "Verified local classical/ideal quantum simulation and tested client connections only; no implied hardware access, clinical deployment or quantum advantage."
+  },
+  "universalDirective": {
+    "version": "2026-12-10",
+    "path": "docs/VOCE-UNIVERSAL-AGENT-DIRECTIVE.md",
+    "cadence": "daily per authorised executing slot, coordinated with existing schedules",
+    "receipt": "daily actual results or specific blocker; no implied runtime adoption",
+    "priority": "Post-LLM, Post-SaaS, Post-MCP, CPU/GPU/QPU, regional translation, SEO/GEO/AEO, voluntary adoption and research"
   }
 }
