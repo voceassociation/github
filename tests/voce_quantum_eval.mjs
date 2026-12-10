@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {evaluate} from '../scripts/voce_quantum_eval.mjs';
-import {buildSlots, cohorts} from '../scripts/voce_global_slots.mjs';
+import {buildSlots, selectSlot, cohorts} from '../scripts/voce_global_slots.mjs';
 
 const graph={dataClass:'synthetic',vertices:3,edges:[[0,1],[1,2],[0,2]]};
 const out=evaluate(graph);
@@ -17,6 +17,7 @@ assert.throws(()=>evaluate({...graph,edges:[[ ,1]]}));
 const catalogue=JSON.parse(await readFile(new URL('../voce-connect/catalog.json',import.meta.url),'utf8'));
 const slots=buildSlots(catalogue,cohorts);
 assert.equal(slots.length,800);
+for (const slot of slots) assert.equal(selectSlot(slots,slot.id,slot.languages[0]).id,slot.id);
 const dir=await mkdtemp(join(tmpdir(),'voce-quantum-'));
 try {
   const file=join(dir,'job.json');
