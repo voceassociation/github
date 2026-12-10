@@ -102,8 +102,7 @@ export function buildSlots(catalog,cohorts){
  return cohorts.flatMap(c=>catalog.profiles.map(p=>({id:c.id+"--"+p.id,profile:p.id,profileDigest:p.sha256,upstream:p.source,region:c.id,languages:[...c.languages],state:"configured-not-running",permissions:["draft-only","public-or-synthetic"],runtime:"operator-authorized-loopback",externalActions:false})));
 }
 export function selectSlot(slots,id,language){const slot=slots.find(s=>s.id===id);if(!slot)throw Error("Unknown slot");if(!slot.languages.includes(language))throw Error("Language not in cohort plan");return slot;}
-export function makeBrief(slot,language,brief,dataClass){if(!["public","synthetic"].includes(dataClass)||typeof brief!=="string"||!brief.trim()||brief.length>10000)throw Error("Invalid brief or data class");return "Regional context: "+slot.region+". Requested language: "+language+". Draft-only research or technical assistance for VOCE. Preserve user intent; verify claims and clearly flag uncertainty. Do not claim affiliation, publication, clinical validation or external actions. No unsolicited promotion, outreach, political influence or personal data. Task:
-"+brief;}
+export function makeBrief(slot,language,brief,dataClass){if(!["public","synthetic"].includes(dataClass)||typeof brief!=="string"||!brief.trim()||brief.length>10000)throw Error("Invalid brief or data class");return "Regional context: "+slot.region+". Requested language: "+language+". Draft-only research or technical assistance for VOCE. Preserve user intent; verify claims and clearly flag uncertainty. Do not claim affiliation, publication, clinical validation or external actions. No unsolicited promotion, outreach, political influence or personal data. Task:\n"+brief;}
 async function main(){
  const catalogue=JSON.parse(await readFile(new URL("../voce-connect/catalog.json",import.meta.url),"utf8"));
  const slots=buildSlots(catalogue,cohorts);
@@ -111,10 +110,9 @@ async function main(){
  if(command==="quantum-evaluate"){
   const slot=selectSlot(slots,id,language);
   if(!port)throw Error("Task JSON path required");
-  const taskPath=port;
   const {stat}=await import("node:fs/promises");
-  if((await stat(taskPath)).size>8192)throw Error("Task file exceeds 8192 bytes");
-  const result=evaluateQuantum(JSON.parse(await readFile(taskPath,"utf8")));
+  if((await stat(port)).size>8192)throw Error("Task file exceeds 8192 bytes");
+  const result=evaluateQuantum(JSON.parse(await readFile(port,"utf8")));
   console.log(JSON.stringify({slotId:slot.id,slotState:slot.state,...result},null,2));return;
  }
  if(command==="plan"){console.log(JSON.stringify({target:800,countriesTarget:157,countryCoverageVerified:false,profiles:80,cohorts:10,activeCountVerified:null,slots},null,2));return;}
