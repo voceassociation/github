@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-10T17:52:40.759Z",
+  "status": "verified_sources_ready_for_ingestion",
+  "source_window_requested": {
+    "from": "2026-11-06",
+    "through": "2026-12-10"
+  },
+  "captured_ugc_publications": 47,
+  "captured_unique_texts": 46,
+  "existing_baseline_corpus": 1862,
+  "source_packets": [
+    "backfill/raw/browser/2026-12-07.json",
+    "backfill/raw/browser/2026-12-08.json",
+    "backfill/raw/browser/2026-12-09.json",
+    "backfill/raw/browser/2026-12-10.json"
+  ],
+  "verified_by_date": {
+    "2026-12-10": 11,
+    "2026-12-09": 14,
+    "2026-12-08": 13,
+    "2026-12-07": 12
+  },
+  "coverage_complete": false,
+  "published_verified": false,
+  "nightly_automation_observed": {
+    "title": "VOCE archivage LinkedIn du soir",
+    "is_enabled": false,
+    "updated_at": "2026-12-03T14:30:16.788516+00:00",
+    "schedule_modified": false
+  },
+  "access_run": "https://agent.tinyfish.ai/runs/73f9cd60-b46a-47ed-9535-0729d5317787",
+  "capture_method": "Authorised signed-in VOCE activity feed followed by independent public exact UGC resolution, full-text comparison against HTML commentary, canonical author verification, and source-provided ISO publication datetime.",
+  "pending_intervals": [
+    {
+      "from": "2026-11-06",
+      "through": "2026-12-06",
+      "status": "pending_capture"
+    },
+    {
+      "from": "2026-12-07",
+      "through": "2026-12-10",
+      "status": "partial_capture_boundary_not_reached"
+    }
+  ],
+  "resume_boundary": "urn:li:ugcPost:7535585771408220160",
+  "historical_conflicts_preserved": 334,
+  "original_existing_texts_modified": false,
+  "permanent_urls_modified": false,
+  "media_downloaded": false,
+  "facebook_used": false,
+  "metricool_used": false,
+  "session_secrets_saved": false
+}
