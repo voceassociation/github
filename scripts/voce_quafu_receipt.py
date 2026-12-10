@@ -15,7 +15,7 @@ TIMESTAMP = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z ")
 
 def api(path):
     return subprocess.check_output(
-        ["gh", "api", f"repos/{REPOSITORY}/actions/{path}"],
+        ["gh", "api", "--allow-escape-sequences", f"repos/{REPOSITORY}/actions/{path}"],
         text=True, encoding="utf-8", timeout=60,
     )
 
