@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Check read-only probe safety locally
+        run: python -m unittest discover -s tests -p 'voce_quantum_provider_probe.py'
       - name: Install QUAFU SDK
         run: python -m pip install --disable-pip-version-check --no-input quafu-sdk==0.3.0
       - name: Verify QUAFU identity and quota without submitting a job
