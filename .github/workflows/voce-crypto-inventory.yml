@@ -1,0 +1,23 @@
+name: VOCE cryptographic source inventory
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/voce_crypto_inventory.py'
+      - 'tests/test_voce_crypto_inventory.py'
+      - '.github/workflows/voce-crypto-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  source-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_voce_crypto_inventory.py' -v
+      - run: python scripts/voce_crypto_inventory.py
