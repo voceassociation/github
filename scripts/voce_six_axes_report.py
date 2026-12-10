@@ -25,6 +25,8 @@ def build(root, state):
         raise ValueError("Expected six axes at schema version one")
     if {axis.get("id") for axis in state["axes"]} != AXES:
         raise ValueError("Six-axis IDs are missing, repeated or unrecognized")
+    if set(state["argos"]) != {"frameworkPath", "cycleReferences", "independentAuditCompleted"} or set(state["pulse"]) != {"registryPath", "verifiedAgentCount", "verifiedCountryCount", "note"}:
+        raise ValueError("Unexpected assurance or PULSE field")
     if any(state.get("argos", {}).get(k) is not False for k in ("independentAuditCompleted",)):
         raise ValueError("ARGOS audit requires independent runtime evidence")
     if state["argos"]["frameworkPath"] != "data/argos-assurance.json" or state["pulse"]["registryPath"] != "pulse/registry.json":
