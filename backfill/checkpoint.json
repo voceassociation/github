@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T17:53:18.215891+00:00",
+  "updated_at": "2026-12-10T18:01:27.809895+00:00",
   "complete": false,
   "window": {
     "from": "2026-03-01",
@@ -1753,9 +1753,27 @@
       "source": "authenticated_linkedin_browser",
       "coverage_complete": false
     },
+    "2026-12-05": {
+      "status": "rows_returned",
+      "rows": 14,
+      "source_packets": [
+        "backfill/raw/browser/2026-12-05.json"
+      ],
+      "source": "authenticated_linkedin_browser",
+      "coverage_complete": false
+    },
+    "2026-12-06": {
+      "status": "rows_returned",
+      "rows": 14,
+      "source_packets": [
+        "backfill/raw/browser/2026-12-06.json"
+      ],
+      "source": "authenticated_linkedin_browser",
+      "coverage_complete": false
+    },
     "2026-12-07": {
       "status": "rows_returned",
-      "rows": 12,
+      "rows": 14,
       "source_packets": [
         "backfill/raw/browser/2026-12-07.json"
       ],
@@ -1790,9 +1808,9 @@
       "coverage_complete": false
     }
   },
-  "retrieved_unique_publications": 1911,
-  "newly_archived": 46,
-  "academy_corpus_items": 1908,
+  "retrieved_unique_publications": 1941,
+  "newly_archived": 30,
+  "academy_corpus_items": 1938,
   "text_conflicts": 334,
   "adobe_provenance_verified": 0,
   "adobe_provenance_status": "candidates_only",
@@ -1874,23 +1892,21 @@
     },
     "current_publication_ingest": {
       "dates": [
-        "2026-10-26",
-        "2026-10-27",
-        "2026-11-04",
-        "2026-11-05"
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
       ],
       "verified_source": "VOCE verified source packets with explicit platform provenance",
-      "items_processed": 40,
-      "corpus_items_after": 1908,
+      "items_processed": 42,
+      "corpus_items_after": 1938,
       "classification": "A editorial/archive",
-      "static_pages_verified_for_generation": 40,
+      "static_pages_verified_for_generation": 42,
       "daily_archives": [
-        "archive/2026-10-26.html",
-        "archive/2026-10-27.html",
-        "archive/2026-11-04.html",
-        "archive/2026-11-05.html"
+        "archive/2026-12-05.html",
+        "archive/2026-12-06.html",
+        "archive/2026-12-07.html"
       ],
-      "completed_at": "2026-12-10T17:53:18.954237+00:00"
+      "completed_at": "2026-12-10T18:01:28.617200+00:00"
     },
     "catchup": {
       "checked_at": "2026-10-02T14:14:36.448689+00:00",
