@@ -1,0 +1,31 @@
+name: VOCE Quantique — QUAFU access check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-quafu-access
+  cancel-in-progress: false
+jobs:
+  read-only-access:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install QUAFU SDK
+        run: python -m pip install --disable-pip-version-check --no-input quafu-sdk
+      - name: Verify QUAFU identity and quota without submitting a job
+        env:
+          QUAFU_API_KEY: ${{ secrets.QUAFU_API_KEY }}
+        run: |
+          if [[ -z "$QUAFU_API_KEY" ]]; then
+            echo "::error::QUAFU_API_KEY is not configured as a repository secret."
+            exit 1
+          fi
+          python scripts/voce_quantum_provider_probe.py quafu
