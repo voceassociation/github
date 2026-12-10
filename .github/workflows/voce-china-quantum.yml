@@ -1,0 +1,82 @@
+name: VOCE China — quantum agent interoperability
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/voce_quantum_mcp.py'
+      - 'scripts/voce_quantum_gateway.mjs'
+      - '.github/workflows/voce-china-quantum.yml'
+permissions:
+  contents: read
+jobs:
+  connect:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [qwen-agent, agentscope, qwen-code]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'mcp>=1.12,<2'
+      - name: Connect Chinese agent host and verify research tool
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          set -euo pipefail
+          if [ "$HOST" = qwen-code ]; then
+            npm install -g @qwen-code/qwen-code@0.29.6
+            qwen mcp add --scope user voce-quantum "$(command -v python)" "$GITHUB_WORKSPACE/scripts/voce_quantum_mcp.py"
+            qwen mcp list | tee status.txt
+            grep -Ei 'voce-quantum.*(✓|✔|connected)|(✓|✔| connected).*voce-quantum' status.txt | grep -vi disconnected
+            exit 0
+          fi
+          if [ "$HOST" = qwen-agent ]; then
+            python -m pip install 'qwen-agent[mcp]==0.0.34' 'mcp<2'
+          else
+            python -m pip install 'agentscope==2.0.4' 'mcp<2'
+          fi
+          python - <<'PY'
+          import asyncio, json, os, sys
+          from pathlib import Path
+          from importlib.metadata import version
+          script=str(Path('scripts/voce_quantum_mcp.py').resolve())
+          args={'provider':'origin-quantum','vertices':3,'edges':[[0,1],[1,2],[0,2]],'data_class':'synthetic'}
+          async def run():
+              if os.environ['HOST']=='qwen-agent':
+                  from qwen_agent.tools.mcp_manager import MCPClient
+                  client=MCPClient()
+                  await client.connection_server('voce-quantum',{'command':sys.executable,'args':[script]})
+                  try:
+                      assert any(t.name=='voce_quantum_reference' for t in client.tools)
+                      result=json.loads(await client.execute_function('voce_quantum_reference',args))
+                  finally:
+                      await client.cleanup()
+                  print('qwen-agent',version('qwen-agent'))
+              else:
+                  from agentscope.mcp import MCPClient, StdioMCPConfig
+                  client=MCPClient(name='voce-quantum',is_stateful=True,mcp_config=StdioMCPConfig(command=sys.executable,args=[script]))
+                  await client.connect()
+                  try:
+                      fn=await client.get_callable_function(func_name='voce_quantum_reference',wrap_tool_result=False)
+                      raw=await fn(**args)
+                      assert not raw.isError
+                      result=json.loads(raw.content[0].text)
+                  finally:
+                      await client.close()
+                  print('agentscope',version('agentscope'))
+              assert result['executedProvider']=='local-cpu'
+              assert result['remoteSubmission'] is False and result['providerCalls']==0
+              assert result['reference']['classical']['optimum']==2
+              print(json.dumps({'scope':'actual local MCP tool call, no model inference or QPU','result':result}))
+          asyncio.run(run())
+          PY
