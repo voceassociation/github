@@ -3,10 +3,12 @@ on:
   pull_request:
     paths:
       - 'scientific-discovery/**'
+      - 'data/voce-global-agent-network.json'
       - '.github/workflows/voce-scientific-discovery.yml'
   push:
     paths:
       - 'scientific-discovery/**'
+      - 'data/voce-global-agent-network.json'
       - '.github/workflows/voce-scientific-discovery.yml'
 jobs:
   offline-regression:

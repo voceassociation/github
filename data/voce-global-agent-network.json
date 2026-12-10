@@ -214,6 +214,41 @@
     "publicResearchMcp": "https://voce.life/mcp",
     "guide": "https://voce.life/connect-agents"
   },
+  "scientificDiscoveryEvaluation": {
+    "id": "voce-atlas-scientific-discovery",
+    "status": "prototype-offline-ci-verified",
+    "availability": "operator-local-on-demand; per-host-connection-unverified",
+    "connectedRegionalConfigurations": 0,
+    "interface": "local-cli",
+    "commands": {
+      "atlasQuery": [
+        "python3",
+        "scientific-discovery/discovery.py",
+        "atlas-query",
+        "data/atlas.json",
+        "--node",
+        "health"
+      ],
+      "syntheticEvaluate": [
+        "python3",
+        "scientific-discovery/discovery.py",
+        "evaluate",
+        "scientific-discovery/fixture.json",
+        "--top-k",
+        "1"
+      ]
+    },
+    "inputs": "curated VOCE Atlas relations or synthetic fixture; public DOI assertions require independent rights and source review",
+    "outputs": "source-linked documentary relations with inference boundaries or labelled computational link hypotheses with baseline and holdout metrics",
+    "clinicalUse": false,
+    "automaticPublication": false,
+    "providerCalls": 0,
+    "evidence": {
+      "ciRun": "https://github.com/voceassociation/github/actions/runs/48669866542",
+      "docs": "scientific-discovery/README.md"
+    },
+    "limitations": "Synthetic one-holdout precision is a software regression, not scientific validation; no runtime dispatch, patient data, Atlas ingestion or installed regional connection."
+  },
   "policy": "No automatic publication, no new spending, no implied partnerships. Language labels are planning metadata. Country reach, active runtimes and genuine adoption require separate proof.",
   "sharedComputeEvaluation": {
     "id": "voce-quantum-evaluation",
