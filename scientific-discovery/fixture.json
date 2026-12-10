@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic",
+  "description": "Toy graph for software regression only; names and associations are invented.",
+  "nodes": [
+    {"id": "m1", "type": "molecule", "label": "Synthetic molecule A"},
+    {"id": "m2", "type": "molecule", "label": "Synthetic molecule B"},
+    {"id": "m3", "type": "molecule", "label": "Synthetic molecule C"},
+    {"id": "p1", "type": "pathway", "label": "Synthetic pathway Alpha"},
+    {"id": "p2", "type": "pathway", "label": "Synthetic pathway Beta"},
+    {"id": "b1", "type": "biomarker", "label": "Synthetic marker One"},
+    {"id": "b2", "type": "biomarker", "label": "Synthetic marker Two"}
+  ],
+  "sources": [
+    {"id": "synthetic:protocol:1", "title": "VOCE synthetic graph protocol", "origin": "locally authored synthetic fixture", "license": "CC0-1.0"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "m1", "to": "p1", "relation": "participates_in", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e2", "from": "m2", "to": "p1", "relation": "participates_in", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e3", "from": "m2", "to": "p2", "relation": "participates_in", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e4", "from": "m3", "to": "p2", "relation": "participates_in", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e5", "from": "p1", "to": "b1", "relation": "associated_with", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e6", "from": "p2", "to": "b2", "relation": "associated_with", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e7", "from": "m1", "to": "b1", "relation": "observed_link", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e8", "from": "m2", "to": "b1", "relation": "observed_link", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e9", "from": "m2", "to": "b2", "relation": "observed_link", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge", "status": "training"},
+    {"id": "e10", "from": "m3", "to": "b2", "relation": "observed_link", "source_id": "synthetic:protocol:1", "evidence_note": "invented fixture edge for held-out test only", "status": "holdout"}
+  ]
+}
