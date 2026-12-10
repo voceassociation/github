@@ -19,12 +19,16 @@ def read_json(path):
 
 
 def build(root, state):
+    if set(state) != {"schemaVersion", "asOf", "scope", "axes", "argos", "pulse"}:
+        raise ValueError("Unexpected report field")
     if state.get("schemaVersion") != 1 or len(state.get("axes", [])) != 6:
         raise ValueError("Expected six axes at schema version one")
     if {axis.get("id") for axis in state["axes"]} != AXES:
         raise ValueError("Six-axis IDs are missing, repeated or unrecognized")
     if any(state.get("argos", {}).get(k) is not False for k in ("independentAuditCompleted",)):
         raise ValueError("ARGOS audit requires independent runtime evidence")
+    if state["argos"]["frameworkPath"] != "data/argos-assurance.json" or state["pulse"]["registryPath"] != "pulse/registry.json":
+        raise ValueError("Unknown source path")
     framework = read_json(root / state["argos"]["frameworkPath"])
     cycle_ids = {entry["id"] for entry in framework["assurance_cycle"]}
     if not set(state["argos"]["cycleReferences"]) <= cycle_ids:
@@ -33,6 +37,8 @@ def build(root, state):
     if state["pulse"]["verifiedAgentCount"] is not None or state["pulse"]["verifiedCountryCount"] is not None:
         raise ValueError("PULSE active counts require separate verification")
     for axis in state["axes"]:
+        if not set(axis) <= {"id", "label", "stage", "deploymentVerified", "agentIntegrationVerified", "sourcePaths", "evidence", "observation", "limit"}:
+            raise ValueError("Unexpected axis field")
         if axis.get("stage") not in STAGES or axis.get("deploymentVerified") is not False:
             raise ValueError("Deployment claim lacks verification")
         if axis.get("agentIntegrationVerified") is not False or not axis.get("evidence"):
@@ -42,12 +48,16 @@ def build(root, state):
             if path.is_absolute() or ".." in path.parts or not (root.joinpath(*path.parts)).is_file():
                 raise ValueError("Source evidence missing or unsafe")
         for evidence in axis["evidence"]:
+            if set(evidence) != {"kind", "url"}:
+                raise ValueError("Unexpected evidence field")
             url = evidence.get("url", "")
             if evidence.get("kind") not in EVIDENCE_KINDS or not (SAFE_GITHUB.fullmatch(url) or url == NIST):
                 raise ValueError("Unapproved evidence link")
             if evidence["kind"] == "standard" and url != NIST:
                 raise ValueError("Incorrect standards source")
         observed = axis.get("observation", {})
+        if not set(observed) <= {"kind", "filesScanned", "candidateCount", "runtimeVerified", "pqcDeployed", "runId", "observedAtLocal", "jobId", "status", "deviceQueue", "shotsRequested", "collection"}:
+            raise ValueError("Unexpected observation field")
         if observed.get("kind") == "historical_provider_status":
             if observed.get("status") not in {"Queued", "Running", "Finished", "PartiallyFinished", "Failed", "Cancelled"}:
                 raise ValueError("Unknown historical provider status")
