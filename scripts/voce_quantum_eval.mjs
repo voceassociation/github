@@ -1,7 +1,7 @@
 // Bounded, zero-cost quantum-computing evaluation for public or synthetic graphs.
 // This is an ideal state-vector simulation on the local CPU, never a hardware run.
 import {pathToFileURL} from 'node:url';
-import {readFile} from 'node:fs/promises';
+import {readFile, stat} from 'node:fs/promises';
 
 function validated(job) {
   if (!job || !['public', 'synthetic'].includes(job.dataClass) ||
@@ -12,7 +12,7 @@ function validated(job) {
   const edges = [], seen = new Set();
   for (const pair of job.edges) {
     if (!Array.isArray(pair) || pair.length !== 2 ||
-        !pair.every(v => Number.isInteger(v) && v >= 0 && v < job.vertices) ||
+        ![pair[0],pair[1]].every(v => Number.isInteger(v) && v >= 0 && v < job.vertices) ||
         pair[0] === pair[1]) throw Error('Invalid edge');
     const edge = [...pair].sort((a, b) => a - b);
     const key = edge.join(':');
@@ -72,6 +72,7 @@ export function evaluate(job) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     if (process.argv.length !== 3) throw Error('Usage: node scripts/voce_quantum_eval.mjs TASK.json');
+    if ((await stat(process.argv[2])).size > 8192) throw Error('Task file exceeds 8192 bytes');
     console.log(JSON.stringify(evaluate(JSON.parse(await readFile(process.argv[2], 'utf8'))), null, 2));
   } catch (error) {
     console.error(String(error.message)); process.exitCode=1;
