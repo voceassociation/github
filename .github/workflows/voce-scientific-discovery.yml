@@ -1,0 +1,22 @@
+name: VOCE scientific discovery checks
+on:
+  pull_request:
+    paths:
+      - 'scientific-discovery/**'
+      - '.github/workflows/voce-scientific-discovery.yml'
+  push:
+    paths:
+      - 'scientific-discovery/**'
+      - '.github/workflows/voce-scientific-discovery.yml'
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python3 -m unittest discover -s scientific-discovery -p 'test_*.py' -v
+      - run: python3 scientific-discovery/discovery.py atlas-query data/atlas.json --node health > /dev/null
