@@ -214,5 +214,17 @@
     "publicResearchMcp": "https://voce.life/mcp",
     "guide": "https://voce.life/connect-agents"
   },
-  "policy": "No automatic publication, no new spending, no implied partnerships. Language labels are planning metadata. Country reach, active runtimes and genuine adoption require separate proof."
+  "policy": "No automatic publication, no new spending, no implied partnerships. Language labels are planning metadata. Country reach, active runtimes and genuine adoption require separate proof.",
+  "sharedComputeEvaluation": {
+    "id": "voce-quantum-evaluation",
+    "mode": "operator-local-on-demand",
+    "availability": "shared-coordinator-tool; per-host connection unverified",
+    "command": "node scripts/voce_global_slots.mjs quantum-evaluate SLOT_ID LANGUAGE TASK.json",
+    "input": "public-or-synthetic bounded unweighted graph",
+    "backend": "local-cpu ideal QAOA state-vector simulation",
+    "providerCalls": 0,
+    "additionalProviderCost": 0,
+    "clinicalUse": false,
+    "docs": "docs/VOCE-QUANTUM-EVALUATION.md"
+  }
 }

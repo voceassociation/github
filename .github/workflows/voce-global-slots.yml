@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - 'scripts/voce_global_slots.mjs'
+      - 'scripts/voce_quantum_eval.mjs'
+      - 'tests/voce_quantum_eval.mjs'
+      - 'data/voce-global-agent-network.json'
+      - 'docs/VOCE-QUANTUM-EVALUATION.md'
       - '.github/workflows/voce-global-slots.yml'
 permissions:
   contents: read
@@ -18,6 +22,8 @@ jobs:
           persist-credentials: false
       - name: Verify 800-slot plan
         run: node scripts/voce_global_slots.mjs self-test
+      - name: Verify shared quantum evaluation route
+        run: node tests/voce_quantum_eval.mjs
       - name: Exercise existing profile runner through synthetic loopback
         run: |
           python3 - <<'PY'
