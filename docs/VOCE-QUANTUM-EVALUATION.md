@@ -48,6 +48,12 @@ The IBM probe restricts automatic instance selection to the Open plan in us-east
 
 Provider documentation: [IBM authentication](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/initialize-account), [IBM Open plan](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview), [QUAFU SDK authentication](https://quafu.com.cn/en/docs/sdk/login), [QUAFU quotas](https://quafu.com.cn/en/docs/sdk/results).
 
+### Manual QUAFU repository access check
+
+The [QUAFU access workflow](../.github/workflows/voce-quafu-access.yml) can run the read-only probe in GitHub Actions after a VOCE administrator creates an API key in QUAFU's Account > API & authorizations and stores it as the repository Actions secret `QUAFU_API_KEY`. The workflow is manual only, restricted to the VOCE repository's main branch, read-only on GitHub, and does not submit a circuit. Start it through Actions > VOCE Quantique — QUAFU access check > Run workflow. A successful run confirms authenticated access and quota, not quantum hardware execution. Account browser cookies cannot be used by this workflow.
+
+A key is a long-lived credential. Create one for this integration, give it a descriptive name, never paste it in chat, code, logs or an issue, and revoke it in QUAFU if compromised. GitHub Actions secrets must be configured by an administrator through [GitHub's secret settings](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) before dispatch. A manual workflow is not a hosted VOCE service; no regional configuration receives the key.
+
 ## Next stage: hosted service
 
 VOCE Intelligence would provide an authenticated research API and job queue. CPU/GPU baselines, versioned datasets and seeds, simulation, cost estimation, ARGOS independent review and a result ledger precede optional hardware access. Hardware execution adapters for IBM Quantum or QUAFU are **not implemented** by this pilot; the read-only access checks above are not execution adapters. They require provider credentials, reviewed terms, region and data-flow assessment, per-tenant quotas, hard cost ceilings and approval for spending. Never place credentials or patient, genomic or confidential records in this public repository or in a QPU task. Actual research benefit requires comparison with the strongest relevant classical method and independent validation.
