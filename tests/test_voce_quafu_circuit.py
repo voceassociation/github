@@ -1,13 +1,21 @@
+import io
+import json
+import os
+import runpy
+import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
-from scripts.voce_quafu_circuit import collect, select_device, submit
+from scripts.voce_quafu_circuit import CircuitTaskFailure, collect, select_device, submit
 
 
 BACKEND = "Dongling"
 JOB_ID = "test-job"
 SHOTS = 1024
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "voce_quafu_circuit.py"
 
 
 def device(name=BACKEND, kind="real", status="online", min_shots=SHOTS):
@@ -41,6 +49,7 @@ def client_for_result(**changes):
     fields = {
         "ok": True,
         "status": "Finished",
+        "error": None,
         "target": BACKEND,
         "backend": BACKEND,
         "shots_requested": SHOTS,
@@ -57,7 +66,7 @@ def client_for_result(**changes):
     }
     fields.update(changes)
     client = Mock(spec=["job"])
-    client.job.return_value.result.return_value = SimpleNamespace(**fields)
+    client.job.return_value.results.return_value = [SimpleNamespace(**fields)]
     return client
 
 
@@ -74,6 +83,18 @@ class SelectDeviceTests(unittest.TestCase):
     def test_rejects_device_requiring_more_than_shot_cap(self):
         with self.assertRaises(ValueError):
             select_device([device(min_shots=2048)])
+
+    def test_requested_device_must_meet_the_same_bounds(self):
+        devices = [
+            device(),
+            device("sim", kind="sim"),
+            device("offline", status="offline"),
+            device("costly", min_shots=2048),
+            dict(device("narrow"), n_qubits=1),
+        ]
+        for name in ("sim", "offline", "costly", "narrow", "missing", BACKEND.lower()):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                select_device(devices, name)
 
 
 class SubmitTests(unittest.TestCase):
@@ -111,7 +132,7 @@ class CollectTests(unittest.TestCase):
         client = client_for_result()
         entry = collect(client, JOB_ID, BACKEND, SHOTS)
         client.job.assert_called_once_with(JOB_ID)
-        client.job.return_value.result.assert_called_once_with(timeout=600)
+        client.job.return_value.results.assert_called_once_with(timeout=600)
         self.assertEqual(entry["counts"], {"00": 511, "11": 513})
         self.assertEqual(entry["backend"], BACKEND)
         self.assertEqual(entry["shotsReturned"], SHOTS)
@@ -145,6 +166,69 @@ class CollectTests(unittest.TestCase):
     def test_rejects_mismatched_requested_shots(self):
         with self.assertRaises(ValueError):
             collect(client_for_result(shots_requested=2048), JOB_ID, BACKEND, SHOTS)
+
+    def test_rejects_empty_or_multi_task_job(self):
+        client = client_for_result()
+        results = client.job.return_value.results
+        task = results.return_value[0]
+        for unexpected in ([], [task, task]):
+            results.return_value = unexpected
+            with self.subTest(size=len(unexpected)), self.assertRaises(ValueError):
+                collect(client, JOB_ID, BACKEND, SHOTS)
+
+    def test_rejects_cancelled_result_with_no_provider_error(self):
+        client = client_for_result(status="Cancelled", ok=False, error=None)
+        with self.assertRaises(CircuitTaskFailure) as caught:
+            collect(client, JOB_ID, BACKEND, SHOTS)
+        diagnostic = json.loads(str(caught.exception))
+        self.assertEqual(diagnostic["status"], "Cancelled")
+        self.assertIsNone(diagnostic["retryable"])
+
+    def test_unrecognized_or_freeform_fields_are_never_printed(self):
+        client = client_for_result(ok=False, status="Bad input with private content",
+                                   error={"category": "qf_private", "stage": "private stage",
+                                          "retryable": "private flag", "detail": "private detail"})
+        with self.assertRaises(CircuitTaskFailure) as caught:
+            collect(client, JOB_ID, BACKEND, SHOTS)
+        self.assertEqual(json.loads(str(caught.exception)), {
+            "status": "unknown", "category": None, "stage": None, "retryable": None,
+        })
+
+
+class CommandTests(unittest.TestCase):
+    def run_cli(self, client, arguments, **env):
+        environment = {"QUAFU_API_KEY": "mock-test-key", **env}
+        module = SimpleNamespace(Client=lambda **kwargs: client)
+        with (patch.dict(os.environ, environment, clear=True),
+              patch.dict(sys.modules, {"quafu": module}),
+              patch.object(sys, "argv", [str(SCRIPT), *arguments])):
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+
+    def test_submit_uses_exact_hardware_target_from_environment(self):
+        client = client_for_submit()
+        client.devices.return_value = [device(min_shots=128), device("Baihua")]
+        with redirect_stdout(io.StringIO()):
+            self.run_cli(client, ["submit"], QUAFU_TARGET="Baihua")
+        self.assertEqual(client.submit.call_args.kwargs["target"], "Baihua")
+        self.assertEqual(client.submit.call_args.kwargs["shots"], SHOTS)
+
+    def test_failed_task_exits_nonzero_with_safe_diagnostic(self):
+        client = client_for_result(ok=False, status="Failed", counts=None, error={
+            "category": "runtime.deviceUnavailable", "stage": "hardware", "retryable": False,
+            "detail": "private token", "vars": {"private": "value"},
+        })
+        stderr, stdout = io.StringIO(), io.StringIO()
+        with redirect_stderr(stderr), redirect_stdout(stdout), self.assertRaises(SystemExit) as caught:
+            self.run_cli(client, ["collect", JOB_ID, BACKEND, str(SHOTS)])
+        self.assertNotEqual(caught.exception.code, 0)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertNotIn("private", stderr.getvalue())
+        diagnostic = json.loads(stderr.getvalue().split(": ", 1)[1])
+        self.assertEqual(diagnostic["status"], "Failed")
+        self.assertEqual(diagnostic["category"], "runtime.deviceUnavailable")
+        self.assertEqual(diagnostic["stage"], "hardware")
+        self.assertIs(diagnostic["retryable"], False)
+        self.assertIn("unavailable", diagnostic["explanation"])
 
 
 if __name__ == "__main__":
