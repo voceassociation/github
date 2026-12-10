@@ -1,19 +1,21 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-10T17:52:40.759Z",
-  "status": "verified_sources_ready_for_ingestion",
+  "checked_at": "2026-12-10T18:00:38.380Z",
+  "status": "first_batch_published_second_batch_sources_verified",
   "source_window_requested": {
     "from": "2026-11-06",
     "through": "2026-12-10"
   },
-  "captured_ugc_publications": 47,
-  "captured_unique_texts": 46,
+  "captured_ugc_publications": 77,
+  "captured_unique_texts": 76,
   "existing_baseline_corpus": 1862,
   "source_packets": [
     "backfill/raw/browser/2026-12-07.json",
     "backfill/raw/browser/2026-12-08.json",
     "backfill/raw/browser/2026-12-09.json",
-    "backfill/raw/browser/2026-12-10.json"
+    "backfill/raw/browser/2026-12-10.json",
+    "backfill/raw/browser/2026-12-06.json",
+    "backfill/raw/browser/2026-12-05.json"
   ],
   "verified_by_date": {
     "2026-12-10": 11,
@@ -34,21 +36,33 @@
   "pending_intervals": [
     {
       "from": "2026-11-06",
-      "through": "2026-12-06",
+      "through": "2026-12-04",
       "status": "pending_capture"
     },
     {
-      "from": "2026-12-07",
+      "from": "2026-12-05",
       "through": "2026-12-10",
-      "status": "partial_capture_boundary_not_reached"
+      "status": "captured_partial_oldest_day_boundary_not_reached"
     }
   ],
-  "resume_boundary": "urn:li:ugcPost:7535585771408220160",
+  "resume_boundary": "urn:li:ugcPost:7534845905724698624",
   "historical_conflicts_preserved": 334,
   "original_existing_texts_modified": false,
   "permanent_urls_modified": false,
   "media_downloaded": false,
   "facebook_used": false,
   "metricool_used": false,
-  "session_secrets_saved": false
+  "session_secrets_saved": false,
+  "first_batch": {
+    "source_commit": "d2a2de1bca3510eaefb1209a614f9e60ecf1cbc8",
+    "new_unique_texts": 46,
+    "corpus_items": 1908,
+    "ingestion_workflow": "https://github.com/voceassociation/github/actions/runs/48609558579",
+    "live_article_verified": "https://voce.life/archive/2026/12/10/l-homme-qui-a-donne-plus-de-400-uvres-d-art-et-decide-de-mettre-fin-a-sa-7536823937511358465",
+    "r2_source_snapshot_complete": true,
+    "r2_derived_backup_complete": false
+  },
+  "second_batch_sources": 30,
+  "ingestion_date_selection_repair": "Render and IndexNow-submit source dates changed in this batch, including historical browser packets, rather than repeatedly selecting only four root raw dates.",
+  "date_selection_checks_passed": 3
 }

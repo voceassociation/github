@@ -31,8 +31,44 @@ jobs:
       - name: Validate discovery publication safeguards
         run: python3 -m unittest discover -s backfill/tests -p test_discovery.py
 
-      - name: Publish permanent corpus routes
-        run: python3 backfill/publish_current.py
+      - name: Publish permanent corpus routes for this source batch
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          # Render the dates in this commit, including historical/browser packets.
+          # A historical backfill must not silently render only the latest four days.
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "HEAD^", "HEAD", "--", "backfill/raw"],
+              text=True,
+          ).splitlines()
+          days = sorted({
+              Path(path).stem for path in changed
+              if re.fullmatch(r"\d{4}-\d{2}-\d{2}", Path(path).stem)
+              and path.endswith(".json")
+          })
+          if not days:
+              days = sorted({
+                  path.stem
+                  for directory in (
+                      Path("backfill/raw"),
+                      Path("backfill/raw/browser"),
+                      Path("backfill/raw/facebook"),
+                  )
+                  for path in directory.glob("*.json")
+                  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem)
+              })[-4:]
+          if not days:
+              raise RuntimeError("No verified publication dates to render")
+          subprocess.run(["python3", "backfill/publish_current.py", *days], check=True)
+          batch_path = Path(os.environ["RUNNER_TEMP"]) / "voce-backfill-days.json"
+          batch_path.write_text(json.dumps(days), encoding="utf-8")
+          print({"rendered_source_dates": days})
+          PY
 
       - name: Refresh public MCP citation index
         run: python3 scripts/build-mcp-public-index.py
@@ -133,12 +169,8 @@ jobs:
 
           root = pathlib.Path(".")
           routes = json.loads((root / "data/article-routes.json").read_text())
-          raw_days = sorted({
-              p.stem for directory in (root / "backfill/raw", root / "backfill/raw/facebook")
-              for p in directory.glob("*.json")
-              if len(p.stem) == 10
-          })
-          days = set(raw_days[-4:])
+          batch_path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "voce-backfill-days.json"
+          days = set(json.loads(batch_path.read_text(encoding="utf-8")))
           urls = sorted({
               "https://voce.life" + route["path"]
               for route in routes["items"]
