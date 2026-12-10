@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/world_edge_demo.py'
       - 'tests/test_voce_world_edge_demo.py'
+      - 'data/voce-global-agent-network.json'
       - 'docs/VOCE-WORLD-EDGE-DEMO.md'
       - '.github/workflows/voce-world-edge-demo.yml'
 permissions:
