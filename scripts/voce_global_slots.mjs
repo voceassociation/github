@@ -1,6 +1,7 @@
 // VOCE regional slot coordinator: extends the existing profile runner, not an external deployment.
 // No network or provider credentials in this module. The existing Python runner uses loopback only.
 import {readFile} from "node:fs/promises";
+import {evaluate as evaluateQuantum} from "./voce_quantum_eval.mjs";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath, pathToFileURL} from "node:url";
 export const cohorts=[
@@ -101,11 +102,21 @@ export function buildSlots(catalog,cohorts){
  return cohorts.flatMap(c=>catalog.profiles.map(p=>({id:c.id+"--"+p.id,profile:p.id,profileDigest:p.sha256,upstream:p.source,region:c.id,languages:[...c.languages],state:"configured-not-running",permissions:["draft-only","public-or-synthetic"],runtime:"operator-authorized-loopback",externalActions:false})));
 }
 export function selectSlot(slots,id,language){const slot=slots.find(s=>s.id===id);if(!slot)throw Error("Unknown slot");if(!slot.languages.includes(language))throw Error("Language not in cohort plan");return slot;}
-export function makeBrief(slot,language,brief,dataClass){if(!["public","synthetic"].includes(dataClass)||typeof brief!=="string"||!brief.trim()||brief.length>10000)throw Error("Invalid brief or data class");return "Regional context: "+slot.region+". Requested language: "+language+". Draft-only research or technical assistance for VOCE. Preserve user intent; verify claims and clearly flag uncertainty. Do not claim affiliation, publication, clinical validation or external actions. No unsolicited promotion, outreach, political influence or personal data. Task:\n"+brief;}
+export function makeBrief(slot,language,brief,dataClass){if(!["public","synthetic"].includes(dataClass)||typeof brief!=="string"||!brief.trim()||brief.length>10000)throw Error("Invalid brief or data class");return "Regional context: "+slot.region+". Requested language: "+language+". Draft-only research or technical assistance for VOCE. Preserve user intent; verify claims and clearly flag uncertainty. Do not claim affiliation, publication, clinical validation or external actions. No unsolicited promotion, outreach, political influence or personal data. Task:
+"+brief;}
 async function main(){
  const catalogue=JSON.parse(await readFile(new URL("../voce-connect/catalog.json",import.meta.url),"utf8"));
  const slots=buildSlots(catalogue,cohorts);
  const [command,id,language,port,model,taskFile,dataClass]=process.argv.slice(2);
+ if(command==="quantum-evaluate"){
+  const slot=selectSlot(slots,id,language);
+  if(!port)throw Error("Task JSON path required");
+  const taskPath=port;
+  const {stat}=await import("node:fs/promises");
+  if((await stat(taskPath)).size>8192)throw Error("Task file exceeds 8192 bytes");
+  const result=evaluateQuantum(JSON.parse(await readFile(taskPath,"utf8")));
+  console.log(JSON.stringify({slotId:slot.id,slotState:slot.state,...result},null,2));return;
+ }
  if(command==="plan"){console.log(JSON.stringify({target:800,countriesTarget:157,countryCoverageVerified:false,profiles:80,cohorts:10,activeCountVerified:null,slots},null,2));return;}
  if(command==="self-test"){
   if(slots.length!==800||new Set(slots.map(s=>s.id)).size!==800||!cohorts.every(c=>slots.filter(s=>s.region===c.id).length===80)||!slots.every(s=>s.state==="configured-not-running"&&!s.externalActions))throw Error("Plan invalid");
@@ -113,7 +124,7 @@ async function main(){
   if(n!==4)throw Error("Negative test failed");
   console.log(JSON.stringify({status:"passed",slots:800,unique:800,cohorts:10,negativeTests:n,scope:"configuration only; no inference or deployment"}));return;
  }
- if(command!=="run")throw Error("Use plan, self-test or run SLOT LANGUAGE PORT MODEL TASK_FILE public|synthetic");
+ if(command!=="run")throw Error("Use plan, self-test, quantum-evaluate SLOT LANGUAGE TASK.json or run SLOT LANGUAGE PORT MODEL TASK_FILE public|synthetic");
  const slot=selectSlot(slots,id,language);
  const p=Number(port);if(!Number.isInteger(p)||p<1||p>65535||!model||!taskFile)throw Error("Explicit authorized local worker and task file required");
  const brief=makeBrief(slot,language,await readFile(taskFile,"utf8"),dataClass);
