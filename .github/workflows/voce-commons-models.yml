@@ -1,0 +1,63 @@
+name: VOCE Commons — 800-slot model benchmark
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_commons_model_trial.py'
+      - 'scripts/voce_commons_cpu.sh'
+      - '.github/workflows/voce-commons-models.yml'
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: 'Starting slot (0–799)'
+        type: number
+        default: 0
+      limit:
+        description: 'Maximum 30 slots per model'
+        type: number
+        default: 30
+permissions:
+  contents: read
+concurrency:
+  group: voce-commons-models-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/voce_commons_model_trial.py --plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commons-800-plan
+          path: commons-800-plan.json
+          retention-days: 30
+  inference:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, ministral]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run matched synthetic missions on real local CPU
+        env:
+          OFFSET: ${{ inputs.offset || 0 }}
+          LIMIT: ${{ inputs.limit || 30 }}
+          MODEL: ${{ matrix.model }}
+        run: bash scripts/voce_commons_cpu.sh "$MODEL" "$OFFSET" "$LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commons-evidence-${{ matrix.model }}
+          path: commons-model-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
