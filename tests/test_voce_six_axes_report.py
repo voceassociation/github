@@ -50,7 +50,7 @@ class ReportTests(unittest.TestCase):
                     MODULE.build(ROOT, candidate)
 
     def test_refuses_unknown_or_unanchored_evidence(self):
-        for change in ("unknown_axis", "invalid_url", "unmatched_run", "secret_field", "escape_path"):
+        for change in ("unknown_axis", "invalid_url", "unmatched_run", "secret_field", "pulse_secret", "escape_path"):
             with self.subTest(change=change):
                 candidate = state()
                 if change == "unknown_axis":
@@ -61,6 +61,8 @@ class ReportTests(unittest.TestCase):
                     candidate["axes"][-1]["observation"]["runId"] = 1
                 elif change == "secret_field":
                     candidate["axes"][0]["apiKey"] = "private-test-value"
+                elif change == "pulse_secret":
+                    candidate["pulse"]["apiKey"] = "private-test-value"
                 else:
                     candidate["axes"][0]["sourcePaths"] = ["../private.env"]
                 with self.assertRaises(ValueError):
