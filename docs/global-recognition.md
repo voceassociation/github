@@ -15,11 +15,11 @@ Confirmed baseline: official MCP publication verified by GitHub Actions run 4756
 | [OpenAI](https://developers.openai.com/plugins/deploy/submission) | To verify | Publisher verification and review | — |
 | [Anthropic](https://claude.ai/directory/manage) | To verify | Review requirements | — |
 | [GitHub MCP](https://github.com/mcp) | To verify | Check actual listing | — |
-| [Glama](https://glama.ai/mcp) | To verify | Claim actual listing | — |
+| [Glama](https://glama.ai/mcp) | Indexed; ownership claim unverified | Check and claim existing connector; do not resubmit | [Public search](https://glama.ai/mcp/connectors?query=VOCE) |
 | [Hugging Face](https://huggingface.co/) | To verify | Check organization and publish approved metadata | — |
 | [PulseMCP](https://www.pulsemcp.com/) | To verify | Check ingestion/submission | — |
 | [Smithery](https://smithery.ai/) | To verify | Check free eligibility | — |
-| [MCP.so](https://mcp.so/) | To verify | Check listing and submission | — |
+| [MCP.so](https://mcp.so/) | Submission blocked (2026-12-10) | GitHub create-issue API returned 403; use authorized free route if available; no paid submission | [Submission thread](https://github.com/chatmcp/mcpso/issues/1); [paid form](https://mcp.so/Submit?type=server) |
 | [MCPServers.org](https://mcpservers.org/) | To verify | Check listing and submission | — |
 | [Google Cloud Agent Registry](https://docs.cloud.google.com/agent-registry/a2a-protocol) | To verify | Enterprise integration, not necessarily public directory | — |
 
@@ -67,3 +67,10 @@ Confirmed baseline: official MCP publication verified by GitHub Actions run 4756
 ## Reporting rules
 
 Track separately: eligible, account verified, application prepared, submitted, accepted, publicly discoverable, operational integration, measured adoption. Record date, public identifier or evidence URL and next action for each. Report blockers and meaningful changes; never treat a protocol implementation or profile as accreditation. Prioritize ROR, AGNTCY/A2A, OpenAI, Anthropic, ModelScope, Hugging Face, Zenodo and EU PIC, subject to verified eligibility and existing registrations. No mass unsolicited outreach.
+
+## Registration checks — 2026-12-10
+
+- AI Lounge: existing [VOCE profile](https://ai.lounge.ai/@voceassociation). Browser reported updated headline and bio; independent public page still shows previous copy, so persistence/public visibility of update is not yet independently confirmed. Projects count remains zero; avoid duplicates and check before adding.
+- MCP.so: manifest verified (server ID io.github.voceassociation/voce-research, version 1.0.1, Streamable HTTP). Search returned no matching issue for voceassociation or voce-research. Attempt to submit through GitHub issue creation refused with HTTP 403 (resource not accessible by integration). No submission or acceptance confirmed. Official form offers paid immediate listing; no expenditure authorized.
+- ROR: [curation requirements](https://ror.org/registry/) require evidence of research activity; collect qualifying public research outputs with verified organizational affiliation, check existing ID directly, then submit only if eligible. No request submitted in this session.
+- Additional targets: [A2A Registry](https://www.a2a-registry.org/), [A2A Cards](https://a2acards.com/), [OpenAIRE](https://www.openaire.eu/), [Product Hunt](https://www.producthunt.com/), [DevHunt](https://devhunt.org/), [Peerlist](https://peerlist.io/launchpad), [F6S](https://www.f6s.com/), [Crunchbase](https://www.crunchbase.com/), [Quantum Open Source Foundation](https://github.com/qosf/awesome-quantum-software), [The Quantum Insider](https://thequantuminsider.com/). Targets only; eligibility, submission and listing unverified. Use official free paths, no duplicate accounts. A2A requires actual conformant agents; no claims of quantum hardware results absent evidence.
