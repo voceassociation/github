@@ -1,6 +1,7 @@
 """Meaningful offline checks for the synthetic world/edge research slice."""
 
 import importlib.util
+import json
 import pathlib
 import unittest
 
@@ -29,6 +30,19 @@ class WorldEdgeTests(unittest.TestCase):
         self.assertNotIn("observations", report)
         self.assertNotIn("rows", report)
         self.assertIn("no_secure_aggregation", report["privacy"])
+
+    def test_registry_marks_demo_as_synthetic_and_links_reproducible_evidence(self):
+        registry_path = pathlib.Path(__file__).resolve().parents[1] / "data" / "voce-global-agent-network.json"
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        entry = registry["worldEdgeResearchEvaluation"]
+        report = demo.run()
+        self.assertEqual(entry["status"], report["status"])
+        self.assertEqual(entry["configurationSha256"], report["config_sha256"])
+        self.assertEqual(entry["command"], "python3 research/world_edge_demo.py")
+        self.assertTrue(entry["evidence"].startswith("https://github.com/voceassociation/github/actions/runs/"))
+        self.assertFalse(entry["clinicalUse"])
+        self.assertFalse(entry["liveAgentDeployment"])
+        self.assertIn("synthetic", entry["input"])
 
     def test_malformed_updates_and_configs_fail_closed(self):
         with self.assertRaises(ValueError):
