@@ -1,0 +1,29 @@
+name: VOCE Quantum Gateway — synthetic regression
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/voce_quantum_gateway.mjs'
+      - 'scripts/voce_quantum_eval.mjs'
+      - 'scripts/voce_global_slots.mjs'
+      - 'tests/voce_quantum_eval.mjs'
+      - '.github/workflows/voce-quantum-gateway.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/voce_global_slots.mjs self-test
+      - run: node tests/voce_quantum_eval.mjs
+      - name: Record synthetic reference for each provider request
+        run: |
+          echo '{"dataClass":"synthetic","vertices":3,"edges":[[0,1],[1,2],[0,2]]}' > /tmp/voce-graph.json
+          for provider in local-cpu ibm-quantum aws-braket origin-quantum; do
+            node scripts/voce_global_slots.mjs quantum-route europe-balkans--statistician en "$provider" /tmp/voce-graph.json
+          done
