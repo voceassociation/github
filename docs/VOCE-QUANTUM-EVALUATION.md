@@ -29,3 +29,24 @@ Use `node tests/voce_quantum_eval.mjs` to test the exact baseline, simulator out
 VOCE Intelligence would provide an authenticated research API and job queue. CPU/GPU baselines, versioned datasets and seeds, simulation, cost estimation, ARGOS independent review and a result ledger precede optional hardware access. Hardware adapters for IBM Quantum or Amazon Braket are **not implemented** by this pilot. They require provider credentials, reviewed terms, region and data-flow assessment, per-tenant quotas, hard cost ceilings and approval for spending. Never place credentials or patient, genomic or confidential records in this public repository or in a QPU task. Actual research benefit requires comparison with the strongest relevant classical method and independent validation.
 
 Reference: [Living Lab doctrine](VOCE-LIVING-LAB.md), [Global Agent Network](VOCE-GLOBAL-AGENT-NETWORK.md), and [shared regional configuration](../data/voce-global-agent-network.json).
+
+
+## VOCE Quantum Gateway — research access layer (10 December 2026)
+
+The shared coordinator now exposes a provider-neutral research route:
+
+```sh
+node scripts/voce_global_slots.mjs quantum-route europe-balkans--statistician en ibm-quantum graph.json
+```
+
+Provider identifiers: local-cpu, ibm-quantum, aws-braket, origin-quantum. Each route executes the existing local reference and emits a portable OpenQASM 2.0 circuit. It records requested and executed provider separately, with remoteSubmission=false, zero provider calls and zero additional provider cost. A remote selection is not a remote connection. Provider-specific compilation, hardware adapters and authenticated access remain unimplemented. The gateway has no network submission path. Run the existing quantum regression test to check routing, privacy input gates, slot validation and local fallback.
+
+| Provider | First activation gate | Official documentation |
+| --- | --- | --- |
+| IBM Quantum | Authorized Open Plan instance and remaining free quota verified; no paid plan | https://quantum.cloud.ibm.com/docs/en/ibm-quantum-platform/plans-overview |
+| AWS Braket | Local SDK first; no cloud jobs without explicit cost approval | https://aws.amazon.com/braket/pricing/ |
+| Origin Quantum (China) | Authorized QCloud credentials, eligibility, terms, data region and verified free quota | https://qcloud.originqc.com.cn/document/pyqpanda3-docs/en/tutorial/quantum-cloud-user-guide |
+
+### Intended clinician and researcher workflow (not yet hosted)
+
+An authenticated VOCE Health & Research entry point accepts a structured research question, selects an approved public or synthetic benchmark, routes to the local baseline, prepares a portable circuit and presents the evidence and uncertainty. A qualified research operator reviews the job before any external execution. A future private job queue must enforce per-user quotas, institutional permissions, explicit provider authorization and auditable receipts. Never transfer patient records, identifiable genetic data or confidential clinical information; do not use these results for diagnosis, treatment or individual decision-making. Initial research directions include molecular simulation, synthetic genomic feature-selection benchmarks and biomedical graph optimization; these are research hypotheses beyond the current small MaxCut implementation. No clinical benefit or quantum advantage is established.
