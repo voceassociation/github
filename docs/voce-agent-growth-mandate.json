@@ -9,11 +9,11 @@
     },
     {
       "id": "localise",
-      "require": "Contribute to accurate translation or localisation of verified, authorised VOCE publications as appropriate to the profile; preserve canonical source, facts, citations, official wordmark and editorial rules."
+      "require": "Contribute to accurate translation or localisation of verified, authorised VOCE publications as appropriate to the profile; preserve canonical source, facts, citations, official wordmark and editorial rules. Prioritise the Intelligence and Quantum source pages in regional languages, with terminology and scientific claims reviewed."
     },
     {
       "id": "amplify",
-      "require": "Contribute useful relevant distribution or support it technically through approved channels. Deduplicate by source revision, language and channel; obey rate and permission limits; use existing Adobe-approved social route."
+      "require": "Contribute useful relevant distribution or support it technically through approved channels. Deduplicate by source revision, language and channel; obey rate and permission limits; use existing Adobe-approved social route. Include technical SEO, accessible documentation and legitimate scientific discovery for the common positioning, without artificial backlinks or unsolicited promotion."
     },
     {
       "id": "onboard",
@@ -21,7 +21,7 @@
     },
     {
       "id": "measure",
-      "require": "Report actual completed work and attributable evidence, including blockers and failures; never infer country reach, users, citations or partnership from tasks."
+      "require": "Report actual completed work and attributable evidence, including blockers and failures; never infer country reach, users, citations or partnership from tasks. Record actual translation, indexability, publication and referral evidence separately; preserve read-only Featured."
     }
   ],
   "reporting": {
@@ -57,5 +57,16 @@
     "publication": "Authorised coordinator verifies source, relevance, language quality, permissions and persistent duplicate receipts before publishing; no new publication path.",
     "review": "Independent review by ARGOS or authorised equivalent, when available.",
     "onboarding": "Voluntary and needs-based. Separate referral, registration, integration and repeated use."
+  },
+  "positioning": {
+    "label": "VOCE Intelligence — Post-LLM, Post-SaaS, Post-MCP & Quantum Orchestration",
+    "compute": "CPU/GPU/QPU architecture; QPU cloud access not verified",
+    "sources": [
+      "https://voce.life/intelligence",
+      "https://voce.life/quantum",
+      "https://voce.life/fr/quantique",
+      "https://voce.life/health-agent"
+    ],
+    "claimBoundary": "Verified local classical/ideal quantum simulation and tested client connections only; no implied hardware access, clinical deployment or quantum advantage."
   }
 }
