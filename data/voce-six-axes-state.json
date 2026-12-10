@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-11",
+  "scope": "VOCE six research axes; source and observed evidence, not association-wide deployment",
+  "axes": [
+    {
+      "id": "world_models_spatial",
+      "label": "World Models & Spatial Intelligence",
+      "stage": "offline_demo",
+      "deploymentVerified": false,
+      "agentIntegrationVerified": false,
+      "sourcePaths": [
+        "research/world_edge_demo.py"
+      ],
+      "evidence": [
+        {
+          "kind": "merged_source",
+          "url": "https://github.com/voceassociation/github/pull/97"
+        },
+        {
+          "kind": "main_ci",
+          "url": "https://github.com/voceassociation/github/actions/runs/48669849349"
+        }
+      ],
+      "limit": "Synthetic 2D model only; no robotics, biomedical twin or real-world validation."
+    },
+    {
+      "id": "edge_federated",
+      "label": "Edge AI & Federated Learning",
+      "stage": "offline_demo",
+      "deploymentVerified": false,
+      "agentIntegrationVerified": false,
+      "sourcePaths": [
+        "research/world_edge_demo.py"
+      ],
+      "evidence": [
+        {
+          "kind": "merged_source",
+          "url": "https://github.com/voceassociation/github/pull/97"
+        },
+        {
+          "kind": "main_ci",
+          "url": "https://github.com/voceassociation/github/actions/runs/48669849349"
+        }
+      ],
+      "limit": "Three simulated sites; no hospital, patient data, secure aggregation or edge deployment."
+    },
+    {
+      "id": "post_quantum_crypto",
+      "label": "Post-Quantum Cryptography",
+      "stage": "inventory_only",
+      "deploymentVerified": false,
+      "agentIntegrationVerified": false,
+      "sourcePaths": [
+        "scripts/voce_crypto_inventory.py"
+      ],
+      "evidence": [
+        {
+          "kind": "merged_source",
+          "url": "https://github.com/voceassociation/github/pull/100"
+        },
+        {
+          "kind": "main_ci",
+          "url": "https://github.com/voceassociation/github/actions/runs/48670473325"
+        },
+        {
+          "kind": "standard",
+          "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/publications"
+        }
+      ],
+      "observation": {
+        "kind": "source_inventory",
+        "filesScanned": 91,
+        "candidateCount": 0,
+        "runtimeVerified": false,
+        "pqcDeployed": false
+      },
+      "limit": "No ML-KEM, ML-DSA or SLH-DSA deployment demonstrated; source-name inventory cannot verify endpoint negotiation."
+    },
+    {
+      "id": "knowledge_graph",
+      "label": "Knowledge Graph & Scientific Intelligence",
+      "stage": "read_only_prototype",
+      "deploymentVerified": false,
+      "agentIntegrationVerified": false,
+      "sourcePaths": [
+        "data/atlas.json",
+        "scientific-discovery/discovery.py"
+      ],
+      "evidence": [
+        {
+          "kind": "merged_source",
+          "url": "https://github.com/voceassociation/github/pull/98"
+        },
+        {
+          "kind": "main_ci",
+          "url": "https://github.com/voceassociation/github/actions/runs/48669982582"
+        }
+      ],
+      "limit": "Atlas query and synthetic research graph; no validated biomedical relation import or agent-wide graph service."
+    },
+    {
+      "id": "scientific_discovery",
+      "label": "Scientific Discovery Agents",
+      "stage": "offline_demo",
+      "deploymentVerified": false,
+      "agentIntegrationVerified": false,
+      "sourcePaths": [
+        "scientific-discovery/discovery.py"
+      ],
+      "evidence": [
+        {
+          "kind": "merged_source",
+          "url": "https://github.com/voceassociation/github/pull/98"
+        },
+        {
+          "kind": "main_ci",
+          "url": "https://github.com/voceassociation/github/actions/runs/48669982582"
+        }
+      ],
+      "limit": "Synthetic link prediction and one held-out fixture; no scientific/clinical validation or deployed agent."
+    },
+    {
+      "id": "self_healing",
+      "label": "Self-Healing Infrastructure",
+      "stage": "manual_read_only_reconciliation",
+      "deploymentVerified": false,
+      "agentIntegrationVerified": false,
+      "sourcePaths": [
+        "scripts/voce_quafu_reconcile.py"
+      ],
+      "evidence": [
+        {
+          "kind": "merged_source",
+          "url": "https://github.com/voceassociation/github/pull/99"
+        },
+        {
+          "kind": "main_run",
+          "url": "https://github.com/voceassociation/github/actions/runs/48670266847"
+        }
+      ],
+      "observation": {
+        "kind": "historical_provider_status",
+        "runId": 48670266847,
+        "observedAtLocal": "2026-12-11 00:13 Europe/Podgorica",
+        "jobId": "u5cf35bb8-261211-015733",
+        "status": "Queued",
+        "deviceQueue": 342,
+        "shotsRequested": 1024,
+        "collection": "pending"
+      },
+      "limit": "Manual status and guarded collection of the existing Quafu job only; no automatic recovery or provider failover."
+    }
+  ],
+  "argos": {
+    "frameworkPath": "data/argos-assurance.json",
+    "cycleReferences": [
+      "baseline",
+      "reevaluate",
+      "retain"
+    ],
+    "independentAuditCompleted": false
+  },
+  "pulse": {
+    "registryPath": "pulse/registry.json",
+    "verifiedAgentCount": null,
+    "verifiedCountryCount": null,
+    "note": "Targets and registered records do not establish active integrations."
+  }
+}

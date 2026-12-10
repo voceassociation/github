@@ -1,0 +1,31 @@
+name: VOCE six-axis evidence report
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/voce-six-axes-state.json'
+      - 'data/voce-six-axes-schema.json'
+      - 'scripts/voce_six_axes_report.py'
+      - 'tests/test_voce_six_axes_report.py'
+      - '.github/workflows/voce-six-axes-report.yml'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_voce_six_axes_report.py' -v
+      - name: Build read-only JSON evidence report
+        run: python scripts/voce_six_axes_report.py > voce-six-axes-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voce-six-axes-report
+          path: voce-six-axes-report.json
+          retention-days: 30
