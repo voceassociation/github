@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "name": "VOCE Applied Solutions",
   "description": "A decision-oriented registry connecting VOCE research on agents and LI!GHT WORKFORCE © to deployable software, platforms and infrastructure. Inclusion is documentary, not an endorsement.",
   "methodology": {
@@ -4688,6 +4688,38 @@
       ]
     },
     {
+      "id": "lw-auto-post-7535585771408220160",
+      "date": "2026-12-07",
+      "title": "98,2% des critères individuels satisfaits, mais seulement 69,6% des journées de travail intégralement réussies.",
+      "path": "/archive/2026/12/07/98-2-des-criteres-individuels-satisfaits-mais-seulement-69-6-des-journee-7535585771408220160",
+      "sectors": [
+        "legal",
+        "hr",
+        "finance",
+        "it"
+      ],
+      "themes": [
+        "LI!GHT WORKFORCE ©",
+        "agents",
+        "work transformation"
+      ]
+    },
+    {
+      "id": "lw-auto-post-7536038754705285120",
+      "date": "2026-12-08",
+      "title": "Anthropic: un verrou informatique récupère 73% des échecs de ses agents Claude Opus 5",
+      "path": "/archive/2026/12/08/anthropic-un-verrou-informatique-recupere-73-des-echecs-de-ses-agents-cl-7536038754705285120",
+      "sectors": [
+        "legal",
+        "it"
+      ],
+      "themes": [
+        "LI!GHT WORKFORCE ©",
+        "agents",
+        "work transformation"
+      ]
+    },
+    {
       "id": "lw-auto-post-7535933074367201280",
       "date": "2026-12-08",
       "title": "Dans son rapport environnemental, BlackBerry présente deux calculs des émissions indirectes liées à l'électricité consommée. Le premier repose sur le mix énergétique du réseau local, le second tient compte des contrats d'approvisionnement.",
@@ -4711,6 +4743,39 @@
       "sectors": [
         "legal",
         "finance",
+        "it"
+      ],
+      "themes": [
+        "LI!GHT WORKFORCE ©",
+        "agents",
+        "work transformation"
+      ]
+    },
+    {
+      "id": "lw-auto-post-7536370944475283456",
+      "date": "2026-12-09",
+      "title": "COURS VOCE® 063 : TASK DECOMPOSITION",
+      "path": "/archive/2026/12/09/cours-voce-063-task-decomposition-7536370944475283456",
+      "sectors": [
+        "legal",
+        "hr",
+        "it"
+      ],
+      "themes": [
+        "LI!GHT WORKFORCE ©",
+        "agents",
+        "work transformation"
+      ]
+    },
+    {
+      "id": "lw-auto-post-7536401149709606912",
+      "date": "2026-12-09",
+      "title": "Une banque dispose de 200 possibilités de contrôle humain pour 1.000 décisions automatisées. Les responsables doivent choisir les dossiers auxquels consacrer l'expertise de leurs collaborateurs.",
+      "path": "/archive/2026/12/09/une-banque-dispose-de-200-possibilites-de-controle-humain-pour-1-000-dec-7536401149709606912",
+      "sectors": [
+        "legal",
+        "hr",
+        "banking",
         "it"
       ],
       "themes": [
