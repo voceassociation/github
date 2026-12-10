@@ -38,6 +38,11 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(result["filesScanned"], 0)
             self.assertTrue(all(not paths for paths in result["candidatePaths"].values()))
 
+    def test_scanner_does_not_inventory_its_own_patterns(self):
+        result = MODULE.inventory(ROOT, ["scripts/voce_crypto_inventory.py"])
+        self.assertEqual(result["filesScanned"], 0)
+        self.assertTrue(all(not paths for paths in result["candidatePaths"].values()))
+
     def test_pqc_name_is_only_candidate_not_deployment_proof(self):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
