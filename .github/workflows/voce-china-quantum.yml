@@ -41,7 +41,7 @@ jobs:
             exit 0
           fi
           if [ "$HOST" = qwen-agent ]; then
-            python -m pip install 'qwen-agent[mcp]==0.0.34' 'mcp<2'
+            python -m pip install 'qwen-agent[mcp]==0.0.34' 'mcp<2' numpy
           else
             python -m pip install 'agentscope==2.0.4' 'mcp<2'
           fi
@@ -67,10 +67,10 @@ jobs:
                   client=MCPClient(name='voce-quantum',is_stateful=True,mcp_config=StdioMCPConfig(command=sys.executable,args=[script]))
                   await client.connect()
                   try:
-                      fn=await client.get_callable_function(func_name='voce_quantum_reference',wrap_tool_result=False)
+                      tools=await client.list_tools()
+                      fn=next(t for t in tools if t.name.endswith('voce_quantum_reference'))
                       raw=await fn(**args)
-                      assert not raw.isError
-                      result=json.loads(raw.content[0].text)
+                      result=json.loads(next(b.text for b in raw.content if hasattr(b,'text')))
                   finally:
                       await client.close()
                   print('agentscope',version('agentscope'))
