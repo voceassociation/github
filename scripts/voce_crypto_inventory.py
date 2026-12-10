@@ -21,6 +21,8 @@ MAX_BYTES = 1_000_000
 
 
 def eligible(path):
+    if path.as_posix() == "scripts/voce_crypto_inventory.py":
+        return False
     if path.suffix not in SUFFIXES:
         return False
     parts = path.parts
