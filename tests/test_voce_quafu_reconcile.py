@@ -1,7 +1,6 @@
 """Offline safety and idempotence checks for read-only Quafu reconciliation."""
 import importlib.util
 import io
-import json
 import os
 import pathlib
 import runpy
@@ -84,10 +83,9 @@ class ReconcileTests(unittest.TestCase):
         stderr, stdout = io.StringIO(), io.StringIO()
         with (patch.dict(os.environ, {"QUAFU_API_KEY": "private-api-key", "PREVIOUS_RUN": "123"}, clear=True),
               patch.dict(sys.modules, {"quafu": types.SimpleNamespace(Client=lambda **kwargs: client)}),
-              patch.object(MODULE, "recover", return_value=("existing-job", "Baihua", 1024)),
               redirect_stderr(stderr), redirect_stdout(stdout)):
             with self.assertRaises(SystemExit) as caught:
-                MODULE.main() if False else self._invoke_cli()
+                self._invoke_cli()
         self.assertEqual(caught.exception.code, 1)
         self.assertEqual(stdout.getvalue(), "")
         self.assertEqual(stderr.getvalue(), "Quafu reconciliation failed (RuntimeError).\n")
