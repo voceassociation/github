@@ -1,6 +1,17 @@
 name: VOCE Quafu hardware circuit
 on:
   workflow_dispatch:
+    inputs:
+      previous_run:
+        description: Prior workflow run ID to collect its existing Quafu job
+        required: false
+        type: string
+        default: ''
+      backend:
+        description: Hardware backend for a new submission (blank selects automatically)
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -8,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   submit:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.previous_run == ''
     environment: quantum-access
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -29,9 +40,36 @@ jobs:
         name: Submit one Bell circuit
         env:
           QUAFU_API_KEY: ${{ secrets.QUAFU_API_KEY }}
+          QUAFU_TARGET: ${{ inputs.backend }}
         run: python scripts/voce_quafu_circuit.py submit --name "VOCE Bell ${GITHUB_RUN_ID}"
+  recover:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.previous_run != ''
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      job_id: ${{ steps.receipt.outputs.job_id }}
+      backend: ${{ steps.receipt.outputs.backend }}
+      shots: ${{ steps.receipt.outputs.shots }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: receipt
+        name: Recover original submission receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN: ${{ inputs.previous_run }}
+          REQUESTED_BACKEND: ${{ inputs.backend }}
+        run: python3 scripts/voce_quafu_receipt.py
   collect:
-    needs: submit
+    needs: [submit, recover]
+    if: >-
+      !cancelled() &&
+      ((needs.submit.result == 'success' && needs.recover.result == 'skipped') ||
+       (needs.recover.result == 'success' && needs.submit.result == 'skipped'))
     environment: quantum-access
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -46,7 +84,7 @@ jobs:
       - name: Fetch and verify hardware measurements
         env:
           QUAFU_API_KEY: ${{ secrets.QUAFU_API_KEY }}
-          JOB_ID: ${{ needs.submit.outputs.job_id }}
-          BACKEND: ${{ needs.submit.outputs.backend }}
-          SHOTS: ${{ needs.submit.outputs.shots }}
+          JOB_ID: ${{ needs.submit.outputs.job_id || needs.recover.outputs.job_id }}
+          BACKEND: ${{ needs.submit.outputs.backend || needs.recover.outputs.backend }}
+          SHOTS: ${{ needs.submit.outputs.shots || needs.recover.outputs.shots }}
         run: python scripts/voce_quafu_circuit.py collect "$JOB_ID" "$BACKEND" "$SHOTS"
