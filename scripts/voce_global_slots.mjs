@@ -2,6 +2,7 @@
 // No network or provider credentials in this module. The existing Python runner uses loopback only.
 import {readFile} from "node:fs/promises";
 import {evaluate as evaluateQuantum} from "./voce_quantum_eval.mjs";
+import {routeQuantum} from "./voce_quantum_gateway.mjs";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath, pathToFileURL} from "node:url";
 export const cohorts=[
@@ -107,6 +108,14 @@ async function main(){
  const catalogue=JSON.parse(await readFile(new URL("../voce-connect/catalog.json",import.meta.url),"utf8"));
  const slots=buildSlots(catalogue,cohorts);
  const [command,id,language,port,model,taskFile,dataClass]=process.argv.slice(2);
+ if(command==="quantum-route"){
+  const slot=selectSlot(slots,id,language);
+  if(!port||!model)throw Error("Use quantum-route SLOT LANGUAGE PROVIDER TASK.json");
+  const {stat}=await import("node:fs/promises");
+  if((await stat(model)).size>8192)throw Error("Task file exceeds 8192 bytes");
+  const result=routeQuantum(port,JSON.parse(await readFile(model,"utf8")));
+  console.log(JSON.stringify({slotId:slot.id,slotState:slot.state,...result},null,2));return;
+ }
  if(command==="quantum-evaluate"){
   const slot=selectSlot(slots,id,language);
   if(!port)throw Error("Task JSON path required");
@@ -122,7 +131,7 @@ async function main(){
   if(n!==4)throw Error("Negative test failed");
   console.log(JSON.stringify({status:"passed",slots:800,unique:800,cohorts:10,negativeTests:n,scope:"configuration only; no inference or deployment"}));return;
  }
- if(command!=="run")throw Error("Use plan, self-test, quantum-evaluate SLOT LANGUAGE TASK.json or run SLOT LANGUAGE PORT MODEL TASK_FILE public|synthetic");
+ if(command!=="run")throw Error("Use plan, self-test, quantum-route SLOT LANGUAGE PROVIDER TASK.json, quantum-evaluate SLOT LANGUAGE TASK.json or run SLOT LANGUAGE PORT MODEL TASK_FILE public|synthetic");
  const slot=selectSlot(slots,id,language);
  const p=Number(port);if(!Number.isInteger(p)||p<1||p>65535||!model||!taskFile)throw Error("Explicit authorized local worker and task file required");
  const brief=makeBrief(slot,language,await readFile(taskFile,"utf8"),dataClass);
