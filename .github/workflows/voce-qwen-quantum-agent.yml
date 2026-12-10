@@ -1,0 +1,96 @@
+name: VOCE — Qwen research agent delegation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/voce-qwen-quantum-agent.yml'
+permissions:
+  contents: read
+concurrency:
+  group: voce-qwen-quantum-agent
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute delegated research with Chinese open-weight Qwen on CPU
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          pid=''
+          trap 'if [ -n "$pid" ]; then kill "$pid" 2>/dev/null || true; fi; rm -rf "$work"' EXIT
+          curl -fsSL --retry 2 --max-time 600 https://github.com/ggml-org/llama.cpp/releases/download/b8500/llama-b8500-bin-ubuntu-x64.tar.gz -o "$work/server.tgz"
+          (cd "$work" && echo 'f143ec751cc9cb5b2276305dd7264d02d95cb8f825e1b914a18d8cc08f1a0039  server.tgz' | sha256sum --check)
+          tar -xzf "$work/server.tgz" -C "$work"
+          server=$(find "$work" -type f -name llama-server -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$server")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          curl -fsSL --retry 2 --max-time 600 https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf -o "$work/qwen.gguf"
+          (cd "$work" && echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  qwen.gguf' | sha256sum --check)
+          "$server" --host 127.0.0.1 --port 8082 -m "$work/qwen.gguf" --alias Qwen3-8B-Q4_K_M -ngl 0 -c 4096 -np 1 -t "$(nproc)" --jinja --reasoning off --no-warmup > "$work/server.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 120); do
+            if curl -fs http://127.0.0.1:8082/health >/dev/null; then break; fi
+            kill -0 "$pid" || { tail -30 "$work/server.log"; exit 1; }
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:8082/health
+          python -m pip install 'mcp>=1.12,<2'
+          mkdir -p evidence
+          python - <<'PY'
+          import asyncio,json,sys,time,urllib.request
+          from pathlib import Path
+          from mcp import ClientSession,StdioServerParameters
+          from mcp.client.stdio import stdio_client
+          model="Qwen3-8B-Q4_K_M"
+          task="Act as a VOCE research agent. Independently choose one of two synthetic graph benchmarks: a triangle (3 vertices, edges 0-1, 1-2, 0-2) or a path (4 vertices, edges 0-1, 1-2, 2-3). Use the quantum reference tool to request Origin Quantum as a target, but do not submit a remote job. Then interpret exact classical optimum, ideal QAOA and limitations. No patient information, no hardware claim, no spending."
+          def infer(messages,tools=None):
+              payload={"model":model,"messages":messages,"temperature":0,"max_tokens":400,"seed":1210}
+              if tools: payload.update({"tools":tools,"tool_choice":"required"})
+              req=urllib.request.Request("http://127.0.0.1:8082/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=240) as r: return json.load(r)["choices"][0]["message"]
+          async def main():
+              start=time.monotonic()
+              messages=[{"role":"system","content":"You are a bounded research agent. Call only the available read-only research tool. Never invent an execution or clinical result."},{"role":"user","content":task}]
+              params=StdioServerParameters(command=sys.executable,args=[str(Path("scripts/voce_quantum_mcp.py").resolve())])
+              async with stdio_client(params) as (read,write):
+                  async with ClientSession(read,write) as client:
+                      await client.initialize()
+                      catalogue=await client.list_tools()
+                      tools=[{"type":"function","function":{"name":t.name,"description":t.description,"parameters":t.inputSchema}} for t in catalogue.tools if t.name=="voce_quantum_reference"]
+                      decision=infer(messages,tools)
+                      Path("evidence/model-decision.json").write_text(json.dumps(decision,indent=2))
+                      calls=decision.get("tool_calls") or []
+                      if len(calls)!=1: raise RuntimeError("Model did not produce exactly one tool call")
+                      call=calls[0]
+                      assert call["function"]["name"]=="voce_quantum_reference"
+                      args=json.loads(call["function"]["arguments"])
+                      assert args.get("data_class")=="synthetic" and args.get("provider")=="origin-quantum"
+                      assert (args.get("vertices"),args.get("edges")) in [(3,[[0,1],[1,2],[0,2]]),(4,[[0,1],[1,2],[2,3]])]
+                      raw=await client.call_tool("voce_quantum_reference",arguments=args)
+                      assert not raw.isError
+                      result=json.loads(raw.content[0].text)
+                      assert result["remoteSubmission"] is False and result["providerCalls"]==0
+                      messages += [{"role":"assistant","content":decision.get("content") or "", "tool_calls":calls},{"role":"tool","tool_call_id":call["id"],"content":json.dumps(result)}]
+                      final=infer(messages)
+                      report={"model":model,"model_revision":"7c41481f57cb95916b40956ab2f0b139b296d974","execution":"actual local Qwen inference with model-selected MCP call","task":task,"decision":decision,"tool_result":result,"interpretation":final,"elapsed_seconds":round(time.monotonic()-start,2),"provider_cost":0,"validation":"transport and bounded inputs checked; interpretation requires independent scientific review"}
+                      Path("evidence/quantum-research.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+                      print(json.dumps(report,ensure_ascii=False))
+          asyncio.run(main())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('evidence/*.json') != ''
+        with:
+          name: qwen-quantum-research-evidence
+          path: evidence/
+          retention-days: 7
