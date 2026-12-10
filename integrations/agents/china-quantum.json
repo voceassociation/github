@@ -1,0 +1,57 @@
+{
+  "schema": "voce.china.agent.integration.v1",
+  "status": "local-mcp-server-implemented-client-tests-pending",
+  "scope": "public or synthetic research only; no credentials or remote calls",
+  "mcpServers": {
+    "voce-quantum": {
+      "command": "/absolute/path/to/python",
+      "args": [
+        "/absolute/path/to/repo/scripts/voce_quantum_mcp.py"
+      ]
+    }
+  },
+  "clients": [
+    {
+      "id": "qwen-code",
+      "mode": "native MCP stdio",
+      "test": ".github/workflows/voce-china-quantum.yml",
+      "status": "test-configured"
+    },
+    {
+      "id": "qwen-agent",
+      "mode": "native MCP stdio",
+      "test": ".github/workflows/voce-china-quantum.yml",
+      "status": "test-configured"
+    },
+    {
+      "id": "agentscope",
+      "mode": "native MCP stdio",
+      "test": ".github/workflows/voce-china-quantum.yml",
+      "status": "test-configured"
+    },
+    {
+      "id": "modelscope-ms-agent",
+      "mode": "MCP-compatible candidate",
+      "status": "operator-configuration-and-test-required",
+      "source": "https://github.com/modelscope/ms-agent"
+    },
+    {
+      "id": "deepseek",
+      "mode": "function-calling through authorized host",
+      "status": "model-session-unverified",
+      "source": "https://api-docs.deepseek.com/guides/tool_calls/"
+    },
+    {
+      "id": "z-ai-glm",
+      "mode": "function calling or MCP-capable host",
+      "status": "model-session-unverified",
+      "source": "https://docs.z.ai/guides/capabilities/mcp-call"
+    },
+    {
+      "id": "origin-quantum",
+      "mode": "quantum provider",
+      "status": "remote-adapter-and-account-required"
+    }
+  ],
+  "costPolicy": "No cloud calls, no paid inference, no secrets in repository. Local CPU reference only."
+}
