@@ -1,0 +1,17 @@
+{
+  "name": "voce-quantum-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./voce_quantum_gateway.mjs",
+    "./evaluate": "./voce_quantum_eval.mjs"
+  },
+  "scripts": {
+    "test": "node --test sdk.test.mjs"
+  }
+}
