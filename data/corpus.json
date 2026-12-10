@@ -6,7 +6,7 @@
   "public_access": true,
   "rights": "Copyright © VOCE Association. All rights reserved. Public access does not grant a license to reproduce, redistribute, train on, or commercially exploit the corpus except where separately authorized.",
   "provenance": "Entries reproduce texts actually published by VOCE and preserve the original publication identifier and URL when available.",
-  "generated_at": "2026-12-10T18:01:28.617200+00:00",
+  "generated_at": "2026-12-10T18:06:27.029294+00:00",
   "item_count": 1938,
   "items": [
     {
@@ -31435,6 +31435,12 @@
         "retrieved_at": "2026-12-08T07:58:23.614Z",
         "visible_relative_time": "1 h •",
         "date_basis": "Relative LinkedIn publication age 1 h • observed on 2026-12-08 Europe/Podgorica; exact hour unknown."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31457,6 +31463,12 @@
         "retrieved_at": "2026-12-08T07:58:23.614Z",
         "visible_relative_time": "2 h •",
         "date_basis": "Relative LinkedIn publication age 2 h • observed on 2026-12-08 Europe/Podgorica; exact hour unknown."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31479,6 +31491,12 @@
         "retrieved_at": "2026-12-08T07:58:23.614Z",
         "visible_relative_time": "3 h •",
         "date_basis": "Relative LinkedIn publication age 3 h • observed on 2026-12-08 Europe/Podgorica; exact hour unknown."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31505,7 +31523,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31533,7 +31551,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31561,7 +31579,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31589,7 +31607,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31617,7 +31635,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31645,7 +31663,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31673,7 +31691,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31701,7 +31719,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31729,7 +31747,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31757,7 +31775,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31785,7 +31803,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31813,7 +31831,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -31837,6 +31855,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T20:07:39.739Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31859,6 +31883,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T19:07:44.558Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31881,6 +31911,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T18:07:40.974Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31903,6 +31939,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T17:07:43.034Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31925,6 +31967,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T16:07:45.086Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31947,6 +31995,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T14:07:44.460Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31969,6 +32023,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T12:07:39.332Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -31991,6 +32051,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T11:07:40.810Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32013,6 +32079,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T10:07:41.263Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32035,6 +32107,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-08T08:07:39.339Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32057,6 +32135,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T20:07:44.512Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32079,6 +32163,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T19:07:41.975Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32101,6 +32191,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T18:07:41.662Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32123,6 +32219,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T17:07:41.818Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32145,6 +32247,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T16:07:46.212Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32167,6 +32275,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T14:07:40.875Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32189,6 +32303,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T12:07:42.967Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32211,6 +32331,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T11:07:42.558Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32233,6 +32359,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T10:07:41.461Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32255,6 +32387,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T08:07:39.227Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32277,6 +32415,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T07:07:40.453Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32299,6 +32443,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T06:07:43.203Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32321,6 +32471,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T05:07:39.380Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32343,6 +32499,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-09T04:07:39.211Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32365,6 +32527,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T16:07:47.643Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32387,6 +32555,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T14:07:40.489Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32409,6 +32583,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T12:07:42.243Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32431,6 +32611,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T11:07:41.205Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32453,6 +32639,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T10:07:46.192Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32483,7 +32675,13 @@
           "date_published": "2026-12-10",
           "source_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536688034965151744/"
         }
-      ]
+      ],
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
+      }
     },
     {
       "id": "linkedin:7536672941946695681",
@@ -32505,6 +32703,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T06:07:41.522Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32527,6 +32731,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T05:07:40.559Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32549,6 +32759,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T04:08:27.550Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -32571,6 +32787,12 @@
         "retrieved_at": "2026-12-10T17:52:40.759Z",
         "visible_relative_time": null,
         "date_basis": "LinkedIn published_date 2026-12-10T17:07:42.396Z verified from original public page and converted to Europe/Podgorica civil date; not inferred from relative age or numeric ID."
+      },
+      "academy_classification": {
+        "class": "A",
+        "label": "editorial/archive",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
+        "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
     {
@@ -33381,7 +33603,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     },
@@ -33409,7 +33631,7 @@
       "academy_classification": {
         "class": "A",
         "label": "editorial/archive",
-        "reviewed_at": "2026-12-10T18:01:28.617200+00:00",
+        "reviewed_at": "2026-12-10T18:06:27.029294+00:00",
         "reason": "Published editorial or OPÉRA VOCE item; not a formal research output."
       }
     }

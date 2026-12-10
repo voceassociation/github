@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T18:01:27.809895+00:00",
+  "updated_at": "2026-12-10T18:06:26.263292+00:00",
   "complete": false,
   "window": {
     "from": "2026-03-01",
@@ -1809,7 +1809,7 @@
     }
   },
   "retrieved_unique_publications": 1941,
-  "newly_archived": 30,
+  "newly_archived": 0,
   "academy_corpus_items": 1938,
   "text_conflicts": 334,
   "adobe_provenance_verified": 0,
@@ -1892,21 +1892,23 @@
     },
     "current_publication_ingest": {
       "dates": [
-        "2026-12-05",
-        "2026-12-06",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10"
       ],
       "verified_source": "VOCE verified source packets with explicit platform provenance",
-      "items_processed": 42,
+      "items_processed": 51,
       "corpus_items_after": 1938,
       "classification": "A editorial/archive",
-      "static_pages_verified_for_generation": 42,
+      "static_pages_verified_for_generation": 51,
       "daily_archives": [
-        "archive/2026-12-05.html",
-        "archive/2026-12-06.html",
-        "archive/2026-12-07.html"
+        "archive/2026-12-07.html",
+        "archive/2026-12-08.html",
+        "archive/2026-12-09.html",
+        "archive/2026-12-10.html"
       ],
-      "completed_at": "2026-12-10T18:01:28.617200+00:00"
+      "completed_at": "2026-12-10T18:06:27.029294+00:00"
     },
     "catchup": {
       "checked_at": "2026-10-02T14:14:36.448689+00:00",
