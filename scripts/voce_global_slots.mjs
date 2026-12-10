@@ -136,9 +136,9 @@ async function main(){
  const p=Number(port);if(!Number.isInteger(p)||p<1||p>65535||!model||!taskFile)throw Error("Explicit authorized local worker and task file required");
  const brief=makeBrief(slot,language,await readFile(taskFile,"utf8"),dataClass);
  const started=Date.now();
- const child=spawnSync(process.env.PYTHON||"python3",[fileURLToPath(new URL("./voce_profile.py",import.meta.url)),slot.profile,"--port",String(p),"--model",model,"--mode","summary","--data-class",dataClass],{input:brief,encoding:"utf8",timeout:190000,maxBuffer:1024*1024});
+ const child=spawnSync(process.env.PYTHON||"python3",[fileURLToPath(new URL("./voce_profile.py",import.meta.url)),slot.profile,"--port",String(p),"--model",model,"--mode","summary","--data-class",dataClass,"--directive-slot",slot.id,"--directive-language",language],{input:brief,encoding:"utf8",timeout:190000,maxBuffer:1024*1024});
  if(child.error||child.status!==0){console.error(JSON.stringify({id,status:"failed",elapsedMs:Date.now()-started,error:"Local worker execution failed; verify operator configuration"}));process.exitCode=1;return;}
  const result=JSON.parse(child.stdout);
- console.log(JSON.stringify({id,region:slot.region,language,status:"inference-completed",elapsedMs:Date.now()-started,model,mode:"summary",qualityVerified:false,externalActions:false,result},null,2));
+ console.log(JSON.stringify({id,region:slot.region,language,status:result.directiveReceipt?.challengeMatched&&result.text?"inference-completed":"inference-returned-ack-or-task-missing",directiveReceipt:result.directiveReceipt??null,elapsedMs:Date.now()-started,model,mode:"summary",qualityVerified:false,externalActions:false,result},null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();
