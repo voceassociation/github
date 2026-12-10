@@ -1,0 +1,52 @@
+name: VOCE Quafu hardware circuit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-quafu-hardware
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    environment: quantum-access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      job_id: ${{ steps.submit.outputs.job_id }}
+      backend: ${{ steps.submit.outputs.backend }}
+      shots: ${{ steps.submit.outputs.shots }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p 'test_voce_quafu_circuit.py' -v
+      - run: python -m pip install --no-deps quafu-sdk==0.3.0
+      - id: submit
+        name: Submit one Bell circuit
+        env:
+          QUAFU_API_KEY: ${{ secrets.QUAFU_API_KEY }}
+        run: python scripts/voce_quafu_circuit.py submit --name "VOCE Bell ${GITHUB_RUN_ID}"
+  collect:
+    needs: submit
+    environment: quantum-access
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --no-deps quafu-sdk==0.3.0
+      - name: Fetch and verify hardware measurements
+        env:
+          QUAFU_API_KEY: ${{ secrets.QUAFU_API_KEY }}
+          JOB_ID: ${{ needs.submit.outputs.job_id }}
+          BACKEND: ${{ needs.submit.outputs.backend }}
+          SHOTS: ${{ needs.submit.outputs.shots }}
+        run: python scripts/voce_quafu_circuit.py collect "$JOB_ID" "$BACKEND" "$SHOTS"

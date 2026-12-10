@@ -26,7 +26,7 @@ Use `node tests/voce_quantum_eval.mjs` to test the exact baseline, simulator out
 
 ## Optional read-only cloud access checks
 
-IBM Quantum Open and QUAFU (China) are candidate platforms. This repository contains a read-only probe, **not** a connected VOCE account or a QPU execution adapter. An account administrator must create a provider account and key privately. Never paste keys into GitHub, chat or task JSON.
+The account probes below check IBM Quantum Open and QUAFU (China) in read-only mode. QUAFU circuit execution has a separate manual workflow. An account administrator must create a provider account and key privately. Never paste keys into GitHub, chat or task JSON.
 
 On a trusted host with Python 3.9+ and the relevant official SDK installed:
 
@@ -54,9 +54,15 @@ The [QUAFU access workflow](../.github/workflows/voce-quafu-access.yml) can run 
 
 A key is a long-lived credential. Create one for this integration, give it a descriptive name, never paste it in chat, code, logs or an issue, and revoke it in QUAFU if compromised. An administrator must first create the `quantum-access` environment in repository Settings > Environments, restrict deployment branches to `main`, set required reviewers (and prevent self-review where appropriate), then add its `QUAFU_API_KEY` environment secret. The workflow will stay blocked until an environment reviewer approves it. See [GitHub environment controls](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) and [GitHub secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets). Do not put the key in repository-level secrets, which other workflows could reference. A manual workflow is not a hosted VOCE service; no regional configuration receives the key.
 
+### Submit one Bell circuit to QUAFU
+
+Run [VOCE Quafu hardware circuit](https://github.com/voceassociation/github/actions/workflows/voce-quafu-circuit.yml) manually on main using the same protected environment. The fixed two-qubit Bell circuit uses public synthetic input. The submit job checks normal task quota and chooses an online physical gate device at its minimum allowed shots (at most 1024). It submits once and records the job ID, target and requested shots. The collect job waits for measurements from that same device and logs the observed counts and actual shot total. The ideal distribution is 50% 00 and 50% 11. Observations on hardware can differ.
+
+If collection times out, rerun only the failed collect job. To recover manually with the same QUAFU account and installed `quafu-sdk==0.3.0`, use `python scripts/voce_quafu_circuit.py collect JOB_ID DEVICE SHOTS` with the original receipt. If submission was interrupted before logging a receipt, inspect My jobs for the name `VOCE Bell RUN_ID` before starting a new run. The per-account normal quota counts tasks. Confirm account pricing before using a paid entitlement.
+
 ## Next stage: hosted service
 
-VOCE Intelligence would provide an authenticated research API and job queue. CPU/GPU baselines, versioned datasets and seeds, simulation, cost estimation, ARGOS independent review and a result ledger precede optional hardware access. Hardware execution adapters for IBM Quantum or QUAFU are **not implemented** by this pilot; the read-only access checks above are not execution adapters. They require provider credentials, reviewed terms, region and data-flow assessment, per-tenant quotas, hard cost ceilings and approval for spending. Never place credentials or patient, genomic or confidential records in this public repository or in a QPU task. Actual research benefit requires comparison with the strongest relevant classical method and independent validation.
+VOCE Intelligence would provide an authenticated research API and job queue. CPU/GPU baselines, versioned datasets and seeds, simulation, cost estimation, ARGOS independent review and a result ledger precede optional hardware access. General-purpose hardware execution from the shared coordinator remains unimplemented. The manual QUAFU workflow above is limited to its synthetic Bell circuit. They require provider credentials, reviewed terms, region and data-flow assessment, per-tenant quotas, hard cost ceilings and approval for spending. Never place credentials or patient, genomic or confidential records in this public repository or in a QPU task. Actual research benefit requires comparison with the strongest relevant classical method and independent validation.
 
 Reference: [Living Lab doctrine](VOCE-LIVING-LAB.md), [Global Agent Network](VOCE-GLOBAL-AGENT-NETWORK.md), and [shared regional configuration](../data/voce-global-agent-network.json).
 
@@ -69,7 +75,7 @@ The shared coordinator now exposes a provider-neutral research route:
 node scripts/voce_global_slots.mjs quantum-route europe-balkans--statistician en ibm-quantum graph.json
 ```
 
-Provider identifiers: local-cpu, ibm-quantum, aws-braket, origin-quantum. Each route executes the existing local reference and emits a portable OpenQASM 2.0 circuit. It records requested and executed provider separately, with remoteSubmission=false, zero provider calls and zero additional provider cost. A remote selection is not a remote connection. Provider-specific compilation, hardware adapters and authenticated access remain unimplemented. The gateway has no network submission path. Run the existing quantum regression test to check routing, privacy input gates, slot validation and local fallback.
+Provider identifiers: local-cpu, ibm-quantum, aws-braket, origin-quantum. Each route executes the existing local reference and emits a portable OpenQASM 2.0 circuit. It records requested and executed provider separately, with remoteSubmission=false, zero provider calls and zero additional provider cost. A remote selection is not a remote connection. The shared gateway has no network submission path. The separate QUAFU workflow above performs its own authenticated submission. Run the existing quantum regression test to check routing, privacy input gates, slot validation and local fallback.
 
 | Provider | First activation gate | Official documentation |
 | --- | --- | --- |
