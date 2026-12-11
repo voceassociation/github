@@ -81,3 +81,10 @@ Contact: contact@voce.life
 ## Repository
 
 Production website source: `main` branch.
+
+## Release history and licensing
+
+- [CHANGELOG](CHANGELOG.md): documented MCP release history and source commits.
+- [LICENSE](LICENSE.md): explicit rights and component-specific licensing boundaries.
+- [Corpus rights](CORPUS_RIGHTS.txt): public discovery and citation conditions.
+- [MCP server manifest](server.json): version and canonical remote endpoint.
