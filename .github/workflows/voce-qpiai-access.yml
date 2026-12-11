@@ -22,4 +22,13 @@ jobs:
           get() { curl --silent --show-error --fail --max-time 30 -H "X-Secret-Token: $QCLOUD_TOKEN" "$api/$1"; }
           get users/me | jq -e 'type == "object" and length > 0 and (has("error") | not)' >/dev/null
           echo 'Project authentication verified'
-          get compute-resources | jq -ec '(if type == "array" then . else .compute_resources end) | select(type == "array") | map({backend_name,device_name})'
+          # Follow canonical trailing-slash redirects only on the same endpoint.
+          resource_url="$api/compute-resources"
+          status=$(curl --silent --show-error --max-time 30 -H "X-Secret-Token: $QCLOUD_TOKEN" -o "$RUNNER_TEMP/resources" -w '%{http_code} %{redirect_url}' "$resource_url")
+          case "$status" in
+            "200 ") ;;
+            "301 $resource_url/"|"302 $resource_url/"|"307 $resource_url/"|"308 $resource_url/")
+              get compute-resources/ > "$RUNNER_TEMP/resources" ;;
+            *) echo "Catalogue returned HTTP ${status%% *}"; exit 1 ;;
+          esac
+          cat "$RUNNER_TEMP/resources" | jq -ec '(if type == "array" then . else .compute_resources end) | select(type == "array") | map({backend_name,device_name})'
