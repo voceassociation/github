@@ -1,0 +1,27 @@
+name: VOCE Radar read-only pilot
+on:
+  push:
+    branches: [voce/revenue-radar-sources]
+    paths:
+      - scripts/voce_revenue_radar.py
+      - .github/workflows/voce-revenue-radar-pilot.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and probe official sources
+        shell: bash
+        run: |
+          python3 -m py_compile scripts/voce_revenue_radar.py
+          python3 scripts/voce_revenue_radar.py > /tmp/radar.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/radar.json'))
+          for x in r['sources']:
+              print(x['source'], x['status'], 'sample_count='+str(len(x.get('records',[]))), 'http_status='+str(x.get('http_status','n/a')), 'error='+str(x.get('error_type','n/a')))
+          PY
+          rm /tmp/radar.json
