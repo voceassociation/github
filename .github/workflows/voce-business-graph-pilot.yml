@@ -1,0 +1,19 @@
+name: VOCE Global Business Graph pilot
+on:
+  push:
+    branches: [voce/business-graph-crm]
+    paths:
+      - scripts/voce_business_graph.py
+      - .github/workflows/voce-business-graph-pilot.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify organisation discovery across six continents
+        run: |
+          python3 -m py_compile scripts/voce_business_graph.py
+          python3 scripts/voce_business_graph.py
