@@ -6,6 +6,7 @@ on:
       - scripts/voce_business_graph.py
       - scripts/voce_regional_model_registry.py
       - scripts/voce_revenue_optimizer.py
+      - scripts/voce_revenue_knowledge.py
       - .github/workflows/voce-business-graph-pilot.yml
 permissions:
   contents: read
@@ -21,3 +22,4 @@ jobs:
           python3 scripts/voce_business_graph.py
           python3 scripts/voce_regional_model_registry.py
           python3 scripts/voce_revenue_optimizer.py
+          python3 scripts/voce_revenue_knowledge.py
