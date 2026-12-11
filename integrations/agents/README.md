@@ -60,4 +60,10 @@ VOCE Quantum ran a two-qubit Bell circuit on Quafu’s Shenglian processor. In 7
 
 香港粵語 · VOCE Quantum 喺 Quafu 嘅 Shenglian 處理器上執行咗一個雙量子位元貝爾電路。量度咗 1,024 次，有 761 次讀到 00 或 11。
 
+日本語 · VOCE Quantum は Quafu の実機 Shenglian で2量子ビットのベル回路を実行しました。1,024回の測定のうち、結果が 00 または 11 だったのは761回です。
+
+한국어 · VOCE Quantum은 Quafu의 양자 프로세서 Shenglian에서 2큐비트 벨 회로를 실행했습니다. 총 1,024회 측정 중 761회에서 00 또는 11이 나왔습니다.
+
+हिन्दी · VOCE Quantum ने Quafu के Shenglian क्वांटम प्रोसेसर पर दो क्यूबिट वाला बेल सर्किट चलाया। 1,024 मापों में से 761 बार परिणाम 00 या 11 था।
+
 [Hardware run and counts](https://github.com/voceassociation/github/actions/runs/48858503290) · [Independent read of the same job](https://github.com/voceassociation/github/actions/runs/48860362243) · [VOCE Quantum](https://voce.life/quantum)
