@@ -19,6 +19,16 @@ The [evidence catalogue](evidence.json) distinguishes locally callable MCP tools
 | QCPU | Inspect the [Quafu hardware result](https://github.com/voceassociation/github/actions/runs/48858503290) and [QCPU recovery](https://github.com/voceassociation/github/actions/runs/48860362243) for the same circuit. |
 | Post-SaaS | Explore the [VOCE Post-SaaS service](https://voce.life/applied/post-saas) for organisations evaluating how to operate their own workflows. |
 
+## India and the Gulf
+
+For teams working between India and the six Gulf Cooperation Council markets, start with the [VOCE agent connection guide](https://voce.life/mcp-connect). Developers can reproduce the CPU example below and inspect the [QCPU hardware result](https://github.com/voceassociation/github/actions/runs/48858503290). Organisations evaluating control over workflows can use the [Post-SaaS overview](https://voce.life/applied/post-saas).
+
+हिन्दी · भारत और खाड़ी के देशों में काम करने वाली टीमें ऊपर दिए गए लिंक से अपने एजेंट को VOCE से जोड़ सकती हैं और क्वांटम प्रोसेसर पर हुए परीक्षण के परिणाम देख सकती हैं।
+
+العربية · يمكن للفرق العاملة بين الهند ودول مجلس التعاون الخليجي ربط وكلائها بخدمة VOCE عبر دليل الاتصال أعلاه والاطلاع على نتائج التجربة المنفذة على معالج كمي.
+
+For regional investment research, Abu Dhabi’s MGX publishes its investment focus across semiconductors, AI infrastructure and AI technology. [MGX investment strategy](https://www.mgx.ae/investment-strategy)
+
 ## Install
 
 From a checkout of this repository, create a dedicated Python 3.11 virtual environment and install the requirements:
