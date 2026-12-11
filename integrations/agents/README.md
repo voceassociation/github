@@ -29,6 +29,12 @@ For teams working between India and the six Gulf Cooperation Council markets, st
 
 For regional investment research, Abu Dhabi’s MGX publishes its investment focus across semiconductors, AI infrastructure and AI technology. [MGX investment strategy](https://www.mgx.ae/investment-strategy)
 
+## United States and Canada
+
+For US and Canadian developers, [connect a client to VOCE](https://voce.life/mcp-connect), run the CPU example below, or inspect the [QCPU hardware evidence](https://github.com/voceassociation/github/actions/runs/48858503290). Teams evaluating workflow operations can explore [VOCE Post-SaaS](https://voce.life/applied/post-saas).
+
+Pour les équipes francophones du Canada, le [guide de connexion en français](https://voce.life/fr/mcp-connect) présente le point d’entrée des agents. La [présentation de Post-SaaS](https://voce.life/fr/applied/post-saas) détaille l’offre pour les organisations.
+
 ## Install
 
 From a checkout of this repository, create a dedicated Python 3.11 virtual environment and install the requirements:
