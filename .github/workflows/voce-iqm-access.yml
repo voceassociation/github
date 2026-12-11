@@ -28,7 +28,7 @@ jobs:
           from iqm.iqm_client import IQMClient
 
           logging.disable(logging.CRITICAL)
-          token = os.environ["IQM_TOKEN"].strip()
+          token = os.environ.pop("IQM_TOKEN").strip()
           if not token:
               sys.exit("IQM_TOKEN unavailable")
           try:
