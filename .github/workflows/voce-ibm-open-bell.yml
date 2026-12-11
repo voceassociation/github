@@ -1,0 +1,61 @@
+name: VOCE IBM Open Plan Bell circuit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-ibm-open-bell.yml']
+  workflow_dispatch:
+    inputs:
+      existing_job:
+        description: Recover an existing IBM job (read only)
+        required: true
+permissions: {}
+jobs:
+  bell:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.head_commit.message == 'Run one VOCE Bell circuit on IBM Open Plan' && github.run_attempt == 1))
+    environment: quantum-access
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'qiskit-ibm-runtime==0.40.1'
+      - name: Run or recover the free-plan circuit
+        env:
+          IBM_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_CRN: ${{ secrets.IBM_QUANTUM_CRN }}
+          JOB: ${{ inputs.existing_job }}
+        run: |
+          python -u - <<'PY'
+          import json, logging, os, sys
+          from qiskit import QuantumCircuit
+          from qiskit.transpiler import generate_preset_pass_manager
+          from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+          logging.disable(logging.CRITICAL)
+          try:
+              args = dict(channel="ibm_quantum_platform", token=os.environ["IBM_KEY"])
+              discovery = QiskitRuntimeService(**args, region="us-east", plans_preference=["open"])
+              expected = os.environ["IBM_CRN"].strip()
+              matches = [i["crn"] for i in discovery.instances()
+                         if i.get("plan") == "open" and ":us-east:" in i["crn"]
+                         and (not expected or expected == i["crn"])]
+              if len(matches) != 1:
+                  sys.exit("No unique matching free Open Plan instance; stopped before submission")
+              service = QiskitRuntimeService(**args, instance=matches[0])
+              if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+                  job = service.job(os.environ["JOB"])
+              else:
+                  backend = service.least_busy(operational=True, simulator=False, instance=matches[0])
+                  qc = QuantumCircuit(2)
+                  qc.h(0)
+                  qc.cx(0, 1)
+                  qc.measure_all()
+                  isa = generate_preset_pass_manager(backend=backend, optimization_level=1).run(qc)
+                  job = SamplerV2(mode=backend).run([isa], shots=1024)
+              print("IBM job", job.job_id(), flush=True)
+              counts = job.result()[0].data.meas.get_counts()
+              assert set(counts) <= {"00", "01", "10", "11"} and sum(counts.values()) == 1024
+              print(json.dumps({"backend": job.backend().name, "counts": counts, "plan": "open"}))
+          except Exception as exc:
+              sys.exit("IBM operation failed: " + type(exc).__name__)
+          PY
