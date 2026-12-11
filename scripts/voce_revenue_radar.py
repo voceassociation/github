@@ -87,12 +87,23 @@ def world_bank():
             "field_names":list(next((n for n in notices if isinstance(n,dict)),{}))[:30]}
 def canada():
     url = "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv"
-    reader = csv.DictReader(io.StringIO(request(url).decode("utf-8-sig")))
+    # Prefer official CSV; allow an authorised local download as fallback.
+    local = os.environ.get("VOCE_CANADA_CSV")
+    if local:
+        with open(local, "rb") as handle:
+            raw = handle.read(40_000_001)
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent":"VOCE-Radar/0.1","Accept":"text/csv"})
+        with urllib.request.urlopen(req, timeout=30) as response:
+            raw = response.read(40_000_001)
+    if len(raw) > 40_000_000:
+        return {"status":"response_size_limit","records":[]}
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
     required = {"referenceNumber-numeroReference", "title-titre-eng",
                 "title-titre-fra", "tenderClosingDate-appelOffresdateCloture",
                 "tenderStatus-appelOffresStatut-eng"}
     if not required.issubset(reader.fieldnames or []):
-        raise ValueError("unexpected_csv_schema")
+        return {"status":"schema_unmapped","missing_columns":sorted(required-set(reader.fieldnames or [])),"records":[]}
     rows = []
     for n in reader:
         identifier = n["referenceNumber-numeroReference"]
@@ -111,7 +122,7 @@ def canada():
             "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/" + urllib.parse.quote(identifier,safe=""), deadline))
         if len(rows) >= 25:
             break
-    return rows
+    return {"status":"sample_fetched" if rows else "no_verified_sample","records":rows}
 def sam():
     key = os.environ.get("SAM_API_KEY")
     if not key:
