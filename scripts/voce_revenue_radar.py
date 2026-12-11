@@ -55,21 +55,36 @@ def ted():
         "https://ted.europa.eu/en/notice/-/detail/" + str(n["publication-number"]))
         for n in array(result,"notices") if n.get("publication-number")]
 def world_bank():
-    obj = get_json("https://search.worldbank.org/api/procnotices?format=json&rows=25&os=0")
-    notices = obj.get("procnotices")
-    if not isinstance(notices, dict):
-        raise ValueError("unexpected_response_schema")
+    params = urllib.parse.urlencode({
+        "format":"json","rows":25,"os":0,"fl":"id,submission_deadline_date,project_ctry_name,project_id,project_name,notice_title,notice_type",
+        "srt":"submission_deadline_date","order":"desc","apilang":"en","srce":"both",
+        "notice_type_exact":"Invitation for Bids^Invitation for Prequalification^Request for Expression of Interest",
+        "deadline_strdate":TODAY.isoformat()})
+    obj = get_json("https://search.worldbank.org/api/v2/procnotices?" + params)
+    notices = obj.get("procnotices", obj.get("notices"))
+    if isinstance(notices, dict):
+        notices = list(notices.values())
+    if not isinstance(notices, list):
+        return {"status":"schema_unmapped","top_level_keys":list(obj)[:20],"records":[]}
     rows = []
-    for key, n in notices.items():
-        if not isinstance(n, dict) or not n.get("submission_date"):
+    for n in notices:
+        if not isinstance(n, dict):
             continue
-        if str(n["submission_date"])[:10] < TODAY.isoformat():
+        identifier = n.get("id")
+        deadline = n.get("submission_deadline_date")
+        if not identifier or not deadline:
             continue
-        identifier = n.get("id") or key
+        try:
+            close = dt.date.fromisoformat(str(deadline)[:10])
+        except ValueError:
+            continue
+        if close < TODAY:
+            continue
         rows.append(record("World Bank", identifier, n.get("notice_title") or n.get("project_name"),
-            "https://projects.worldbank.org/en/projects-operations/opportunities",
-            n["submission_date"]))
-    return rows
+            "https://projects.worldbank.org/en/projects-operations/procurement-detail/" + urllib.parse.quote(str(identifier),safe=""),deadline))
+    return {"status":"sample_fetched" if rows else "no_verified_sample",
+            "records":rows,"returned_count":len(notices),
+            "field_names":list(next((n for n in notices if isinstance(n,dict)),{}))[:30]}
 def canada():
     url = "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv"
     reader = csv.DictReader(io.StringIO(request(url).decode("utf-8-sig")))
@@ -111,7 +126,7 @@ def probe(name, fn):
         data = fn()
         return {"source":name, **(data if isinstance(data,dict) else {"status":"sample_fetched","records":data})}
     except HTTPError as exc:
-        return {"source":name,"status":"http_error","http_status":exc.code,"records":[]}
+        return {"source":name,"status":"access_denied" if exc.code==403 else "http_error","http_status":exc.code,"records":[]}
     except Exception as exc:
         # Never emit request URLs or exceptions that could contain API keys.
         return {"source":name,"status":"error","error_type":type(exc).__name__,"records":[]}
