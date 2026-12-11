@@ -27,3 +27,11 @@ jobs:
           set -euo pipefail
           curl -fsS --max-time 25 -H "X-Secret-Token: $KEY" 'https://qcloud-server.qpiai.tech/api/compute-resources/' |
             jq -ec '(if type=="array" then . else .compute_resources end)[] | select(.device_name=="QpiAI-Indus-1") | {device_name,usage_rate}'
+      - name: Check whether QCloud exposes a free-credit balance
+        if: always()
+        env:
+          KEY: ${{ secrets.QPIAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 25 -H "X-Secret-Token: $KEY" 'https://qcloud-server.qpiai.tech/api/workspaces/my-workspaces' |
+            jq -ec '[.. | objects | to_entries[] | select(.key | test("^(free_credits|free_credit_balance|promotional_credits|complimentary_credits|paid_credits|available_credits|credit_balance|auto_recharge)$")) | select(.value | type=="number" or type=="boolean") | {field:.key,value:.value}] | {reported_credit_fields:.}'
