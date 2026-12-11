@@ -4,6 +4,7 @@ import pathlib
 import sys
 import types
 import unittest
+from unittest.mock import Mock
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -44,6 +45,22 @@ class StatusTests(unittest.TestCase):
     def test_unknown_status_fails_closed(self):
         with self.assertRaises(ValueError):
             status_module.inspect(FakeClient("secret text", []), "existing-id", "Baihua", 1024)
+
+    def test_terminal_status_does_not_query_the_device_queue(self):
+        for state in ("Finished", "PartiallyFinished", "Failed", "Cancelled"):
+            with self.subTest(state=state):
+                client = FakeClient(state, [])
+                client.devices = Mock()
+                result = status_module.inspect(client, "existing-id", "Baihua", 1024)
+                client.devices.assert_not_called()
+                self.assertNotIn("deviceQueue", result)
+
+    def test_malformed_queue_metadata_preserves_known_job_status(self):
+        for rows in (None, {"unexpected": True}, [None, "unexpected"]):
+            with self.subTest(rows=rows):
+                result = status_module.inspect(FakeClient("Queued", rows), "existing-id", "Baihua", 1024)
+                self.assertEqual(result["status"], "Queued")
+                self.assertNotIn("deviceQueue", result)
 
     def test_unavailable_queue_does_not_fail_status(self):
         client = FakeClient("Running", [])

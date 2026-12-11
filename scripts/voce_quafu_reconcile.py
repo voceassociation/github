@@ -15,9 +15,9 @@ from voce_quafu_status import inspect
 def reconcile(client, job_id, backend, shots):
     status = inspect(client, job_id, backend, shots)
     state = status["status"]
-    if state in ("Queued", "Running", "PartiallyFinished"):
+    if state in ("Queued", "Running"):
         return {**status, "collection": "pending"}
-    if state in ("Failed", "Cancelled"):
+    if state in ("PartiallyFinished", "Failed", "Cancelled"):
         return {**status, "collection": "terminal_failure"}
     # Only a provider-confirmed Finished status may trigger result retrieval.
     measurement = collect(client, job_id, backend, shots)

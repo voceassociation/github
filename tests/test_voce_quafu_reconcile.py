@@ -58,7 +58,7 @@ class ReconcileTests(unittest.TestCase):
         self.assertFalse(hasattr(client, "submit"))
 
     def test_partial_and_terminal_states_never_collect(self):
-        for state, expected in [("Running", "pending"), ("PartiallyFinished", "pending"),
+        for state, expected in [("Running", "pending"), ("PartiallyFinished", "terminal_failure"),
                                 ("Failed", "terminal_failure"), ("Cancelled", "terminal_failure")]:
             with self.subTest(state=state):
                 client = client_with(state)

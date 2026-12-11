@@ -1,14 +1,14 @@
 # QCPU recovery and post-quantum inventory — engineering evidence
 
-Status: proposed implementation on a review branch, not deployed to main or the 800 regional configurations. No Quafu hardware submission is initiated by this change.
+The read-only Quafu recovery workflow runs on main. Its verified scope is one Bell circuit on Shenglian. Deployment across the regional agent configurations requires separate evidence.
 
 ## Existing job recovery
 
 The manual `VOCE Quafu reconcile existing job` workflow accepts only the original successful main-branch Bell submission run ID. `voce_quafu_receipt.recover` validates its repository, workflow, attempt, successful step and bounded receipt; a caller cannot select an arbitrary provider job or backend. The workflow has read-only repository and Actions permissions and runs only on main in the existing `quantum-access` environment.
 
-The reconciliation path reads `job.status()`. Queued, Running and PartiallyFinished remain pending. Failed and Cancelled are terminal diagnostics. Only Finished calls the existing `collect` validator, which checks device, requested/returned shots and two-bit counts. It returns a canonical SHA-256 digest of the validated measurement object for comparing repeat reads. Repeating the run reads the same original job ID; it does not call `submit`, `cancel`, or any provider mutation. A provider timeout or malformed result fails closed with only an exception class in logs. The device queue is device metadata, not the job's position or an ETA.
+The reconciliation path reads `job.status()`. Queued and Running remain pending. PartiallyFinished, Failed and Cancelled end collection for this single-circuit workflow. The provider status is preserved. See the [Quafu SDK status definitions](https://quafu.com.cn/en/docs/sdk/results). Only Finished calls the existing `collect` validator, which checks device, requested/returned shots and two-bit counts. It returns a canonical SHA-256 digest of the validated measurement object for comparing repeat reads. Repeating the run reads the same original job ID; it does not call `submit`, `cancel`, or any provider mutation. A provider timeout or malformed result fails closed with only an exception class in logs. For a pending job, the optional queue count describes the device. Its absence does not prevent status reporting.
 
-Acceptance evidence: offline fakes assert repeated queued reads, validated finished counts and stable digest, partial/terminal behavior, malformed results, unknown status and redacted errors. A successful offline test does not prove remote result availability, QPU advantage, biomedical validity, automatic failover, or runtime deployment. The original submitted task remains independently queued until the provider reports otherwise.
+Acceptance evidence: offline fakes assert repeated queued reads, validated finished counts and stable digest, partial/terminal behavior, malformed results, unknown status and redacted errors. A successful offline test does not prove remote result availability, QPU advantage, biomedical validity, automatic failover, or runtime deployment. On 11 December 2026, the [hardware submission and collection](https://github.com/voceassociation/github/actions/runs/48858503290) returned 1,024 measurements on Shenglian. A [separate read of the original job](https://github.com/voceassociation/github/actions/runs/48858725256) returned the same counts and recorded the measurement digest.
 
 ## Cryptographic inventory boundary
 

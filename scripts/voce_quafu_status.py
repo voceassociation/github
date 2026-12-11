@@ -17,13 +17,17 @@ def inspect(client, job_id, backend, shots):
         raise ValueError("Unrecognized provider job status")
     output = {"jobId": job_id, "backend": backend,
               "shotsRequested": shots, "status": status}
+    if status not in ("Queued", "Running"):
+        return output
     # Queue size is public device metadata, not a promise about this job's position.
     try:
         devices = client.devices()
     except Exception:
         devices = []
+    if not isinstance(devices, (list, tuple)):
+        return output
     for device in devices:
-        if device.get("name") == backend:
+        if isinstance(device, dict) and device.get("name") == backend:
             queue = device.get("queue")
             if type(queue) is int and queue >= 0:
                 output["deviceQueue"] = queue
