@@ -1,0 +1,10 @@
+{
+  "$schema":"../../node_modules/wrangler/config-schema.json",
+  "name":"voce-compute-trial",
+  "main":"src/index.js",
+  "compatibility_date":"2026-12-11",
+  "compatibility_flags":["nodejs_compat"],
+  "durable_objects":{"bindings":[{"name":"COMPUTE_AGENT","class_name":"ComputeAgent"}]},
+  "migrations":[{"tag":"compute-v1","new_sqlite_classes":["ComputeAgent"]}],
+  "workflows":[{"name":"voce-compute-evidence","binding":"COMPUTE_WORKFLOW","class_name":"ComputeWorkflow"}]
+}
