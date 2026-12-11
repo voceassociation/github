@@ -1,0 +1,25 @@
+name: VOCE QpiAI read-only access
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-qpiai-access.yml']
+permissions: {}
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: quantum-access
+    timeout-minutes: 3
+    steps:
+      - name: Verify identity and discover compute resources
+        env:
+          QCLOUD_TOKEN: ${{ secrets.QPIAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$QCLOUD_TOKEN" || { echo 'Missing QPIAI_API_KEY'; exit 1; }
+          api=https://qcloud-server.qpiai.tech/api
+          get() { curl --silent --show-error --fail --max-time 30 -H "X-Secret-Token: $QCLOUD_TOKEN" "$api/$1"; }
+          get users/me | jq -e 'type == "object" and length > 0 and (has("error") | not)' >/dev/null
+          echo 'Project authentication verified'
+          get compute-resources | jq -ec '(if type == "array" then . else .compute_resources end) | select(type == "array") | map({backend_name,device_name})'
