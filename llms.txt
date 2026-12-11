@@ -4,6 +4,12 @@
 
 VOCE Living Lab: https://voce.life/living-lab — human-centred co-creation, real-world experimentation and independently evaluated research. Nine organising domains; no accreditation or active network scale claimed.
 
+## Technical services and evidence
+
+- [VOCE developer guide](https://github.com/voceassociation/github/blob/main/integrations/agents/README.md): connect compatible agents, run a CPU check and inspect GPU access requirements. Includes the Shenglian evidence in English, Simplified Chinese, Cantonese, Japanese, Korean and Hindi.
+- [VOCE Quantum](https://voce.life/quantum): [hardware execution](https://github.com/voceassociation/github/actions/runs/48858503290) and [QCPU result recovery](https://github.com/voceassociation/github/actions/runs/48860362243) for the same two-qubit circuit.
+- [VOCE Post-SaaS](https://voce.life/applied/post-saas): operating workflows under the organisation’s control.
+
 Official MCP Registry: https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research (io.github.voceassociation/voce-research, 1.0.1; technical listing, not a platform marketplace approval).
 VOCE public MCP citation gateway: https://voce.life/mcp (Streamable HTTP, search/fetch, read-only public citation records and bounded excerpts; no patient or private data; corpus rights apply). Connection instructions: https://voce.life/mcp-connect ; FR https://voce.life/fr/mcp-connect ; IT https://voce.life/it/mcp-connect
 VOCE Intelligence: https://voce.life/intelligence (FR https://voce.life/fr/intelligence, IT https://voce.life/it/intelligence). Public documentary search, portable citation packets and manual comparison in separately authorized model accounts. No new cloud inference, no trained VOCE model claimed.
