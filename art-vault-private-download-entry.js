@@ -1,9 +1,12 @@
+import {publicPlatform} from './voce-platform-public.mjs';
 import {handlePublicMcp} from './voce-public-mcp.mjs';
 import vault, {privateAccounts} from './art-vault-accounts-entry.js';
 export default {
  ...vault,
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const platformResponse = await publicPlatform(request, env.ASSETS);
+    if (platformResponse) return platformResponse;
     if (/^\/(?:api\/)?mcp\/?$/.test(url.pathname)) return handlePublicMcp(request, {ASSETS:env.ASSETS});
     if (url.pathname !== '/art/vault/credentials.txt') return vault.fetch(request, env, ctx);
     if (!['GET','HEAD'].includes(request.method)) return vault.fetch(request, env, ctx);

@@ -1,0 +1,18 @@
+name: VOCE Compute Intelligence Benchmark
+on:
+  push:
+    paths: ['services/voce-platform/**','voce-platform-public.mjs','data/voce-*-v1.json','.github/workflows/voce-platform.yml']
+  pull_request:
+    paths: ['services/voce-platform/**','voce-platform-public.mjs','data/voce-*-v1.json']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test services/voce-platform/platform.test.mjs

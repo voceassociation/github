@@ -1,0 +1,81 @@
+{
+  "schema": "voce.open-benchmark.v1",
+  "asOf": "2026-12-11",
+  "auditStatus": "awaiting-independent-ARGOS-review",
+  "method": "Observed fraction of 00 or 11 from one two-qubit Bell-style circuit per hardware backend; descending sample rate. Not state fidelity, not a quantum advantage or overall provider ranking. Different calibration, compilation and sampling times; no matched repeats or phase-sensitive tests. Cost and end-to-end latency not verified.",
+  "hardware": [
+    {
+      "provider": "IQM",
+      "device": "Garnet",
+      "counts": {
+        "10": 16,
+        "11": 468,
+        "00": 518,
+        "01": 22
+      },
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48888194130",
+      "observedAt": "2026-12-11T22:22:03Z",
+      "shots": 1024,
+      "evenParityRate": 0.962890625,
+      "costUSD": null,
+      "elapsedMs": null
+    },
+    {
+      "provider": "IBM Quantum",
+      "device": "ibm_marrakesh",
+      "counts": {
+        "10": 175,
+        "11": 417,
+        "00": 361,
+        "01": 71
+      },
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48887128714",
+      "observedAt": "2026-12-11T22:15:24Z",
+      "shots": 1024,
+      "evenParityRate": 0.759765625,
+      "costUSD": null,
+      "elapsedMs": null
+    },
+    {
+      "provider": "Quafu",
+      "device": "Shenglian",
+      "counts": {
+        "10": 122,
+        "11": 374,
+        "00": 387,
+        "01": 141
+      },
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48860362243",
+      "observedAt": "2026-12-11T19:39:01Z",
+      "shots": 1024,
+      "evenParityRate": 0.7431640625,
+      "costUSD": null,
+      "elapsedMs": null
+    }
+  ],
+  "otherEvidence": [
+    {
+      "track": "cpu",
+      "task": "QAOA synthetic triangle",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48664311718",
+      "status": "historical-test-passed"
+    },
+    {
+      "track": "model",
+      "task": "Bilingual synthetic dossiers",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/47640660950",
+      "status": "historical-comparison; separate rubric"
+    },
+    {
+      "track": "agent",
+      "task": "Regional text copy",
+      "documentation": "https://github.com/voceassociation/github/blob/main/docs/voce-agent-router.md",
+      "status": "historical-regression; not comparable with hardware"
+    },
+    {
+      "track": "gpu",
+      "status": "no matched measurement included"
+    }
+  ],
+  "rankingPolicy": "Only rank within identical metrics, inputs and protocols; retain failures and uncertainty. ARGOS audit decision must be independent and dated."
+}
