@@ -1,0 +1,43 @@
+name: VOCE IQM Garnet read-only access
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-iqm-access.yml']
+permissions: {}
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: quantum-access
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'iqm-client==37.0.0'
+      - name: Read Garnet calibration architecture
+        env:
+          IQM_TOKEN: ${{ secrets.IQM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          import logging
+          import os
+          import sys
+          from iqm.iqm_client import IQMClient
+
+          logging.disable(logging.CRITICAL)
+          token = os.environ["IQM_TOKEN"].strip()
+          if not token:
+              sys.exit("IQM_TOKEN unavailable")
+          try:
+              client = IQMClient("https://resonance.iqm.tech", quantum_computer="garnet", token=token)
+              architecture = client.get_dynamic_quantum_architecture()
+              if not architecture.qubits:
+                  sys.exit("Garnet returned an empty architecture")
+              print(json.dumps({"device": "garnet", "qubits": len(architecture.qubits),
+                                "gate_types": sorted(architecture.gates)}))
+          except Exception as exc:
+              sys.exit("IQM read failed: " + type(exc).__name__)
+          PY
