@@ -1,0 +1,31 @@
+name: VOCE Qibo CPU Bell check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-qibo-cpu.yml']
+permissions: {}
+jobs:
+  bell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'qibo==0.3.4'
+      - name: Verify ideal probabilities using the NumPy CPU backend
+        run: |
+          python - <<'PY'
+          import json
+          import numpy as np
+          from qibo import Circuit, gates, set_backend
+
+          set_backend("numpy")
+          circuit = Circuit(2)
+          circuit.add(gates.H(0))
+          circuit.add(gates.CNOT(0, 1))
+          probabilities = circuit().probabilities()
+          np.testing.assert_allclose(probabilities, [0.5, 0, 0, 0.5], atol=1e-12, rtol=0)
+          print(json.dumps(dict(zip(["00", "01", "10", "11"], probabilities.tolist()))))
+          PY
