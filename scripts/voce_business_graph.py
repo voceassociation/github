@@ -11,7 +11,7 @@ import urllib.parse
 from pathlib import Path
 
 BASE="https://api.gleif.org/api/v1/lei-records"
-COUNTRIES=("US","CA","JP","KR","SG","IN","CN","TW","FR","IT","AE","BR","MX","CL","ZA","KE","MA","AU","NZ")
+COUNTRIES=("US","CA","JP","KR","SG","IN","CN","TW","FR","IT","AE","SA","QA","KW","BH","OM","BR","MX","CL","ZA","KE","MA","AU","NZ")
 def fetch(country):
     params=urllib.parse.urlencode({"filter[entity.legalAddress.country]":country,"page[size]":10})
     req=urllib.request.Request(BASE+"?"+params,headers={"Accept":"application/vnd.api+json","User-Agent":"VOCE-BusinessGraph/0.1"})
@@ -52,7 +52,7 @@ def run(countries):
     return list(records.values()),receipts
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--countries",nargs="+",choices=COUNTRIES,default=["US","CA","JP","FR","BR","ZA","AU"])
+    p.add_argument("--countries",nargs="+",choices=COUNTRIES,default=["US","CA","JP","FR","BR","ZA","AU","CN","TW","KR","SG","IN","AE","SA","QA","KW","BH","OM"])
     p.add_argument("--private-staging-csv",type=Path)
     a=p.parse_args()
     rows,receipts=run(a.countries)
