@@ -126,7 +126,7 @@ class SubmitTests(unittest.TestCase):
         self.assertEqual(arguments.kwargs["compiler"], "none")
         client.metadata.assert_called_once_with(BACKEND)
         self.assertEqual(circuit.splitlines()[2:], [
-            "qreg q[82];", "creg c[2];", "h q[74];", "h q[81];",
+            "qreg q[84];", "creg c[2];", "h q[74];", "h q[81];",
             "cz q[74],q[81];", "h q[81];", "measure q[74] -> c[0];", "measure q[81] -> c[1];",
         ])
 

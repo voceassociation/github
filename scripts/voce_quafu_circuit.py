@@ -74,9 +74,10 @@ def calibrated_bell(metadata, backend):
         return None
     _, _, a, b = min(candidates)
     # H(target) CZ H(target) = CX; the first H creates the control superposition.
+    register_width = width if width <= cap else b + 1
     circuit = f"""OPENQASM 2.0;
 include "qelib1.inc";
-qreg q[{b + 1}];
+qreg q[{register_width}];
 creg c[2];
 h q[{a}];
 h q[{b}];
@@ -190,5 +191,9 @@ if __name__ == "__main__":
         sys.exit(1)
     except Exception as exc:
         # Provider exceptions may include private request details.
-        print(f"Quafu operation failed ({type(exc).__name__}).", file=sys.stderr)
+        category = getattr(exc, "category", None)
+        code = category if isinstance(category, str) and re.fullmatch(
+            r"[a-zA-Z]{1,24}\.[a-zA-Z][a-zA-Z0-9]{0,63}", category
+        ) else "unspecified"
+        print(f"Quafu operation failed ({type(exc).__name__}, {code}).", file=sys.stderr)
         sys.exit(1)
