@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "requested_window": {
+    "from": "2026-11-06",
+    "through": "2026-11-13",
+    "inclusive": true,
+    "timezone": "Europe/Podgorica"
+  },
+  "checked_at": "2026-12-11T21:33:30.915Z",
+  "status": "pending_historical_post_access",
+  "complete": false,
+  "newly_archived": 0,
+  "verified_source_posts": 0,
+  "corpus_items_last_verified": 1938,
+  "dates": [
+    {
+      "date": "2026-11-06",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-07",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-08",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-09",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-10",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-11",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-12",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    },
+    {
+      "date": "2026-11-13",
+      "status": "pending_source_capture",
+      "verified_posts": 0,
+      "expected_posts": null,
+      "absence_claimed": false
+    }
+  ],
+  "checks_performed": [
+    "Normal authenticated VOCE own-post access verified.",
+    "Public post search restricted to the exact VOCE member; date controls expose only past 24 hours, past week and past month, including All filters.",
+    "Focused public web searches did not provide a verifiable VOCE original within the requested dates; empty search is not evidence of no publication.",
+    "Normal chronological activity-feed inspection preserved 70 identifier candidates, all newer than the requested period, then the browser renderer crashed; page restored once and no repeated long-feed attempt pursued."
+  ],
+  "blocker": {
+    "type": "historical_discovery_unavailable_without_additional_authorisation",
+    "detail": "Private LinkedIn content-analytics access was previously rejected by automatic approval review as beyond the authorised post-archive scope. No access to that private page was attempted for this weekly lot.",
+    "requires_user_action": "Explicit approval for read-only content analytics (private audience figures may also be visible) to locate public post permalinks by date."
+  },
+  "original_texts_modified": false,
+  "existing_urls_modified": false,
+  "publications_reconstructed": false,
+  "new_export_requested": false,
+  "private_audience_statistics_read": false,
+  "automation_modified": false
+}
