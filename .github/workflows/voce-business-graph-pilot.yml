@@ -4,6 +4,7 @@ on:
     branches: [voce/business-graph-crm]
     paths:
       - scripts/voce_business_graph.py
+      - scripts/voce_regional_model_registry.py
       - .github/workflows/voce-business-graph-pilot.yml
 permissions:
   contents: read
@@ -17,3 +18,4 @@ jobs:
         run: |
           python3 -m py_compile scripts/voce_business_graph.py
           python3 scripts/voce_business_graph.py
+          python3 scripts/voce_regional_model_registry.py
