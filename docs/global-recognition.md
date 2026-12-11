@@ -35,6 +35,16 @@ Confirmed baseline: official MCP publication verified by GitHub Actions run 4756
 | [Baidu AI Cloud](https://cloud.baidu.com/) | To verify | Check integration | — |
 | [GitCode](https://gitcode.com/) | To verify | Approved code only | — |
 
+| [Baidu Search Resource Platform](https://ziyuan.baidu.com/) | Access not verified | Verify site ownership; submit sitemap after live URL checks | [Official guide](https://ziyuan.baidu.com/college/articleinfo/?id=3329) |
+| [CSDN](https://www.csdn.net/) / Qwen communities | Not submitted | Publish a useful Chinese technical tutorial through an authorised account | — |
+| [Qiita](https://qiita.com/about) / [Zenn](https://zenn.dev/) | Not submitted | Japanese reproducible SDK tutorial; check editorial rules and existing account | — |
+| [Naver Search Advisor](https://searchadvisor.naver.com/) | Access not verified | Verify ownership, submit sitemap and check actual indexing | [Official guide](https://searchadvisor.naver.com/guide/request-feed) |
+| [IndiaAI](https://indiaai.gov.in/) | Eligibility not verified | Identify appropriate research or industry channels; no implied listing | — |
+| [AI Singapore](https://aisingapore.org/) / [NQCH](https://www.nqch.sg/) | Prospects only | Identify relevant research contribution channels | — |
+| [G42](https://www.g42.ai/) / [MBZUAI](https://mbzuai.ac.ae/) | Prospects only | Identify relevant scientific and industrial cooperation routes | — |
+
+Asian discovery rollout: Chinese (simplified), Japanese and Korean Quantum research pages with reciprocal language links and a separate sitemap are proposed on the Asia discovery branch. Confirm production HTTP 200, canonical and hreflang metadata, indexing and referrals after deployment. Native technical-language review remains pending. No third-party listing, physical QPU execution or partnership is implied. Maintain the EN/FR/IT primary navigation and approved editorial workflow. For India, Singapore and Gulf markets, use existing English technical sources initially; consider Hindi and Arabic after review. Track each target with dated receipts and 7/28-day human-filtered referral and adoption metrics under the existing growth mandate. No paid services, duplicate submissions or artificial engagement.
+
 ## research
 
 | Target | Status | Next action | Evidence |
