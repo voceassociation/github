@@ -1,0 +1,59 @@
+name: VOCE Garnet hardware Bell circuit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-iqm-garnet-bell.yml']
+  workflow_dispatch:
+    inputs:
+      existing_job:
+        description: Recover an existing Garnet job without submitting
+        required: true
+permissions: {}
+jobs:
+  bell:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.head_commit.message == 'Run one VOCE Bell circuit on Garnet with granted credits' && github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    environment: quantum-access
+    timeout-minutes: 90
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'iqm-client[qiskit]==37.0.0'
+      - name: Submit once or collect an existing receipt
+        env:
+          IQM_TOKEN: ${{ secrets.IQM_TOKEN }}
+          EXISTING_JOB: ${{ inputs.existing_job }}
+        run: |
+          python -u - <<'PY'
+          import json
+          import logging
+          import os
+          import sys
+          from uuid import UUID
+          from iqm.qiskit_iqm import IQMProvider
+          from qiskit import QuantumCircuit, transpile
+          logging.disable(logging.CRITICAL)
+          if not os.environ.get("IQM_TOKEN"):
+              sys.exit("Missing IQM token")
+          try:
+              backend = IQMProvider("https://resonance.iqm.tech", quantum_computer="garnet").get_backend()
+              if type(backend).__name__ != "IQMBackend":
+                  sys.exit("Unexpected backend type")
+              if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+                  job = backend.retrieve_job(str(UUID(os.environ["EXISTING_JOB"])))
+              else:
+                  circuit = QuantumCircuit(2, 2, name="VOCE-Bell")
+                  circuit.h(0)
+                  circuit.cx(0, 1)
+                  circuit.measure([0, 1], [0, 1])
+                  compiled = transpile(circuit, backend=backend, optimization_level=1)
+                  job = backend.run(compiled, shots=1024)
+              print("IQM job", job.job_id(), flush=True)
+              counts = job.result().get_counts()
+              if sum(counts.values()) != 1024 or not set(counts) <= {"00","01","10","11"}:
+                  sys.exit("Unexpected measurement counts")
+              print(json.dumps({"device":"garnet","counts":counts}, sort_keys=True))
+          except Exception as exc:
+              sys.exit("IQM operation failed: " + type(exc).__name__)
+          PY
