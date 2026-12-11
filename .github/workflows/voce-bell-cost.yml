@@ -1,0 +1,29 @@
+name: VOCE Bell cost check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-bell-cost.yml']
+permissions: {}
+jobs:
+  pricing:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: quantum-access
+    timeout-minutes: 3
+    steps:
+      - name: Read IonQ estimate
+        env:
+          KEY: ${{ secrets.IONQ_API_KEY }}
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 25 -H "Authorization: apiKey $KEY" 'https://api.ionq.co/v0.4/jobs/estimate?backend=qpu.forte-enterprise-1&qubits=2&shots=1024&1q_gates=1&2q_gates=1' |
+            jq -c 'with_entries(select(.key|test("cost|price|currency|estimated";"i")))'
+      - name: Read Indus credit rate
+        if: always()
+        env:
+          KEY: ${{ secrets.QPIAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 25 -H "X-Secret-Token: $KEY" 'https://qcloud-server.qpiai.tech/api/compute-resources/' |
+            jq -ec '(if type=="array" then . else .compute_resources end)[] | select(.device_name=="QpiAI-Indus-1") | {device_name,usage_rate}'
