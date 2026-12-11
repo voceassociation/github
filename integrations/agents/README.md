@@ -9,6 +9,16 @@ VOCE Association makes two local tools available over MCP stdio. A host configur
 
 The [evidence catalogue](evidence.json) distinguishes locally callable MCP tools from CLI workflows requiring models or media. For public research citations, use the separate [remote search and fetch gateway](https://voce.life/mcp-connect). Client configuration and tool use are distinct from publisher endorsement or listing in a marketplace.
 
+## VOCE Intelligence: CPU, GPU, QCPU and Post-SaaS
+
+| Area | What an agent operator can do |
+| --- | --- |
+| VOCE agents | [Discover the regional profiles and their verification status](../../docs/VOCE-GLOBAL-AGENT-REGISTRY.md), then connect a compatible client using the instructions below. |
+| CPU | Run the local publication check on approved text with `voce_check_copy`. See [tested inputs and results](evidence.json). |
+| GPU | Inspect the [Kaggle GPU access workflow](../../.github/workflows/voce-kaggle.yml). Verify accelerator allocation in the individual run before reporting GPU execution. |
+| QCPU | Inspect the [Quafu hardware result](https://github.com/voceassociation/github/actions/runs/48858503290) and [QCPU recovery](https://github.com/voceassociation/github/actions/runs/48860362243) for the same circuit. |
+| Post-SaaS | Explore the [VOCE Post-SaaS service](https://voce.life/applied/post-saas) for organisations evaluating how to operate their own workflows. |
+
 ## Install
 
 From a checkout of this repository, create a dedicated Python 3.11 virtual environment and install the requirements:
