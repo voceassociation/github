@@ -6,6 +6,8 @@ VOCE Living Lab: https://voce.life/living-lab — human-centred co-creation, rea
 
 ## Technical services and evidence
 
+- [India and the Gulf](https://github.com/voceassociation/github/blob/main/integrations/agents/README.md#india-and-the-gulf): English, Hindi and Arabic entry point for agent integration, QCPU evidence and Post-SaaS.
+
 - [VOCE developer guide](https://github.com/voceassociation/github/blob/main/integrations/agents/README.md): connect compatible agents, run a CPU check and inspect GPU access requirements. Includes the Shenglian evidence in English, Simplified Chinese, Cantonese, Japanese, Korean and Hindi.
 - [VOCE Quantum](https://voce.life/quantum): [hardware execution](https://github.com/voceassociation/github/actions/runs/48858503290) and [QCPU result recovery](https://github.com/voceassociation/github/actions/runs/48860362243) for the same two-qubit circuit.
 - [VOCE Post-SaaS](https://voce.life/applied/post-saas): operating workflows under the organisation’s control.
