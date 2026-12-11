@@ -51,3 +51,13 @@ Call `voce_check_copy` with:
 The expected outcome is `review`. The old date occupies characters 9 through 17 (exclusive end 18), and the approved wording is absent. Supported languages are English, Mandarin, Cantonese, Japanese, Hindi, Russian and Ukrainian. Supply the approved and superseded wording in the language of the asset.
 
 When sharing a result, credit the upstream developer and link to the specific run in the catalogue. An independent reproduction or a public contribution from another project can be recorded with its own evidence.
+
+## VOCE Quantum on Quafu Shenglian
+
+VOCE Quantum ran a two-qubit Bell circuit on Quafu’s Shenglian processor. In 761 of 1,024 measurements, both bits matched (00 or 11). The read-only QCPU check recovered the same counts.
+
+简体中文 · VOCE Quantum 在 Quafu 的 Shenglian 处理器上运行了一个双量子比特贝尔电路。1,024 次测量中有 761 次得到 00 或 11。
+
+香港粵語 · VOCE Quantum 喺 Quafu 嘅 Shenglian 處理器上執行咗一個雙量子位元貝爾電路。量度咗 1,024 次，有 761 次讀到 00 或 11。
+
+[Hardware run and counts](https://github.com/voceassociation/github/actions/runs/48858503290) · [Independent read of the same job](https://github.com/voceassociation/github/actions/runs/48860362243) · [VOCE Quantum](https://voce.life/quantum)
