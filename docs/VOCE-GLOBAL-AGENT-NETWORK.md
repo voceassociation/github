@@ -17,7 +17,7 @@ Every VOCE agent and technical solution contributes to legitimate international 
 
 | Region | Priority languages | Initial remit |
 |---|---|---|
-| USA / Canada | English, French | Developers, research, universities |
+| United States / Canada joint priority | English, French | Developer integrations, research teams and universities. Include French-language onboarding for Canada and record independent adoption separately for each country. |
 | China | Simplified Chinese | AI, open models, scientific and engineering communities |
 | India | English, Hindi | Engineering, education, health technology |
 | Ukraine | Ukrainian, English | Research, education, technology cooperation |
