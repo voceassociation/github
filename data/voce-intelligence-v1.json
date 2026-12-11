@@ -1,0 +1,23 @@
+{
+  "schema": "voce.intelligence-api.v1",
+  "version": "0.1.0",
+  "publicReadOnly": [
+    "/api/v1/compute",
+    "/api/v1/intelligence",
+    "/api/v1/open-benchmark"
+  ],
+  "citationMcp": "https://voce.life/mcp",
+  "localOperatorApi": {
+    "source": "https://github.com/voceassociation/github/tree/main/services/voce-platform",
+    "bind": "127.0.0.1",
+    "auth": "operator bearer token",
+    "routes": [
+      "POST /v1/compute",
+      "POST /v1/inference"
+    ],
+    "models": "existing configured loopback workers; no provider keys exposed",
+    "billing": "zero additional provider API charge by policy; operator bears machine costs"
+  },
+  "contact": "contact@voce.life",
+  "scope": "Research prototype. No confidential or patient data; no public inference or paid QPU dispatch."
+}

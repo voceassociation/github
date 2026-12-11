@@ -1,0 +1,63 @@
+{
+  "schema": "voce.compute.v1",
+  "asOf": "2026-12-11",
+  "executionPolicy": {
+    "additionalBudgetUSD": 0,
+    "publicApi": "read-only; no hardware jobs",
+    "local": "explicit operator action; existing hardware costs excluded",
+    "remote": "disabled by default; separately authorized verified free quota only"
+  },
+  "providers": [
+    {
+      "id": "local-cpu",
+      "kind": "CPU",
+      "status": "reference-execution-tested",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48664311718"
+    },
+    {
+      "id": "local-gpu",
+      "kind": "GPU",
+      "status": "operator-configurable; current matched benchmark not verified",
+      "documentation": "https://github.com/voceassociation/github/blob/main/docs/voce-agent-router.md"
+    },
+    {
+      "id": "IQM",
+      "kind": "QPU",
+      "device": "Garnet",
+      "status": "hardware-result-retrieved",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48888194130"
+    },
+    {
+      "id": "IBM Quantum",
+      "kind": "QPU",
+      "device": "ibm_marrakesh",
+      "status": "hardware-result-retrieved",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48887128714"
+    },
+    {
+      "id": "Quafu",
+      "kind": "QPU",
+      "device": "Shenglian",
+      "status": "hardware-result-retrieved",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48860362243"
+    },
+    {
+      "id": "ionq",
+      "kind": "QPU",
+      "status": "authenticated-access-reported; no matched hardware result",
+      "evidence": "https://github.com/voceassociation/github/actions/runs/48878035374"
+    },
+    {
+      "id": "qpiai",
+      "kind": "QPU",
+      "status": "catalogue-access-reported; no matched hardware result"
+    },
+    {
+      "id": "aws-braket",
+      "kind": "QPU",
+      "status": "candidate; no live execution evidence"
+    }
+  ],
+  "benchmark": "/api/v1/open-benchmark",
+  "contact": "contact@voce.life"
+}
