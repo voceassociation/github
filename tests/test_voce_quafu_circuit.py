@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from scripts.voce_quafu_circuit import CircuitTaskFailure, collect, select_device, submit
+from scripts.voce_quafu_circuit import CircuitTaskFailure, calibrated_bell, collect, select_device, submit
 
 
 BACKEND = "Dongling"
@@ -36,13 +36,25 @@ def device(name=BACKEND, kind="real", status="online", min_shots=SHOTS):
 
 
 def client_for_submit(remaining=3):
-    client = Mock(spec=["stats", "devices", "submit"])
+    client = Mock(spec=["stats", "devices", "metadata", "submit"])
     client.stats.return_value = {
         "quota": {"real": {"remaining": remaining, "used": 7, "limit": 10, "hard_limit": 20}}
     }
     client.devices.return_value = [device()]
+    client.metadata.side_effect = backend_metadata
     client.submit.return_value = SimpleNamespace(id=JOB_ID)
     return client
+
+
+def backend_metadata(name):
+    return {
+        "name": name, "status": "online", "simulator": False, "n_qubits": 84,
+        "limits": {"method": "hardware", "max_qubits": 84, "qubit_count": "declared"},
+        "basis_gates": ["h", "rx", "ry", "rz", "cz"],
+        "coupling_map": [[21, 28], [74, 81]],
+        "edge_fidelities": {"21-28": 0.93, "74-81": 0.996},
+        "measured_edges": {"21-28": {"state": "confirmed"}, "74-81": {"state": "confirmed"}},
+    }
 
 
 def client_for_result(**changes):
@@ -111,6 +123,42 @@ class SubmitTests(unittest.TestCase):
         self.assertEqual(arguments.kwargs["name"], "voce-test")
         self.assertEqual(arguments.kwargs["target"], BACKEND)
         self.assertEqual(arguments.kwargs["shots"], SHOTS)
+        self.assertEqual(arguments.kwargs["compiler"], "none")
+        client.metadata.assert_called_once_with(BACKEND)
+        self.assertEqual(circuit.splitlines()[2:], [
+            "qreg q[82];", "creg c[2];", "h q[74];", "h q[81];",
+            "cz q[74],q[81];", "h q[81];", "measure q[74] -> c[0];", "measure q[81] -> c[1];",
+        ])
+
+    def test_zero_edge_backend_is_skipped_without_submitting_to_it(self):
+        client = client_for_submit()
+        client.devices.return_value = [device(), device("Shenglian")]
+        def metadata(backend):
+            value = backend_metadata(backend)
+            if backend == BACKEND:
+                value["coupling_map"] = []
+            return value
+        client.metadata.side_effect = metadata
+        self.assertEqual(submit(client, "voce-test"), (JOB_ID, "Shenglian", SHOTS))
+        client.submit.assert_called_once()
+        self.assertEqual(client.submit.call_args.kwargs["target"], "Shenglian")
+        client.submit.reset_mock()
+        with self.assertRaises(ValueError):
+            submit(client, "voce-test", BACKEND)
+        client.submit.assert_not_called()
+
+    def test_requires_native_gates_and_valid_usable_edges(self):
+        changes = [
+            {"basis_gates": ["rx", "ry", "rz", "cz"]},
+            {"basis_gates": ["h", "rx", "ry", "rz"]},
+            {"coupling_map": [[-1, 2], [3, 84], [5, 5], [0, True], [0, 1, 2]]},
+            {"measured_edges": {"21-28": {"state": "failed"}, "74-81": {"state": "marginal"}}},
+            {"limits": {"method": "hardware", "qubit_count": "declared", "max_qubits": 20}},
+            {"status": "calibrating"}, {"simulator": True}, {"name": "unrelated"},
+        ]
+        for change in changes:
+            with self.subTest(change=change):
+                self.assertIsNone(calibrated_bell(dict(backend_metadata(BACKEND), **change), BACKEND))
 
     def test_stops_when_normal_quota_is_exhausted(self):
         client = client_for_submit(remaining=0)

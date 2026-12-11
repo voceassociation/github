@@ -6,19 +6,10 @@ import re
 import sys
 
 
-BELL = """OPENQASM 2.0;
-include "qelib1.inc";
-qreg q[2];
-creg c[2];
-h q[0];
-cx q[0],q[1];
-measure q[0] -> c[0];
-measure q[1] -> c[1];
-"""
 MAX_SHOTS = 1024
 
 
-def select_device(devices, target=None):
+def hardware_candidates(devices, target=None):
     candidates = []
     for device in devices:
         limits = device.get("limits") or {}
@@ -41,8 +32,60 @@ def select_device(devices, target=None):
             candidates.append((shots, queued, name))
     if not candidates:
         raise ValueError("No online hardware meets the Bell circuit limits")
-    shots, _, name = min(candidates)
+    return sorted(candidates)
+
+
+def select_device(devices, target=None):
+    shots, _, name = hardware_candidates(devices, target)[0]
     return name, shots
+
+
+def calibrated_bell(metadata, backend):
+    """Build a native Bell circuit on a pair accepted by the current submission precheck."""
+    width = metadata.get("n_qubits")
+    limits = metadata.get("limits") or {}
+    basis = metadata.get("basis_gates") or []
+    if (metadata.get("name") != backend or metadata.get("simulator") is not False
+            or metadata.get("status") != "online" or limits.get("method") != "hardware"
+            or type(width) is not int or width < 2 or not {"h", "cz"}.issubset(basis)):
+        return None
+    cap = limits.get("max_qubits")
+    if type(cap) is not int or cap < 2:
+        return None
+    measured = metadata.get("measured_edges") or {}
+    fidelities = metadata.get("edge_fidelities") or {}
+    candidates = []
+    for edge in metadata.get("coupling_map") or []:
+        if not isinstance(edge, (list, tuple)) or len(edge) != 2:
+            continue
+        if any(type(q) is not int or not 0 <= q < width for q in edge) or edge[0] == edge[1]:
+            continue
+        a, b = sorted(edge)  # CZ is symmetric.
+        if limits.get("qubit_count") == "declared" and b + 1 > cap:
+            continue
+        key = f"{a}-{b}"
+        state = (measured.get(key) or {}).get("state")
+        if state is not None and state != "confirmed":
+            continue
+        fidelity = fidelities.get(key)
+        score = fidelity if type(fidelity) in (int, float) and 0 < fidelity <= 1 else 0
+        candidates.append((state != "confirmed", -score, a, b))
+    if not candidates:
+        return None
+    _, _, a, b = min(candidates)
+    # H(target) CZ H(target) = CX; the first H creates the control superposition.
+    circuit = f"""OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[{b + 1}];
+creg c[2];
+h q[{a}];
+h q[{b}];
+cz q[{a}],q[{b}];
+h q[{b}];
+measure q[{a}] -> c[0];
+measure q[{b}] -> c[1];
+"""
+    return circuit, [a, b]
 
 
 def submit(client, name, target=None):
@@ -51,8 +94,15 @@ def submit(client, name, target=None):
     if (any(type(n) is not int for n in (remaining, used, cap))
             or remaining < 1 or not 0 <= used < cap):
         raise ValueError("No verified normal real-device quota available")
-    backend, shots = select_device(client.devices(), target)
-    job = client.submit(BELL, target=backend, shots=shots, compiler="qiskit", name=name)
+    for shots, _, backend in hardware_candidates(client.devices(), target):
+        placement = calibrated_bell(client.metadata(backend), backend)
+        if placement:
+            break
+    else:
+        raise ValueError("No selected hardware has native H and CZ on a usable connected pair")
+    circuit, pair = placement
+    print(f"Bell physical qubits: {pair}; compiler=none", file=sys.stderr)
+    job = client.submit(circuit, target=backend, shots=shots, compiler="none", name=name)
     if not isinstance(job.id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,160}", job.id):
         raise ValueError("Submission receipt unavailable; inspect My jobs before any new submission")
     return job.id, backend, shots
