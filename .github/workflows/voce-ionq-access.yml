@@ -17,14 +17,15 @@ jobs:
           set -euo pipefail
           curl --fail --silent --show-error --max-time 25 https://api.ionq.co/v0.4/backends |
             jq -ec 'select(type == "array" and length > 0 and all(.[]; (.backend | type) == "string")) | map({backend,status,qubits})'
-      - name: Verify project access if configured
+      - name: Verify IonQ project authentication
         env:
           IONQ_API_KEY: ${{ secrets.IONQ_API_KEY }}
         run: |
           set -euo pipefail
           if [[ -z "$IONQ_API_KEY" ]]; then
             echo 'Public catalogue only. Project authentication is unconfigured.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            echo "::error::IONQ_API_KEY is unavailable to quantum-access."
+            exit 1
           fi
           curl --fail --silent --show-error --max-time 25 -H "Authorization: apiKey $IONQ_API_KEY" https://api.ionq.co/v0.4/whoami | jq -e 'type == "object" and length > 0' > /dev/null
           echo 'IonQ project authentication verified.' >> "$GITHUB_STEP_SUMMARY"
