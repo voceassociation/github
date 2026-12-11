@@ -71,23 +71,32 @@ def world_bank():
             n["submission_date"]))
     return rows
 def canada():
-    obj = get_json("https://open.canada.ca/data/api/action/package_show?id=6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2")
-    resources = obj["result"]["resources"]
-    matching = [r for r in resources if "open tender notices" in r.get("name","").lower() and r.get("format","").lower()=="csv"]
-    if len(matching)!=1:
-        raise ValueError("open_csv_resource_not_unique")
-    url = matching[0]["url"]
-    if urllib.parse.urlparse(url).scheme != "https":
-        raise ValueError("unexpected_resource_url")
-    # Only retrieve header and bounded preview; do not store contact fields.
-    req = urllib.request.Request(url, headers={"User-Agent":"VOCE-Radar/0.1"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        head = resp.read(262144)
-    fields = next(csv.reader(io.StringIO(head.decode("utf-8-sig", errors="replace"))))
-    if len(fields) < 2:
+    url = "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv"
+    reader = csv.DictReader(io.StringIO(request(url).decode("utf-8-sig")))
+    required = {"referenceNumber-numeroReference", "title-titre-eng",
+                "title-titre-fra", "tenderClosingDate-appelOffresdateCloture",
+                "tenderStatus-appelOffresStatut-eng"}
+    if not required.issubset(reader.fieldnames or []):
         raise ValueError("unexpected_csv_schema")
-    return {"status":"schema_probe_only","columns":fields,"source_url":url,
-            "records":[],"blocker":"Map verified CSV columns before ingesting notices."}
+    rows = []
+    for n in reader:
+        identifier = n["referenceNumber-numeroReference"]
+        deadline = n["tenderClosingDate-appelOffresdateCloture"]
+        if n["tenderStatus-appelOffresStatut-eng"].strip().lower() != "open" or not identifier or not deadline:
+            continue
+        try:
+            close = dt.datetime.fromisoformat(deadline.strip())
+            if close.tzinfo is None:
+                close = close.replace(tzinfo=dt.timezone(dt.timedelta(hours=-5)))
+            if close <= dt.datetime.now(dt.timezone.utc):
+                continue
+        except ValueError:
+            continue
+        rows.append(record("CanadaBuys", identifier, n["title-titre-eng"] or n["title-titre-fra"],
+            "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/" + urllib.parse.quote(identifier,safe=""), deadline))
+        if len(rows) >= 25:
+            break
+    return rows
 def sam():
     key = os.environ.get("SAM_API_KEY")
     if not key:
