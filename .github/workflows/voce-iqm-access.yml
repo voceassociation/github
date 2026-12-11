@@ -32,7 +32,7 @@ jobs:
           if not token:
               sys.exit("IQM_TOKEN unavailable")
           try:
-              client = IQMClient("https://resonance.iqm.tech", quantum_computer="garnet", token=token)
+              client = IQMClient.from_url("https://resonance.iqm.tech", quantum_computer="garnet", token=token)
               architecture = client.get_dynamic_quantum_architecture()
               if not architecture.qubits:
                   sys.exit("Garnet returned an empty architecture")
