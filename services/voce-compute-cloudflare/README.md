@@ -1,10 +1,10 @@
 # VOCE Compute Cloudflare trial
 
-Isolated Worker, separate from production `art-vault-private-download-entry.js`. It installs the Agents SDK on a SQLite Durable Object to retain one mission status and receipt, a Workflow to resume a bounded synthetic CPU calculation, and an AI Gateway configuration gate. No AI Gateway request, model inference, GPU/QPU execution, or paid provider call is implemented or claimed. The public Compute API remains read-only.
+Isolated Worker, separate from production `art-vault-private-download-entry.js`. It installs the Agents SDK on a SQLite Durable Object to retain one mission status and receipt, a Workflow to resume a bounded synthetic VOCE MaxCut evaluation (the existing `quantum-sdk/voce_quantum_eval.mjs`), and an AI Gateway configuration gate. No AI Gateway request, model inference, GPU/QPU execution, or paid provider call is implemented or claimed. The public Compute API remains read-only.
 
 ## Check and deploy
 
-`npm install && npm test && npm run check` in this directory. Inspect Wrangler diff and account limits, then create `COMPUTE_OPERATOR_TOKEN` as a Worker secret using the intended Cloudflare account. Deploy this **separate** Worker only after tests and account review. Do not route `voce.life` to it until a live end-to-end check has passed. POST `/trials` with `Authorization: Bearer ...` and `{"kind":"cpu-baseline","dataClass":"synthetic","n":10}`; poll GET `/trials/{id}`. No secrets or inputs are written to GitHub.
+`npm ci && npm test && npm run check` in this directory. Inspect Wrangler diff and account limits, then create `COMPUTE_OPERATOR_TOKEN` as a Worker secret using the intended Cloudflare account. Deploy this **separate** Worker only after tests and account review. Do not route `voce.life` to it until a live end-to-end check has passed. POST `/trials` with `Authorization: Bearer ...`, `X-Idempotency-Key: unique-trial-001` and `{"kind":"maxcut-evaluation","dataClass":"synthetic","graph":{"dataClass":"synthetic","vertices":3,"edges":[[0,1],[1,2],[0,2]]}}`; poll GET `/trials/{id}`. Reusing the key cannot launch another run. No secrets or inputs are written to GitHub.
 
 ## AI Gateway
 
