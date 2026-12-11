@@ -23,6 +23,7 @@ Every VOCE agent and technical solution contributes to legitimate international 
 | Ukraine | Ukrainian, English | Research, education, technology cooperation |
 | Russia | Russian | Lawfully accessible nonpolitical scientific and educational resources |
 | EU / Balkans / UK | English, French, Italian, Albanian, regional languages, German, Spanish | Research, health, education, open technology |
+| India–GCC joint priority | English, Hindi, Arabic | Developer integration and institutional adoption across India, the UAE, Saudi Arabia, Qatar, Bahrain, Kuwait and Oman. Record the publishing channel, country and independent reuse separately. |
 | Gulf / MENA | Arabic, English, French | Research, education, institutional cooperation |
 | Latin America | Spanish, Brazilian Portuguese | Open tools and education |
 | East Asia | Japanese, Korean, Traditional Chinese | Robotics, open technology, research |
