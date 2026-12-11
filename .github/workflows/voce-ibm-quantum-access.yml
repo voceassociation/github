@@ -1,0 +1,44 @@
+name: VOCE IBM Quantum read-only access
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/voce-ibm-quantum-access.yml']
+permissions: {}
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment: quantum-access
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'qiskit-ibm-runtime==0.40.1'
+      - name: Discover real IBM processors
+        env:
+          IBM_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
+          IBM_CRN: ${{ secrets.IBM_QUANTUM_CRN }}
+        run: |
+          python - <<'PY'
+          import json
+          import logging
+          import os
+          import sys
+          from qiskit_ibm_runtime import QiskitRuntimeService
+          logging.disable(logging.CRITICAL)
+          key = os.environ["IBM_KEY"].strip()
+          crn = os.environ["IBM_CRN"].strip()
+          if not key:
+              sys.exit("IBM_QUANTUM_API_KEY unavailable")
+          options = {"instance": crn} if crn else {"region": "us-east", "plans_preference": ["open"]}
+          try:
+              service = QiskitRuntimeService(channel="ibm_quantum_platform", token=key, **options)
+              processors = service.backends(simulator=False)
+              if not processors:
+                  sys.exit("No hardware backends returned")
+              print(json.dumps(sorted(b.name for b in processors)))
+          except Exception as exc:
+              sys.exit("IBM discovery failed: " + type(exc).__name__)
+          PY
