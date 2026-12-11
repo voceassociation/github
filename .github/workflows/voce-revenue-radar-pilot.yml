@@ -22,6 +22,6 @@ jobs:
           import json
           r=json.load(open('/tmp/radar.json'))
           for x in r['sources']:
-              print(x['source'], x['status'], 'sample_count='+str(len(x.get('records',[]))), 'http_status='+str(x.get('http_status','n/a')), 'error='+str(x.get('error_type','n/a')))
+              print(x['source'], x['status'], 'sample_count='+str(len(x.get('records',[]))), 'http_status='+str(x.get('http_status','n/a')), 'error='+str(x.get('error_type','n/a')), 'missing_columns='+str(x.get('missing_columns',[])))
           PY
           rm /tmp/radar.json
