@@ -19,6 +19,10 @@ The [evidence catalogue](evidence.json) distinguishes locally callable MCP tools
 | QCPU | Inspect the [Quafu hardware result](https://github.com/voceassociation/github/actions/runs/48858503290) and [QCPU recovery](https://github.com/voceassociation/github/actions/runs/48860362243) for the same circuit. |
 | Post-SaaS | Explore the [VOCE Post-SaaS service](https://voce.life/applied/post-saas) for organisations evaluating how to operate their own workflows. |
 
+## International pilot enquiries
+
+Organisations evaluating a scheduling or resource-allocation workload can [scope a hybrid computing pilot with VOCE](https://voce.life/applied/post-saas?utm_source=github&utm_medium=referral&utm_campaign=hybrid_compute#hybrid-pilot). The pilot brief links to the authenticated IonQ access check and the separate Quafu hardware result. Start with a synthetic example and a CPU baseline.
+
 ## India and the Gulf
 
 For teams working between India and the six Gulf Cooperation Council markets, start with the [VOCE agent connection guide](https://voce.life/mcp-connect). Developers can reproduce the CPU example below and inspect the [QCPU hardware result](https://github.com/voceassociation/github/actions/runs/48858503290). Organisations evaluating control over workflows can use the [Post-SaaS overview](https://voce.life/applied/post-saas).
