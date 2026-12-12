@@ -2,6 +2,7 @@ import {WorkflowEntrypoint} from 'cloudflare:workers';
 import {Agent} from 'agents';
 import {validateTask,gatewayReady} from './policy.js';
 import {evaluate} from '../../../quantum-sdk/voce_quantum_eval.mjs';
+import {DEMO_ID, publicDemo, demoPage} from './demo.js';
 
 // One operator trial per id, never the 800 regional configurations.
 export class ComputeAgent extends Agent {
@@ -39,9 +40,16 @@ export class ComputeWorkflow extends WorkflowEntrypoint {
 
 export default {
   async fetch(request,env) {
-    // Entire Worker remains operator-only until a secret is configured.
-    if(!env.COMPUTE_OPERATOR_TOKEN || request.headers.get('authorization')!==`Bearer ${env.COMPUTE_OPERATOR_TOKEN}`) return new Response('Not found',{status:404});
     const path=new URL(request.url).pathname;
+    if(request.method==='GET' && path==='/demo') return new Response(demoPage,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
+    if(request.method==='GET' && path==='/demo.json') {
+      const stub=env.COMPUTE_AGENT.get(env.COMPUTE_AGENT.idFromName(DEMO_ID));
+      const response=await stub.fetch('https://internal/internal/status');
+      const demo=publicDemo(response.ok?await response.json():null);
+      return Response.json(demo,{status:demo.status==='complete'?200:503,headers:{'cache-control':'no-store'}});
+    }
+    // All mission routes remain operator-only until an authenticated paid-order flow exists.
+    if(!env.COMPUTE_OPERATOR_TOKEN || request.headers.get('authorization')!==`Bearer ${env.COMPUTE_OPERATOR_TOKEN}`) return new Response('Not found',{status:404});
     if(path==='/health' && request.method==='GET') return Response.json({status:'ready',gatewayConfigured:gatewayReady(env),qpuConnected:false});
     if(path==='/trials' && request.method==='POST') {
       let task;try {task=validateTask(await request.json());evaluate(task.graph);}catch{return new Response('Invalid synthetic task',{status:400});}
