@@ -14,7 +14,7 @@ jobs:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           python3 - <<'PY'
-          import os,json,urllib.request
+          import os,json,urllib.request,urllib.error
           def api(path,method="GET",body=None):
               req=urllib.request.Request("https://api.cloudflare.com/client/v4/"+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"],"Content-Type":"application/json"})
               with urllib.request.urlopen(req,timeout=20) as r: d=json.load(r)
@@ -27,7 +27,11 @@ jobs:
           name="voce-agent-missions"
           if any(q.get("queue_name")==name for q in queues):
               print("Queue already exists"); exit(0)
-          subs=api(base+"subscriptions")
+          try:
+              subs=api(base+"subscriptions")
+          except urllib.error.HTTPError as e:
+              print("Subscription endpoint HTTP",e.code,"; no resource created")
+              raise SystemExit(1)
           print("Subscription inventory retrieved; checking explicit Workers free entitlement")
           free=any("workers" in str(s.get("rate_plan",{}).get("id","")).lower() and "free" in str(s.get("rate_plan",{}).get("id","")).lower() for s in subs)
           assert free,"Workers free entitlement not explicitly verified; no resource created"
