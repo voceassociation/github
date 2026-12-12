@@ -48,7 +48,7 @@ export default {
       const key=request.headers.get('x-idempotency-key')||'';
       if(!/^[A-Za-z0-9_-]{8,100}$/.test(key)) return new Response('X-Idempotency-Key required',{status:400});
       let instance;try{instance=await env.COMPUTE_WORKFLOW.create({id:key,params:task});}
-      catch{try{await env.COMPUTE_WORKFLOW.get(key);return Response.json({id:key,status:'duplicate'},{status:409});}catch{return Response.json({status:'workflow-unavailable'},{status:503});}}
+      catch(error){if(error instanceof Error && error.message.includes('(instance.already_exists)')) return Response.json({id:key,status:'duplicate'},{status:409});return Response.json({status:'workflow-unavailable'},{status:503});}
       return Response.json({id:instance.id,status:'accepted'}, {status:202});
     }
     if(/^\/trials\/[A-Za-z0-9_-]{1,100}$/.test(path) && request.method==='GET') {
