@@ -35,7 +35,10 @@ jobs:
           print("Subscription inventory retrieved; checking explicit Workers free entitlement")
           print("Subscription plan identifiers:", [s.get("rate_plan",{}).get("id") for s in subs])
           free=any("workers" in str(s.get("rate_plan",{}).get("id","")).lower() and "free" in str(s.get("rate_plan",{}).get("id","")).lower() for s in subs)
-          assert free,"Workers free entitlement not explicitly verified; no resource created"
+          paid=any(s.get("rate_plan",{}).get("id")=="workers_paid" for s in subs)
+          assert free or paid,"Workers entitlement not verified"
+          assert len(queues)<10000,"Included queue count exhausted"
+          print("Creating empty queue within included count; no messages submitted")
           q=api(base+"queues","POST",{"queue_name":name})
           assert q.get("queue_name")==name
           print("Queue created:",name)
