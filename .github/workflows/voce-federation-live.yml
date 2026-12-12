@@ -1,0 +1,45 @@
+name: VOCE Federation — live production receipts
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'integrations/federation/**'
+      - '.github/workflows/voce-federation-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-federation-live
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute bounded Smolagents and AgentScope tool missions
+        run: |
+          python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
+          python integrations/federation/framework-pilot.py
+      - name: Authenticate to production, submit receipts, verify persistent readback
+        run: node integrations/federation/live-client.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('voce-federation-receipts.json') != ''
+        with:
+          name: voce-federation-production-proof
+          path: |
+            voce-federation-receipts.json
+            voce-federation-production-proof.json
+          retention-days: 7
