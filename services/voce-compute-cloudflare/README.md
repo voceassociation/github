@@ -1,5 +1,11 @@
 # VOCE Compute Cloudflare trial
 
+## Client preview and payment gate
+
+GET `/demo` is a public, read-only preview of the **actual completed synthetic** mission `maxcut-trial-20261212-a1`. GET `/demo.json` returns a deliberately limited projection of its stored receipt, without the operator token, any client input, or a route to submit work. If the receipt cannot be read, the preview says it is unavailable rather than inventing a result. It does not demonstrate QPU hardware or clinical utility.
+
+For the first commercial missions, VOCE agrees scope and price in a quote, issues an invoice, and confirms receipt of the bank transfer before an operator launches a private mission. An emailed promise to pay is not payment confirmation. No payment webhook or automatic entitlement exists yet. The operator-only `/trials` route is not a client checkout and must not be published as one. Rotate the trial token exposed in the planning conversation before granting any commercial access.
+
 Isolated Worker, separate from production `art-vault-private-download-entry.js`. It installs the Agents SDK on a SQLite Durable Object to retain one mission status and receipt, a Workflow to resume a bounded synthetic VOCE MaxCut evaluation (the existing `quantum-sdk/voce_quantum_eval.mjs`), and an AI Gateway configuration gate. No AI Gateway request, model inference, GPU/QPU execution, or paid provider call is implemented or claimed. The public Compute API remains read-only.
 
 ## Check and deploy
