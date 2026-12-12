@@ -21,3 +21,7 @@ class TestQiskit(unittest.TestCase):
             runtime_sampler(None,2,[(0,1)],0,0)
         with self.assertRaises(ValueError):
             maxcut_circuit(2,[(0,1),(1,0)],0,0)
+
+    def test_primitive(self):
+        for n,edges in [(2,[(0,1)]),(8,[(i,i+1) for i in range(7)])]:
+            self.assertAlmostEqual(evaluate_primitive(n,edges,.3,.7),evaluate(n,edges,.3,.7)["expectation"])
