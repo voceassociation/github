@@ -1,0 +1,28 @@
+name: VOCE HF public bridge
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'integrations/huggingface/hub-bridge.mjs'
+      - '.github/workflows/voce-hf-public-bridge.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'integrations/huggingface/hub-bridge.mjs'
+      - '.github/workflows/voce-hf-public-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-discovery:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify input and permission boundaries
+        run: node integrations/huggingface/hub-bridge.mjs --self-test
+      - name: Live public Hub search and VOCE MCP search-fetch
+        run: node integrations/huggingface/hub-bridge.mjs --live
