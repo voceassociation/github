@@ -25,7 +25,9 @@ jobs:
           base="accounts/"+a[0]["id"]+"/"
           q=[q for q in api(base+"queues") if q.get("queue_name")=="voce-agent-missions"]
           assert len(q)==1
-          assert q[0].get("consumers_total",0)>0,"No consumer confirmed"
+          consumers=api(base+"queues/"+q[0]["queue_id"]+"/consumers")
+          print("Consumer inventory:", [{"script_name":c.get("script_name"),"type":c.get("type")} for c in consumers])
+          assert any(c.get("script_name")=="voce-control-tower-ledger" for c in consumers),"Expected consumer not confirmed"
           print("Queue consumer registered")
           mid="smoke-"+os.environ["GITHUB_RUN_ID"]
           api(base+"queues/"+q[0]["queue_id"]+"/messages","POST",{"body":{"id":mid},"content_type":"json"})
