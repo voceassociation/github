@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       deploy:
-        description: 'Deploy isolated private Worker after confirming account free allocation or spend cap'
+        description: 'Deploy isolated OIDC-authenticated Worker after confirming account free allocation or spend cap'
         type: boolean
         default: false
 permissions:
@@ -34,7 +34,7 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           set -euo pipefail
-          node --input-type=module -e 'import fs from "node:fs"; const c=JSON.parse(fs.readFileSync("wrangler.jsonc")); if(c.name!=="voce-agent-federation"||c.workers_dev!==false||c.preview_urls!==false||c.routes||c.triggers||c.ai||c.workflows) throw Error("Unexpected deployment scope"); if(c.migrations[0].new_sqlite_classes[0]!=="VoceAgent")throw Error("SQLite storage required");'
+          node --input-type=module -e 'import fs from "node:fs"; const c=JSON.parse(fs.readFileSync("wrangler.jsonc")); if(c.name!=="voce-agent-federation"||c.workers_dev!==true||c.limits?.cpu_ms!==50||c.preview_urls!==false||c.routes||c.triggers||c.ai||c.workflows) throw Error("Unexpected deployment scope"); if(c.migrations[0].new_sqlite_classes[0]!=="VoceAgent")throw Error("SQLite storage required");'
           npm install --no-audit --no-fund
           npx --no-install wrangler deploy --dry-run --outdir "$RUNNER_TEMP/voce-federation-dist"
       - name: Check existing authorization without exposing secret values
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Publish only private federation Worker
+      - name: Publish only isolated federation Worker
         working-directory: integrations/federation
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -68,4 +68,4 @@ jobs:
           npm install --no-audit --no-fund
           npx --no-install wrangler deploy
           npx --no-install wrangler deployments list
-          echo 'Deployment only: no public route, inference, alarms or scheduled calls; live authenticated receipt test remains necessary.'
+          echo 'Deployment only: OIDC-authenticated route only, no inference, alarms or scheduled calls; live authenticated receipt test remains necessary.'
