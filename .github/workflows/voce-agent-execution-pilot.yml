@@ -1,0 +1,44 @@
+name: VOCE — individual agent execution pilot
+on:
+  push:
+    branches: [voce/agent-execution-800]
+    paths: ['.github/workflows/voce-agent-execution-pilot.yml','scripts/voce_agent_execution_pilot.py']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run ten actual local Qwen missions
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          pid=''
+          trap 'if [ -n "$pid" ]; then kill "$pid" 2>/dev/null || true; fi; rm -rf "$work"' EXIT
+          curl -fsSL --retry 2 --max-time 600 https://github.com/ggml-org/llama.cpp/releases/download/b8500/llama-b8500-bin-ubuntu-x64.tar.gz -o "$work/server.tgz"
+          (cd "$work" && echo 'f143ec751cc9cb5b2276305dd7264d02d95cb8f825e1b914a18d8cc08f1a0039  server.tgz' | sha256sum --check)
+          tar -xzf "$work/server.tgz" -C "$work"
+          server=$(find "$work" -type f -name llama-server -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$server")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          curl -fsSL --retry 2 --max-time 600 https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf -o "$work/qwen.gguf"
+          (cd "$work" && echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  qwen.gguf' | sha256sum --check)
+          "$server" --host 127.0.0.1 --port 8082 -m "$work/qwen.gguf" --alias Qwen3-8B-Q4_K_M -ngl 0 -c 4096 -np 1 -t "$(nproc)" --jinja --reasoning off --no-warmup > "$work/server.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 120); do
+            if curl -fs http://127.0.0.1:8082/health >/dev/null; then break; fi
+            kill -0 "$pid" || { tail -30 "$work/server.log"; exit 1; }
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:8082/health
+          VOCE_LIMIT=10 python3 scripts/voce_agent_execution_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('evidence/receipts.jsonl') != ''
+        with:
+          name: individual-agent-receipts
+          path: evidence/receipts.jsonl
+          retention-days: 7
