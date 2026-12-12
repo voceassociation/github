@@ -1,0 +1,33 @@
+name: VOCE Cloudflare bounded queue smoke test
+on:
+  push:
+    branches: [voce/agent-execution-800]
+    paths: ['.github/workflows/voce-cloudflare-smoke.yml']
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Submit exactly one synthetic mission
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          def api(path,method="GET",body=None):
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4/"+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"],"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=20) as r: d=json.load(r)
+              assert d["success"]
+              return d["result"]
+          a=[a for a in api("accounts") if a["name"].lower().replace(" ","")=="voceassociationaccount"]
+          assert len(a)==1
+          base="accounts/"+a[0]["id"]+"/"
+          q=[q for q in api(base+"queues") if q.get("queue_name")=="voce-agent-missions"]
+          assert len(q)==1
+          assert q[0].get("consumers_total",0)>0,"No consumer confirmed"
+          print("Queue consumer registered")
+          mid="smoke-"+os.environ["GITHUB_RUN_ID"]
+          api(base+"queues/"+q[0]["queue_id"]+"/messages","POST",{"body":{"id":mid},"content_type":"json"})
+          print("Synthetic message accepted:",mid)
+          PY
