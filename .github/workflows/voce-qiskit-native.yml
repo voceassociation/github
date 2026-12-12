@@ -1,0 +1,23 @@
+name: VOCE Qiskit native validation
+on:
+  push:
+    branches: [voce/qiskit-native-v02]
+    paths: ['quantum-sdk/**', '.github/workflows/voce-qiskit-native.yml']
+  pull_request:
+    paths: ['quantum-sdk/**', '.github/workflows/voce-qiskit-native.yml']
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r quantum-sdk/requirements-qiskit.txt
+      - run: python -m unittest -v test_voce_qiskit
+        working-directory: quantum-sdk
+      - run: npm test
+        working-directory: quantum-sdk
