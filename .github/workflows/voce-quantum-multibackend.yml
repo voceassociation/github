@@ -1,7 +1,7 @@
 name: VOCE Quantum multibackend
 on:
   push:
-    branches: [voce/quantum-multibackend]
+    branches: [main, voce/quantum-multibackend]
     paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-multibackend.yml']
   pull_request:
     paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-multibackend.yml']
@@ -16,13 +16,13 @@ jobs:
       matrix:
         include:
           - provider: pennylane
-            package: pennylane
+            package: pennylane==0.45.1
           - provider: braket
-            package: amazon-braket-sdk
+            package: amazon-braket-sdk==1.128.2
           - provider: cudaq
-            package: cudaq
+            package: cudaq==0.17.0
           - provider: pyqpanda
-            package: pyqpanda
+            package: pyqpanda==3.8.5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
