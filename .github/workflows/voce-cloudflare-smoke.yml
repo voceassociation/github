@@ -34,3 +34,5 @@ jobs:
           api(base+"queues/"+q[0]["queue_id"]+"/messages","POST",{"body":{"id":mid},"content_type":"json"})
           print("Synthetic message accepted:",mid)
           PY
+
+# Submit one new synthetic mission against deployed receipt-enabled ledger.
