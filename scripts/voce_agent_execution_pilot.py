@@ -25,18 +25,20 @@ with (out/"receipts.jsonl").open("w") as f:
   slot=c["id"]+"--"+p
   profile,role=load_profile(p,"summary")
   nonce=uuid.uuid4().hex
-  task="Produce a short usable regional discovery brief for VOCE Public Research MCP v1.0.1, using these candidate evidence URLs (not independently checked by you): https://testedmcp.com/tools/voce-research-remote/ and https://mcpserversatlas.com/categories/research-papers. Identify a relevant local channel, draft a factual localized message or verification checklist appropriate to your role, and flag what needs checking. No publication or invented confirmation. Begin with "+nonce+" on its own line."
-  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nExecution cohort: "+worker["id"]+"\nTarget region: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":120}
+  task="Produce a short usable regional discovery brief for VOCE Public Research MCP v1.0.1, using these candidate evidence URLs (not independently checked by you): https://testedmcp.com/tools/voce-research-remote/ and https://mcpserversatlas.com/categories/research-papers. Identify a relevant local channel, draft a factual localized message or verification checklist appropriate to your role, and flag what needs checking. No publication or invented confirmation. Do not include a reasoning section. Begin with "+nonce+" on its own line."
+  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nExecution cohort: "+worker["id"]+"\nTarget region: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":512,"chat_template_kwargs":{"enable_thinking":False}}
   body=json.dumps(payload).encode()
   start=time.monotonic()
   row={"slot":slot,"execution_cohort":worker["id"],"attempt":attempt,"mission":nonce,"model":payload["model"],"request_sha256":hashlib.sha256(body).hexdigest(),"run":os.getenv("GITHUB_RUN_ID"),"scope":"local CPU draft inference; not persistent deployment"}
   try:
    req=urllib.request.Request("http://127.0.0.1:8082/v1/chat/completions",data=body,headers={"Content-Type":"application/json"})
    with urllib.request.urlopen(req,timeout=110) as r: result=json.load(r)
-   reply=result["choices"][0]["message"]["content"]
+   choice=result["choices"][0]
+   reply=choice["message"].get("content") or ""
+   if not isinstance(reply,str): raise ValueError("Non-text response")
    first,_,rest=reply.strip().partition("\n")
    ok=first.strip()==nonce and len(rest.strip())>=25
-   row.update(response=reply, response_sha256=hashlib.sha256(reply.encode()).hexdigest(),transport_and_format_pass=ok,usage=result.get("usage"),quality_reviewed=False)
+   row.update(response=reply, response_sha256=hashlib.sha256(reply.encode()).hexdigest(),transport_and_format_pass=ok,usage=result.get("usage"),finish_reason=choice.get("finish_reason"),quality_reviewed=False)
    passed+=int(ok)
   except Exception as e: row.update(error=type(e).__name__,transport_and_format_pass=False)
   row.update(elapsed_seconds=round(time.monotonic()-start,2),observed_at=datetime.now(timezone.utc).isoformat())
