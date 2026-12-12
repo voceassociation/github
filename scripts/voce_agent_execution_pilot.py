@@ -1,0 +1,38 @@
+import json, hashlib, urllib.request, time, os, uuid
+from pathlib import Path
+from datetime import datetime, timezone
+from voce_profile import load_profile
+root=Path(__file__).resolve().parents[1]
+reg=json.loads((root/"data/voce-global-agent-network.json").read_text())
+directive=(root/"docs/VOCE-UNIVERSAL-AGENT-DIRECTIVE.md").read_text()
+slots=[(c,p) for p in reg["profileIds"] for c in reg["cohorts"]]
+assert len(slots)==800 and len({c["id"]+"--"+p for c,p in slots})==800
+out=Path("evidence");out.mkdir(exist_ok=True)
+limit=int(os.getenv("VOCE_LIMIT","10"))
+assert limit in (1,10,80,800)
+passed=0
+with (out/"receipts.jsonl").open("w") as f:
+ for c,p in slots[:limit]:
+  slot=c["id"]+"--"+p
+  profile,role=load_profile(p,"summary")
+  nonce=uuid.uuid4().hex
+  task="Using the public VOCE directive below, identify one concrete draft-only action relevant to your role and region, and one limitation. Return two short sentences, no invented evidence. Begin with "+nonce+" on its own line."
+  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nRegion: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":100}
+  body=json.dumps(payload).encode()
+  start=time.monotonic()
+  row={"slot":slot,"mission":nonce,"model":payload["model"],"request_sha256":hashlib.sha256(body).hexdigest(),"run":os.getenv("GITHUB_RUN_ID"),"scope":"local CPU draft inference; not persistent deployment"}
+  try:
+   req=urllib.request.Request("http://127.0.0.1:8082/v1/chat/completions",data=body,headers={"Content-Type":"application/json"})
+   with urllib.request.urlopen(req,timeout=90) as r: result=json.load(r)
+   reply=result["choices"][0]["message"]["content"]
+   first,_,rest=reply.strip().partition("\n")
+   ok=first.strip()==nonce and len(rest.strip())>=25
+   row.update(response=reply, response_sha256=hashlib.sha256(reply.encode()).hexdigest(),transport_and_format_pass=ok,usage=result.get("usage"),quality_reviewed=False)
+   passed+=int(ok)
+  except Exception as e: row.update(error=type(e).__name__,transport_and_format_pass=False)
+  row.update(elapsed_seconds=round(time.monotonic()-start,2),observed_at=datetime.now(timezone.utc).isoformat())
+  f.write(json.dumps(row,ensure_ascii=False)+"\n");f.flush()
+  print(json.dumps({"slot":slot,"pass":row["transport_and_format_pass"]}),flush=True)
+  if not row["transport_and_format_pass"]: break
+print(json.dumps({"requested":limit,"format_passed":passed,"persistent_agents_verified":0,"independent_quality_review":False}))
+assert passed==limit
