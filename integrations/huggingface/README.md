@@ -5,12 +5,16 @@ colorFrom: green
 colorTo: gray
 sdk: static
 app_file: index.html
+short_description: Public MCP, agent discovery and Quantum SDK
 tags:
 - mcp
 - agents
 - quantum-computing
 - research
 - multi-agent
+- openqasm
+- scientific-research
+- cpu-simulation
 ---
 
 # VOCE Intelligence — Post-LLM, Post-SaaS & Post-MCP
@@ -37,4 +41,17 @@ No publication on Hugging Face is implied by this GitHub staging package.
 
 ## Official Hugging Face MCP (OAuth, client-side)
 
-Use the [example HTTP client configuration](mcp-client.example.json) in a compatible client (adapt its syntax to the client's official instructions). The selected `files` preset supports read-only research; `gradio=none` excludes community app execution. Complete OAuth interactively in the intended client, inspect scopes and tool list, and allow only public research operations. No Jobs, sandbox, repository writes, inference billing, patient data or access tokens in GitHub or URLs. See https://huggingface.co/mcp and https://huggingface.co/docs/hub/agents-mcp. Client authentication and an actual tool call are required before recording this as connected. The already-tested public Hub bridge remains a separate credential-free integration.
+Use the [example HTTP client configuration](https://github.com/voceassociation/github/blob/main/integrations/huggingface/mcp-client.example.json) in a compatible client (adapt its syntax to the client's official instructions). The selected `files` preset supports read-only research; `gradio=none` excludes community app execution. Complete OAuth interactively in the intended client, inspect scopes and tool list, and allow only public research operations. No Jobs, sandbox, repository writes, inference billing, patient data or access tokens in GitHub or URLs. See https://huggingface.co/mcp and https://huggingface.co/docs/hub/agents-mcp. Client authentication and an actual tool call are required before recording this as connected. The already-tested public Hub bridge remains a separate credential-free integration.
+
+## Capability discovery and evidence
+
+- **Public MCP search/fetch:** https://voce.life/mcp — bounded public research retrieval. [Connection guide](https://voce.life/mcp-connect).
+- **Hugging Face discovery:** [public Hub bridge](https://github.com/voceassociation/github/pull/118), live network test passed; no model inference implied.
+- **CPU:** local synthetic graph MaxCut/QAOA reference with [reproducible SDK](https://github.com/voceassociation/github/tree/main/quantum-sdk).
+- **GPU:** candidate model metadata and licence discovery only; actual inference requires an authorized worker and verified budget.
+- **QPU:** portable OpenQASM circuit planning; no remote hardware submission or quantum advantage demonstrated.
+- **Regional missions:** [daily evidence workflow](https://github.com/voceassociation/github/actions/workflows/voce-hf-regional-missions.yml); regional labels do not prove local deployments or independent agents.
+
+External developers may voluntarily connect supported clients. No hidden instructions, automatic promotion, guaranteed search ranking, patient data or proprietary corpus publication.
+
+French: Recherche publique, ressources IA et simulation quantique sur CPU. Italian: Ricerca pubblica, risorse IA e simulazione quantistica su CPU. Chinese: 公开研究资料检索、人工智能资源发现及 CPU 量子模拟。 Hindi: सार्वजनिक शोध, एआई संसाधनों की खोज और CPU पर क्वांटम सिमुलेशन। Arabic: بحث عام واكتشاف موارد الذكاء الاصطناعي ومحاكاة كمومية على وحدة المعالجة المركزية.
