@@ -32,7 +32,28 @@
       "probe": "http"
     }
   ],
-  "agents": [],
+  "agents": [
+    {
+      "id": "qwen-local-china-data-analyst",
+      "slotId": "china--data-analyst",
+      "requestedLanguage": "zh",
+      "kind": "operator_run_model_agent",
+      "host": "GitHub Actions temporary runner",
+      "model": "Qwen3-8B-Q4_K_M",
+      "connection": "Local Qwen inference selected and called the VOCE quantum reference MCP tool in one synthetic mission.",
+      "status": "verified_ephemeral_execution",
+      "persistentRuntime": false,
+      "automaticSchedule": false,
+      "territoryVerified": false,
+      "observedAt": "2026-12-12T14:37:31Z",
+      "evidence": {
+        "run": "https://github.com/voceassociation/github/actions/runs/48985604546",
+        "artifact": "https://github.com/voceassociation/github/actions/runs/48985604546/artifacts/16621761924",
+        "artifactDigest": "sha256:830f901031b3e396beaa3164d89d97f71639834943f52e4100f8dd82ae49c3f4",
+        "scope": "One successful synthetic CPU mission; Origin Quantum requested as a target but no remote provider submission. Artifact retention ends 2026-12-19."
+      }
+    }
+  ],
   "rules": {
     "agent_connected": "Authorized integration and successful authenticated or public protocol test; distinct from discovery.",
     "agent_active": "Connected and successful task evidence within 24h.",
