@@ -1,16 +1,22 @@
 import assert from "node:assert/strict";
 import {readFile,writeFile} from "node:fs/promises";
+import {allowedClaims,githubIdentity} from "./github-oidc.mjs";
 const base="https://voce-agent-federation.voceassociation.workers.dev";
 const u=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);u.searchParams.set("audience",base);
 const result=await fetch(u,{headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},redirect:"error",signal:AbortSignal.timeout(15000)});
 assert(result.ok,"GitHub identity unavailable");
 const {value:token}=await result.json();assert(token,"Missing identity");
+const claims=JSON.parse(Buffer.from(token.split(".")[1],"base64url").toString("utf8"));
+const now=Math.floor(Date.now()/1000);
+console.log(JSON.stringify({oidcDiagnostics:{allowed:allowedClaims(claims,now),issuer:claims.iss==="https://token.actions.githubusercontent.com",audience:claims.aud===base,repository:claims.repository,repositoryId:claims.repository_id,ownerId:claims.repository_owner_id,ref:claims.ref,workflow:claims.workflow_ref,event:claims.event_name,runIdType:typeof claims.run_id,runIdMatches:String(claims.run_id)===process.env.GITHUB_RUN_ID,ttl:claims.exp-now,issuedAge:now-claims.iat,lifetime:claims.exp-claims.iat,iatType:typeof claims.iat,expType:typeof claims.exp}}));
+assert(allowedClaims(claims,now),"GitHub OIDC claims do not match approved workflow policy");
+const verified=await githubIdentity("Bearer "+token);console.log(JSON.stringify({localSignatureVerified:!!verified}));assert(verified,"GitHub signature verification failed locally");
 const headers={Authorization:"Bearer "+token};
 const request=(path,opts={})=>fetch(base+path,{...opts,headers:{...headers,...opts.headers},redirect:"error",signal:AbortSignal.timeout(12000)});
 let health;
-for(let i=0;i<24;i++){
- try{let r=await request("/health");if(r.ok){health=await r.json();if(health.auth==="github-oidc"&&health.configured===800)break;}}catch{}
- if(i<23)await new Promise(r=>setTimeout(r,10000));
+for(let i=0;i<8;i++){
+ try{let r=await request("/health");console.log(JSON.stringify({healthAttempt:i+1,status:r.status,cfRay:r.headers.get("cf-ray")}));if(r.ok){health=await r.json();if(health.auth==="github-oidc"&&health.configured===800)break;}}catch(e){console.log(JSON.stringify({healthAttempt:i+1,error:e.name,cause:e.cause?.code??null}));}
+ if(i<7)await new Promise(r=>setTimeout(r,5000));
 }
 assert.equal(health?.auth,"github-oidc","Live route or authentication not verified");
 assert.equal(health.configured,800);
