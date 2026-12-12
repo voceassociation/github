@@ -33,6 +33,7 @@ jobs:
               print("Subscription endpoint HTTP",e.code,"; no resource created")
               raise SystemExit(1)
           print("Subscription inventory retrieved; checking explicit Workers free entitlement")
+          print("Subscription plan identifiers:", [s.get("rate_plan",{}).get("id") for s in subs])
           free=any("workers" in str(s.get("rate_plan",{}).get("id","")).lower() and "free" in str(s.get("rate_plan",{}).get("id","")).lower() for s in subs)
           assert free,"Workers free entitlement not explicitly verified; no resource created"
           q=api(base+"queues","POST",{"queue_name":name})
