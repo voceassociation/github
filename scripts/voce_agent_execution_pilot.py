@@ -8,28 +8,31 @@ directive=(root/"docs/VOCE-UNIVERSAL-AGENT-DIRECTIVE.md").read_text()
 priority=["market-researcher","competitive-analyst","evidence-collector","language-translator","baidu-seo-specialist","business-analyst","content-quality-editor","api-documenter"]
 priority=[p for p in priority if p in reg["profileIds"]]
 profiles=priority+[p for p in reg["profileIds"] if p not in priority]
-slots=[(c,p) for p in profiles for c in reg["cohorts"]]
+cohorts=reg["cohorts"]
+slots=[(c,profiles[(k+i)%len(profiles)]) for k in range(len(profiles)) for i,c in enumerate(cohorts)]
 assert len(slots)==800 and len({c["id"]+"--"+p for c,p in slots})==800
 out=Path("evidence");out.mkdir(exist_ok=True)
 limit=int(os.getenv("VOCE_LIMIT","10"))
 assert limit in (1,10,80,800)
+offset=int(os.getenv("VOCE_OFFSET","0"))
+assert 0<=offset and offset+limit<=len(slots)
 passed=0
 failed=[]
 cohorts=reg["cohorts"]
-queue=[(c,p,c,1) for c,p in slots[:limit]]
+queue=[(c,p,c,1) for c,p in slots[offset:offset+limit]]
 with (out/"receipts.jsonl").open("w") as f:
  for c,p,worker,attempt in queue:
   slot=c["id"]+"--"+p
   profile,role=load_profile(p,"summary")
   nonce=uuid.uuid4().hex
   task="Produce a short usable regional discovery brief for VOCE Public Research MCP v1.0.1, using these candidate evidence URLs (not independently checked by you): https://testedmcp.com/tools/voce-research-remote/ and https://mcpserversatlas.com/categories/research-papers. Identify a relevant local channel, draft a factual localized message or verification checklist appropriate to your role, and flag what needs checking. No publication or invented confirmation. Begin with "+nonce+" on its own line."
-  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nExecution cohort: "+worker["id"]+"\nTarget region: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":160}
+  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nExecution cohort: "+worker["id"]+"\nTarget region: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":120}
   body=json.dumps(payload).encode()
   start=time.monotonic()
   row={"slot":slot,"execution_cohort":worker["id"],"attempt":attempt,"mission":nonce,"model":payload["model"],"request_sha256":hashlib.sha256(body).hexdigest(),"run":os.getenv("GITHUB_RUN_ID"),"scope":"local CPU draft inference; not persistent deployment"}
   try:
    req=urllib.request.Request("http://127.0.0.1:8082/v1/chat/completions",data=body,headers={"Content-Type":"application/json"})
-   with urllib.request.urlopen(req,timeout=90) as r: result=json.load(r)
+   with urllib.request.urlopen(req,timeout=110) as r: result=json.load(r)
    reply=result["choices"][0]["message"]["content"]
    first,_,rest=reply.strip().partition("\n")
    ok=first.strip()==nonce and len(rest.strip())>=25
@@ -44,5 +47,5 @@ with (out/"receipts.jsonl").open("w") as f:
     fallback=cohorts[(cohorts.index(worker)+1)%len(cohorts)]
     queue.append((c,p,fallback,2))
    else: failed.append(slot)
-print(json.dumps({"requested":limit,"format_passed":passed,"failed_slots":failed,"attempts":len(queue),"persistent_agents_verified":0,"independent_quality_review":False}))
+print(json.dumps({"requested":limit,"offset":offset,"format_passed":passed,"failed_slots":failed,"attempts":len(queue),"persistent_agents_verified":0,"independent_quality_review":False}))
 assert passed==limit
