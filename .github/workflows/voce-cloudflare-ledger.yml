@@ -2,7 +2,7 @@ name: VOCE deploy isolated durable ledger
 on:
   push:
     branches: [voce/agent-execution-800]
-    paths: ['.github/workflows/voce-cloudflare-ledger.yml']
+    paths: ['.github/workflows/voce-cloudflare-ledger.yml', 'cloudflare/voce-control-tower/**']
 permissions:
   contents: read
 jobs:
