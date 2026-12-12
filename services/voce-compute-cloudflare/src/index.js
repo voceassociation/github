@@ -3,6 +3,7 @@ import {Agent} from 'agents';
 import {validateTask,gatewayReady} from './policy.js';
 import {evaluate} from '../../../quantum-sdk/voce_quantum_eval.mjs';
 import {DEMO_ID, publicDemo, demoPage} from './demo.js';
+import {validateRegionalTask,runRegionalTask} from './regional.js';
 
 // One operator trial per id, never the 800 regional configurations.
 export class ComputeAgent extends Agent {
@@ -38,6 +39,24 @@ export class ComputeWorkflow extends WorkflowEntrypoint {
   }
 }
 
+export class RegionalWorkflow extends WorkflowEntrypoint {
+  async run(event,step) {
+    const id=event.instanceId;
+    const stub=this.env.COMPUTE_AGENT.get(this.env.COMPUTE_AGENT.idFromName(id));
+    try {
+      const task=await step.do('validate-regional-task',()=>validateRegionalTask(event.payload));
+      await step.do('record-regional-start',async()=>{const r=await stub.fetch('https://internal/internal/status',{method:'PUT',body:JSON.stringify({status:'running'})});if(!r.ok)throw Error('Start persistence failed');return true;});
+      const result=await step.do('run-regional-copy-check',()=>runRegionalTask(task));
+      const receipt={slotId:task.slotId,language:task.language,kind:task.kind,dataClass:'synthetic',result,engine:'Workers CPU',externalAgentConnected:false,providerCalls:0};
+      await step.do('record-regional-receipt',async()=>{const r=await stub.fetch('https://internal/internal/status',{method:'PUT',body:JSON.stringify({status:'complete',receipt})});if(!r.ok)throw Error('Receipt persistence failed');return true;});
+      return receipt;
+    } catch(error) {
+      await step.do('record-regional-failure',async()=>{const r=await stub.fetch('https://internal/internal/status',{method:'PUT',body:JSON.stringify({status:'failed',receipt:{error:'regional-workflow-failed'}})});if(!r.ok)throw Error('Failure persistence failed');return true;});
+      throw error;
+    }
+  }
+}
+
 export default {
   async fetch(request,env) {
     const path=new URL(request.url).pathname;
@@ -51,6 +70,15 @@ export default {
     // All mission routes remain operator-only until an authenticated paid-order flow exists.
     if(!env.COMPUTE_OPERATOR_TOKEN || request.headers.get('authorization')!==`Bearer ${env.COMPUTE_OPERATOR_TOKEN}`) return new Response('Not found',{status:404});
     if(path==='/health' && request.method==='GET') return Response.json({status:'ready',gatewayConfigured:gatewayReady(env),qpuConnected:false});
+    if(path==='/regional/trials' && request.method==='POST') {
+      let task;try{task=validateRegionalTask(await request.json());}catch{return new Response('Invalid bounded synthetic regional task',{status:400});}
+      const key=request.headers.get('x-idempotency-key')||'';
+      if(!/^[A-Za-z0-9_-]{8,80}$/.test(key))return new Response('X-Idempotency-Key required',{status:400});
+      const id=`regional_${key}`;
+      try{await env.REGIONAL_WORKFLOW.create({id,params:task});}
+      catch(error){if(error instanceof Error&&error.message.includes('(instance.already_exists)'))return Response.json({id,status:'duplicate'},{status:409});return Response.json({status:'workflow-unavailable'},{status:503});}
+      return Response.json({id,status:'accepted'},{status:202});
+    }
     if(path==='/trials' && request.method==='POST') {
       let task;try {task=validateTask(await request.json());evaluate(task.graph);}catch{return new Response('Invalid synthetic task',{status:400});}
       const key=request.headers.get('x-idempotency-key')||'';

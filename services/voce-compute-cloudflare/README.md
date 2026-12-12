@@ -1,5 +1,9 @@
 # VOCE Compute Cloudflare trial
 
+## Regional on-demand missions
+
+The authenticated POST `/regional/trials` accepts only a bounded synthetic copy check with a valid `slotId` from the 800-slot regional catalogue and a language listed for that cohort. It dispatches one independent Cloudflare Workflow per idempotency key and stores an outcome in a Durable Object. Read it through authenticated GET `/trials/regional_KEY`. A failing mission records `failed` without cancelling other workflow instances. Example request body: `{"kind":"synthetic-copy-check","dataClass":"synthetic","slotId":"europe-balkans--brand-guardian","language":"fr","text":"Publication 17 décembre.","approved":"19 décembre","superseded":"17 décembre"}`. The operator supplies a unique `X-Idempotency-Key` of 8–80 ASCII letters, digits, underscores or hyphens. This is one shared deterministic CPU runtime addressing 800 configured slots. It does **not** connect 800 independent external agents or hosted models. Customer jobs remain operator-only, and VOCE must verify invoice payment before submitting one.
+
 ## Client preview and payment gate
 
 GET `/demo` is a public, read-only preview of the **actual completed synthetic** mission `maxcut-trial-20261212-a1`. GET `/demo.json` returns a deliberately limited projection of its stored receipt, without the operator token, any client input, or a route to submit work. If the receipt cannot be read, the preview says it is unavailable rather than inventing a result. It does not demonstrate QPU hardware or clinical utility.
