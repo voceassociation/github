@@ -9,12 +9,17 @@ jobs:
   pilot:
     if: github.repository == 'voceassociation/github' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        offset: [0, 10, 20, 30, 40, 50, 60, 70]
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Run ten actual local Qwen missions
+      - name: Run ten actual local Qwen missions per shard
         run: |
           set -euo pipefail
           work=$(mktemp -d)
@@ -35,10 +40,10 @@ jobs:
             sleep 1
           done
           curl -fs http://127.0.0.1:8082/health
-          VOCE_LIMIT=10 python3 scripts/voce_agent_execution_pilot.py
+          VOCE_OFFSET=${{ matrix.offset }} VOCE_LIMIT=10 python3 scripts/voce_agent_execution_pilot.py
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('evidence/receipts.jsonl') != ''
         with:
-          name: individual-agent-receipts
+          name: individual-agent-receipts-${{ matrix.offset }}
           path: evidence/receipts.jsonl
           retention-days: 7
