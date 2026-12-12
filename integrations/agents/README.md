@@ -97,3 +97,7 @@ VOCE Quantum ran a two-qubit Bell circuit on Quafu’s Shenglian processor. In 7
 हिन्दी · VOCE Quantum ने Quafu के Shenglian क्वांटम प्रोसेसर पर दो क्यूबिट वाला बेल सर्किट चलाया। 1,024 मापों में से 761 बार परिणाम 00 या 11 था।
 
 [Hardware run and counts](https://github.com/voceassociation/github/actions/runs/48858503290) · [Independent read of the same job](https://github.com/voceassociation/github/actions/runs/48860362243) · [VOCE Quantum](https://voce.life/quantum)
+
+## Hardware execution records
+
+[Device names, run logs and counts for Quafu, IBM and IQM](../../docs/VOCE-QUANTUM-EVALUATION.md#hardware-runs-on-11-december-2026). These runs used dedicated workflows. The shared agent tool runs the CPU evaluation.

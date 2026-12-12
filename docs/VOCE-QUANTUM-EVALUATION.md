@@ -2,6 +2,18 @@
 
 Status: experimental CPU simulator, callable from the common 800-slot coordinator when an operator has checked out this repository. Configuration coverage does not establish 800 running agents, a hosted service or access from VOCE Business.
 
+## Hardware runs on 11 December 2026
+
+Dedicated GitHub Actions workflows submitted a two-qubit Bell circuit and retrieved 1,024 measurements per device. The shared web gateway uses a CPU simulator.
+
+| Device and run log | 00 | 01 | 10 | 11 |
+| --- | ---: | ---: | ---: | ---: |
+| [Quafu Shenglian](https://github.com/voceassociation/github/actions/runs/48858503290) | 387 | 141 | 122 | 374 |
+| [IBM Marrakesh](https://github.com/voceassociation/github/actions/runs/48887128714) | 361 | 71 | 175 | 417 |
+| [IQM Garnet](https://github.com/voceassociation/github/actions/runs/48888194130) | 518 | 22 | 16 | 468 |
+
+Each row records one run in the computational basis. These counts verify circuit submission and result retrieval. A performance ranking or an entanglement test would require additional experiments.
+
 ## Call
 
 Save a file containing only a public or synthetic unweighted graph:
