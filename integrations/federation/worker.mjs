@@ -30,16 +30,18 @@ export default {async fetch(request,env){
   const local=!!env.VOCE_FEDERATION_TOKEN&&header==="Bearer "+env.VOCE_FEDERATION_TOKEN;
   const identity=local?null:await githubIdentity(header);
   if(!local&&!identity)return new Response("Unauthorized",{status:401});
+  if(!["GET","POST"].includes(request.method))return new Response("Method not allowed",{status:405});
   const path=new URL(request.url).pathname.slice(1);
   if(path==="health"&&request.method==="GET")return Response.json({configured:ids.size,mode:"receipt-storage-only",auth:identity?"github-oidc":"operator-token"});
   if(!ids.has(path))return new Response("Unknown slot",{status:404});
   const stub=await getAgentByName(env.VOCE_AGENT,path);
-  if(identity&&request.method==="POST"){
+  if(request.method==="POST"){
     if(Number(request.headers.get("content-length")||0)>4096)return new Response("Too large",{status:413});
     const body=await request.text();if(body.length>4096)return new Response("Too large",{status:413});
     let receipt;try{receipt=JSON.parse(body)}catch{return new Response("Invalid receipt",{status:400})}
-    if(receipt.runId!==identity.runId)return new Response("Run identity mismatch",{status:403});
+    if(!receipt||typeof receipt!=="object")return new Response("Invalid receipt",{status:400});
+    if(identity&&receipt.runId!==identity.runId)return new Response("Run identity mismatch",{status:403});
     return stub.fetch(new Request(request.url,{method:"POST",headers:{"Content-Type":"application/json"},body}));
   }
-  return stub.fetch(new Request(request.url,{method:request.method,headers:{},...(request.method==="POST"?{body:request.body,duplex:"half"}:{})}));
+  return stub.fetch(new Request(request.url,{method:"GET"}));
 }};
