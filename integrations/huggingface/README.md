@@ -34,3 +34,7 @@ The browser demonstration computes an exact classical MaxCut baseline on three s
 5. Separately verify the domain's ARD catalog and actual hf-discover ingestion. A Space is not proof of indexing or of an agent connection.
 
 No publication on Hugging Face is implied by this GitHub staging package.
+
+## Official Hugging Face MCP (OAuth, client-side)
+
+Use the [example HTTP client configuration](mcp-client.example.json) in a compatible client (adapt its syntax to the client's official instructions). The selected `files` preset supports read-only research; `gradio=none` excludes community app execution. Complete OAuth interactively in the intended client, inspect scopes and tool list, and allow only public research operations. No Jobs, sandbox, repository writes, inference billing, patient data or access tokens in GitHub or URLs. See https://huggingface.co/mcp and https://huggingface.co/docs/hub/agents-mcp. Client authentication and an actual tool call are required before recording this as connected. The already-tested public Hub bridge remains a separate credential-free integration.
