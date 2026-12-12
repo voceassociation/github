@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   repair:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.repair
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.repair) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[hf-space-repair]')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
