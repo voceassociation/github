@@ -23,7 +23,7 @@ export default {
         if (!m || typeof m.id!=="string") { msg.ack(); continue; }
         const stub=env.LEDGER.get(env.LEDGER.idFromName(m.id));
         const r=await stub.fetch("https://ledger.internal/receive",{method:"POST",body:JSON.stringify({id:m.id})});
-        if(r.ok) msg.ack(); else if(r.status===400) msg.ack(); else msg.retry();
+        if(r.ok) { const receipt=await r.json(); if(receipt.id!==m.id || receipt.state!=="received") { msg.retry(); continue; } console.log(JSON.stringify({event:"mission_persisted",id:receipt.id,receivedAt:receipt.receivedAt})); msg.ack(); } else if(r.status===400) msg.ack(); else msg.retry();
       } catch { msg.retry(); }
     }
   }
