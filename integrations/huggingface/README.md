@@ -1,0 +1,36 @@
+---
+title: VOCE Global Intelligence
+emoji: 🌐
+colorFrom: green
+colorTo: gray
+sdk: static
+app_file: index.html
+tags:
+- mcp
+- agents
+- quantum-computing
+- research
+- multi-agent
+---
+
+# VOCE Intelligence — Post-LLM, Post-SaaS & Post-MCP
+
+Model-agnostic research infrastructure by VOCE Association.
+
+This static Space is a discovery and reproducibility entry point, not a hosted model or an inference service. It requires no paid compute, credentials or patient data.
+
+- **MCP**: [public read-only research connector](https://voce.life/mcp-connect), [manifest](https://github.com/voceassociation/github/blob/main/server.json). Search and fetch public citations and bounded excerpts.
+- **Agents**: [configuration registry](https://github.com/voceassociation/github/blob/main/data/voce-global-agent-network.json). 800 configurations and 157 target countries; not evidence of persistent workers or external adoption.
+- **Quantum**: [Quantum SDK v0.1.0](https://github.com/voceassociation/github/tree/main/quantum-sdk), scoped Apache-2.0; CPU simulation and portable OpenQASM, not a physical QPU result. [CI evidence](https://github.com/voceassociation/github/actions/runs/48664311718).
+- **Research**: [VOCE Intelligence](https://voce.life/intelligence). No clinical advice or clinical validation claimed.
+
+The browser demonstration computes an exact classical MaxCut baseline on three small synthetic graphs. Compare against the separately released quantum SDK locally. No API request, analytics, or hardware submission is made by this demo.
+
+## Publication checklist
+1. Verify existing account and Space names; reuse an existing equivalent Space. Select Static HTML and public visibility only for these approved public files. Do not select paid hardware.
+2. Upload this README and index.html. Review platform terms and preview; do not grant a licence over the VOCE corpus or trademark.
+3. Verify the actual public Space URL, test the classical benchmark and links; record the verified publication in the global recognition register.
+4. Link the public Space in the existing profile and collection; update the profile with canonical website, public MCP and SDK links. Never classify the SDK as model weights.
+5. Separately verify the domain's ARD catalog and actual hf-discover ingestion. A Space is not proof of indexing or of an agent connection.
+
+No publication on Hugging Face is implied by this GitHub staging package.
