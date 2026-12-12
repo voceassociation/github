@@ -1,8 +1,21 @@
-# VOCE Quantum SDK
+# VOCE Quantum — experimental MaxCut toolkit
 
 A dependency-free JavaScript reference toolkit for small QAOA MaxCut evaluations and portable OpenQASM 2.0 circuit generation. Part of VOCE's research programme: https://voce.life/quantum.
 
-## Run
+## Experimental native Qiskit integration (development branch)
+
+A research/educational application for unweighted MaxCut graphs of 2–8 vertices, not a production-ready biomedical SDK. The Python module exposes circuit construction, exact classical optimization and local Qiskit statevector evaluation.
+
+```sh
+cd quantum-sdk
+python -m pip install -r requirements-qiskit.txt
+python -m unittest -v test_voce_qiskit
+python -c 'from voce_qiskit import evaluate; print(evaluate(3, [(0,1),(1,2)], .3, .7))'
+```
+
+The optional IBM Runtime SamplerV2 adapter requires a separately installed compatible qiskit-ibm-runtime package, an authorized backend and explicit hardware opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
+
+## Run the original JavaScript reference
 
 Requires Node.js 20 or newer. No credentials, package installation or cloud account needed.
 
