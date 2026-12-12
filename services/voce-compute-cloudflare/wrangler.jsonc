@@ -6,5 +6,5 @@
   "compatibility_flags":["nodejs_compat"],
   "durable_objects":{"bindings":[{"name":"COMPUTE_AGENT","class_name":"ComputeAgent"}]},
   "migrations":[{"tag":"compute-v1","new_sqlite_classes":["ComputeAgent"]}],
-  "workflows":[{"name":"voce-compute-evidence","binding":"COMPUTE_WORKFLOW","class_name":"ComputeWorkflow"}]
+  "workflows":[{"name":"voce-compute-evidence","binding":"COMPUTE_WORKFLOW","class_name":"ComputeWorkflow"},{"name":"voce-regional-mission","binding":"REGIONAL_WORKFLOW","class_name":"RegionalWorkflow"}]
 }
