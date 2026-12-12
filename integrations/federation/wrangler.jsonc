@@ -25,5 +25,10 @@
   ],
   "limits": {
     "cpu_ms": 50
+  },
+  "previews": {
+    "durable_objects": {
+      "bindings": []
+    }
   }
 }
