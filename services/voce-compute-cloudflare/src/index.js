@@ -5,7 +5,7 @@ import {evaluate} from '../../../quantum-sdk/voce_quantum_eval.mjs';
 
 // One operator trial per id, never the 800 regional configurations.
 export class ComputeAgent extends Agent {
-  initialState={status:'idle'};
+  initialState={status:'queued'};
   async onRequest(request) {
     const path=new URL(request.url).pathname;
     if(path==='/internal/status' && request.method==='GET') return Response.json(this.state);
@@ -48,7 +48,7 @@ export default {
       const key=request.headers.get('x-idempotency-key')||'';
       if(!/^[A-Za-z0-9_-]{8,100}$/.test(key)) return new Response('X-Idempotency-Key required',{status:400});
       let instance;try{instance=await env.COMPUTE_WORKFLOW.create({id:key,params:task});}
-      catch{return Response.json({id:key,status:'duplicate-or-unavailable'},{status:409});}
+      catch{try{await env.COMPUTE_WORKFLOW.get(key);return Response.json({id:key,status:'duplicate'},{status:409});}catch{return Response.json({status:'workflow-unavailable'},{status:503});}}
       return Response.json({id:instance.id,status:'accepted'}, {status:202});
     }
     if(/^\/trials\/[A-Za-z0-9_-]{1,100}$/.test(path) && request.method==='GET') {
