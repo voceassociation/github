@@ -41,12 +41,13 @@ export default {
   async queue(batch,env) {
     for (const msg of batch.messages) {
       try {
-        const m=msg.body;
+        let m=msg.body;
+        if(typeof m === 'string') { try { m=JSON.parse(m); } catch { console.log(JSON.stringify({event:'invalid_json'})); msg.ack(); continue; } }
         if (!m || typeof m.id!=="string") { msg.ack(); continue; }
         if (m.resource && !["cpu","gpu","qpu"].includes(m.resource)) { msg.ack(); continue; }
         const stub=env.LEDGER.get(env.LEDGER.idFromName(m.id));
         const r=await stub.fetch("https://ledger.internal/receive",{method:"POST",body:JSON.stringify({id:m.id,resource:m.resource||"cpu",profile:typeof m.profile==="string"?m.profile.slice(0,160):null,smoke:m.smoke===true})});
-        if(r.ok) { const receipt=await r.json(); if(receipt.id!==m.id || !["received","completed","failed","running"].includes(receipt.state)) { msg.retry(); continue; } console.log(JSON.stringify({event:"mission_persisted",id:receipt.id,state:receipt.state,receivedAt:receipt.receivedAt})); msg.ack(); } else if(r.status===400) msg.ack(); else msg.retry();
+        if(r.ok) { const receipt=await r.json(); if(receipt.id!==m.id || !["received","completed","failed","running"].includes(receipt.state)) { msg.retry(); continue; } console.log(JSON.stringify({event:"mission_persisted",id:receipt.id,state:receipt.state,model:receipt.model,output:m.smoke===true?receipt.output:undefined,receivedAt:receipt.receivedAt})); msg.ack(); } else if(r.status===400) msg.ack(); else msg.retry();
       } catch { msg.retry(); }
     }
   }
