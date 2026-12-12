@@ -28,7 +28,7 @@ jobs:
           consumers=api(base+"queues/"+q[0]["queue_id"]+"/consumers")
           print("Consumer field names:", [sorted(c.keys()) for c in consumers])
           print("Consumer inventory:", [{"script_name":(c.get("script_name") or c.get("script")),"type":c.get("type")} for c in consumers])
-          assert any(c.get("script_name")=="voce-control-tower-ledger" for c in consumers),"Expected consumer not confirmed"
+          assert any(c.get("script")=="voce-control-tower-ledger" and c.get("type")=="worker" for c in consumers),"Expected consumer not confirmed"
           print("Queue consumer registered")
           mid="smoke-"+os.environ["GITHUB_RUN_ID"]
           api(base+"queues/"+q[0]["queue_id"]+"/messages","POST",{"body":{"id":mid},"content_type":"json"})
