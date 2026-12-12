@@ -11,5 +11,6 @@ test('regional slots execute bounded synthetic missions independently',()=>{
  const task={kind:'synthetic-copy-check',dataClass:'synthetic',slotId:'europe-balkans--brand-guardian',language:'fr',text:'Publication 17 décembre.',approved:'19 décembre',superseded:'17 décembre'};
  assert.deepEqual(runRegionalTask(validateRegionalTask(task)).supersededPositions,[{start:12,end:23}]);
  assert.equal(runRegionalTask(validateRegionalTask({...task,text:'Publication 19 décembre.'})).decision,'pass');
+ assert.deepEqual(runRegionalTask(validateRegionalTask({...task,text:'😀 17 décembre'})).supersededPositions,[{start:2,end:13}]);
  for(const invalid of [{...task,slotId:'unknown'}, {...task,language:'ja'}, {...task,dataClass:'patient'}, {...task,text:'x'.repeat(501)}])assert.throws(()=>validateRegionalTask(invalid));
 });

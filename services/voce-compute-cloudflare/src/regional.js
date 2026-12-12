@@ -14,6 +14,6 @@ export function validateRegionalTask(input){
 
 export function runRegionalTask(task){
   const positions=[];let at=0;
-  while((at=task.text.indexOf(task.superseded,at))!==-1){positions.push({start:at,end:at+task.superseded.length});at+=task.superseded.length;}
-  return {decision:positions.length||!task.text.includes(task.approved)?'review':'pass',supersededPositions:positions,approvedPresent:task.text.includes(task.approved),method:'exact-string-check',modelUsed:false,externalAgentConnected:false};
+  while((at=task.text.indexOf(task.superseded,at))!==-1){const start=Array.from(task.text.slice(0,at)).length;positions.push({start,end:start+Array.from(task.superseded).length});at+=task.superseded.length;}
+  return {decision:positions.length||!task.text.includes(task.approved)?'review':'pass',supersededPositions:positions,positionUnit:'Unicode code points',approvedPresent:task.text.includes(task.approved),method:'exact-string-check',modelUsed:false,externalAgentConnected:false};
 }
