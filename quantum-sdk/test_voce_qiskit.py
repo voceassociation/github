@@ -25,3 +25,29 @@ class TestQiskit(unittest.TestCase):
     def test_primitive(self):
         for n,edges in [(2,[(0,1)]),(8,[(i,i+1) for i in range(7)])]:
             self.assertAlmostEqual(evaluate_primitive(n,edges,.3,.7),evaluate(n,edges,.3,.7)["expectation"])
+
+    def test_cross_language(self):
+        import json, subprocess
+        from math import pi
+        for n in range(2,9):
+            edges=[(i,i+1) for i in range(n-1)]
+            if n>2: edges.append((0,n-1))
+            job=json.dumps(dict(dataClass="synthetic",vertices=n,edges=edges))
+            js=json.loads(subprocess.check_output(["node","--input-type=module","-e",
+                "import {evaluate} from './voce_quantum_eval.mjs'; console.log(JSON.stringify(evaluate(JSON.parse(process.argv[1]))))",job],text=True))
+            q=js["quantum"]
+            state=Statevector.from_instruction(maxcut_circuit(n,edges,q["gamma"],q["beta"]))
+            result=evaluate(n,edges,q["gamma"],q["beta"])
+            self.assertEqual(result["optimum"],js["classical"]["optimum"])
+            delta=abs(result["expectation"]-q["bestExpectedCut"])
+            self.assertLess(delta,1e-6)
+            prob=sum(float(p) for i,p in enumerate(state.probabilities()) if cost([(i>>k)&1 for k in range(n)],edges)==result["optimum"])
+            self.assertLess(abs(prob-q["probabilityOfOptimalCut"]),1e-6)
+            print(f"cross-language n={n} expectation_delta={delta:.3g}",flush=True)
+
+    def test_ibm_runtime_local(self):
+        from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+        job=runtime_sampler(FakeManilaV2(),2,[(0,1)],.3,.7,shots=128,allow_hardware=True)
+        counts=job.result()[0].data.meas.get_counts()
+        self.assertEqual(sum(counts.values()),128)
+        print("IBM Runtime SamplerV2 fake backend: 128 shots, no hardware",flush=True)
