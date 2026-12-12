@@ -17,3 +17,10 @@ queue = "voce-agent-missions"
 max_batch_size = 10
 max_batch_timeout = 5
 max_retries = 3
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
+head_sampling_rate = 0.1
