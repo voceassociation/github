@@ -1,0 +1,97 @@
+name: VOCE Hugging Face Space verification and repair
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/voce-hf-space-publish.yml'
+      - 'integrations/huggingface/README.md'
+      - 'integrations/huggingface/index.html'
+  workflow_dispatch:
+    inputs:
+      repair:
+        description: 'Upload only the two approved public Space files using a repo-scoped Trusted Publisher'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: voce-hf-space
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.repair
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and stage only approved public assets
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/voce-hf-approved"
+          cp integrations/huggingface/README.md integrations/huggingface/index.html "$RUNNER_TEMP/voce-hf-approved/"
+          python - <<'PY'
+          from pathlib import Path
+          s = Path('integrations/huggingface/index.html').read_text()
+          assert s.lower().startswith('<!doctype html>') and 'function maxCut' in s
+          r = Path('integrations/huggingface/README.md').read_text()
+          assert 'sdk: static' in r and 'app_file: index.html' in r
+          print('PASS: only README.md and index.html staged')
+          PY
+      - name: Install official Hub client
+        run: python -m pip install --disable-pip-version-check 'huggingface_hub==1.19.0'
+      - name: Publish to existing Space using short-lived OIDC authorization
+        env:
+          HF_OIDC_RESOURCE: spaces/Voceassociation/voce-global-intelligence
+        run: |
+          hf upload Voceassociation/voce-global-intelligence "$RUNNER_TEMP/voce-hf-approved" . --repo-type space --commit-message "VOCE approved Space repair from ${GITHUB_SHA::7}"
+  verify:
+    if: always() && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    needs: repair
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare public Hub file bytes and inspect runtime
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, time, urllib.request, urllib.error
+          base='https://huggingface.co/spaces/Voceassociation/voce-global-intelligence'
+          api='https://huggingface.co/api/spaces/Voceassociation/voce-global-intelligence'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'voce-space-verification/1.0'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  return r.status, r.read(2_000_000)
+          ok=False
+          for attempt in range(3):
+              try:
+                  _, raw=get(api)
+                  meta=json.loads(raw)
+                  print('Space:',json.dumps({k:meta.get(k) for k in ('id','sdk','private','sha')}))
+                  print('Runtime stage:',(meta.get('runtime') or {}).get('stage'))
+                  match=True
+                  for name in ('README.md','index.html'):
+                      local=pathlib.Path('integrations/huggingface',name).read_bytes()
+                      _, remote=get(base+'/resolve/main/'+name)
+                      same=local==remote
+                      print(name,'matches source:',same,'remote SHA256:',hashlib.sha256(remote).hexdigest())
+                      if name=='index.html':
+                          print('HTML doctype:',remote.lstrip().lower().startswith(b'<!doctype html>'),'escaped doctype:',remote.lstrip().lower().startswith(b'&lt;!doctype html'))
+                      match &= same
+                  status, body=get('https://voceassociation-voce-global-intelligence.hf.space/')
+                  rendered=status==200 and b'VOCE Intelligence' in body and b'function maxCut' in body
+                  print('Public app response:',status,'expected HTML markers:',rendered)
+                  ok=match and rendered and meta.get('private') is False and meta.get('sdk')=='static'
+                  if ok: break
+              except Exception as exc:
+                  print('Public verification error:',type(exc).__name__,str(exc)[:250])
+              if attempt<2: time.sleep(15)
+          if not ok: raise SystemExit('Public file or application verification incomplete')
+          print('PASS: approved files match and expected HTML is served; browser interaction remains to be tested')
+          PY
