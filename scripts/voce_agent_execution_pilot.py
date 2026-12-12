@@ -5,7 +5,9 @@ from voce_profile import load_profile
 root=Path(__file__).resolve().parents[1]
 reg=json.loads((root/"data/voce-global-agent-network.json").read_text())
 directive=(root/"docs/VOCE-UNIVERSAL-AGENT-DIRECTIVE.md").read_text()
-slots=[(c,p) for p in reg["profileIds"] for c in reg["cohorts"]]
+priority=["market-researcher","competitive-analyst","evidence-collector","language-translator","baidu-seo-specialist","business-analyst","content-quality-editor","api-documenter"]
+profiles=priority+[p for p in reg["profileIds"] if p not in priority]
+slots=[(c,p) for p in profiles for c in reg["cohorts"]]
 assert len(slots)==800 and len({c["id"]+"--"+p for c,p in slots})==800
 out=Path("evidence");out.mkdir(exist_ok=True)
 limit=int(os.getenv("VOCE_LIMIT","10"))
@@ -16,8 +18,8 @@ with (out/"receipts.jsonl").open("w") as f:
   slot=c["id"]+"--"+p
   profile,role=load_profile(p,"summary")
   nonce=uuid.uuid4().hex
-  task="Using the public VOCE directive below, identify one concrete draft-only action relevant to your role and region, and one limitation. Return two short sentences, no invented evidence. Begin with "+nonce+" on its own line."
-  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nRegion: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":100}
+  task="Produce a short usable regional discovery brief for VOCE Public Research MCP v1.0.1, using these candidate evidence URLs (not independently checked by you): https://testedmcp.com/tools/voce-research-remote/ and https://mcpserversatlas.com/categories/research-papers. Identify a relevant local channel, draft a factual localized message or verification checklist appropriate to your role, and flag what needs checking. No publication or invented confirmation. Begin with "+nonce+" on its own line."
+  payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nRegion: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":160}
   body=json.dumps(payload).encode()
   start=time.monotonic()
   row={"slot":slot,"mission":nonce,"model":payload["model"],"request_sha256":hashlib.sha256(body).hexdigest(),"run":os.getenv("GITHUB_RUN_ID"),"scope":"local CPU draft inference; not persistent deployment"}
