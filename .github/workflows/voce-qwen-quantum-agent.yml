@@ -1,6 +1,17 @@
 name: VOCE — Qwen research agent delegation
 on:
   workflow_dispatch:
+    inputs:
+      slot_id:
+        description: 'One configured regional slot (not a persistent agent)'
+        required: true
+        default: 'china--data-analyst'
+        type: string
+      language:
+        description: 'Language authorized by that slot'
+        required: true
+        default: 'zh'
+        type: string
   push:
     paths:
       - '.github/workflows/voce-qwen-quantum-agent.yml'
@@ -25,8 +36,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Execute delegated research with Chinese open-weight Qwen on CPU
+        env:
+          VOCE_SLOT_ID: ${{ inputs.slot_id || 'china--data-analyst' }}
+          VOCE_SLOT_LANGUAGE: ${{ inputs.language || 'zh' }}
         run: |
           set -euo pipefail
+          node --input-type=module - <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {cohorts,buildSlots,selectSlot} from './scripts/voce_global_slots.mjs';
+          const catalog=JSON.parse(readFileSync('voce-connect/catalog.json','utf8'));
+          const slot=selectSlot(buildSlots(catalog,cohorts),process.env.VOCE_SLOT_ID,process.env.VOCE_SLOT_LANGUAGE);
+          if(slot.state!=='configured-not-running'||slot.externalActions)throw Error('Unexpected slot policy');
+          console.log(`Selected configured slot ${slot.id}, language ${process.env.VOCE_SLOT_LANGUAGE}; runtime starts only for this job.`);
+          JS
           work=$(mktemp -d)
           pid=''
           trap 'if [ -n "$pid" ]; then kill "$pid" 2>/dev/null || true; fi; rm -rf "$work"' EXIT
@@ -48,11 +70,13 @@ jobs:
           python -m pip install 'mcp>=1.12,<2'
           mkdir -p evidence
           python - <<'PY'
-          import asyncio,json,sys,time,urllib.request
+          import asyncio,json,os,sys,time,urllib.request
           from pathlib import Path
           from mcp import ClientSession,StdioServerParameters
           from mcp.client.stdio import stdio_client
           model="Qwen3-8B-Q4_K_M"
+          slot_id=os.environ["VOCE_SLOT_ID"]
+          slot_language=os.environ["VOCE_SLOT_LANGUAGE"]
           task="Act as a VOCE research agent. Independently choose one of two synthetic graph benchmarks: a triangle (3 vertices, edges 0-1, 1-2, 0-2) or a path (4 vertices, edges 0-1, 1-2, 2-3). Use the quantum reference tool to request Origin Quantum as a target, but do not submit a remote job. Then interpret exact classical optimum, ideal QAOA and limitations. No patient information, no hardware claim, no spending."
           def infer(messages,tools=None):
               payload={"model":model,"messages":messages,"temperature":0,"max_tokens":400,"seed":1210}
@@ -61,7 +85,7 @@ jobs:
               with urllib.request.urlopen(req,timeout=240) as r: return json.load(r)["choices"][0]["message"]
           async def main():
               start=time.monotonic()
-              messages=[{"role":"system","content":"You are a bounded research agent. Call only the available read-only research tool. Never invent an execution or clinical result."},{"role":"user","content":task}]
+              messages=[{"role":"system","content":f"You are a bounded research agent for configured slot {slot_id}, requested language {slot_language}. Call only the available read-only research tool. Never invent an execution or clinical result. This task is one temporary runner execution, not a persistent regional deployment."},{"role":"user","content":task}]
               params=StdioServerParameters(command=sys.executable,args=[str(Path("scripts/voce_quantum_mcp.py").resolve())])
               async with stdio_client(params) as (read,write):
                   async with ClientSession(read,write) as client:
@@ -83,7 +107,7 @@ jobs:
                       assert result["remoteSubmission"] is False and result["providerCalls"]==0
                       messages += [{"role":"assistant","content":decision.get("content") or "", "tool_calls":calls},{"role":"tool","tool_call_id":call["id"],"content":json.dumps(result)}]
                       final=infer(messages)
-                      report={"model":model,"model_revision":"7c41481f57cb95916b40956ab2f0b139b296d974","execution":"actual local Qwen inference with model-selected MCP call","task":task,"decision":decision,"tool_result":result,"interpretation":final,"elapsed_seconds":round(time.monotonic()-start,2),"provider_cost":0,"validation":"transport and bounded inputs checked; interpretation requires independent scientific review"}
+                      report={"slotId":slot_id,"requestedLanguage":slot_language,"runtime":"ephemeral GitHub Actions runner, one on-demand mission","persistentAgent":False,"model":model,"model_revision":"7c41481f57cb95916b40956ab2f0b139b296d974","execution":"actual local Qwen inference with model-selected MCP call","task":task,"decision":decision,"tool_result":result,"interpretation":final,"elapsed_seconds":round(time.monotonic()-start,2),"provider_cost":0,"validation":"transport and bounded inputs checked; interpretation requires independent scientific review"}
                       Path("evidence/quantum-research.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
                       print(json.dumps(report,ensure_ascii=False))
           asyncio.run(main())
