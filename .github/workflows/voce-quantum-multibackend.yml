@@ -1,0 +1,36 @@
+name: VOCE Quantum multibackend
+on:
+  push:
+    branches: [voce/quantum-multibackend]
+    paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-multibackend.yml']
+  pull_request:
+    paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-multibackend.yml']
+permissions:
+  contents: read
+jobs:
+  numerical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - provider: pennylane
+            package: pennylane
+          - provider: braket
+            package: amazon-braket-sdk
+          - provider: cudaq
+            package: cudaq
+          - provider: pyqpanda
+            package: pyqpanda
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install qiskit==2.2.3 "${{ matrix.package }}"
+      - run: pip freeze
+      - run: python -m unittest -v test_multibackend
+        working-directory: quantum-sdk
+        env:
+          VOCE_PROVIDER: ${{ matrix.provider }}
