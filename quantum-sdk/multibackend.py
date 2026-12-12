@@ -28,13 +28,13 @@ def evaluate(provider, n, edges, gamma, beta):
     elif provider == "cudaq":
         import cudaq
         cudaq.set_target("qpp-cpu")
-        k = cudaq.make_kernel()
+        k, angles = cudaq.make_kernel(list)
         q = k.qalloc(n)
         for i in range(n): k.h(q[i])
         for a,b in edges:
-            k.cx(q[a],q[b]); k.rz(-gamma,q[b]); k.cx(q[a],q[b])
-        for i in range(n): k.rx(2*beta,q[i])
-        zz = [cudaq.observe(k,cudaq.spin.z(a)*cudaq.spin.z(b)).expectation() for a,b in edges]
+            k.cx(q[a],q[b]); k.rz(angles[0],q[b]); k.cx(q[a],q[b])
+        for i in range(n): k.rx(angles[1],q[i])
+        zz = [cudaq.observe(k,cudaq.spin.z(a)*cudaq.spin.z(b),[-float(gamma),2*float(beta)]).expectation() for a,b in edges]
     elif provider == "pyqpanda":
         import pyqpanda as pq
         machine = pq.CPUQVM()
