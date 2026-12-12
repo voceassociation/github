@@ -21,8 +21,8 @@ export async function githubIdentity(header){
   if(!keys||expires<Date.now()||!keys.some(k=>k.kid===meta.kid)){
     if(Date.now()-lastFetch<30000)return null;
     lastFetch=Date.now();
-    const res=await fetch(issuer+"/.well-known/jwks",{redirect:"error",signal:AbortSignal.timeout(5000),cf:{cacheTtl:300,cacheEverything:true}});
-    if(!res.ok)return null;
+    const res=await fetch(issuer+"/.well-known/jwks",{redirect:"manual",signal:AbortSignal.timeout(5000),headers:{Accept:"application/json"},cf:{cacheTtlByStatus:{"200-299":300,"300-599":0}}});
+    if(!res.ok||res.status!==200)return null;
     const body=await res.json();
     if(!Array.isArray(body.keys)||body.keys.length>50)return null;
     keys=body.keys;expires=Date.now()+300000;
