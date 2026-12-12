@@ -65,3 +65,10 @@ def runtime_sampler(backend, n, edges, gamma, beta, shots=1024, *, allow_hardwar
     qc.measure_all()
     isa = generate_preset_pass_manager(backend=backend,optimization_level=1).run(qc)
     return SamplerV2(mode=backend).run([isa],shots=shots)
+
+def evaluate_primitive(n, edges, gamma, beta):
+    """Exact local V2 primitive, no cloud credentials or hardware."""
+    from qiskit.primitives import StatevectorEstimator
+    qc = maxcut_circuit(n,edges,gamma,beta)
+    result = StatevectorEstimator().run([(qc,observable(n,edges))]).result()
+    return float(result[0].data.evs)
