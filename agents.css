@@ -1,5 +1,5 @@
 /* VOCE Agents — native editorial design, shared tokens */
-.agents-page #agent-directory{scroll-margin-top:155px}
+.agents-page #agent-directory,.agents-page #mon-assistant-voce{scroll-margin-top:155px}
 .agents-directory,.agents-method,.agents-faq{padding:clamp(36px,6vw,88px) 0;border-top:1px solid var(--line)}
 .agents-heading{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4vw,4rem);color:var(--forest);line-height:1.08;margin:12px 0 30px}
 .agents-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
