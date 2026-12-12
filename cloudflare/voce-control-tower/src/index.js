@@ -1,5 +1,5 @@
 export class MissionLedger {
-  constructor(ctx) { this.ctx = ctx; }
+  constructor(ctx, env) { this.ctx = ctx; this.env = env; }
   async fetch(req) {
     if (req.method !== "POST") return new Response("Method not allowed",{status:405});
     const m = await req.json();
@@ -11,6 +11,28 @@ export class MissionLedger {
       await tx.put(m.id,row);
       return row;
     });
+    // Only explicitly opted-in, non-sensitive smoke missions use Workers AI.
+    if (m.smoke === true && m.resource === "cpu" && result.state === "received") {
+      const claimed = await this.ctx.storage.transaction(async tx => {
+        const row = await tx.get(m.id);
+        if (row.state !== "received") return false;
+        await tx.put(m.id, {...row,state:"running"});
+        return true;
+      });
+      if (claimed) {
+        try {
+          const model = "@cf/meta/llama-3.1-8b-instruct";
+          const output = await this.env.AI.run(model,{messages:[{role:"user",content:"Reply with the word VOCE."}],max_tokens:16});
+          const receipt = {...result,state:"completed",model,output,completedAt:new Date().toISOString()};
+          await this.ctx.storage.put(m.id,receipt);
+          return Response.json(receipt);
+        } catch (e) {
+          await this.ctx.storage.put(m.id,{...result,state:"failed",failure:"inference_error"});
+          return Response.json({id:m.id,state:"failed"});
+        }
+      }
+      return Response.json(await this.ctx.storage.get(m.id));
+    }
     return Response.json(result);
   }
 }
@@ -23,8 +45,8 @@ export default {
         if (!m || typeof m.id!=="string") { msg.ack(); continue; }
         if (m.resource && !["cpu","gpu","qpu"].includes(m.resource)) { msg.ack(); continue; }
         const stub=env.LEDGER.get(env.LEDGER.idFromName(m.id));
-        const r=await stub.fetch("https://ledger.internal/receive",{method:"POST",body:JSON.stringify({id:m.id,resource:m.resource||"cpu",profile:typeof m.profile==="string"?m.profile.slice(0,160):null})});
-        if(r.ok) { const receipt=await r.json(); if(receipt.id!==m.id || receipt.state!=="received") { msg.retry(); continue; } console.log(JSON.stringify({event:"mission_persisted",id:receipt.id,receivedAt:receipt.receivedAt})); msg.ack(); } else if(r.status===400) msg.ack(); else msg.retry();
+        const r=await stub.fetch("https://ledger.internal/receive",{method:"POST",body:JSON.stringify({id:m.id,resource:m.resource||"cpu",profile:typeof m.profile==="string"?m.profile.slice(0,160):null,smoke:m.smoke===true})});
+        if(r.ok) { const receipt=await r.json(); if(receipt.id!==m.id || !["received","completed","failed","running"].includes(receipt.state)) { msg.retry(); continue; } console.log(JSON.stringify({event:"mission_persisted",id:receipt.id,state:receipt.state,receivedAt:receipt.receivedAt})); msg.ack(); } else if(r.status===400) msg.ack(); else msg.retry();
       } catch { msg.retry(); }
     }
   }
