@@ -32,15 +32,15 @@ with (out/"receipts.jsonl").open("w") as f:
   row={"slot":slot,"execution_cohort":worker["id"],"attempt":attempt,"mission":nonce,"model":payload["model"],"request_sha256":hashlib.sha256(body).hexdigest(),"run":os.getenv("GITHUB_RUN_ID"),"scope":"local CPU draft inference; not persistent deployment"}
   try:
    req=urllib.request.Request("http://127.0.0.1:8082/v1/chat/completions",data=body,headers={"Content-Type":"application/json"})
-   with urllib.request.urlopen(req,timeout=110) as r: result=json.load(r)
+   with urllib.request.urlopen(req,timeout=240) as r: result=json.load(r)
    choice=result["choices"][0]
    reply=choice["message"].get("content") or ""
    if not isinstance(reply,str): raise ValueError("Non-text response")
    first,_,rest=reply.strip().partition("\n")
    ok=first.strip()==nonce and len(rest.strip())>=25
-   row.update(response=reply, response_sha256=hashlib.sha256(reply.encode()).hexdigest(),transport_and_format_pass=ok,usage=result.get("usage"),finish_reason=choice.get("finish_reason"),quality_reviewed=False)
+   row.update(transport_pass=True, format_pass=ok, failure_kind=None if ok else "format", response=reply, response_sha256=hashlib.sha256(reply.encode()).hexdigest(),transport_and_format_pass=ok,usage=result.get("usage"),finish_reason=choice.get("finish_reason"),quality_reviewed=False)
    passed+=int(ok)
-  except Exception as e: row.update(error=type(e).__name__,transport_and_format_pass=False)
+  except Exception as e: row.update(error=type(e).__name__,transport_pass=False,format_pass=False,failure_kind="transport_or_response",transport_and_format_pass=False)
   row.update(elapsed_seconds=round(time.monotonic()-start,2),observed_at=datetime.now(timezone.utc).isoformat())
   f.write(json.dumps(row,ensure_ascii=False)+"\n");f.flush()
   print(json.dumps({"slot":slot,"pass":row["transport_and_format_pass"]}),flush=True)
