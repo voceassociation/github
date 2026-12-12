@@ -2,7 +2,7 @@
 
 A dependency-free JavaScript reference toolkit for small QAOA MaxCut evaluations and portable OpenQASM 2.0 circuit generation. Part of VOCE's research programme: https://voce.life/quantum.
 
-## Experimental native Qiskit integration (development branch)
+## Experimental native Qiskit integration
 
 A research/educational application for unweighted MaxCut graphs of 2–8 vertices, not a production-ready biomedical SDK. The Python module exposes circuit construction, exact classical optimization and local Qiskit statevector evaluation.
 
@@ -13,7 +13,7 @@ python -m unittest -v test_voce_qiskit
 python -c 'from voce_qiskit import evaluate; print(evaluate(3, [(0,1),(1,2)], .3, .7))'
 ```
 
-The optional IBM Runtime SamplerV2 adapter requires a separately installed compatible qiskit-ibm-runtime package, an authorized backend and explicit hardware opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
+The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
 
 ## Run the original JavaScript reference
 
@@ -28,10 +28,14 @@ node voce_quantum_gateway.mjs local-cpu example.json
 
 The reference evaluator uses an ideal CPU state-vector simulator for 2–8 vertices and compares the result with an exhaustive classical optimum. The gateway exports a portable circuit and can describe candidate providers; it does not submit to hardware. No clinical validation, hardware execution or quantum advantage is claimed by this SDK.
 
-The only runtime imports are Node.js built-ins. The input is a small public or synthetic unweighted graph, not a patient record. See the validation rules in the source.
+The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The input is a small public or synthetic unweighted graph, not a patient record. See the validation rules in the source.
 
 ## Scope and licence
 
 Apache-2.0 applies only to the standalone files in this directory, as released by VOCE Association. The software is copied from the association's existing public research reference implementation; no corpus, publications, patient data, credentials or third-party SDKs are included. Other repository files, VOCE trademarks and the scientific/editorial corpus are not relicensed. See LICENSE, NOTICE and ../CORPUS_RIGHTS.txt.
 
 Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quantum_gateway.mjs at commit 7e02f04a610ed795672947723f6e9631a7bedc2e. SPDX headers added; package metadata, example and tests are new. This is a source distribution, not an npm publication.
+
+## Community
+
+[Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
