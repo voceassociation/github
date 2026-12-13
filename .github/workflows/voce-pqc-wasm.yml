@@ -1,0 +1,19 @@
+name: VOCE PQC WASM staging gate
+on:
+  pull_request:
+    paths: ['security/pqc/**', '.github/workflows/voce-pqc-wasm.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix security/pqc --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4
+      - run: node --input-type=module -e "import {smoke} from './security/pqc/wasm-smoke.mjs'; console.log(await smoke())"
+      - run: security/pqc/node_modules/.bin/wrangler deploy --dry-run --config security/pqc/wrangler.toml
