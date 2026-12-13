@@ -5,6 +5,11 @@ on:
       - 'integrations/openbmb/**'
       - '.github/workflows/openbmb-adapter-ci.yml'
   workflow_dispatch:
+    inputs:
+      free_inference_confirmed:
+        description: 'Free quota and provider usage rights verified'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -55,3 +60,20 @@ jobs:
         run: |
           if [ -z "$HF_TOKEN" ]; then echo 'HF_TOKEN unavailable'; exit 1; fi
           echo 'HF_TOKEN present; permissions not yet verified'
+  authenticated-smoke:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'voceassociation/github' && inputs.free_inference_confirmed == true
+    needs: [offline, remote-schema, credential-check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run synthetic inference
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          VOCE_FREE_INFERENCE_CONFIRMED: 'true'
+        run: node integrations/openbmb/smoke.mjs
