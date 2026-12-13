@@ -1,0 +1,32 @@
+name: VOCE global CPU activation trial
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_global_cpu_trial.sh'
+      - '.github/workflows/voce-global-cpu.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inference:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, ministral]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run ten real CPU calls on the pinned local model
+        run: bash scripts/voce_global_cpu_trial.sh ${{ matrix.model }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: global-cpu-${{ matrix.model }}
+          path: global-cpu-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
