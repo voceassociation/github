@@ -1,4 +1,11 @@
-import { createMLKEM768, createMLDSA65, createSLHDSASHA2192f } from '@oqs/liboqs-js';
+import { createMLKEM768, createMLDSA65 } from '@oqs/liboqs-js';
+import * as oqs from '@oqs/liboqs-js';
+const createSLHDSASHA2192f = async () => {
+  if(typeof oqs.createSLHDSASHA2192f === 'function') return oqs.createSLHDSASHA2192f();
+  const mod = await import('@oqs/liboqs-js/sig');
+  if(typeof mod.createSLHDSASHA2192f !== 'function') throw Error('FIPS 205 export unavailable; no legacy SPHINCS substitution');
+  return mod.createSLHDSASHA2192f();
+};
 const equal=(a,b)=>a.length===b.length && a.every((v,i)=>v===b[i]);
 const check=(ok)=>{if(!ok) throw Error('PQC self-test failed');};
 export async function smoke(){
