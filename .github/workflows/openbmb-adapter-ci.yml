@@ -72,8 +72,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pinned Hugging Face CLI
+        run: python -m pip install huggingface_hub==2.1.1
       - name: Run synthetic inference
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           VOCE_FREE_INFERENCE_CONFIRMED: 'true'
+          VOCE_PAID_OVERFLOW_DISABLED: ${{ vars.VOCE_PAID_OVERFLOW_DISABLED }}
         run: node integrations/openbmb/smoke.mjs
