@@ -19,6 +19,31 @@ jobs:
         with:
           node-version: '22'
       - run: node --test integrations/openbmb/client.test.mjs
+  remote-schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe public Gradio schemas without inference or credentials
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          hosts = ["openbmb-voxcpm-demo.hf.space", "openbmb-minicpm-v-4-6-demo.hf.space"]
+          failures = []
+          for host in hosts:
+              try:
+                  url = "https://" + host + "/gradio_api/info"
+                  with urllib.request.urlopen(url, timeout=25) as response:
+                      schema = json.loads(response.read(2000000))
+                  endpoints = schema.get("named_endpoints", {})
+                  if not endpoints:
+                      raise ValueError("No advertised endpoints")
+                  print(host, json.dumps(endpoints, ensure_ascii=True))
+              except Exception as exc:
+                  failures.append(host)
+                  print(host, type(exc).__name__, str(exc)[:200])
+          if failures:
+              raise SystemExit("Schema verification failed: " + ", ".join(failures))
+          PY
   credential-check:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'voceassociation/github'
     runs-on: ubuntu-latest
