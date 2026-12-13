@@ -4,6 +4,8 @@ Independent public research, education and editorial infrastructure for health, 
 
 [Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive)
 
+Canonical digital identity: **voceassociation**. [Exact MCP implementation](voce-public-mcp.mjs) · [Production endpoint](https://voce.life/mcp).
+
 ## VOCE Public Research
 
 Canonical metadata for clients and directory maintainers: [Source repository](https://github.com/voceassociation/github) · [Manifest](https://github.com/voceassociation/github/blob/main/server.json) · [Documentation](https://voce.life/mcp-connect) · [Dated release history](https://github.com/voceassociation/github/blob/main/CHANGELOG.md) · [Licensing and rights notice](https://github.com/voceassociation/github/blob/main/LICENSE.md). Public access is not a general open-source license.
