@@ -34,3 +34,14 @@ jobs:
               if m.get("gated") is False and m.get("private") is False:
                   print(json.dumps({"model":m.get("id"),"revision":m.get("sha"),"tags":[t for t in m.get("tags",[]) if t.startswith("license:")],"pipeline":m.get("pipeline_tag")}))
           PY
+      - name: Read pinned upstream model usage documentation
+        run: |
+          python - <<'PY'
+          import urllib.request
+          for model,rev in [("MiniCPM-V-4.7-1B","ad9bf379feb71204c888b22923d63322452407f9"),("VoxCPM1.5","cdaae72f8ca2d51971c93f0a02430c4209016f6b")]:
+              url=f"https://huggingface.co/openbmb/{model}/resolve/{rev}/README.md"
+              with urllib.request.urlopen(url,timeout=25) as r:
+                  s=r.read(200000).decode()
+              print(model,rev)
+              print(s[:40000])
+          PY
