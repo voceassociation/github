@@ -90,4 +90,6 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm install --global npm@11.21.0
       - run: npm test
-      - run: npm stage publish --access public
+      - name: Prepare isolated OIDC validation version
+        run: npm version 0.1.1-oidc.0 --no-git-tag-version
+      - run: npm stage publish --access public --tag oidc-validation
