@@ -60,3 +60,5 @@ jobs:
               ast.parse((p/m["code_file"]).read_text())
               print("PASS private package",name)
           PY
+      - name: Test research policy
+        run: node --test integrations/openbmb/kaggle/policy.test.mjs
