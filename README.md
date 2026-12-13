@@ -6,6 +6,8 @@ Independent public research, education and editorial infrastructure for health, 
 
 ## VOCE Public Research
 
+Canonical metadata for clients and directory maintainers: [Source repository](https://github.com/voceassociation/github) · [Manifest](https://github.com/voceassociation/github/blob/main/server.json) · [Documentation](https://voce.life/mcp-connect) · [Dated release history](https://github.com/voceassociation/github/blob/main/CHANGELOG.md) · [Licensing and rights notice](https://github.com/voceassociation/github/blob/main/LICENSE.md). Public access is not a general open-source license.
+
 A remote, read-only Model Context Protocol (MCP) server for retrieving citable public VOCE research. No API key or account is required for the public endpoint.
 
 | Field | Value |
