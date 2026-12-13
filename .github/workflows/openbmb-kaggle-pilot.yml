@@ -8,7 +8,7 @@ on:
         required: true
       mode:
         type: choice
-        options: [prepare, run]
+        options: [prepare, run, collect]
         default: prepare
       terms_confirmed:
         type: boolean
@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   submit:
-    if: github.ref == 'refs/heads/main' && inputs.terms_confirmed && (inputs.mode == 'prepare' || inputs.quota_confirmed)
+    if: github.ref == 'refs/heads/main' && inputs.terms_confirmed && (inputs.mode != 'run' || inputs.quota_confirmed)
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -42,5 +42,26 @@ jobs:
           MODE: ${{ inputs.mode }}
         run: |
           kaggle kernels list --mine --page-size 5 >/dev/null
-          node integrations/openbmb/kaggle/submit.mjs "$RUNNER_TEMP/pilots/$MODEL" "$MODE"
+          if [ "$MODE" = collect ]; then
+            kaggle kernels status "voceassociation/voce-$MODEL-research-pilot"
+            kaggle kernels output "voceassociation/voce-$MODEL-research-pilot" -p "$RUNNER_TEMP/evidence"
+          else
+            if [ "$MODE" = run ]; then
+              python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api=KaggleApi()
+          api.authenticate()
+          api.quota_view_cli()
+          PY
+            fi
+            node integrations/openbmb/kaggle/submit.mjs "$RUNNER_TEMP/pilots/$MODEL" "$MODE"
+          fi
           kaggle kernels status "voceassociation/voce-$MODEL-research-pilot"
+      - name: Preserve private research evidence
+        if: inputs.mode == 'collect'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openbmb-research-${{ inputs.model }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 7
