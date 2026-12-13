@@ -1,3 +1,4 @@
+import {execFileSync} from "node:child_process";
 import {client} from "./client.mjs";
 const token=process.env.HF_TOKEN;
 if(!token) throw Error("HF_TOKEN unavailable");
@@ -9,6 +10,9 @@ const cases=[
 let failures=0;
 for(const [provider,endpoint,params] of cases){
  try{
+ const quota=JSON.parse(execFileSync("hf",["spaces","zero-gpu","quota","--format","json"],{encoding:"utf8",timeout:20000,stdio:["ignore","pipe","pipe"]}));
+ if(!Number.isFinite(quota.remaining)||quota.remaining<120||quota.overquota_used!==0) throw Error("Quota guard refused inference");
+ if(process.env.VOCE_PAID_OVERFLOW_DISABLED!=="true") throw Error("Provider paid overflow not confirmed disabled");
  const start=Date.now();
  const result=await client(provider,token).infer(endpoint,params);
  if(result.output==null||JSON.stringify(result.output).length<3) throw Error("Empty output");
