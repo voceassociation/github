@@ -2,7 +2,7 @@
 import json, time, pathlib, subprocess, sys
 out=pathlib.Path("/kaggle/working")
 start=time.monotonic()
-subprocess.run([sys.executable,"-m","pip","install","voxcpm"],check=True,timeout=300)
+subprocess.run([sys.executable,"-m","pip","install","voxcpm==1.5.0"],check=True,timeout=300)
 import torch
 import soundfile as sf
 from voxcpm import VoxCPM
