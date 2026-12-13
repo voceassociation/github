@@ -29,3 +29,15 @@ jobs:
           from kaggle.api.kaggle_api_extended import KaggleApi
           print("Quota-related client methods:", [n for n in dir(KaggleApi) if any(k in n.lower() for k in ("quota","accelerator","session"))])
           PY
+      - name: Read actual account quota
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import inspect
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api=KaggleApi()
+          api.authenticate()
+          print("Quota method signature:",inspect.signature(api.quota_view))
+          api.quota_view_cli()
+          PY
