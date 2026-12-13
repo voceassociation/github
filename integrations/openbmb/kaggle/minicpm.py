@@ -1,5 +1,8 @@
 """Synthetic research pilot; provider terms and dependencies must be approved."""
-import json, time, pathlib
+import json, time, pathlib, subprocess, sys
+subprocess.run([sys.executable,"-m","pip","install","transformers==5.18.0","accelerate"],check=True,timeout=300)
+from importlib.metadata import version
+assert version("transformers")=="5.18.0"
 import torch
 from PIL import Image, ImageDraw
 from transformers import AutoModelForImageTextToText, AutoProcessor
