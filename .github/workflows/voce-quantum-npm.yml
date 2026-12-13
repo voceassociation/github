@@ -1,0 +1,64 @@
+name: VOCE Quantum npm trusted publishing
+on:
+  pull_request:
+    paths:
+      - 'quantum-sdk/**'
+      - '.github/workflows/voce-quantum-npm.yml'
+  workflow_dispatch:
+    inputs:
+      stage_release:
+        description: 'Stage reviewed release using npm OIDC; requires npm maintainer approval before public release'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: quantum-sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm test
+      - run: npm pack --dry-run --json
+      - name: Validate package manifest and tarball
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const p = JSON.parse(readFileSync('package.json','utf8'));
+          assert.equal(p.name,'voce-quantum-sdk');
+          assert.equal(p.license,'Apache-2.0');
+          assert.equal(p.repository.url,'git+https://github.com/voceassociation/github.git');
+          const [pack] = JSON.parse(execFileSync('npm',['pack','--dry-run','--json'],{encoding:'utf8'}));
+          const permitted = new Set([...p.files,'package.json']);
+          for (const f of pack.files) assert.ok(permitted.has(f.path), 'Unexpected package file: '+f.path);
+          for (const f of ['LICENSE','NOTICE','voce_quantum_gateway.mjs','voce_quantum_eval.mjs']) assert.ok(pack.files.some(x=>x.path===f));
+          JS
+  stage:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.stage_release == true
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: quantum-sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install --global npm@11.21.0
+      - run: npm test
+      - run: npm stage publish --access public
