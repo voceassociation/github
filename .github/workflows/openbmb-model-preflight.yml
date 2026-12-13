@@ -62,3 +62,18 @@ jobs:
           PY
       - name: Test research policy
         run: node --test integrations/openbmb/kaggle/policy.test.mjs
+      - name: Validate pilot submission shell and quota guard
+        run: |
+          python - <<'PY'
+          import pathlib, re, subprocess, textwrap
+          s=pathlib.Path(".github/workflows/openbmb-kaggle-pilot.yml").read_text()
+          block=s.split("          kaggle kernels list --mine --page-size 5 >/dev/null",1)[1].split("      - name: Preserve",1)[0]
+          shell="kaggle kernels list --mine --page-size 5 >/dev/null\n"+textwrap.dedent(block)
+          subprocess.run(["bash","-n"],input=shell,text=True,check=True)
+          pattern=re.search(r'match=re.search\(r"([^"]+)"',s).group(1)
+          for remaining,expected in [(30,True),(1,True),(0.5,False),(0,False)]:
+              m=re.search(pattern,f"GPU 0.00h {remaining:.2f}h 30.00h 2026-12-19")
+              assert bool(m and float(m.group(1))>=1)==expected
+          assert not re.search(pattern,"unrecognized quota")
+          print("PASS shell syntax and quota guard: five synthetic cases")
+          PY
