@@ -48,10 +48,18 @@ jobs:
           else
             if [ "$MODE" = run ]; then
               python - <<'PY'
+          import contextlib, io, re
           from kaggle.api.kaggle_api_extended import KaggleApi
           api=KaggleApi()
           api.authenticate()
-          api.quota_view_cli()
+          buf=io.StringIO()
+          with contextlib.redirect_stdout(buf):
+              api.quota_view_cli()
+          report=buf.getvalue()
+          match=re.search(r"(?m)^\s*GPU\s+\d+(?:\.\d+)?h\s+(\d+(?:\.\d+)?)h\s+\d+(?:\.\d+)?h\s+",report)
+          if not match or float(match.group(1)) < 1.0:
+              raise SystemExit("GPU quota unavailable, unrecognized, or below one hour; submission denied")
+          print("GPU remaining hours:",match.group(1))
           PY
             fi
             node integrations/openbmb/kaggle/submit.mjs "$RUNNER_TEMP/pilots/$MODEL" "$MODE"
