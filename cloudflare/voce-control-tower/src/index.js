@@ -25,7 +25,7 @@ export class MissionLedger {
       });
       if (claimed) {
         try {
-          const model = "@cf/meta/llama-3.1-8b-instruct";
+          const model = "@cf/meta/llama-3.1-8b-instruct-fast";
           const started = Date.now();
           const output = await this.env.AI.run(model,{messages:[{role:"user",content:"Reply with the word VOCE."}],max_tokens:16});
           const answer = typeof output?.response === "string" ? output.response.trim() : "";
@@ -33,8 +33,9 @@ export class MissionLedger {
           await this.ctx.storage.put(m.id,receipt);
           return Response.json(receipt);
         } catch (e) {
-          await this.ctx.storage.put(m.id,{...result,state:"failed",failure:"inference_error"});
-          return Response.json({id:m.id,state:"failed"});
+          const receipt = {...result,state:"failed",model:"@cf/meta/llama-3.1-8b-instruct-fast",failure:"inference_error",errorName:String(e?.name||"Error").slice(0,80),errorCode:String(e?.code||e?.status||"unknown").slice(0,80),errorMessage:String(e?.message||"unknown").replace(/Bearer\s+\S+/gi,"[redacted]").slice(0,300),completedAt:new Date().toISOString()};
+          await this.ctx.storage.put(m.id,receipt);
+          return Response.json(receipt);
         }
       }
       return Response.json(await this.ctx.storage.get(m.id));
