@@ -1,0 +1,17 @@
+name: VOCE mission lease tests
+on:
+  push:
+    branches: ['voce/federation-cross-run-persistence']
+    paths: ['integrations/federation/mission-lease*', '.github/workflows/voce-mission-lease-tests.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test integrations/federation/mission-lease.test.mjs
