@@ -1,0 +1,39 @@
+name: VOCE receipt consolidation
+on:
+  push:
+    branches: ['voce/agent-execution-800']
+    paths: ['.github/workflows/voce-receipt-consolidation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consolidate:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download all known run archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          for run in 48944940831 48946318071 48949400379 49039453800 49090108415 49104407875 49104519499; do
+            mkdir -p "receipts/$run"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --dir "receipts/$run"
+          done
+          find receipts -name '*.jsonl' -print
+      - name: Deduplicate and validate
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find receipts -name 'receipts.jsonl' -print0)
+          test "${#files[@]}" -eq 73
+          python3 scripts/voce_consolidate_receipts.py data/voce-global-agent-network.json "${files[@]}" | tee consolidated.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voce-consolidated-receipts
+          path: consolidated.json
+          retention-days: 7
