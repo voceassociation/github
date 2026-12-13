@@ -31,6 +31,8 @@ Allow: /
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
 
 # OpenAI training is a separate policy from search/citation.
