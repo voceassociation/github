@@ -24,8 +24,10 @@ assert.equal((await fetch(base+"/health",{redirect:"error",signal:AbortSignal.ti
 assert.equal((await request("/not-a-voce-slot")).status,404);
 const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
 const proofs=[];
+const crossRun=[];
 for(const raw of rows){
  const path="/"+raw.slotId;
+ const before=await request(path);assert.equal(before.status,200);const prior=await before.json();
  const body=JSON.stringify({...raw,runId:process.env.GITHUB_RUN_ID});
  const opts={method:"POST",headers:{"Content-Type":"application/json"},body};
  const a=await request(path,opts);assert.equal(a.status,200,"Live receipt failed");const saved=await a.json();
@@ -33,8 +35,13 @@ for(const raw of rows){
  assert.match(saved.last,/^[a-f0-9]{64}$/);assert(saved.count>0);
  const b=await request(path,opts);assert.equal(b.status,200);assert.deepEqual(await b.json(),saved);
  const g=await request(path);assert.equal(g.status,200);assert.deepEqual(await g.json(),saved);
+ if(prior.runId && prior.runId!==process.env.GITHUB_RUN_ID){
+  assert(BigInt(prior.runId)<BigInt(process.env.GITHUB_RUN_ID),"Prior run must precede current run");
+  assert.match(prior.last,/^[a-f0-9]{64}$/);assert.equal(saved.count,prior.count+1,"Durable counter must advance exactly once across runs");
+  crossRun.push({slotId:raw.slotId,priorRunId:prior.runId,currentRunId:saved.runId,priorCount:prior.count,currentCount:saved.count,priorDigest:prior.last,currentDigest:saved.last});
+ }
  proofs.push({slotId:raw.slotId,status:"production-receipt-persisted",readBack:true,replayIdempotent:true,count:saved.count,digest:saved.last,runId:saved.runId});
 }
-const report={deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
+const report={deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
 await writeFile("voce-federation-production-proof.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report));assert.equal(proofs.length,3);
