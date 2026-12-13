@@ -1,6 +1,12 @@
 name: VOCE — individual agent execution pilot
 on:
   workflow_dispatch:
+    inputs:
+      recovery_offset:
+        description: 'Single slot index (0-799); blank runs original campaign'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
   id-token: write
@@ -12,7 +18,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        offset: [240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790]
+        offset: ${{ fromJSON(inputs.recovery_offset != '' && format('[{0}]', inputs.recovery_offset) || '[240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790]') }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +39,10 @@ jobs:
         with:
           path: ~/.cache/voce-inference
           key: voce-qwen3-8b-7c41481-llama-b8500-v1
-      - name: Run ten actual local Qwen missions per shard
+      - name: Run selected local Qwen missions
+        env:
+          VOCE_OFFSET: ${{ matrix.offset }}
+          VOCE_LIMIT: ${{ inputs.recovery_offset != '' && '1' || '10' }}
         run: |
           set -euo pipefail
           work=$(mktemp -d)
@@ -58,7 +67,7 @@ jobs:
             sleep 1
           done
           curl -fs http://127.0.0.1:8082/health
-          VOCE_OFFSET=${{ matrix.offset }} VOCE_LIMIT=10 python3 scripts/voce_ray_agentscope_runner.py
+          python3 scripts/voce_ray_agentscope_runner.py
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('evidence/receipts.jsonl') != ''
         with:
