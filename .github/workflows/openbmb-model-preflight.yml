@@ -23,3 +23,14 @@ jobs:
               assert re.fullmatch("[0-9a-f]{40}",m.get("sha",""))
               print(json.dumps({"model":model,"revision":m["sha"],"license":(m.get("cardData") or {}).get("license"),"gated":m.get("gated"),"private":m.get("private")}))
           PY
+      - name: Discover official alternative MiniCPM model metadata
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          url="https://huggingface.co/api/models?author=openbmb&search=MiniCPM&full=true&limit=100"
+          with urllib.request.urlopen(url,timeout=25) as r:
+              models=json.loads(r.read(4000000))
+          for m in models:
+              if m.get("gated") is False and m.get("private") is False:
+                  print(json.dumps({"model":m.get("id"),"revision":m.get("sha"),"tags":[t for t in m.get("tags",[]) if t.startswith("license:")],"pipeline":m.get("pipeline_tag")}))
+          PY
