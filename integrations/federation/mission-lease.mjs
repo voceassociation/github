@@ -3,6 +3,7 @@ export function transition(previous, command, now) {
   const {missionId,runId,action,epoch}=command;
   if(typeof missionId!=="string"||! /^[a-f0-9]{64}$/.test(missionId)||typeof runId!=="string"||! /^\d{1,20}$/.test(runId))return {status:400};
   const state=previous??{epoch:0,phase:"pending",checkpoint:null};
+  if(state.missionId && state.missionId!==missionId)return {status:409,state};
   if(state.phase==="completed")return {status:409,state};
   if(action==="claim"){
     if(state.phase==="leased"&&state.expiresAt>now)return {status:409,state};
