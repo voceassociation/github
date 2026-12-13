@@ -1,0 +1,15 @@
+name: VOCE Autonomous OS policy tests
+on:
+  pull_request:
+    paths:
+      - 'integrations/autonomous-os/**'
+      - '.github/workflows/voce-autonomous-os-tests.yml'
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test integrations/autonomous-os/policy.test.mjs
