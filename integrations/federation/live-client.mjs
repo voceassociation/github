@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFile,writeFile} from "node:fs/promises";
 import {allowedClaims,githubIdentity} from "./github-oidc.mjs";
 const base="https://voce-agent-federation.voceassociation.workers.dev";
@@ -42,6 +43,28 @@ for(const raw of rows){
  }
  proofs.push({slotId:raw.slotId,status:"production-receipt-persisted",readBack:true,replayIdempotent:true,count:saved.count,digest:saved.last,runId:saved.runId});
 }
-const report={deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
+const leaseProofs=[];
+assert.equal(health.mode,"receipt-storage-and-mission-leases","Expected production lease version");
+const hashText=s=>createHash("sha256").update(s).digest("hex");
+for(const raw of rows){
+ const path="/"+raw.slotId+"/lease";
+ const missionId=hashText("voce-smoke:"+process.env.GITHUB_RUN_ID+":"+raw.slotId);
+ const digest=hashText(JSON.stringify(raw)),runId=process.env.GITHUB_RUN_ID;
+ const call=async(action,epoch,extra={})=>request(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({missionId,runId,action,epoch,...extra})});
+ const claim=await call("claim",0);assert.equal(claim.status,200);const a=await claim.json();
+ assert.equal((await call("claim",0)).status,409);
+ assert.equal((await call("checkpoint",a.epoch,{digest})).status,200);
+ assert.equal((await call("heartbeat",a.epoch)).status,200);
+ assert.equal((await call("release",a.epoch)).status,200);
+ const next=await call("claim",0);assert.equal(next.status,200);const b=await next.json();
+ assert.equal(b.checkpoint,digest);assert.equal(b.epoch,a.epoch+1);
+ assert.equal((await call("complete",a.epoch,{digest})).status,409);
+ assert.equal((await call("complete",b.epoch,{digest})).status,200);
+ const read=await request(path+"?missionId="+missionId);assert.equal(read.status,200);
+ const state=await read.json();assert.equal(state.phase,"completed");assert.equal(state.checkpoint,digest);
+ assert.equal((await call("claim",0)).status,409);
+ leaseProofs.push({slotId:raw.slotId,missionId,runId,checkpoint:digest,releaseRecovery:true,staleEpochRejected:true,duplicateRejected:true,completedReadBack:true,kind:"bounded-control-smoke-not-autonomous-inference"});
+}
+const report={leaseProofs,deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
 await writeFile("voce-federation-production-proof.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report));assert.equal(proofs.length,3);
