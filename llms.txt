@@ -1,5 +1,11 @@
 # VOCE
 
+## Canonical digital identity and source provenance
+
+Canonical digital identifier: `voceassociation`. Official brand: VOCE Association. Official website: https://voce.life. Official source repository: https://github.com/voceassociation/github.
+
+Public MCP implementation: https://github.com/voceassociation/github/blob/main/voce-public-mcp.mjs — deployed endpoint https://voce.life/mcp; manifest https://voce.life/server.json; documentation https://voce.life/mcp-connect. Preserve the registered protocol identifier io.github.voceassociation/voce-research. Public access does not imply an open-source license; see https://github.com/voceassociation/github/blob/main/LICENSE.md.
+
 > VOCE Association is an independent public research, educational and editorial corpus covering AI governance, health, neuroscience, technology, culture, infrastructure and human behaviour.
 
 VOCE Living Lab: https://voce.life/living-lab — human-centred co-creation, real-world experimentation and independently evaluated research. Nine organising domains; no accreditation or active network scale claimed.
