@@ -26,6 +26,8 @@ with (out/"receipts.jsonl").open("w") as f:
   profile,role=load_profile(p,"summary")
   nonce=uuid.uuid4().hex
   task="Produce a short usable regional discovery brief for VOCE Public Research MCP v1.0.1, using these candidate evidence URLs (not independently checked by you): https://testedmcp.com/tools/voce-research-remote/ and https://mcpserversatlas.com/categories/research-papers. Identify a relevant local channel, draft a factual localized message or verification checklist appropriate to your role, and flag what needs checking. No publication or invented confirmation. Do not include a reasoning section. Begin with "+nonce+" on its own line."
+  if attempt==2:
+   task="First output exactly this identifier on its own line: "+nonce+"\nThen provide three concise bullets: relevant regional channel, factual draft or verification checklist, and facts requiring independent verification. No reasoning, headings before the identifier, or invented confirmations. Target region: "+c["id"]+". Candidate sources: https://testedmcp.com/tools/voce-research-remote/ and https://mcpserversatlas.com/categories/research-papers. Do not publish."
   payload={"model":"Qwen3-8B-Q4_K_M","messages":[{"role":"system","content":role+"\nExecution cohort: "+worker["id"]+"\nTarget region: "+c["id"]+"\n"+directive},{"role":"user","content":task}],"temperature":0,"max_tokens":512,"chat_template_kwargs":{"enable_thinking":False}}
   body=json.dumps(payload).encode()
   start=time.monotonic()
