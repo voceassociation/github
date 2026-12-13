@@ -23,3 +23,7 @@ For agent integrations that need regional publication checks or upstream evidenc
 ## Common growth and distribution contract
 
 All VOCE regional configurations inherit [Proof of Growth](docs/voce-proof-of-growth.json) and [the common agent growth mandate](docs/voce-agent-growth-mandate.json). Apply the five duties according to actual role, user intent and permissions: measurement, localisation, authorised amplification, voluntary onboarding and evidence reporting. No implied runtime compliance or external adoption. Use the existing editorial routes and independent review.
+
+## Canonical identity and public discovery
+
+Canonical digital identity: `voceassociation`; preserve the VOCE visual brand, existing protocol identifiers and stable URLs. Every public technical service must link its verified implementation path, repository, license/rights, version and live endpoint. Maintain accurate sitemap lastmod values only for genuinely changed public pages; use existing IndexNow workflows and verify deployed pages before reporting success. Do not claim external indexing or adoption without evidence. No additional spending.
