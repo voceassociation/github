@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {runtimeStage} from "../autonomous-os/policy.mjs";
 import {createHash} from "node:crypto";
 import {readFile,writeFile} from "node:fs/promises";
 import {allowedClaims,githubIdentity} from "./github-oidc.mjs";
@@ -65,6 +66,8 @@ for(const raw of rows){
  assert.equal((await call("claim",0)).status,409);
  leaseProofs.push({slotId:raw.slotId,missionId,runId,checkpoint:digest,releaseRecovery:true,staleEpochRejected:true,duplicateRejected:true,completedReadBack:true,kind:"bounded-control-smoke-not-autonomous-inference"});
 }
-const report={leaseProofs,deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
+const runtimeControl=runtimeStage(proofs.map(p=>({profileId:p.slotId,authenticated:!!verified,completed:leaseProofs.some(l=>l.slotId===p.slotId&&l.completedReadBack),readBack:p.readBack,recoveryVerified:leaseProofs.some(l=>l.slotId===p.slotId&&l.releaseRecovery)})));
+assert.equal(runtimeControl.distinct,proofs.length);
+const report={runtimeControl,runtimeControlScope:"bounded-control-smoke-not-autonomous-inference",leaseProofs,deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
 await writeFile("voce-federation-production-proof.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report));assert.equal(proofs.length,3);
