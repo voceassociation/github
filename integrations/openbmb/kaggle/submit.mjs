@@ -1,0 +1,16 @@
+import {authorizeKaggle} from "./policy.mjs";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
+const [folder,mode]=process.argv.slice(2);
+if(!folder || !["prepare","run"].includes(mode)) throw Error("Explicit folder and mode required");
+const policy=authorizeKaggle({purpose:"internal-research",synthetic:true,termsConfirmed:process.env.VOCE_KAGGLE_RESEARCH_TERMS_CONFIRMED==="true",paidFallback:false,thirdPartyBenefit:false,production:false,timeoutSeconds:1800});
+const dir=resolve(folder);
+const meta=JSON.parse(readFileSync(resolve(dir,"kernel-metadata.json"),"utf8"));
+if(meta.is_private!==true || meta.enable_gpu!==true || !/^[a-zA-Z0-9_-]+\/voce-(voxcpm|minicpm)-research-pilot$/.test(meta.id)) throw Error("Invalid private pilot");
+if(!process.env.KAGGLE_API_TOKEN) throw Error("Missing Kaggle credential");
+if(mode==="run" && process.env.VOCE_KAGGLE_QUOTA_CONFIRMED!=="true") throw Error("Fresh quota confirmation required");
+const args=["kernels","push","-p",dir,"-t",String(policy.timeoutSeconds), "--accelerator","NvidiaTeslaT4"];
+if(mode==="prepare") args.push("--no-run");
+execFileSync("kaggle",args,{stdio:"inherit",timeout:120000});
+console.log(JSON.stringify({id:meta.id,mode,policy}));
