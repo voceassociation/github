@@ -45,3 +45,18 @@ jobs:
               print(model,rev)
               print(s[:40000])
           PY
+      - name: Validate generated private pilot packages
+        run: |
+          python integrations/openbmb/kaggle/prepare.py --owner test-owner --output "$RUNNER_TEMP/openbmb"
+          python - <<'PY'
+          import os,json,pathlib,ast
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"openbmb"
+          for name in ("voxcpm","minicpm"):
+              p=root/name
+              m=json.loads((p/"kernel-metadata.json").read_text())
+              assert m["is_private"] is True and m["enable_gpu"] is True
+              assert m["id"]=="test-owner/voce-"+name+"-research-pilot"
+              assert m["code_file"]=="pilot.py"
+              ast.parse((p/m["code_file"]).read_text())
+              print("PASS private package",name)
+          PY
