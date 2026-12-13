@@ -1,0 +1,25 @@
+name: OpenBMB model provenance
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/**'
+      - '.github/workflows/openbmb-model-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and public model metadata checks
+        run: |
+          python -m py_compile integrations/openbmb/kaggle/*.py
+          python - <<'PY'
+          import json, urllib.request, re
+          for model in ("openbmb/VoxCPM1.5","openbmb/MiniCPM-V-2_6"):
+              with urllib.request.urlopen("https://huggingface.co/api/models/"+model,timeout=20) as r:
+                  m=json.loads(r.read(2000000))
+              assert re.fullmatch("[0-9a-f]{40}",m.get("sha",""))
+              print(json.dumps({"model":model,"revision":m["sha"],"license":(m.get("cardData") or {}).get("license"),"gated":m.get("gated"),"private":m.get("private")}))
+          PY
