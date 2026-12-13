@@ -5,7 +5,7 @@ import agentscope
 @ray.remote(num_cpus=1)
 def execute(offset):
     agentscope.init()
-    env=dict(os.environ, VOCE_OFFSET=str(offset), VOCE_LIMIT="10")
+    env=dict(os.environ, VOCE_OFFSET=str(offset), VOCE_LIMIT=os.getenv("VOCE_LIMIT","10"))
     return subprocess.call([sys.executable,"scripts/voce_agent_execution_pilot.py"],env=env)
 
 if __name__ == "__main__":
