@@ -8,17 +8,22 @@ export class VoceAgent extends Agent {
   async onRequest(request) {
     const leaseRoute=new URL(request.url).pathname.endsWith("/lease");
     if(leaseRoute){
-      if(request.method==="GET")return Response.json(this.state.lease??null);
+      if(request.method==="GET"){const id=new URL(request.url).searchParams.get("missionId");if(id&&!/^[a-f0-9]{64}$/.test(id))return new Response("Invalid mission",{status:400});return Response.json(id?(this.state.leases?.[id]??null):(this.state.lease??null));}
       if(request.method!=="POST")return new Response("Method not allowed",{status:405});
       const raw=await request.text();if(raw.length>4096)return new Response("Too large",{status:413});
       let command;try{command=JSON.parse(raw)}catch{return new Response("Invalid command",{status:400})}
       if(!command||typeof command!=="object"||Array.isArray(command))return new Response("Invalid command",{status:400});
       // No await between reading state, deciding and persisting the transition.
-      const result=transition(this.state.lease,command,Date.now());
-      if(result.status===200)this.setState({...this.state,lease:result.state});
+      if(typeof command.missionId!=="string"||!/^[a-f0-9]{64}$/.test(command.missionId))return new Response("Invalid mission",{status:400});
+      const leases=this.state.leases??{};
+      const previous=leases[command.missionId]??(this.state.lease?.missionId===command.missionId?this.state.lease:null);
+      if(!previous&&Object.keys(leases).length>=128)return new Response("Mission history capacity reached",{status:429});
+      if(command.action==="claim"&&Object.values(leases).some(x=>x.missionId!==command.missionId&&x.phase==="leased"&&x.expiresAt>Date.now()))return new Response("Slot already leased",{status:409});
+      const result=transition(previous,command,Date.now());
+      if(result.status===200)this.setState({...this.state,lease:result.state,leases:{...leases,[command.missionId]:result.state}});
       return Response.json(result.state??null,{status:result.status});
     }
-    if(request.method==="GET"){const {lease,...receipt}=this.state;return Response.json(receipt);}
+    if(request.method==="GET"){const {lease,leases,...receipt}=this.state;return Response.json(receipt);}
     if(request.method!=="POST")return new Response("Method not allowed",{status:405});
     if(Number(request.headers.get("content-length")||0)>4096)return new Response("Too large",{status:413});
     const raw=await request.text();
@@ -31,11 +36,11 @@ export class VoceAgent extends Agent {
       if(typeof r.runId!=="string"||!/^\d{1,20}$/.test(r.runId))return new Response("Invalid run",{status:400});
       const previous=this.state.runId;
       if(previous&&BigInt(r.runId)<BigInt(previous))return new Response("Old run",{status:409});
-      if(previous===r.runId){const {lease,...receipt}=this.state;return this.state.last===hash?Response.json(receipt):new Response("Conflicting receipt",{status:409});}
+      if(previous===r.runId){const {lease,leases,...receipt}=this.state;return this.state.last===hash?Response.json(receipt):new Response("Conflicting receipt",{status:409});}
     }
-    if(this.state.last===hash){const {lease,...receipt}=this.state;return Response.json(receipt);}
+    if(this.state.last===hash){const {lease,leases,...receipt}=this.state;return Response.json(receipt);}
     this.setState({...this.state,count:this.state.count+1,last:hash,...(r.runId?{runId:r.runId}:{})});
-    const {lease,...receipt}=this.state;return Response.json(receipt);
+    const {lease,leases,...receipt}=this.state;return Response.json(receipt);
   }
 }
 export default {async fetch(request,env){
