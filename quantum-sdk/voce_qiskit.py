@@ -72,3 +72,20 @@ def evaluate_primitive(n, edges, gamma, beta):
     qc = maxcut_circuit(n,edges,gamma,beta)
     result = StatevectorEstimator().run([(qc,observable(n,edges))]).result()
     return float(result[0].data.evs)
+
+def sample_local(n, edges, gamma, beta, shots=1024, *, seed=42):
+    """Reproducible local Qiskit V2 sampling with classical reference; no cloud."""
+    from qiskit.primitives import StatevectorSampler
+    edges = validate(n, edges)
+    if type(shots) is not int or not 1 <= shots <= 4096:
+        raise ValueError("Invalid shot count")
+    qc = maxcut_circuit(n, edges, gamma, beta)
+    qc.measure_all()
+    counts = StatevectorSampler(seed=seed).run([qc], shots=shots).result()[0].data.meas.get_counts()
+    optimum = exact_optimum(n, edges)
+    scores = [(cost(tuple(int(b) for b in bits[::-1]), edges), count)
+              for bits, count in counts.items()]
+    return {"backend": "qiskit-statevector-sampler-v2", "shots": shots,
+            "counts": counts, "optimum": optimum,
+            "mean_cut": sum(score * count for score, count in scores) / shots,
+            "optimal_fraction": sum(count for score, count in scores if score == optimum) / shots}

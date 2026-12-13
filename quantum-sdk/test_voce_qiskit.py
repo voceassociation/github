@@ -51,3 +51,13 @@ class TestQiskit(unittest.TestCase):
         counts=job.result()[0].data.meas.get_counts()
         self.assertEqual(sum(counts.values()),128)
         print("IBM Runtime SamplerV2 fake backend: 128 shots, no hardware",flush=True)
+
+    def test_local_sampler(self):
+        for n, edges in [(2, [(0,1)]), (3, [(0,1),(1,2),(0,2)]), (8, [(0,7)])]:
+            r = sample_local(n, edges, .3, .7, shots=256, seed=42)
+            self.assertEqual(r, sample_local(n, edges, .3, .7, shots=256, seed=42))
+            self.assertEqual(sum(r["counts"].values()), 256)
+            self.assertTrue(0 <= r["mean_cut"] <= r["optimum"])
+            self.assertTrue(0 <= r["optimal_fraction"] <= 1)
+        with self.assertRaises(ValueError):
+            sample_local(2, [(0,1)], 0, 0, shots=0)
