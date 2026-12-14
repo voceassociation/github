@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generateKeyPairSync,sign} from "node:crypto";
-import {releaseGate} from "./argos-release-gate.mjs";
+import {releaseGate,verifyReleaseContext,assertArgosKey} from "./argos-release-gate.mjs";
 const now=Date.parse("2026-12-14T12:00:00Z");
 function fixture(){
  const {privateKey,publicKey}=generateKeyPairSync("ed25519");
@@ -13,23 +13,31 @@ function fixture(){
  return {env,envelope,expected};
 }
 const response=envelope=>async()=>({status:200,text:async()=>JSON.stringify(envelope)});
-test("test-only signed verdict passes exact context",async()=>{const {env,envelope}=fixture();assert.equal((await releaseGate(env,response(envelope),now)).verdict,"PASS");});
-test("missing protected configuration blocks before fetch",async()=>{await assert.rejects(releaseGate({},async()=>assert.fail("No fetch"),now),/Missing protected configuration/);});
+test("test-only signed verdict passes exact context",async()=>{const {env,envelope}=fixture();assert.equal((await verifyReleaseContext(env,response(envelope),now)).verdict,"PASS");});
+test("missing protected configuration blocks before fetch",async()=>{await assert.rejects(verifyReleaseContext({},async()=>assert.fail("No fetch"),now),/Missing protected configuration/);});
 test("duplicate CI proof and wrong head are rejected",async()=>{
  const {env,envelope,expected}=fixture();
- await assert.rejects(releaseGate({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,ci:[expected.ci[0],expected.ci[0]]})},response(envelope),now),/Duplicate CI proof/);
- await assert.rejects(releaseGate({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,headSha:"0".repeat(40)})},response(envelope),now));
+ await assert.rejects(verifyReleaseContext({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,ci:[expected.ci[0],expected.ci[0]]})},response(envelope),now),/Duplicate CI proof/);
+ await assert.rejects(verifyReleaseContext({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,headSha:"0".repeat(40)})},response(envelope),now));
 });
 test("missing ledger, revoked verdict and forged signature block release",async()=>{
  const {env,envelope,expected}=fixture();
- await assert.rejects(releaseGate(env,async()=>({status:404}),now),/Verdict unavailable/);
- await assert.rejects(releaseGate({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,revokedNonces:["e".repeat(32)]})},response(envelope),now),/Revoked verdict/);
- await assert.rejects(releaseGate(env,response({...envelope,signature:"AAAA"}),now),/Invalid ARGOS signature/);
+ await assert.rejects(verifyReleaseContext(env,async()=>({status:404}),now),/Verdict unavailable/);
+ await assert.rejects(verifyReleaseContext({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,revokedNonces:["e".repeat(32)]})},response(envelope),now),/Revoked verdict/);
+ await assert.rejects(verifyReleaseContext(env,response({...envelope,signature:"AAAA"}),now),/Invalid ARGOS signature/);
 });
 
 test("reject other ledger owners and mutable references before fetch",async()=>{
  const {env}=fixture();
  for(const base of ["https://raw.githubusercontent.com/voceassociation/github/"+"f".repeat(40),"https://raw.githubusercontent.com/Romaineuillet/voce-argos-ledger/main"]){
-  await assert.rejects(releaseGate({...env,ARGOS_LEDGER_BASE:base},async()=>assert.fail("No fetch"),now),/Untrusted ARGOS ledger/);
+  await assert.rejects(verifyReleaseContext({...env,ARGOS_LEDGER_BASE:base},async()=>assert.fail("No fetch"),now),/Untrusted ARGOS ledger/);
  }
+});
+
+test("production entrypoint pins Mac custodian key and rejects fixture keys",async()=>{
+ const pem="-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAu+Wcha8oTzx4cfllCDdmgin86mWUMF5xcgbgRjNC7Bg=\n-----END PUBLIC KEY-----\n";
+ assert.equal(assertArgosKey(pem).asymmetricKeyType,"ed25519");
+ const {env}=fixture();
+ await assert.rejects(releaseGate(env,async()=>assert.fail("No fetch"),now),/Unexpected ARGOS key fingerprint/);
+ await assert.rejects(releaseGate({...env,ARGOS_PUBLIC_KEY:pem},async()=>({status:404}),now),/Verdict unavailable/);
 });
