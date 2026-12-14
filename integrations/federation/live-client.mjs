@@ -26,18 +26,15 @@ assert.equal((await fetch(base+"/health",{redirect:"error",signal:AbortSignal.ti
 assert.equal((await request("/not-a-voce-slot")).status,404);
 // Optional read-only shadow preflight; never dispatch from this report.
 if(process.env.VOCE_ROTATION_SHADOW==="1" || process.env.VOCE_ROTATION_PLAN_ONLY==="1"){
- const {rotationPreflight}=await import("./rotation-preflight.mjs");
+ const {rotationPreflight,reservedRotationPlan}=await import("./rotation-preflight.mjs");
  const registry=JSON.parse(await readFile("data/voce-global-agent-network.json","utf8"));
- if(process.env.VOCE_ROTATION_PLAN_ONLY==="1"){
-  const reconcile=await request("/rotation-checkpoint",{method:"POST"});
-  assert.equal(reconcile.status,200,"Rotation reconciliation failed");
- }
+
  const checkpointResponse=await request("/rotation-checkpoint");
  assert.equal(checkpointResponse.status,200,"Rotation coordinator unavailable");
  const checkpoint=await checkpointResponse.json();
  assert(Number.isSafeInteger(checkpoint.revision)&&Array.isArray(checkpoint.proofs));
- const plan=await rotationPreflight(request,registry,checkpoint.proofs);
- plan.checkpointRevision=checkpoint.revision;
+ const plan=process.env.VOCE_ROTATION_PLAN_ONLY==="1" ? await reservedRotationPlan(request,registry,process.env.GITHUB_RUN_ID) : await rotationPreflight(request,registry,checkpoint.proofs);
+ if(process.env.VOCE_ROTATION_PLAN_ONLY!=="1")plan.checkpointRevision=checkpoint.revision;
  await writeFile("voce-rotation-shadow.json",JSON.stringify(plan,null,2)+"\n");
  console.log(JSON.stringify({rotationShadow:plan}));
  if(process.env.VOCE_ROTATION_PLAN_ONLY==="1")process.exit(0);
@@ -46,6 +43,11 @@ const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
 if(process.env.VOCE_ROTATION_COMMIT==="1"){
  const plan=JSON.parse(await readFile("voce-rotation-shadow.json","utf8"));
  assert.equal(plan.dispatchAuthorized,true,"Rotation dispatch not authorized");
+ const {authorizedBatch}=await import("./rotation-reservation.mjs");
+ const response=await request("/rotation-checkpoint");assert.equal(response.status,200);
+ const current=await response.json();
+ assert.deepEqual(current.reservation,plan.reservation,"Reservation changed");
+ assert.deepEqual(authorizedBatch(current,process.env.GITHUB_RUN_ID,Date.now()),plan.slots);
  assert.deepEqual(rows.map(r=>r.slotId).sort(),[...plan.slots].sort(),"Receipt slots differ from rotation plan");
 }
 const proofs=[];
