@@ -33,14 +33,16 @@ jobs:
         run: |
           python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
           python integrations/federation/framework-pilot.py
-      - name: Authenticate to production, submit receipts, verify persistent readback
-        run: node integrations/federation/live-client.mjs
       - name: Prepare verified editorial mission envelopes
         run: node integrations/media-distribution/build-missions.mjs
+      - name: Authenticate to production, submit receipts, verify persistent readback
+        run: node integrations/federation/live-client.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: voce-media-planned-missions
-          path: voce-media-missions.json
+          path: |
+            voce-media-missions.json
+            voce-media-reservations.json
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('voce-federation-receipts.json') != ''
