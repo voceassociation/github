@@ -4,6 +4,9 @@ import {readReleaseVerdict} from "./argos-ledger-reader.mjs";
 // obtained from that infrastructure, never from the candidate pull request.
 export async function releaseGate(env,fetcher=fetch,now=Date.now()){
  for(const key of ["ARGOS_LEDGER_BASE","ARGOS_PUBLIC_KEY","ARGOS_EXPECTED_CONTEXT"])assert(typeof env[key]==="string"&&env[key].trim(),"Missing protected configuration: "+key);
+ const ledger=new URL(env.ARGOS_LEDGER_BASE);
+ assert.equal(ledger.origin,"https://raw.githubusercontent.com");
+ assert(/^\/Romaineuillet\/voce-argos-ledger\/[a-f0-9]{40}\/?$/.test(ledger.pathname),"Untrusted ARGOS ledger repository or mutable ref");
  const expected=JSON.parse(env.ARGOS_EXPECTED_CONTEXT);
  assert.equal(expected.repository,"voceassociation/github");
  assert.equal(expected.pr,152);
