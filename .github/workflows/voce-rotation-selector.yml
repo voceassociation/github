@@ -21,4 +21,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test integrations/federation/rotation-selector.test.mjs integrations/federation/rotation-proof-reader.test.mjs integrations/federation/rotation-preflight.test.mjs integrations/federation/rotation-checkpoint.test.mjs integrations/federation/argos-verdict.test.mjs integrations/federation/argos-ledger-reader.test.mjs integrations/federation/rotation-retry-policy.test.mjs
+      - run: node --test integrations/federation/rotation-selector.test.mjs integrations/federation/rotation-proof-reader.test.mjs integrations/federation/rotation-preflight.test.mjs integrations/federation/rotation-checkpoint.test.mjs integrations/federation/argos-verdict.test.mjs integrations/federation/argos-ledger-reader.test.mjs integrations/federation/rotation-retry-policy.test.mjs integrations/federation/rotation-reservation.test.mjs
