@@ -6,6 +6,11 @@ on:
       - 'integrations/federation/**'
       - '.github/workflows/voce-federation-live.yml'
   workflow_dispatch:
+    inputs:
+      rotation:
+        description: 'Run bounded rotation after coordinator deployment'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -29,15 +34,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Read authenticated rotation plan
+        if: inputs.rotation == true
+        env:
+          VOCE_ROTATION_PLAN_ONLY: '1'
+        run: node integrations/federation/live-client.mjs
       - name: Execute bounded Smolagents and AgentScope tool missions
         run: |
           python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
+          if [ "${{ inputs.rotation == true }}" = "true" ]; then
+            export VOCE_ROTATION_PLAN=voce-rotation-shadow.json
+          fi
           python integrations/federation/framework-pilot.py
       - name: Prepare verified editorial mission envelopes
         run: node integrations/media-distribution/build-missions.mjs
       - name: Authenticate to production, submit receipts, verify persistent readback
         env:
           VOCE_ROTATION_SHADOW: '1'
+          VOCE_ROTATION_COMMIT: ${{ inputs.rotation == true && '1' || '0' }}
         run: node integrations/federation/live-client.mjs
       - uses: actions/upload-artifact@v4
         with:
@@ -54,4 +68,5 @@ jobs:
             voce-federation-receipts.json
             voce-federation-production-proof.json
             voce-rotation-shadow.json
+            voce-rotation-checkpoint.json
           retention-days: 7
