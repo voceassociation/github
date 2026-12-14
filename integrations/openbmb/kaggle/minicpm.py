@@ -37,7 +37,15 @@ for item in manifest["files"]:
     with f.open("rb") as stream: assert hashlib.file_digest(stream,"sha256").hexdigest()==item["sha256"]
     expected.add(str(rel))
 assert {str(f.relative_to(root)) for f in root.rglob("*") if f.is_file() and f.name!="manifest.json"}==expected
-subprocess.run([sys.executable,"-m","pip","install","--no-index","--find-links",str(root/"wheels"),*REQS],check=True,timeout=300)
+import torch
+assert torch.cuda.is_available(), "Existing Kaggle CUDA runtime unavailable"
+gpu_before=(torch.__version__,torch.version.cuda)
+print("Existing GPU runtime:",gpu_before,torch.cuda.get_device_name(0))
+constraints=pathlib.Path("/kaggle/working/minicpm-runtime-constraints.txt")
+constraints.write_text("torch=="+torch.__version__+"\n")
+subprocess.run([sys.executable,"-m","pip","install","--no-index","--find-links",str(root/"wheels"),"--constraint",str(constraints),*REQS],check=True,timeout=300)
+from importlib.metadata import version as installed_version
+assert installed_version("torch")==gpu_before[0], "GPU runtime changed"
 local=str(root/"model")
 
 from importlib.metadata import version
