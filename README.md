@@ -92,3 +92,7 @@ Production website source: `main` branch.
 - [LICENSE](LICENSE.md): explicit rights and component-specific licensing boundaries.
 - [Corpus rights](CORPUS_RIGHTS.txt): public discovery and citation conditions.
 - [MCP server manifest](server.json): version and canonical remote endpoint.
+
+## Post-quantum security research
+
+[Public documentation](https://voce.life/post-quantum) · [PQC implementation and migration gates](security/pqc/README.md) · [Functional tests and isolated deployment](https://github.com/voceassociation/github/actions/runs/49281731031). No claim of full-system quantum resistance.
