@@ -1,0 +1,30 @@
+name: VOCE media provider installation smoke
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/voce-media-provider-smoke.yml'
+      - 'integrations/media-distribution/**'
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned upstream source without credentials
+        run: |
+          git clone --no-checkout https://github.com/dreammis/social-auto-upload.git provider
+          git -C provider checkout --detach ea113097bd14956975129f0008ecccd221d02218
+          test "$(git -C provider rev-parse HEAD)" = ea113097bd14956975129f0008ecccd221d02218
+          grep -q 'MIT License' provider/LICENSE
+      - name: Install isolated package without browser or account sessions
+        run: |
+          python -m venv "$RUNNER_TEMP/sau"
+          "$RUNNER_TEMP/sau/bin/python" -m pip install ./provider
+          "$RUNNER_TEMP/sau/bin/python" -m pip check
+          "$RUNNER_TEMP/sau/bin/python" -c "import importlib.metadata as m; print(m.version('social-auto-upload'))"
+      - name: Record installation scope
+        run: echo 'Installation smoke only; no browser, login, upload, or production claim.'
