@@ -22,7 +22,7 @@ def plan(registry):
             elif t["qualification"]=="dependency_conflict": action="resolve_dependencies"
             elif t["qualification"]=="gpu_runtime_and_storage_preflight": action="verify_gpu_and_storage"
             else: action="qualify_runtime"
-            result.append(dict(stage=stage,name=name,revision=t["revision"],action=action,production=False,paid_fallback=False))
+            result.append(dict(stage=stage,name=name,revision=t["revision"],action=action,production=False,paid_fallback=False,execution_authorized=False,required_evidence=["license_clearance","runtime_receipt","cost_verification","ARGOS_review"]))
     return result
 
 if __name__=="__main__":
