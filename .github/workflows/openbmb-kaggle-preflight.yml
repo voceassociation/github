@@ -68,6 +68,18 @@ jobs:
           m=json.loads(p.read_text())
           print(json.dumps({k:m.get(k) for k in ("id","is_private","enable_gpu","enable_internet","kernel_type","dataset_sources")}))
           PY
+      - name: Inspect dataset storage capabilities read only
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle datasets create --help
+          kaggle datasets list --mine --page-size 10
+          python - <<'PY'
+          from kaggle.api.kaggle_api_extended import KaggleApi
+          api=KaggleApi()
+          api.authenticate()
+          print("Storage methods:",[n for n in dir(api) if any(k in n.lower() for k in ("storage","quota","dataset_size"))])
+          PY
       - name: Inspect existing VoxCPM pilot
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
