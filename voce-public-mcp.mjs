@@ -1,3 +1,4 @@
+import {indexedQuery} from './voce-search-vocabulary.mjs';
 // Public, stateless, read-only MCP citation gateway.
 // Deliberately independent of the private vault, D1, R2, AI and patient workflows.
 const VERSIONS=new Set(['2025-03-26','2025-06-18','2025-11-25']);
@@ -11,7 +12,7 @@ const INSTRUCTIONS='Search public VOCE citation records and fetch one by its ID.
 const hitSchema={type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'}},required:['id','title','url'],additionalProperties:false};
 const annotation={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export const TOOLS=[
- {name:'search',title:'Search VOCE public research',description:'Search public VOCE citation records, including health, governance, cognitive assurance, Post-SaaS, legal orientation, education and the public archive. Keyword query in EN, FR or IT; up to eight results. No personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',minLength:2,maxLength:MAX_QUERY}},required:['query'],additionalProperties:false},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
+ {name:'search',title:'Search VOCE public research',description:'Search public VOCE citation records, including health, governance, cognitive assurance, Post-SaaS, legal orientation, education and the public archive. Keyword query in EN, FR or IT, with selected Hindi, Chinese and Arabic topic equivalents; up to eight results. No personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',minLength:2,maxLength:MAX_QUERY}},required:['query'],additionalProperties:false},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
  {name:'fetch',title:'Read a VOCE citation record',description:'Retrieve one public citation record by the exact ID returned by search. Includes brief overview or bounded archival excerpt, citation, date if known and rights. Not a full-text export. No arbitrary URL or private record access.',inputSchema:{type:'object',properties:{id:{type:'string',minLength:1,maxLength:160}},required:['id'],additionalProperties:false},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
 ];
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -43,7 +44,7 @@ async function getIndex(env){
 const result=x=>({content:[{type:'text',text:JSON.stringify(x)}],structuredContent:x});
 const toolError=message=>({isError:true,content:[{type:'text',text:message}]});
 function searchRecords(records,query){
- const tokens=words(query);if(!tokens.length)return [];
+ const tokens=words(indexedQuery(query));if(!tokens.length)return [];
  const scored=[];
  for(const x of records){
    const keys=x.keywords;

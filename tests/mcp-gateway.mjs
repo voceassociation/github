@@ -10,6 +10,11 @@ let r=await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clien
 r=await rpc('tools/list',{});const tools=(await r.json()).result.tools;assert.deepEqual(tools.map(t=>t.name),['search','fetch']);assert(tools.every(t=>t.annotations.readOnlyHint&&t.outputSchema));
 const search=async q=>(await (await rpc('tools/call',{name:'search',arguments:{query:q}})).json()).result.structuredContent.results;
 for(const q of ['mammographie DXA','post-saas MCP','cognition','oncologie','esoscheletri','retinal screening']){const hits=await search(q);assert(hits.length>0&&hits.length<=8,q);assert(hits.every(x=>x.url.startsWith('https://voce.life/')));console.log('PASS search:',q,hits[0].title)}
+for(const q of ['एआई एजेंट की पहचान','智能体身份','هوية وكيل الذكاء الاصطناعي']){
+ const translated=await search(q);
+ assert.deepEqual(translated,await search('agent identity'),q);
+ assert.equal(translated[0].url,'https://voce.life/agent-conformance');
+}
 const hits=await search('mammographie DXA');
 r=await rpc('tools/call',{name:'fetch',arguments:{id:hits[0].id}});const result=(await r.json()).result;assert.equal(result.structuredContent.id,hits[0].id);assert.deepEqual(JSON.parse(result.content[0].text),result.structuredContent);assert.match(result.structuredContent.metadata.rights,/CORPUS_RIGHTS/);
 for(const id of ['https://evil.example/x','../art/vault','topic:nonexistent','__proto__']){const p=await (await rpc('tools/call',{name:'fetch',arguments:{id}})).json();assert.equal(p.result.isError,true)}
