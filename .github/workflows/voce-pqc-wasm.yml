@@ -35,15 +35,18 @@ jobs:
           echo "::add-mask::$TOKEN"
           ./node_modules/.bin/wrangler dev --local --ip 127.0.0.1 --port 8789 --var "PQC_TEST_TOKEN:$TOKEN" > "$RUNNER_TEMP/pqc-worker.log" 2>&1 &
           PID=$!
-          trap 'kill "$PID" 2>/dev/null || true' EXIT
+          trap 'rc=$?; kill "$PID" 2>/dev/null || true; if [ "$rc" -ne 0 ]; then sed -E "s/$TOKEN/[MASKED]/g" "$RUNNER_TEMP/pqc-worker.log" | tail -100; fi' EXIT
           for i in $(seq 1 40); do
             if curl -s -o /dev/null http://127.0.0.1:8789/; then break; fi
             sleep 1
           done
-          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8789/self-test)" = 401
+          STATUS=$(curl -sS -o "$RUNNER_TEMP/pqc-denied.txt" -w '%{http_code}' -X POST http://127.0.0.1:8789/self-test)
+          printf 'Unauthenticated HTTP status: %s\n' "$STATUS"
+          test "$STATUS" = 401
           curl --fail-with-body --max-time 90 -s -X POST -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8789/self-test > "$RUNNER_TEMP/pqc-result.json"
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/pqc-result.json")); for(const k of ["ML_KEM_768","ML_DSA_65","SLH_DSA_SHA2_192f"]) if(r[k]!=="PASS") throw Error(k+" failed"); console.log(JSON.stringify(r));'
       - name: Check authorization and cost gate without revealing secrets
+        if: always()
         env:
           TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
           ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
