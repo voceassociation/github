@@ -71,3 +71,23 @@ assert.equal(runtimeControl.distinct,proofs.length);
 const report={runtimeControl,runtimeControlScope:"bounded-control-smoke-not-autonomous-inference",leaseProofs,deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
 await writeFile("voce-federation-production-proof.json",JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify(report));assert.equal(proofs.length,3);
+
+const media=JSON.parse(await readFile("voce-media-missions.json","utf8"));
+assert.equal(media.scope,"planned-only");
+assert.equal(media.missions.length,3);
+const mediaReservations=[];
+for(const m of media.missions){
+ const path="/"+m.slotId+"/lease", query=path+"?missionId="+m.missionId;
+ const before=await request(query);assert.equal(before.status,200);
+ const prior=await before.json();
+ assert(prior?.phase!=="completed","Unexpected completed media mission");
+ const call=(action,epoch,extra={})=>request(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({missionId:m.missionId,runId:process.env.GITHUB_RUN_ID,action,epoch,...extra})});
+ const claim=await call("claim",0);assert.equal(claim.status,200);const lease=await claim.json();
+ assert.equal((await call("checkpoint",lease.epoch,{digest:m.digest})).status,200);
+ assert.equal((await call("release",lease.epoch)).status,200);
+ const read=await request(query);assert.equal(read.status,200);const state=await read.json();
+ assert.equal(state.phase,"pending");assert.equal(state.checkpoint,m.digest);
+ mediaReservations.push({slotId:m.slotId,missionId:m.missionId,checkpoint:m.digest,phase:state.phase,readBack:true,publicationVerified:false,inferencePerformed:false});
+}
+await writeFile("voce-media-reservations.json",JSON.stringify({scope:"durable-reservation-only",mediaReservations},null,2)+"\n");
+console.log(JSON.stringify({mediaReservations}));
