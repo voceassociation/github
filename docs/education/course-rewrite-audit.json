@@ -817,40 +817,49 @@
     "id": "VOCE-ART-002",
     "url": "https://voce.life/cours/voce-art-002",
     "distinct_depth_words": 162,
-    "words_rendered": 1403,
+    "words_rendered": 4148,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "260947763cee55911874aad97eb0e3134f22cfa5925ac71d00095afd89aca141"
+    "reference_review": "official entry points consulted 2026-12-14; independent disciplinary review pending",
+    "sha256": "4ebe009319b6d57e56e137514bda961de2d8477d9a16b7e1d9517dca6c02e0bd",
+    "eligible_pedagogical_characters": 28451,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-ART-003",
     "url": "https://voce.life/cours/voce-art-003",
     "distinct_depth_words": 162,
-    "words_rendered": 1417,
+    "words_rendered": 4218,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "b6782140e7fcfdc9252994f97915765f446939e3c47a705e9a8370f602094a9e"
+    "reference_review": "official entry points consulted 2026-12-14; independent disciplinary review pending",
+    "sha256": "6ad3a4e0c9fd4554139fce6e0e12a6366192b435adc7e40ce1f55d0d88e64fc2",
+    "eligible_pedagogical_characters": 29236,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-ART-004",
     "url": "https://voce.life/cours/voce-art-004",
     "distinct_depth_words": 167,
-    "words_rendered": 1394,
+    "words_rendered": 4394,
     "planned_minutes": [
       35,
       45
     ],
     "timing_validated": false,
-    "reference_review": "existing scope preserved",
-    "sha256": "29aa04041abdd7552f320af66fd8c5cda49670727b84e3976ee650a3c12e4820"
+    "reference_review": "official entry points consulted 2026-12-14; independent disciplinary review pending",
+    "sha256": "57fd8c3bfb3980e28c9692ecbd81ad2a9229686ab3f44e210246416e667149ba",
+    "eligible_pedagogical_characters": 30711,
+    "minimum_pedagogical_characters": 20000,
+    "volume_status": "pass"
   },
   {
     "id": "VOCE-ART-005",

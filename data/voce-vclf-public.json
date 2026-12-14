@@ -1,5 +1,5 @@
 {
-  "version": "0.5.13",
+  "version": "0.5.14",
   "publication_date": "2026-10-17",
   "courses": [
     {
@@ -5702,24 +5702,30 @@
       "references": [
         "GETTYPROV"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-002",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Construire une chronologie de propriété. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Construire une chronologie de provenance qui distingue propriété, garde, lieu, document, attribution et lacune, sans transformer une piste en transfert établi.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-12-14",
+      "planned_learning_minutes": {
+        "min": 260,
+        "max": 330,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-ART-002-CASE-20261018",
       "content_source": "content/courses/art-workshops.txt",
       "history": [
@@ -5732,6 +5738,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-14",
+          "change": "Lecteur français développé rétabli au catalogue ; 28451 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5741,10 +5752,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 28451,
+      "content_hash": "4ebe009319b6d57e56e137514bda961de2d8477d9a16b7e1d9517dca6c02e0bd",
+      "public_text_verification": {
+        "date": "2026-12-14",
+        "language": "fr",
+        "sha256": "4ebe009319b6d57e56e137514bda961de2d8477d9a16b7e1d9517dca6c02e0bd",
+        "characters": 28451
+      }
     },
     {
       "id": "VOCE-ART-003",
@@ -5756,24 +5775,30 @@
         "GETTYPROV",
         "GETTYVOC"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-003",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Comparer les mots d'archive et les catégories actuelles. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Transcrire et interpréter un inventaire ancien en conservant ses catégories, ses incertitudes et ses fonctions, puis construire une normalisation moderne explicitement réversible.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-12-14",
+      "planned_learning_minutes": {
+        "min": 250,
+        "max": 320,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-ART-003-CASE-20261018",
       "content_source": "content/courses/art-workshops.txt",
       "history": [
@@ -5786,6 +5811,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-14",
+          "change": "Lecteur français développé rétabli au catalogue ; 29236 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5795,10 +5825,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 29236,
+      "content_hash": "6ad3a4e0c9fd4554139fce6e0e12a6366192b435adc7e40ce1f55d0d88e64fc2",
+      "public_text_verification": {
+        "date": "2026-12-14",
+        "language": "fr",
+        "sha256": "6ad3a4e0c9fd4554139fce6e0e12a6366192b435adc7e40ce1f55d0d88e64fc2",
+        "characters": 29236
+      }
     },
     {
       "id": "VOCE-ART-004",
@@ -5809,24 +5847,30 @@
       "references": [
         "METFRAMES"
       ],
-      "version": "0.4.0",
-      "review_status": "OLD_VERSION_NOT_A_COMPLETE_COURSE",
+      "version": "0.5.0",
+      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-004",
-      "publication_status": "UNDER_SUBSTANTIVE_RECONSTRUCTION",
+      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "independent_expert_validated": false,
-      "resource_type": "historical_resource_under_reconstruction",
-      "seo_description": "Analyser l'objet dans son dispositif de présentation. Sujet en reconstruction ; ancienne version exclue du catalogue actif des cours complets.",
+      "resource_type": "developed_written_course",
+      "seo_description": "Analyser le cadre comme objet matériel, historique et visuel : relation au tableau, transformations, provenance, présentation, conservation et décision documentée.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical policy retained; no robots, canonical or sitemap change performed by this catalogue update."
+        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
       },
-      "available_languages": [],
-      "date_modified": "2026-10-25",
-      "planned_learning_minutes": null,
+      "available_languages": [
+        "fr"
+      ],
+      "date_modified": "2026-12-14",
+      "planned_learning_minutes": {
+        "min": 250,
+        "max": 320,
+        "basis": "Estimation pédagogique ; sans pilote apprenant"
+      },
       "assessment_id": "VOCE-ART-004-CASE-20261018",
       "content_source": "content/courses/art-workshops.txt",
       "history": [
@@ -5839,6 +5883,11 @@
           "version": "0.4.0",
           "date": "2026-10-18",
           "change": "Distinct worked demonstration, specific transfer correction and success criterion, targeted source guidance; stable URL and status"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-14",
+          "change": "Lecteur français développé rétabli au catalogue ; 30711 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5848,10 +5897,18 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "under_reconstruction"
+        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
-      "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "listed_in_active_catalogue": true,
+      "minimum_pedagogical_characters": 20000,
+      "eligible_pedagogical_characters": 30711,
+      "content_hash": "57fd8c3bfb3980e28c9692ecbd81ad2a9229686ab3f44e210246416e667149ba",
+      "public_text_verification": {
+        "date": "2026-12-14",
+        "language": "fr",
+        "sha256": "57fd8c3bfb3980e28c9692ecbd81ad2a9229686ab3f44e210246416e667149ba",
+        "characters": 30711
+      }
     },
     {
       "id": "VOCE-ART-005",
@@ -10818,7 +10875,7 @@
     "development_capsules_noindex": null,
     "description": "Active catalogue lists only developed full readers. Historical subject URLs and references are retained for reconstruction. This registry update does not assert new crawler or indexing outcomes. Each language is reviewed separately."
   },
-  "revision_date": "2026-11-28",
+  "revision_date": "2026-12-14",
   "active_catalogue": {
     "course_ids": [
       "VOCE-AI-001",
@@ -10883,7 +10940,10 @@
       "VOCE-AI-058",
       "VOCE-AI-059",
       "VOCE-AI-060",
-      "VOCE-ART-001"
+      "VOCE-ART-001",
+      "VOCE-ART-002",
+      "VOCE-ART-003",
+      "VOCE-ART-004"
     ],
     "full_text_languages": [
       "fr"
