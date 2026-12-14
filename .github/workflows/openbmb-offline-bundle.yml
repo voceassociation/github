@@ -36,6 +36,27 @@ jobs:
               assert m["dataset_sources"]==["voceassociation/voce-openbmb-"+name+"-offline"]
               print("PASS offline metadata",name)
           PY
+  resolve:
+    if: github.event_name == 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Resolve wheels without installing or transferring models
+        run: |
+          python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/voxcpm.json voxcpm==1.5.0
+          python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/minicpm.json transformers==5.18.0 accelerate
+          python - <<'PY'
+          import json
+          for name in ("voxcpm","minicpm"):
+              r=json.load(open("/tmp/"+name+".json"))
+              print(name, "resolved wheels:",len(r["install"]))
+              for x in r["install"]:
+                  print(x["metadata"]["name"],x["metadata"]["version"])
+          PY
   stage:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.storage_confirmed
     needs: verify
