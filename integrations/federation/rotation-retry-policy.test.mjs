@@ -20,3 +20,19 @@ test("stale revision, duplicate outcomes, and missing proof rejected",()=>{
  assert.throws(()=>recordAttempt(registry,s,[o,o],0));
  assert.throws(()=>recordAttempt(registry,s,[{slotId:id,status:"completed"}],0));
 });
+
+test("same failed attempt cannot be counted twice after restart",()=>{
+ let s={revision:0,proofs:[],failures:{}};
+ const first=retryPlan(registry,s).slots[0];
+ const failure={slotId:first,status:"terminal-attempt-failed",attemptId:"run-123"};
+ s=recordAttempt(registry,s,[failure],s.revision);
+ for(let i=0;i<270;i++){
+  const ids=retryPlan(registry,s).slots;
+  if(ids.includes(first))break;
+  s=recordAttempt(registry,s,ids.map(slotId=>({slotId,status:"completed",proof:proof(slotId)})),s.revision);
+ }
+ s=JSON.parse(JSON.stringify(s));
+ assert(retryPlan(registry,s).slots.includes(first));
+ assert.throws(()=>recordAttempt(registry,s,[failure],s.revision),/Replayed failed attempt/);
+ assert.equal(s.failures[first],1);
+});
