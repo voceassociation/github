@@ -12,6 +12,8 @@ VOCE Living Lab: https://voce.life/living-lab — human-centred co-creation, rea
 
 ## Technical services and evidence
 
+- VOCE post-quantum cryptography (voceassociation): https://voce.life/post-quantum — ML-KEM, ML-DSA, SLH-DSA, OpenSSL and WebAssembly functional tests; isolated Cloudflare deployment, not verified infrastructure-wide protection. Source: https://github.com/voceassociation/github/tree/main/security/pqc. Localized pages: https://voce.life/fr/post-quantum · https://voce.life/it/post-quantum · https://voce.life/zh/post-quantum · https://voce.life/ja/post-quantum · https://voce.life/ko/post-quantum.
+
 VOCE Association (voceassociation) develops model-agnostic Post-LLM, Post-SaaS and Post-MCP orchestration and hybrid CPU/GPU/QPU research. [VOCE Intelligence](https://voce.life/intelligence) and [VOCE Quantum](https://voce.life/quantum) document the programme, classical baselines, simulation and reported hardware experiments. These are not claims of unrestricted GPU/QPU service availability or clinical efficacy.
 
 
