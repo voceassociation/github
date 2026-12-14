@@ -2,8 +2,7 @@ import { Agent, getAgentByName } from "agents";
 import registry from "../../data/voce-global-agent-network.json";
 import {githubIdentity} from "./github-oidc.mjs";
 import {transition} from "./mission-lease.mjs";
-import {advanceCheckpoint} from "./rotation-checkpoint.mjs";
-import {nextBatch} from "./rotation-selector.mjs";
+import {retryPlan,recordAttempt} from "./rotation-retry-policy.mjs";
 const ids=new Set(registry.cohorts.flatMap(c=>registry.profileIds.map(p=>c.id+"--"+p)));
 export class VoceAgent extends Agent {
   initialState={count:0,last:null};
@@ -16,7 +15,7 @@ export class VoceAgent extends Agent {
       const latest=this.state.rotation??{revision:0,proofs:[]};
       if(command.revision!==latest.revision)return new Response("Stale revision",{status:409});
       try{
-        const next=advanceCheckpoint(registry,latest,command.proofs,command.revision);
+        const next=command.proofs.length ? recordAttempt(registry,latest,command.proofs.map(proof=>({slotId:proof.slotId,status:"completed",proof})),command.revision) : latest;
         this.setState({...this.state,rotation:next});
         return Response.json(next);
       }catch{return new Response("Invalid checkpoint",{status:400});}
@@ -73,7 +72,7 @@ export default {async fetch(request,env){
     if(request.method==="GET")return read();
     // Ignore client proof payload; reconstruct from authoritative slot state.
     const current=await (await read()).json();
-    const batch=nextBatch(registry,current.proofs);
+    const batch=retryPlan(registry,current);
     const proofs=[];
     for(const slotId of batch.slots){
       const stub=await getAgentByName(env.VOCE_AGENT,slotId);
