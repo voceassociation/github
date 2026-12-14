@@ -1,5 +1,5 @@
 """Build offline research bundle on an internet-enabled staging machine."""
-import argparse, hashlib, json, pathlib, subprocess, sys, shutil
+import argparse, hashlib, json, pathlib, subprocess, sys, shutil, zipfile
 from huggingface_hub import snapshot_download
 p=argparse.ArgumentParser()
 p.add_argument("--output",required=True)
@@ -29,4 +29,12 @@ for f in sorted(root.rglob("*")):
     with f.open("rb") as stream: digest=hashlib.file_digest(stream,"sha256").hexdigest()
     files.append({"path":str(f.relative_to(root)),"bytes":size,"sha256":digest})
 (root/"manifest.json").write_text(json.dumps({"model":name,"revision":revision,"python":sys.version,"total_bytes":total,"files":files},indent=2))
-print("Bundle built locally; upload and inference not performed",total)
+archive=root.parent/"offline-bundle.zip"
+with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_STORED,allowZip64=True) as z:
+    for f in sorted(root.rglob("*")):
+        if f.is_file(): z.write(f,f.relative_to(root).as_posix())
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    assert set(z.namelist())=={x["path"] for x in files}|{"manifest.json"}
+assert archive.stat().st_size<=a.max_bytes,"Archive exceeds storage ceiling"
+print("Verified archive:",archive,archive.stat().st_size)
