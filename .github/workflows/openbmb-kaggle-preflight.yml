@@ -63,6 +63,12 @@ jobs:
         run: |
           kaggle kernels status voceassociation/voce-voxcpm-research-pilot
           kaggle kernels output voceassociation/voce-voxcpm-research-pilot -p "$RUNNER_TEMP/voxcpm-evidence"
+      - name: Inspect failure diagnostics before validating audio
+        run: |
+          find "$RUNNER_TEMP/voxcpm-evidence" -maxdepth 1 -type f -printf '%f\n'
+          if [ -f "$RUNNER_TEMP/voxcpm-evidence/voce-voxcpm-research-pilot.log" ]; then
+            tail -n 80 "$RUNNER_TEMP/voxcpm-evidence/voce-voxcpm-research-pilot.log"
+          fi
       - name: Validate audio evidence
         run: |
           python - <<'PY'
@@ -75,6 +81,7 @@ jobs:
           print("Provider receipt:",json.dumps(receipt))
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: voxcpm-research-evidence
           path: ${{ runner.temp }}/voxcpm-evidence/
