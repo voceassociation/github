@@ -22,7 +22,8 @@ export class VoceAgent extends Agent {
           return Response.json(next);
         }
         if(command.action!=="reconcile")return new Response("Invalid action",{status:400});
-        if(latest.reservation&&latest.reservation.expiresAt>Date.now()){
+        if(!latest.reservation)return new Response("Reservation required",{status:409});
+        {
           const slots=authorizedBatch(latest,command.runId,Date.now());
           if(command.outcomes.some(o=>!slots.includes(o.slotId)))return new Response("Outside reservation",{status:409});
         }
@@ -92,15 +93,16 @@ export default {async fetch(request,env){
     if(request.method==="GET")return read();
     // Ignore client proof payload; reconstruct from authoritative slot state.
     const current=await (await read()).json();
-    const batch=retryPlan(registry,current);
+    let slots;
+    try{slots=authorizedBatch(current,identity.runId,Date.now());}catch{return new Response("Active reservation required",{status:409});}
     const outcomes=[];
-    for(const slotId of batch.slots){
+    for(const slotId of slots){
       const stub=await getAgentByName(env.VOCE_AGENT,slotId);
       const slotUrl=new URL("/"+slotId,request.url);
       const receiptResponse=await stub.fetch(new Request(slotUrl));
       if(!receiptResponse.ok)return new Response("Slot read unavailable",{status:503});
       const receipt=await receiptResponse.json();
-      if(!/^\d{1,20}$/.test(receipt.runId??""))continue;
+      if(receipt.runId!==identity.runId)continue;
       const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("voce-smoke:"+receipt.runId+":"+slotId));
       const missionId=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
       slotUrl.pathname+="/lease";slotUrl.searchParams.set("missionId",missionId);
