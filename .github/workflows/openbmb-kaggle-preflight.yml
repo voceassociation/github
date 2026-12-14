@@ -57,3 +57,25 @@ jobs:
               assert re.fullmatch(r"[A-Za-z0-9_-]+",owner)
               print("Authenticated notebook owner:",owner)
           PY
+      - name: Inspect existing VoxCPM pilot
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels status voceassociation/voce-voxcpm-research-pilot
+          kaggle kernels output voceassociation/voce-voxcpm-research-pilot -p "$RUNNER_TEMP/voxcpm-evidence"
+      - name: Validate audio evidence
+        run: |
+          python - <<'PY'
+          import pathlib,os,json,wave
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"voxcpm-evidence"
+          receipt=json.loads((p/"voce-receipt.json").read_text())
+          with wave.open(str(p/"voce-test.wav"),"rb") as w:
+              assert w.getnframes()>0 and w.getframerate()>0
+              print("Audio duration seconds:",w.getnframes()/w.getframerate())
+          print("Provider receipt:",json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voxcpm-research-evidence
+          path: ${{ runner.temp }}/voxcpm-evidence/
+          retention-days: 7
