@@ -22,6 +22,7 @@ export function recordAttempt(registry,state,outcomes,expectedRevision){
  assert(Array.isArray(outcomes)&&outcomes.length>0&&outcomes.length<=3);
  const selected=new Set(retryPlan(registry,state).slots);
  const seen=new Set(),failures={...state.failures},proofs=[...(state.proofs??[])];
+ const failedAttempts={...state.failedAttempts};
  for(const o of outcomes){
   assert(selected.has(o.slotId)&&!seen.has(o.slotId),"Unexpected or duplicate slot");
   seen.add(o.slotId);
@@ -31,10 +32,14 @@ export function recordAttempt(registry,state,outcomes,expectedRevision){
   }else{
    assert.equal(o.status,"terminal-attempt-failed");
    assert(typeof o.attemptId==="string"&&/^[a-zA-Z0-9_-]{1,128}$/.test(o.attemptId));
+   const history=failedAttempts[o.slotId]??[];
+   assert(Array.isArray(history)&&history.length===(failures[o.slotId]??0),"Inconsistent attempt history");
+   assert(!history.includes(o.attemptId),"Replayed failed attempt");
+   failedAttempts[o.slotId]=[...history,o.attemptId];
    failures[o.slotId]=(failures[o.slotId]??0)+1;
   }
  }
- const next={revision:state.revision+1,proofs,failures};
+ const next={revision:state.revision+1,proofs,failures,failedAttempts};
  retryPlan(registry,next);
  return next;
 }
