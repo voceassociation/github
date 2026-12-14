@@ -1,5 +1,5 @@
 """Build offline research bundle on an internet-enabled staging machine."""
-import argparse, hashlib, json, pathlib, subprocess, sys
+import argparse, hashlib, json, pathlib, subprocess, sys, shutil
 from huggingface_hub import snapshot_download
 p=argparse.ArgumentParser()
 p.add_argument("--output",required=True)
@@ -16,10 +16,13 @@ name,revision,requirements=models[a.model]
 # Run under the same Python version and platform as the destination.
 subprocess.run([sys.executable,"-m","pip","download","--only-binary=:all:","--dest",str(root/"wheels"),*requirements],check=True,timeout=600)
 snapshot_download(name,revision=revision,token=False,local_dir=root/"model")
+shutil.rmtree(root/"model"/".cache",ignore_errors=True)
+assert list((root/"wheels").glob("*.whl")), "Missing wheel files"
+assert (root/"model"/"config.json").is_file(), "Missing model configuration"
 files=[]
 total=0
 for f in sorted(root.rglob("*")):
-    if not f.is_file() or ".cache" in f.relative_to(root).parts: continue
+    if not f.is_file(): continue
     size=f.stat().st_size
     total+=size
     if total>a.max_bytes: raise SystemExit("Bundle exceeds approved storage ceiling")
