@@ -58,6 +58,7 @@ jobs:
         env:
           MODEL: ${{ inputs.model }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          VOCE_OFFLINE_UPLOAD_APPROVED: ${{ vars.VOCE_OFFLINE_UPLOAD_APPROVED }}
         run: |
           python - <<'PY'
           import os,json,pathlib
@@ -65,4 +66,8 @@ jobs:
           p=pathlib.Path(os.environ["RUNNER_TEMP"])/"bundle"
           (p/"dataset-metadata.json").write_text(json.dumps({"id":"voceassociation/voce-openbmb-"+model+"-offline","title":"VOCE "+model+" offline research bundle","licenses":[{"name":"other"}]}))
           PY
+          kaggle datasets create --help
+          # No --public flag: Kaggle creates private datasets by default.
+          # Keep transfer disabled until the approved bundle layout is verified.
+          test "${VOCE_OFFLINE_UPLOAD_APPROVED:-false}" = true || { echo "Offline transfer not yet approved"; exit 1; }
           kaggle datasets create -p "$RUNNER_TEMP/bundle" --dir-mode zip
