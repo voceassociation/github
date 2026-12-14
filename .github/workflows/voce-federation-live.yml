@@ -36,6 +36,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Require signed ARGOS authorization before rotation
+        if: (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1'))
+        env:
+          ARGOS_LEDGER_BASE: ${{ vars.ARGOS_LEDGER_BASE }}
+          ARGOS_PUBLIC_KEY: ${{ vars.ARGOS_PUBLIC_KEY }}
+          ARGOS_EXPECTED_CONTEXT: ${{ vars.ARGOS_EXPECTED_CONTEXT }}
+        run: |
+          node --input-type=module -e 'import {releaseGate} from "./integrations/federation/argos-release-gate.mjs"; await releaseGate(process.env); console.log("ARGOS signature verified; rotation gate passed")'
       - name: Read authenticated rotation plan
         if: (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1'))
         env:
