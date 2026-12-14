@@ -15,6 +15,14 @@ python -c 'from voce_qiskit import evaluate; print(evaluate(3, [(0,1),(1,2)], .3
 
 The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
 
+## Install the published JavaScript SDK
+
+```sh
+npm install voce-quantum-sdk@0.1.0
+```
+
+The npm package exposes the JavaScript gateway and evaluator; the Python integration and repository test suite remain available from source.
+
 ## Run the original JavaScript reference
 
 Requires Node.js 20 or newer. No credentials, package installation or cloud account needed.
@@ -34,7 +42,7 @@ The JavaScript reference uses only Node.js built-ins; the Python integration use
 
 Apache-2.0 applies only to the standalone files in this directory, as released by VOCE Association. The software is copied from the association's existing public research reference implementation; no corpus, publications, patient data, credentials or third-party SDKs are included. Other repository files, VOCE trademarks and the scientific/editorial corpus are not relicensed. See LICENSE, NOTICE and ../CORPUS_RIGHTS.txt.
 
-Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quantum_gateway.mjs at commit 7e02f04a610ed795672947723f6e9631a7bedc2e. SPDX headers added; package metadata, example and tests are new. This is a source distribution, not an npm publication.
+Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quantum_gateway.mjs at commit 7e02f04a610ed795672947723f6e9631a7bedc2e. SPDX headers added; package metadata, example and tests are new. The JavaScript SDK is also publicly distributed as [voce-quantum-sdk@0.1.0](https://www.npmjs.com/package/voce-quantum-sdk/v/0.1.0). The npm registry lists VOCE as maintainer; the package does not include the Python integration or proprietary corpus.
 
 ## Community
 
