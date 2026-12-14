@@ -1,0 +1,79 @@
+name: VOCE — individual agent execution pilot
+on:
+  push:
+    branches: ['voce/agent-execution-800']
+    paths: ['.github/workflows/voce-agent-execution-pilot.yml']
+  workflow_dispatch:
+    inputs:
+      recovery_offset:
+        description: 'Single slot index (0-799); blank runs original campaign'
+        required: false
+        type: string
+        default: ''
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  pilot:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        offset: ${{ fromJSON(github.event_name == 'push' && '[351,355,359,365,368,371,372,378,385,388]' || inputs.recovery_offset != '' && format('[{0}]', inputs.recovery_offset) || '[240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790]') }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install orchestration dependencies
+        run: python3 -m pip install 'ray==2.44.1' 'agentscope==0.1.6' 'tqdm==4.67.1'
+      - name: Verify GitHub OIDC token issuance
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, json
+          url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience=voce-runtime'
+          req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          with urllib.request.urlopen(req,timeout=20) as r: assert json.load(r)['value']
+          print('OIDC issuance verified; external trust not verified')
+          PY
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/voce-inference
+          key: voce-qwen3-8b-7c41481-llama-b8500-v1
+      - name: Run selected local Qwen missions
+        env:
+          VOCE_OFFSET: ${{ matrix.offset }}
+          VOCE_LIMIT: ${{ (github.event_name == 'push' || inputs.recovery_offset != '') && '1' || '10' }}
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cache="$HOME/.cache/voce-inference"
+          mkdir -p "$cache"
+          pid=''
+          trap 'if [ -n "$pid" ]; then kill "$pid" 2>/dev/null || true; fi; rm -rf "$work"' EXIT
+          if [ ! -s "$cache/server.tgz" ]; then curl -fsSL --retry 2 --max-time 600 https://github.com/ggml-org/llama.cpp/releases/download/b8500/llama-b8500-bin-ubuntu-x64.tar.gz -o "$cache/server.tgz"; fi
+          ln -s "$cache/server.tgz" "$work/server.tgz"
+          (cd "$work" && echo 'f143ec751cc9cb5b2276305dd7264d02d95cb8f825e1b914a18d8cc08f1a0039  server.tgz' | sha256sum --check)
+          tar -xzf "$work/server.tgz" -C "$work"
+          server=$(find "$work" -type f -name llama-server -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$server")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          if [ ! -s "$cache/qwen.gguf" ]; then curl -fsSL --retry 2 --max-time 600 https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf -o "$cache/qwen.gguf"; fi
+          ln -s "$cache/qwen.gguf" "$work/qwen.gguf"
+          (cd "$work" && echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  qwen.gguf' | sha256sum --check)
+          "$server" --host 127.0.0.1 --port 8082 -m "$work/qwen.gguf" --alias Qwen3-8B-Q4_K_M -ngl 0 -c 4096 -np 1 -t "$(nproc)" --jinja --reasoning off --no-warmup > "$work/server.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 120); do
+            if curl -fs http://127.0.0.1:8082/health >/dev/null; then break; fi
+            kill -0 "$pid" || { tail -30 "$work/server.log"; exit 1; }
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:8082/health
+          python3 scripts/voce_ray_agentscope_runner.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('evidence/receipts.jsonl') != ''
+        with:
+          name: individual-agent-receipts-${{ matrix.offset }}
+          path: evidence/receipts.jsonl
+          retention-days: 7

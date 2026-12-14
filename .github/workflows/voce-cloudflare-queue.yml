@@ -1,0 +1,47 @@
+name: VOCE Cloudflare queue provisioning
+on:
+  push:
+    branches: [voce/agent-execution-800]
+    paths: ['.github/workflows/voce-cloudflare-queue.yml']
+permissions: {}
+jobs:
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify free plan and provision one queue
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          def api(path,method="GET",body=None):
+              req=urllib.request.Request("https://api.cloudflare.com/client/v4/"+path,data=None if body is None else json.dumps(body).encode(),method=method,headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"],"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=20) as r: d=json.load(r)
+              assert d["success"]
+              return d["result"]
+          accounts=[a for a in api("accounts") if a["name"].lower().replace(" ","")=="voceassociationaccount"]
+          assert len(accounts)==1
+          base="accounts/"+accounts[0]["id"]+"/"
+          queues=api(base+"queues")
+          name="voce-agent-missions"
+          if any(q.get("queue_name")==name for q in queues):
+              print("Queue already exists"); exit(0)
+          try:
+              subs=api(base+"subscriptions")
+          except urllib.error.HTTPError as e:
+              print("Subscription endpoint HTTP",e.code,"; no resource created")
+              raise SystemExit(1)
+          print("Subscription inventory retrieved; checking explicit Workers free entitlement")
+          print("Subscription plan identifiers:", [s.get("rate_plan",{}).get("id") for s in subs])
+          free=any("workers" in str(s.get("rate_plan",{}).get("id","")).lower() and "free" in str(s.get("rate_plan",{}).get("id","")).lower() for s in subs)
+          paid=any(s.get("rate_plan",{}).get("id")=="workers_paid" for s in subs)
+          assert free or paid,"Workers entitlement not verified"
+          assert len(queues)<10000,"Included queue count exhausted"
+          print("Creating empty queue within included count; no messages submitted")
+          q=api(base+"queues","POST",{"queue_name":name})
+          assert q.get("queue_name")==name
+          print("Queue created:",name)
+          PY
+
+# Retry after account Billing Read permission update.
