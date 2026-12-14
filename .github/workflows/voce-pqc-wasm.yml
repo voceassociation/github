@@ -33,11 +33,11 @@ jobs:
           set -euo pipefail
           TOKEN=$(openssl rand -hex 32)
           echo "::add-mask::$TOKEN"
-          ./node_modules/.bin/wrangler dev --local --ip 127.0.0.1 --port 8789 --var "PQC_TEST_TOKEN:$TOKEN" > "$RUNNER_TEMP/pqc-worker.log" 2>&1 &
+          ./node_modules/.bin/wrangler dev --config ./wrangler.toml --local --ip 127.0.0.1 --port 8789 --var "PQC_TEST_TOKEN:$TOKEN" > "$RUNNER_TEMP/pqc-worker.log" 2>&1 &
           PID=$!
           trap 'rc=$?; kill "$PID" 2>/dev/null || true; if [ "$rc" -ne 0 ]; then sed -E "s/$TOKEN/[MASKED]/g" "$RUNNER_TEMP/pqc-worker.log" | tail -100; fi' EXIT
           for i in $(seq 1 40); do
-            if curl -s -o /dev/null http://127.0.0.1:8789/; then break; fi
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8789/ || true)" = 404 ]; then break; fi
             sleep 1
           done
           STATUS=$(curl -sS -o "$RUNNER_TEMP/pqc-denied.txt" -w '%{http_code}' -X POST http://127.0.0.1:8789/self-test)
@@ -76,6 +76,6 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
           test "$(cat wrangler.toml)" = "$(printf 'name = "voce-pqc-staging"\nmain = "worker.mjs"\ncompatibility_date = "2026-12-13"\ncompatibility_flags = ["nodejs_compat"]\nworkers_dev = false\npreview_urls = false')"
           npm install --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4
-          ./node_modules/.bin/wrangler deploy
-          ./node_modules/.bin/wrangler deployments list
+          ./node_modules/.bin/wrangler deploy --config ./wrangler.toml
+          ./node_modules/.bin/wrangler deployments list --config ./wrangler.toml
           echo 'Isolated publication only; live authenticated test and independent audit still required.'
