@@ -24,6 +24,14 @@ assert.equal(health?.auth,"github-oidc","Live route or authentication not verifi
 assert.equal(health.configured,800);
 assert.equal((await fetch(base+"/health",{redirect:"error",signal:AbortSignal.timeout(10000)})).status,401);
 assert.equal((await request("/not-a-voce-slot")).status,404);
+// Optional read-only shadow preflight; never dispatch from this report.
+if(process.env.VOCE_ROTATION_SHADOW==="1"){
+ const {rotationPreflight}=await import("./rotation-preflight.mjs");
+ const registry=JSON.parse(await readFile("data/voce-global-agent-network.json","utf8"));
+ const plan=await rotationPreflight(request,registry);
+ await writeFile("voce-rotation-shadow.json",JSON.stringify(plan,null,2)+"\n");
+ console.log(JSON.stringify({rotationShadow:plan}));
+}
 const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
 const proofs=[];
 const crossRun=[];
