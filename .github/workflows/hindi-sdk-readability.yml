@@ -1,0 +1,80 @@
+name: VOCE Hindi SDK notice blind pilot
+on:
+  push:
+    branches: ['pilot/hindi-sdk-readability']
+    paths: ['.github/workflows/hindi-sdk-readability.yml']
+permissions:
+  contents: read
+jobs:
+  translate:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run original SDK notice
+        run: |
+          cd quantum-sdk
+          npm test
+          node voce_quantum_eval.mjs example.json > "$RUNNER_TEMP/eval.json"
+          node voce_quantum_gateway.mjs local-cpu example.json > "$RUNNER_TEMP/gateway.json"
+          jq -e 'type=="object"' "$RUNNER_TEMP/eval.json" "$RUNNER_TEMP/gateway.json"
+      - name: Prepare pinned CPU server
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 --max-time 180 -o server.tgz https://github.com/ggml-org/llama.cpp/releases/download/b8500/llama-b8500-bin-ubuntu-x64.tar.gz
+          echo 'f143ec751cc9cb5b2276305dd7264d02d95cb8f825e1b914a18d8cc08f1a0039  server.tgz' | sha256sum -c
+          tar -xzf server.tgz
+      - name: Translate identical source twice on CPU
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, random, re, subprocess, time, urllib.request
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          server = next(root.rglob("llama-server"))
+          out = pathlib.Path("hindi-review")
+          out.mkdir()
+          notice = pathlib.Path("quantum-sdk/README.md").read_text().split("## Run the original JavaScript reference\n",1)[1].split("\n## Scope and licence",1)[0].strip()
+          commands = re.search(r"```sh\n(.*?)\n```",notice,re.S).group(1).splitlines()
+          models = [
+              ("Sarvam-Translate", "spitfire4794/sarvam-translate-Q4_K_M-GGUF/resolve/89804a5b0aab2ceb3f2fd3a8e87208bc70275bda/sarvam-translate-q4_k_m.gguf",2489892768),
+              ("Ministral 3 3B Instruct", "bartowski/mistralai_Ministral-3-3B-Instruct-2512-GGUF/resolve/0a9035302dea19872c96076896304552890a73c2/mistralai_Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",2146498528)]
+          random.SystemRandom().shuffle(models)
+          for label,(name,path,size) in zip("AB",models):
+              gguf = root/"pilot.gguf"
+              subprocess.run(["curl","-fsSL","--retry","2","--max-time","420","-o",str(gguf),"https://huggingface.co/"+path],check=True)
+              assert gguf.stat().st_size == size
+              env = {**os.environ,"LD_LIBRARY_PATH":str(server.parent)}
+              with (root/"llama.log").open("w") as log:
+                  p = subprocess.Popen([str(server),"-m",str(gguf),"--host","127.0.0.1","--port","8181","--alias","pilot","-ngl","0","-c","3072","-np","1","--jinja"],env=env,stdout=log,stderr=log)
+                  try:
+                      for _ in range(110):
+                          if p.poll() is not None: raise RuntimeError((root/"llama.log").read_text()[-1800:])
+                          try:
+                              with urllib.request.urlopen("http://127.0.0.1:8181/health",timeout=2): break
+                          except OSError: time.sleep(1)
+                      body = {"model":"pilot","messages":[{"role":"system","content":"Translate the text below to Hindi. Preserve shell commands exactly. Output only the translated document."},{"role":"user","content":notice}],"temperature":0,"seed":42,"max_tokens":900}
+                      req = urllib.request.Request("http://127.0.0.1:8181/v1/chat/completions",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"})
+                      t=time.monotonic()
+                      with urllib.request.urlopen(req,timeout=300) as response: choice=json.load(response)["choices"][0]
+                      translation=choice["message"]["content"]
+                      assert translation.strip()
+                      (out/(label+".md")).write_text(translation)
+                      blocks=re.findall(r"```[^\n]*\n(.*?)\n```",translation,re.S)
+                      actual=[line for block in blocks for line in block.splitlines() if line.strip()]
+                      result={"label":label,"model":name,"source":path,"commandsExactInOrder":actual==commands,"exactCommands":sum(c in actual for c in commands),"expectedCommands":len(commands),"containsDevanagari":bool(re.search("[ऀ-ॿ]",translation)),"finish":choice["finish_reason"],"cpuSeconds":round(time.monotonic()-t,2),"sha256":hashlib.sha256(translation.encode()).hexdigest()}
+                      print("PILOT_RESULT "+json.dumps(result),flush=True)
+                      print("PILOT_TEXT "+json.dumps({"label":label,"translation":translation},ensure_ascii=False),flush=True)
+                  finally:
+                      p.terminate()
+                      p.wait(timeout=30)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hindi-notices-blind
+          path: hindi-review/*.md
+          if-no-files-found: error
+          retention-days: 7
