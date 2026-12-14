@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "scope": "internal synthetic research only; no automatic deployment or redistribution",
+  "technologies": [
+    {
+      "name": "OpenViking",
+      "upstream": "volcengine/OpenViking",
+      "role": "Context memory",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "AgentCPM",
+      "upstream": "OpenBMB/AgentCPM",
+      "role": "Agent reasoning",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "AgentCPM-GUI",
+      "upstream": "OpenBMB/AgentCPM-GUI",
+      "role": "GUI agents",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "MiniCPM",
+      "upstream": "OpenBMB/MiniCPM",
+      "role": "Multimodal inference",
+      "status": "dependency_resolution_pass",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "MinerU",
+      "upstream": "opendatalab/MinerU",
+      "role": "Document extraction",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "WeKnora",
+      "upstream": "Tencent/WeKnora",
+      "role": "Knowledge retrieval",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "UltraRAG",
+      "upstream": "OpenBMB/UltraRAG",
+      "role": "Research RAG",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "OpenCompass",
+      "upstream": "open-compass/opencompass",
+      "role": "Evaluation",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "LMDeploy",
+      "upstream": "InternLM/lmdeploy",
+      "role": "Inference serving",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "DeepEP",
+      "upstream": "deepseek-ai/DeepEP",
+      "role": "Distributed GPU communication",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "VoxCPM",
+      "upstream": "OpenBMB/VoxCPM",
+      "role": "Speech",
+      "status": "dependency_resolution_failed",
+      "production": false,
+      "paid_fallback": false
+    },
+    {
+      "name": "FlagEmbedding",
+      "upstream": "FlagOpen/FlagEmbedding",
+      "role": "Embedding and reranking",
+      "status": "pending_provenance",
+      "production": false,
+      "paid_fallback": false
+    }
+  ]
+}
