@@ -1,0 +1,29 @@
+name: ARGOS production sitemap indexability
+on:
+  push:
+    branches: [argos/sitemap-http-audit-20261214]
+    paths:
+      - scripts/argos-sitemap-http-audit.py
+      - .github/workflows/argos-sitemap-http-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: argos-sitemap-http-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit public sitemap HTTP responses
+        run: python3 scripts/argos-sitemap-http-audit.py
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: argos-indexability-report
+          path: argos-indexability-report.json
+          if-no-files-found: warn
+          retention-days: 7
