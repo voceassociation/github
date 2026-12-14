@@ -15,7 +15,7 @@ export class VoceAgent extends Agent {
       const latest=this.state.rotation??{revision:0,proofs:[]};
       if(command.revision!==latest.revision)return new Response("Stale revision",{status:409});
       try{
-        const next=command.proofs.length ? recordAttempt(registry,latest,command.proofs.map(proof=>({slotId:proof.slotId,status:"completed",proof})),command.revision) : latest;
+        const next=command.outcomes.length ? recordAttempt(registry,latest,command.outcomes,command.revision) : latest;
         this.setState({...this.state,rotation:next});
         return Response.json(next);
       }catch{return new Response("Invalid checkpoint",{status:400});}
@@ -73,20 +73,27 @@ export default {async fetch(request,env){
     // Ignore client proof payload; reconstruct from authoritative slot state.
     const current=await (await read()).json();
     const batch=retryPlan(registry,current);
-    const proofs=[];
+    const outcomes=[];
     for(const slotId of batch.slots){
       const stub=await getAgentByName(env.VOCE_AGENT,slotId);
       const slotUrl=new URL("/"+slotId,request.url);
-      const receipt=await (await stub.fetch(new Request(slotUrl))).json();
+      const receiptResponse=await stub.fetch(new Request(slotUrl));
+      if(!receiptResponse.ok)return new Response("Slot read unavailable",{status:503});
+      const receipt=await receiptResponse.json();
       if(!/^\d{1,20}$/.test(receipt.runId??""))continue;
       const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("voce-smoke:"+receipt.runId+":"+slotId));
       const missionId=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
       slotUrl.pathname+="/lease";slotUrl.searchParams.set("missionId",missionId);
-      const state=await (await stub.fetch(new Request(slotUrl))).json();
-      if(state?.phase==="completed"&&/^[a-f0-9]{64}$/.test(state.checkpoint??""))
-        proofs.push({slotId,authenticated:true,completedReadBack:true,checkpoint:state.checkpoint,missionId,runId:receipt.runId});
+      const leaseResponse=await stub.fetch(new Request(slotUrl));
+      if(!leaseResponse.ok)return new Response("Lease read unavailable",{status:503});
+      const state=await leaseResponse.json();
+      if(state?.missionId!==missionId||state.runId!==receipt.runId)continue;
+      if(state.phase==="completed"&&/^[a-f0-9]{64}$/.test(state.checkpoint??""))
+        outcomes.push({slotId,status:"completed",proof:{slotId,authenticated:true,completedReadBack:true,checkpoint:state.checkpoint,missionId,runId:receipt.runId}});
+      else if(state.phase==="failed"&&state.runId===identity.runId&&["execution-error","invalid-output","resource-limit"].includes(state.failedReason)&&!current.failedAttempts?.[slotId]?.includes(missionId))
+        outcomes.push({slotId,status:"terminal-attempt-failed",attemptId:missionId});
     }
-    return coordinator.fetch(new Request(request.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:current.revision,proofs})}));
+    return coordinator.fetch(new Request(request.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:current.revision,outcomes})}));
   }
   const leaseRoute=path.endsWith("/lease");
   const slot=leaseRoute?path.slice(0,-6):path;
