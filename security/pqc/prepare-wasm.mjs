@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const root=new URL('./node_modules/@oqs/liboqs-js/',import.meta.url);
-for(const [kind,algo] of [['kem/ml-kem','ml-kem-768'],['sig/ml-dsa','ml-dsa-65'],['sig/slh-dsa','slh-dsa-sha2-192f']]){
+if(!process.argv.includes('--edge-only')) for(const [kind,algo] of [['kem/ml-kem','ml-kem-768'],['sig/ml-dsa','ml-dsa-65'],['sig/slh-dsa','slh-dsa-sha2-192f']]){
  const file=new URL('src/algorithms/'+kind+'/'+algo+'.js',root);
  const source=await readFile(file,'utf8');
  const replacement="async function loadModule() { const module = await import('../../../../dist/"+algo+".min.js'); return module.default; }";
@@ -10,7 +10,7 @@ for(const [kind,algo] of [['kem/ml-kem','ml-kem-768'],['sig/ml-dsa','ml-dsa-65']
  console.log('Static loader: '+algo);
 }
 
-if(process.argv.includes('--edge')){
+if(process.argv.includes('--edge') || process.argv.includes('--edge-only')){
  for(const [kind,algo] of [['kem/ml-kem','ml-kem-768'],['sig/ml-dsa','ml-dsa-65'],['sig/slh-dsa','slh-dsa-sha2-192f']]){
   const file=new URL('src/algorithms/'+kind+'/'+algo+'.js',root);
   const factory=(await import(new URL('dist/'+algo+'.min.js',root))).default;
