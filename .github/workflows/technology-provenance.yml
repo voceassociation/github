@@ -1,0 +1,53 @@
+name: Technology upstream provenance
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/technology-registry.json'
+      - '.github/workflows/technology-provenance.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.registry.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: registry
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open("integrations/openbmb/technology-registry.json"))["technologies"]
+          assert len(r)==12 and len({x["name"] for x in r})==12
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("matrix="+json.dumps({"include":[{"name":x["name"],"upstream":x["upstream"]} for x in r]},separators=(",",":")),file=f)
+          PY
+  provenance:
+    needs: discover
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify upstream repository and license metadata
+        env:
+          UPSTREAM: ${{ matrix.upstream }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,re
+          repo=os.environ["UPSTREAM"]
+          assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repo)
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"VOCE-provenance"}
+          def get(path):
+              return json.load(urllib.request.urlopen(urllib.request.Request("https://api.github.com/repos/"+repo+path,headers=headers),timeout=20))
+          r=get("")
+          assert not r["private"] and not r["archived"]
+          c=get("/commits/"+r["default_branch"])
+          print(json.dumps({"repository":r["full_name"],"revision":c["sha"],"license":(r.get("license") or {}).get("spdx_id"),"production":False}))
+          assert (r.get("license") or {}).get("spdx_id") not in (None,"NOASSERTION"),"License requires manual review"
+          PY
