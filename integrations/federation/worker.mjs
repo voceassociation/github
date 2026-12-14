@@ -6,6 +6,12 @@ const ids=new Set(registry.cohorts.flatMap(c=>registry.profileIds.map(p=>c.id+"-
 export class VoceAgent extends Agent {
   initialState={count:0,last:null};
   async onRequest(request) {
+    if(new URL(request.url).pathname==="/rotation-checkpoint"){
+      const current=this.state.rotation??{revision:0,proofs:[]};
+      if(request.method==="GET")return Response.json(current);
+      // Shadow stage: no client-supplied proof writes accepted.
+      return new Response("Read only", {status:405});
+    }
     const leaseRoute=new URL(request.url).pathname.endsWith("/lease");
     if(leaseRoute){
       if(request.method==="GET"){const id=new URL(request.url).searchParams.get("missionId");if(id&&!/^[a-f0-9]{64}$/.test(id))return new Response("Invalid mission",{status:400});return Response.json(id?(this.state.leases?.[id]??null):(this.state.lease??null));}
@@ -51,6 +57,12 @@ export default {async fetch(request,env){
   if(!["GET","POST"].includes(request.method))return new Response("Method not allowed",{status:405});
   const path=new URL(request.url).pathname.slice(1);
   if(path==="health"&&request.method==="GET")return Response.json({configured:ids.size,mode:"receipt-storage-and-mission-leases",auth:identity?"github-oidc":"operator-token"});
+  if(path==="rotation-checkpoint"){
+    if(!identity)return new Response("OIDC required",{status:403});
+    if(request.method!=="GET")return new Response("Read only",{status:405});
+    const coordinator=await getAgentByName(env.VOCE_AGENT,"rotation-coordinator-v1");
+    return coordinator.fetch(new Request(request.url,{method:"GET"}));
+  }
   const leaseRoute=path.endsWith("/lease");
   const slot=leaseRoute?path.slice(0,-6):path;
   if(!ids.has(slot))return new Response("Unknown slot",{status:404});
