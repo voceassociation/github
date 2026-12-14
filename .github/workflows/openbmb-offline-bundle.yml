@@ -1,0 +1,68 @@
+name: OpenBMB offline research staging
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/kaggle/**'
+      - '.github/workflows/openbmb-offline-bundle.yml'
+  workflow_dispatch:
+    inputs:
+      model:
+        type: choice
+        options: [voxcpm, minicpm]
+        required: true
+      storage_confirmed:
+        description: 'Provider storage quota, redistribution rights and zero additional cost verified'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m py_compile integrations/openbmb/kaggle/*.py
+          node --test integrations/openbmb/kaggle/policy.test.mjs
+          python integrations/openbmb/kaggle/prepare.py --owner voceassociation --output "$RUNNER_TEMP/pilots"
+          python - <<'PY'
+          import json, pathlib, os
+          for name in ("voxcpm","minicpm"):
+              m=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"pilots"/name/"kernel-metadata.json").read_text())
+              assert m["is_private"] and not m["enable_internet"]
+              assert m["dataset_sources"]==["voceassociation/voce-openbmb-"+name+"-offline"]
+              print("PASS offline metadata",name)
+          PY
+  stage:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.storage_confirmed
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install huggingface_hub==1.19.0 kaggle==2.2.5
+      - name: Build bounded bundle
+        env:
+          MODEL: ${{ inputs.model }}
+        run: |
+          python integrations/openbmb/kaggle/offline_bundle.py --model "$MODEL" --output "$RUNNER_TEMP/bundle" --max-bytes 10000000000
+      - name: Upload new private dataset only
+        env:
+          MODEL: ${{ inputs.model }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib
+          model=os.environ["MODEL"]
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"bundle"
+          (p/"dataset-metadata.json").write_text(json.dumps({"id":"voceassociation/voce-openbmb-"+model+"-offline","title":"VOCE "+model+" offline research bundle","licenses":[{"name":"other"}]}))
+          PY
+          kaggle datasets create -p "$RUNNER_TEMP/bundle" --dir-mode zip
