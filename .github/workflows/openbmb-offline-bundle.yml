@@ -63,11 +63,14 @@ jobs:
           python - <<'PY'
           import os,json,pathlib
           model=os.environ["MODEL"]
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"bundle"
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"dataset-upload"
+          p.mkdir(exist_ok=False)
+          import shutil
+          shutil.move(str(p.parent/"offline-bundle.zip"),str(p/"offline-bundle.zip"))
           (p/"dataset-metadata.json").write_text(json.dumps({"id":"voceassociation/voce-openbmb-"+model+"-offline","title":"VOCE "+model+" offline research bundle","licenses":[{"name":"other"}]}))
           PY
           kaggle datasets create --help
           # No --public flag: Kaggle creates private datasets by default.
           # Keep transfer disabled until the approved bundle layout is verified.
           test "${VOCE_OFFLINE_UPLOAD_APPROVED:-false}" = true || { echo "Offline transfer not yet approved"; exit 1; }
-          kaggle datasets create -p "$RUNNER_TEMP/bundle" --dir-mode zip
+          kaggle datasets create -p "$RUNNER_TEMP/dataset-upload"
