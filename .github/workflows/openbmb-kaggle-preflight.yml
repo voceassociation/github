@@ -57,6 +57,17 @@ jobs:
               assert re.fullmatch(r"[A-Za-z0-9_-]+",owner)
               print("Authenticated notebook owner:",owner)
           PY
+      - name: Inspect persisted Kaggle notebook network settings
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          kaggle kernels pull voceassociation/voce-voxcpm-research-pilot -m -p "$RUNNER_TEMP/voxcpm-config"
+          python - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"voxcpm-config"/"kernel-metadata.json"
+          m=json.loads(p.read_text())
+          print(json.dumps({k:m.get(k) for k in ("id","is_private","enable_gpu","enable_internet","kernel_type","dataset_sources")}))
+          PY
       - name: Inspect existing VoxCPM pilot
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
