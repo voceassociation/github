@@ -35,6 +35,13 @@ jobs:
           python integrations/federation/framework-pilot.py
       - name: Authenticate to production, submit receipts, verify persistent readback
         run: node integrations/federation/live-client.mjs
+      - name: Prepare verified editorial mission envelopes
+        run: node integrations/media-distribution/build-missions.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voce-media-planned-missions
+          path: voce-media-missions.json
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('voce-federation-receipts.json') != ''
         with:
