@@ -5,6 +5,8 @@ on:
     paths:
       - 'integrations/federation/**'
       - '.github/workflows/voce-federation-live.yml'
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       rotation:
@@ -18,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   live:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.VOCE_ROTATION_ENABLED == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 9
     permissions:
@@ -35,7 +37,7 @@ jobs:
         with:
           node-version: '22'
       - name: Read authenticated rotation plan
-        if: inputs.rotation == true
+        if: (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1'))
         env:
           VOCE_ROTATION_PLAN_ONLY: '1'
         id: rotation_plan
@@ -43,24 +45,24 @@ jobs:
           node integrations/federation/live-client.mjs
           node -e 'const p=require("./voce-rotation-shadow.json"); console.log("has_slots="+(p.slots.length>0))' >> "$GITHUB_OUTPUT"
       - name: Execute bounded Smolagents and AgentScope tool missions
-        if: inputs.rotation != true || steps.rotation_plan.outputs.has_slots == 'true'
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         run: |
           python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
-          if [ "${{ inputs.rotation == true }}" = "true" ]; then
+          if [ "${{ (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) }}" = "true" ]; then
             export VOCE_ROTATION_PLAN=voce-rotation-shadow.json
           fi
           python integrations/federation/framework-pilot.py
       - name: Prepare verified editorial mission envelopes
-        if: inputs.rotation != true || steps.rotation_plan.outputs.has_slots == 'true'
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         run: node integrations/media-distribution/build-missions.mjs
       - name: Authenticate to production, submit receipts, verify persistent readback
-        if: inputs.rotation != true || steps.rotation_plan.outputs.has_slots == 'true'
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         env:
-          VOCE_ROTATION_SHADOW: ${{ inputs.rotation == true && '1' || '0' }}
-          VOCE_ROTATION_COMMIT: ${{ inputs.rotation == true && '1' || '0' }}
+          VOCE_ROTATION_SHADOW: '0'
+          VOCE_ROTATION_COMMIT: ${{ (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) && '1' || '0' }}
         run: node integrations/federation/live-client.mjs
       - uses: actions/upload-artifact@v4
-        if: inputs.rotation != true || steps.rotation_plan.outputs.has_slots == 'true'
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         with:
           name: voce-media-planned-missions
           path: |
@@ -68,7 +70,7 @@ jobs:
             voce-media-reservations.json
           retention-days: 7
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('voce-federation-receipts.json') != ''
+        if: always() && (hashFiles('voce-federation-receipts.json') != '' || hashFiles('voce-rotation-shadow.json') != '')
         with:
           name: voce-federation-production-proof
           path: |
