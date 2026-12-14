@@ -50,7 +50,7 @@ jobs:
         run: node integrations/media-distribution/build-missions.mjs
       - name: Authenticate to production, submit receipts, verify persistent readback
         env:
-          VOCE_ROTATION_SHADOW: '1'
+          VOCE_ROTATION_SHADOW: ${{ inputs.rotation == true && '1' || '0' }}
           VOCE_ROTATION_COMMIT: ${{ inputs.rotation == true && '1' || '0' }}
         run: node integrations/federation/live-client.mjs
       - uses: actions/upload-artifact@v4
