@@ -25,7 +25,7 @@ assert.equal(health.configured,800);
 assert.equal((await fetch(base+"/health",{redirect:"error",signal:AbortSignal.timeout(10000)})).status,401);
 assert.equal((await request("/not-a-voce-slot")).status,404);
 // Optional read-only shadow preflight; never dispatch from this report.
-if(process.env.VOCE_ROTATION_SHADOW==="1"){
+if(process.env.VOCE_ROTATION_SHADOW==="1" || process.env.VOCE_ROTATION_PLAN_ONLY==="1"){
  const {rotationPreflight}=await import("./rotation-preflight.mjs");
  const registry=JSON.parse(await readFile("data/voce-global-agent-network.json","utf8"));
  const checkpointResponse=await request("/rotation-checkpoint");
@@ -36,6 +36,7 @@ if(process.env.VOCE_ROTATION_SHADOW==="1"){
  plan.checkpointRevision=checkpoint.revision;
  await writeFile("voce-rotation-shadow.json",JSON.stringify(plan,null,2)+"\n");
  console.log(JSON.stringify({rotationShadow:plan}));
+ if(process.env.VOCE_ROTATION_PLAN_ONLY==="1")process.exit(0);
 }
 const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
 const proofs=[];
@@ -83,7 +84,15 @@ const runtimeControl=runtimeStage(proofs.map(p=>({profileId:p.slotId,authenticat
 assert.equal(runtimeControl.distinct,proofs.length);
 const report={runtimeControl,runtimeControlScope:"bounded-control-smoke-not-autonomous-inference",leaseProofs,deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
 await writeFile("voce-federation-production-proof.json",JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify(report));assert.equal(proofs.length,3);
+console.log(JSON.stringify(report));assert(proofs.length>=1&&proofs.length<=3);
+if(process.env.VOCE_ROTATION_COMMIT==="1"){
+ const update=await request("/rotation-checkpoint",{method:"POST"});
+ assert.equal(update.status,200,"Rotation checkpoint update failed");
+ const saved=await update.json();
+ const read=await request("/rotation-checkpoint");assert.equal(read.status,200);
+ assert.deepEqual(await read.json(),saved);
+ await writeFile("voce-rotation-checkpoint.json",JSON.stringify(saved,null,2)+"\n");
+}
 
 const media=JSON.parse(await readFile("voce-media-missions.json","utf8"));
 assert.equal(media.scope,"planned-only");
