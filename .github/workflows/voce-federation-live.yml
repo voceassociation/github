@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   live:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.VOCE_ROTATION_ENABLED == '1')
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && ((github.event_name != 'schedule' && inputs.rotation != true) || vars.VOCE_ROTATION_ENABLED == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 9
     permissions:
