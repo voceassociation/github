@@ -3,6 +3,7 @@ import registry from "../../data/voce-global-agent-network.json";
 import {githubIdentity} from "./github-oidc.mjs";
 import {transition} from "./mission-lease.mjs";
 import {retryPlan,recordAttempt} from "./rotation-retry-policy.mjs";
+import {reserveBatch,authorizedBatch} from "./rotation-reservation.mjs";
 const ids=new Set(registry.cohorts.flatMap(c=>registry.profileIds.map(p=>c.id+"--"+p)));
 export class VoceAgent extends Agent {
   initialState={count:0,last:null};
@@ -15,6 +16,16 @@ export class VoceAgent extends Agent {
       const latest=this.state.rotation??{revision:0,proofs:[]};
       if(command.revision!==latest.revision)return new Response("Stale revision",{status:409});
       try{
+        if(command.action==="reserve"){
+          const next=reserveBatch(registry,latest,command.runId,Date.now());
+          this.setState({...this.state,rotation:next});
+          return Response.json(next);
+        }
+        if(command.action!=="reconcile")return new Response("Invalid action",{status:400});
+        if(latest.reservation&&latest.reservation.expiresAt>Date.now()){
+          const slots=authorizedBatch(latest,command.runId,Date.now());
+          if(command.outcomes.some(o=>!slots.includes(o.slotId)))return new Response("Outside reservation",{status:409});
+        }
         const next=command.outcomes.length ? recordAttempt(registry,latest,command.outcomes,command.revision) : latest;
         this.setState({...this.state,rotation:next});
         return Response.json(next);
@@ -65,10 +76,19 @@ export default {async fetch(request,env){
   if(!["GET","POST"].includes(request.method))return new Response("Method not allowed",{status:405});
   const path=new URL(request.url).pathname.slice(1);
   if(path==="health"&&request.method==="GET")return Response.json({configured:ids.size,mode:"receipt-storage-and-mission-leases",auth:identity?"github-oidc":"operator-token"});
-  if(path==="rotation-checkpoint"){
+  if(path==="rotation-checkpoint"||path==="rotation-reservation"){
     if(!identity)return new Response("OIDC required",{status:403});
     const coordinator=await getAgentByName(env.VOCE_AGENT,"rotation-coordinator-v1");
-    const read=()=>coordinator.fetch(new Request(request.url,{method:"GET"}));
+    const checkpointUrl=new URL("/rotation-checkpoint",request.url);
+    const read=()=>coordinator.fetch(new Request(checkpointUrl,{method:"GET"}));
+    if(path==="rotation-reservation"){
+      if(request.method!=="POST")return new Response("Method not allowed",{status:405});
+      // Reservation endpoint remains disabled until the release gate is wired.
+      if(env.VOCE_ROTATION_RESERVATIONS_ENABLED!=="1")return new Response("Reservations disabled",{status:403});
+      const response=await read();if(!response.ok)return new Response("Coordinator unavailable",{status:503});
+      const current=await response.json();
+      return coordinator.fetch(new Request(checkpointUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"reserve",revision:current.revision,runId:identity.runId})}));
+    }
     if(request.method==="GET")return read();
     // Ignore client proof payload; reconstruct from authoritative slot state.
     const current=await (await read()).json();
@@ -93,7 +113,7 @@ export default {async fetch(request,env){
       else if(state.phase==="failed"&&state.runId===identity.runId&&["execution-error","invalid-output","resource-limit"].includes(state.failedReason)&&!current.failedAttempts?.[slotId]?.includes(missionId))
         outcomes.push({slotId,status:"terminal-attempt-failed",attemptId:missionId});
     }
-    return coordinator.fetch(new Request(request.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:current.revision,outcomes})}));
+    return coordinator.fetch(new Request(request.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"reconcile",revision:current.revision,runId:identity.runId,outcomes})}));
   }
   const leaseRoute=path.endsWith("/lease");
   const slot=leaseRoute?path.slice(0,-6):path;
