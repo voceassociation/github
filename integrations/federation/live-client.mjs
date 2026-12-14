@@ -45,6 +45,7 @@ if(process.env.VOCE_ROTATION_SHADOW==="1" || process.env.VOCE_ROTATION_PLAN_ONLY
 const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
 if(process.env.VOCE_ROTATION_COMMIT==="1"){
  const plan=JSON.parse(await readFile("voce-rotation-shadow.json","utf8"));
+ assert.equal(plan.dispatchAuthorized,true,"Rotation dispatch not authorized");
  assert.deepEqual(rows.map(r=>r.slotId).sort(),[...plan.slots].sort(),"Receipt slots differ from rotation plan");
 }
 const proofs=[];
