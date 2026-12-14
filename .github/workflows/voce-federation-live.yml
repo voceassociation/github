@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,7 +44,9 @@ jobs:
           ARGOS_PUBLIC_KEY: ${{ vars.ARGOS_PUBLIC_KEY }}
           ARGOS_EXPECTED_CONTEXT: ${{ vars.ARGOS_EXPECTED_CONTEXT }}
         run: |
-          node --input-type=module -e 'import {releaseGate} from "./integrations/federation/argos-release-gate.mjs"; await releaseGate(process.env); console.log("ARGOS signature verified; rotation gate passed")'
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module -e 'import {releaseGate} from "./integrations/federation/argos-release-gate.mjs"; const v=await releaseGate(process.env); const {execFileSync}=await import("node:child_process"); const git=(...args)=>execFileSync("git",args,{encoding:"utf8"}).trim(); const actual=git("rev-parse","HEAD"); if(actual!==process.env.GITHUB_SHA) throw Error("Checkout SHA mismatch"); if(actual!==v.headSha){ const parents=git("show","-s","--format=%P",actual).split(" "); if(parents.length!==2||parents[0]!==v.baseSha||parents[1]!==v.headSha) throw Error("Unauthorized merge ancestry"); if(git("rev-parse",actual+"^{tree}")!==git("rev-parse",v.headSha+"^{tree}")) throw Error("Merged tree differs from authorized candidate"); } console.log("ARGOS signature and checkout verified")'
       - name: Read authenticated rotation plan
         if: (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1'))
         env:
