@@ -28,6 +28,10 @@ assert.equal((await request("/not-a-voce-slot")).status,404);
 if(process.env.VOCE_ROTATION_SHADOW==="1" || process.env.VOCE_ROTATION_PLAN_ONLY==="1"){
  const {rotationPreflight}=await import("./rotation-preflight.mjs");
  const registry=JSON.parse(await readFile("data/voce-global-agent-network.json","utf8"));
+ if(process.env.VOCE_ROTATION_PLAN_ONLY==="1"){
+  const reconcile=await request("/rotation-checkpoint",{method:"POST"});
+  assert.equal(reconcile.status,200,"Rotation reconciliation failed");
+ }
  const checkpointResponse=await request("/rotation-checkpoint");
  assert.equal(checkpointResponse.status,200,"Rotation coordinator unavailable");
  const checkpoint=await checkpointResponse.json();
@@ -39,6 +43,10 @@ if(process.env.VOCE_ROTATION_SHADOW==="1" || process.env.VOCE_ROTATION_PLAN_ONLY
  if(process.env.VOCE_ROTATION_PLAN_ONLY==="1")process.exit(0);
 }
 const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
+if(process.env.VOCE_ROTATION_COMMIT==="1"){
+ const plan=JSON.parse(await readFile("voce-rotation-shadow.json","utf8"));
+ assert.deepEqual(rows.map(r=>r.slotId).sort(),[...plan.slots].sort(),"Receipt slots differ from rotation plan");
+}
 const proofs=[];
 const crossRun=[];
 for(const raw of rows){
@@ -89,6 +97,7 @@ if(process.env.VOCE_ROTATION_COMMIT==="1"){
  const update=await request("/rotation-checkpoint",{method:"POST"});
  assert.equal(update.status,200,"Rotation checkpoint update failed");
  const saved=await update.json();
+ assert(rows.every(r=>saved.proofs.some(p=>p.slotId===r.slotId&&p.runId===process.env.GITHUB_RUN_ID)),"Checkpoint missing current run proof");
  const read=await request("/rotation-checkpoint");assert.equal(read.status,200);
  assert.deepEqual(await read.json(),saved);
  await writeFile("voce-rotation-checkpoint.json",JSON.stringify(saved,null,2)+"\n");
