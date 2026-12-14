@@ -43,7 +43,7 @@ jobs:
         id: rotation_plan
         run: |
           node integrations/federation/live-client.mjs
-          node -e 'const p=require("./voce-rotation-shadow.json"); console.log("has_slots="+(p.slots.length>0))' >> "$GITHUB_OUTPUT"
+          node -e 'const p=require("./voce-rotation-shadow.json"); if(p.slots.length>0 && p.dispatchAuthorized!==true) throw Error("Rotation dispatch not authorized by coordinator"); console.log("has_slots="+(p.dispatchAuthorized===true && p.slots.length>0))' >> "$GITHUB_OUTPUT"
       - name: Execute bounded Smolagents and AgentScope tool missions
         if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         run: |
