@@ -1,0 +1,56 @@
+name: VOCE Federation offline checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'integrations/federation/**'
+      - '.github/workflows/voce-federation-*.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check mission construction, failure handling and live-client protocol offline
+        run: |
+          python integrations/federation/test_framework_missions.py
+          node --test integrations/federation/live-client.test.mjs
+      - name: Verify three disjoint plans cover 800 configurations
+        shell: bash
+        run: |
+          set -euo pipefail
+          previous=0
+          for stage in 10 80 800; do
+            export VOCE_STAGE="$stage" VOCE_PREVIOUS_STAGE="$previous"
+            export VOCE_FEDERATION_DIR="$RUNNER_TEMP/voce-plans/$stage"
+            mkdir -p "$VOCE_FEDERATION_DIR"
+            python integrations/federation/framework-pilot.py --plan
+            previous="$stage"
+          done
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          seen_slots, seen_missions = set(), set()
+          for stage, delta in [(10, 10), (80, 70), (800, 720)]:
+              path = Path(os.environ["RUNNER_TEMP"]) / "voce-plans" / str(stage) / "voce-federation-plan.json"
+              plan = json.loads(path.read_text())
+              slots = {row["slotId"] for row in plan}
+              missions = {row["missionId"] for row in plan}
+              assert len(plan) == len(slots) == len(missions) == delta
+              assert seen_slots.isdisjoint(slots) and seen_missions.isdisjoint(missions)
+              seen_slots.update(slots)
+              seen_missions.update(missions)
+              assert len(seen_slots) == len(seen_missions) == stage
+          PY

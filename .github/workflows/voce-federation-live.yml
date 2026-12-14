@@ -15,11 +15,20 @@ jobs:
   live:
     if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 90
     permissions:
       contents: read
       id-token: write
+      actions: read
     steps:
+      - name: Check existing operator-verified cost gate
+        env:
+          COST_GATE: ${{ vars.VOCE_FEDERATION_COST_GATE }}
+        run: |
+          if [ "$COST_GATE" != "verified" ]; then
+            echo "::error::VOCE_FEDERATION_COST_GATE must be verified before live execution"
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -29,17 +38,120 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Execute bounded Smolagents and AgentScope tool missions
-        run: |
-          python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
-          python integrations/federation/framework-pilot.py
-      - name: Authenticate to production, submit receipts, verify persistent readback
-        run: node integrations/federation/live-client.mjs
-      - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('voce-federation-receipts.json') != ''
+      - name: Install the existing CPU tool runtimes
+        run: python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
+      - name: Execute and verify the first 10 configurations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOCE_STAGE: '10'
+          VOCE_PREVIOUS_STAGE: '0'
+        shell: bash
+        run: &run_stage |
+          set -euo pipefail
+          export VOCE_FEDERATION_DIR="$GITHUB_WORKSPACE/federation-stages/$VOCE_STAGE"
+          mkdir -p "$VOCE_FEDERATION_DIR"
+          echo "Stage $VOCE_STAGE: checking $((VOCE_STAGE - VOCE_PREVIOUS_STAGE)) configurations"
+          python integrations/federation/framework-pilot.py --plan
+          node integrations/federation/live-client.mjs
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          stage = int(os.environ["VOCE_STAGE"])
+          previous = int(os.environ["VOCE_PREVIOUS_STAGE"])
+          directory = Path(os.environ["VOCE_FEDERATION_DIR"])
+          def load(name):
+              return json.loads((directory / f"voce-federation-{name}.json").read_text())
+          plan = load("plan")
+          proof = load("production-proof")
+          expected = stage - previous
+          slots = {(row["slotId"], row["missionId"]) for row in plan}
+          assert len(plan) == len(slots) == expected
+          assert len({slot for slot, mission in slots}) == len({mission for slot, mission in slots}) == expected
+          assert (proof["stage"], proof["previousStage"]) == (stage, previous)
+          assert proof["auth"] == "github-oidc" and proof["configured"] == 800
+          assert proof["deployment"] == "https://voce-agent-federation.voceassociation.workers.dev"
+          assert proof["completed"] is True and proof["failures"] == load("failures") == []
+          assert proof["expectedMissions"] == proof["verifiedPersistentReceipts"] == expected
+          for rows in (load("receipts"), proof["missions"], proof["leaseProofs"]):
+              assert len(rows) == expected and {(r["slotId"], r["missionId"]) for r in rows} == slots
+          assert set(load("deliverables")) == {mission for _, mission in slots}
+          assert all(r["readBack"] is True and r["replayIdempotent"] is True for r in proof["missions"])
+          assert all(r["completedReadBack"] is True for r in proof["leaseProofs"])
+          completed = set()
+          for number in (10, 80, 800):
+              if number > stage:
+                  break
+              prior_plan = (directory.parent / str(number) / "voce-federation-plan.json").read_text()
+              completed.update(row["slotId"] for row in json.loads(prior_plan))
+          assert len(completed) == stage
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"* Stage {stage}: {expected} new configuration receipts verified, "
+                    f"{len(completed)} distinct configurations cumulative.", file=summary)
+          PY
+      - name: Preserve evidence for stage 10
+        if: always() && hashFiles('federation-stages/10/voce-federation-plan.json') != ''
+        uses: actions/upload-artifact@v4
         with:
-          name: voce-federation-production-proof
+          name: voce-federation-stage-10
           path: |
-            voce-federation-receipts.json
-            voce-federation-production-proof.json
+            federation-stages/10/voce-federation-plan.json
+            federation-stages/10/voce-federation-deliverables.json
+            federation-stages/10/voce-federation-receipts.json
+            federation-stages/10/voce-federation-results/
+            federation-stages/10/voce-federation-failures.json
+            federation-stages/10/voce-federation-production-proof.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify the next 70 configurations for a cumulative 80
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOCE_STAGE: '80'
+          VOCE_PREVIOUS_STAGE: '10'
+        shell: bash
+        run: *run_stage
+      - name: Preserve evidence for stage 80
+        if: always() && hashFiles('federation-stages/80/voce-federation-plan.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-federation-stage-80
+          path: |
+            federation-stages/80/voce-federation-plan.json
+            federation-stages/80/voce-federation-deliverables.json
+            federation-stages/80/voce-federation-receipts.json
+            federation-stages/80/voce-federation-results/
+            federation-stages/80/voce-federation-failures.json
+            federation-stages/80/voce-federation-production-proof.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify the next 720 configurations for a cumulative 800
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOCE_STAGE: '800'
+          VOCE_PREVIOUS_STAGE: '80'
+        shell: bash
+        run: *run_stage
+      - name: Preserve evidence for stage 800
+        if: always() && hashFiles('federation-stages/800/voce-federation-plan.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-federation-stage-800
+          path: |
+            federation-stages/800/voce-federation-plan.json
+            federation-stages/800/voce-federation-deliverables.json
+            federation-stages/800/voce-federation-receipts.json
+            federation-stages/800/voce-federation-results/
+            federation-stages/800/voce-federation-failures.json
+            federation-stages/800/voce-federation-production-proof.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Build the verified Global Affairs business index
+        run: node integrations/federation/business-index.mjs
+      - name: Preserve Global Affairs business index
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-federation-business-index
+          path: voce-federation-business-index.json
+          if-no-files-found: error
           retention-days: 7
