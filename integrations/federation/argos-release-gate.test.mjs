@@ -9,7 +9,7 @@ function fixture(){
  const v={...expected,schema:"voce-argos-release-v1",verdict:"PASS",scope:"durable-rotation-release",anomalies:[],evidence:["https://github.com/example/test"],nonce:"e".repeat(32),issuedAt:new Date(now-1000).toISOString(),expiresAt:new Date(now+1000).toISOString()};
  const payload=JSON.stringify(v);
  const envelope={payload,signature:sign(null,Buffer.from(payload),privateKey).toString("base64url")};
- const env={ARGOS_LEDGER_BASE:"https://raw.githubusercontent.com/test-auditor/test-ledger/"+"f".repeat(40),ARGOS_PUBLIC_KEY:publicKey.export({type:"spki",format:"pem"}),ARGOS_EXPECTED_CONTEXT:JSON.stringify(expected)};
+ const env={ARGOS_LEDGER_BASE:"https://raw.githubusercontent.com/Romaineuillet/voce-argos-ledger/"+"f".repeat(40),ARGOS_PUBLIC_KEY:publicKey.export({type:"spki",format:"pem"}),ARGOS_EXPECTED_CONTEXT:JSON.stringify(expected)};
  return {env,envelope,expected};
 }
 const response=envelope=>async()=>({status:200,text:async()=>JSON.stringify(envelope)});
@@ -25,4 +25,11 @@ test("missing ledger, revoked verdict and forged signature block release",async(
  await assert.rejects(releaseGate(env,async()=>({status:404}),now),/Verdict unavailable/);
  await assert.rejects(releaseGate({...env,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,revokedNonces:["e".repeat(32)]})},response(envelope),now),/Revoked verdict/);
  await assert.rejects(releaseGate(env,response({...envelope,signature:"AAAA"}),now),/Invalid ARGOS signature/);
+});
+
+test("reject other ledger owners and mutable references before fetch",async()=>{
+ const {env}=fixture();
+ for(const base of ["https://raw.githubusercontent.com/voceassociation/github/"+"f".repeat(40),"https://raw.githubusercontent.com/Romaineuillet/voce-argos-ledger/main"]){
+  await assert.rejects(releaseGate({...env,ARGOS_LEDGER_BASE:base},async()=>assert.fail("No fetch"),now),/Untrusted ARGOS ledger/);
+ }
 });
