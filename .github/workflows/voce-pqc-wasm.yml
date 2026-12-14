@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --prefix security/pqc --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4
+      - run: npm install --prefix security/pqc --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4.173.1
+      - run: node security/pqc/prepare-wasm.mjs
       - run: node --input-type=module -e "import {smoke} from './security/pqc/wasm-smoke.mjs'; console.log(await smoke())"
       - run: security/pqc/node_modules/.bin/wrangler deploy --dry-run --config security/pqc/wrangler.toml
       - name: Execute in local Workers runtime, including authorization rejection
@@ -79,7 +80,8 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
           test "$(cat wrangler.toml)" = "$(printf 'name = "voce-pqc-staging"\nmain = "worker.mjs"\ncompatibility_date = "2026-12-13"\ncompatibility_flags = ["nodejs_compat"]\nworkers_dev = false\npreview_urls = false')"
-          npm install --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4
+          npm install --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4.173.1
+          node prepare-wasm.mjs
           ./node_modules/.bin/wrangler deploy --config ./wrangler.toml
           ./node_modules/.bin/wrangler deployments list --config ./wrangler.toml
           echo 'Isolated publication only; live authenticated test and independent audit still required.'
