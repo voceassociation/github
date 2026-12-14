@@ -1,0 +1,20 @@
+name: VOCE media distribution foundation
+on:
+  pull_request:
+    paths:
+      - 'integrations/media-distribution/**'
+      - '.github/workflows/voce-media-distribution.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test integrations/media-distribution/plan.test.mjs
