@@ -1,0 +1,3 @@
+# VOCE Longevity — chantier trilingue
+
+FR / EN / IT. Neuf éditions. Objectif demandé le 15 décembre : 60 000 caractères de corps pédagogique par édition. Le référentiel existant impose 75 000 pour les nouveaux cours par défaut ; enregistrer explicitement le seuil propre à cette série avant publication. Ces neuf textes sont des amorces, pas des cours complets. Ajouter littérature chinoise et internationale vérifiée, cas corrigés, limites des technologies, revue médicale et ARGOS, puis intégration aux trois catalogues, hreflang, sitemap et vérification HTTP en production. Aucun changement du site public dans ce lot.
