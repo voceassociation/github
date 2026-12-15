@@ -144,5 +144,13 @@ flowchart TD
  C --> D["Valutare benefici e danni"]
 ```
 
+### Esercizio applicativo: interpretare le evidenze sullo screening
+
+Prima di valutare un test di screening proposto, definire la popolazione destinataria e lo scopo clinico. Un test sviluppato per persone con una neoplasia già diagnosticata può rispondere a una domanda sulle caratteristiche tumorali o sulla recidiva, mentre un programma di screening riguarda persone asintomatiche. Un confronto utile comincia distinguendo queste situazioni, anziché classificare i test secondo un unico indicatore di prestazione.
+
+Utilizzare gli esempi ipotetici di prevalenza del corso per spiegare perché il valore predittivo positivo può variare anche quando la sensibilità e la specificità rimangono costanti. Distinguere la quota di persone affette identificate dalla quota di risultati positivi che corrispondono effettivamente alla malattia. Un risultato di screening positivo richiede un percorso di conferma definito, non una diagnosi di cancro basata soltanto su quel segnale. Viceversa, un risultato negativo non esime dagli accertamenti diagnostici necessari in presenza di sintomi.
+
+Nel leggere uno studio, identificare il gruppo di confronto, l'esito clinico, il periodo di osservazione e le conseguenze di un follow-up incompleto. Distinguere l'anticipo della diagnosi dalla modifica della data del decesso e la riduzione dell'esposizione ai trattamenti da un miglioramento dimostrato della sopravvivenza. Queste distinzioni evitano estrapolazioni da studi di trattamento adiuvante allo screening di popolazione. Una valutazione scritta utile identifica anche i possibili danni degli accertamenti, comprese procedure invasive, ritardi e ansia, e considera se la popolazione destinataria possa accedere al follow-up. L'esercizio sviluppa la capacità di valutare criticamente le evidenze; non raccomanda test di screening sperimentali né sostituisce una valutazione medica individuale.
+
 ### Riferimenti documentali
-National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; OMS, guida HPV e genotipizzazione, https://www.who.int/publications/i/item/9789240121744 . Le raccomandazioni precise di età e frequenza dipendono dalla giurisdizione. Nessun esame sperimentale riceve qui una raccomandazione di screening di popolazione.
+National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; OMS, guida HPV e genotipizzazione, https://www.who.int/publications/i/item/9789240121744 . Le raccomandazioni precise di età e frequenza dipendono dalla giurisdizione. Questo corso non raccomanda alcun esame sperimentale per lo screening di popolazione.
