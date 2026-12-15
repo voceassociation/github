@@ -2,6 +2,8 @@
 """Weighted MaxCut with injectable Qiskit V2 primitives."""
 from itertools import product
 from math import isfinite
+from typing import Iterable, Sequence, TypedDict
+
 import numpy as np
 from scipy.optimize import minimize
 from qiskit import QuantumCircuit
@@ -10,34 +12,51 @@ from qiskit.quantum_info import SparsePauliOp
 from qiskit.primitives import StatevectorEstimator, StatevectorSampler
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
-def validate(n, edges):
+Edge = tuple[int, int] | tuple[int, int, float]
+WeightedEdge = tuple[int, int, float]
+
+class SolveResult(TypedDict):
+    best_cut: str
+    best_score: float
+    expectation: float
+    parameters: list[float]
+    counts: dict[str, int]
+    optimizer_success: bool
+    optimizer_message: str
+    evaluations: int
+
+class SolveResultWithBaseline(SolveResult, total=False):
+    exact_optimum: float
+
+def validate(n: int, edges: Iterable[Edge]) -> list[WeightedEdge]:
     if type(n) is not int or n < 2:
         raise ValueError("n must be an integer >= 2")
-    result, seen = [], set()
+    result: list[WeightedEdge] = []
+    seen: set[tuple[int, int]] = set()
     for edge in edges:
         if len(edge) not in (2, 3):
             raise ValueError("Expected (u,v) or (u,v,weight)")
-        a,b = edge[:2]
+        a,b = edge[0], edge[1]
         w = float(edge[2]) if len(edge)==3 else 1.
         if type(a) is not int or type(b) is not int or not 0<=a<n or not 0<=b<n or a==b or not isfinite(w):
             raise ValueError("Invalid edge")
-        pair = tuple(sorted((a,b)))
+        pair = (min(a,b), max(a,b))
         if pair in seen:
             raise ValueError("Duplicate edge")
         seen.add(pair)
         result.append((*pair,w))
     return result
 
-def score(bits, edges):
+def score(bits: Sequence[int], edges: Iterable[WeightedEdge]) -> float:
     return sum(w for a,b,w in edges if bits[a]!=bits[b])
 
-def exact_optimum(n, edges, *, max_vertices=20):
+def exact_optimum(n: int, edges: Iterable[Edge], *, max_vertices: int = 20) -> float:
     edges=validate(n,edges)
     if n>max_vertices:
         raise ValueError("Optional exhaustive baseline exceeds configured limit")
     return max(score(bits,edges) for bits in product((0,1),repeat=n))
 
-def observable(n, edges):
+def observable(n: int, edges: Iterable[Edge]) -> SparsePauliOp:
     edges=validate(n,edges)
     terms=[("I"*n,sum(w for _,_,w in edges)/2)]
     for a,b,w in edges:
@@ -46,7 +65,7 @@ def observable(n, edges):
         terms.append(("".join(label),-w/2))
     return SparsePauliOp.from_list(terms)
 
-def maxcut_circuit(n, edges, reps=1):
+def maxcut_circuit(n: int, edges: Iterable[Edge], reps: int = 1) -> QuantumCircuit:
     edges=validate(n,edges)
     if type(reps) is not int or reps<1:
         raise ValueError("reps must be a positive integer")
@@ -64,8 +83,10 @@ def maxcut_circuit(n, edges, reps=1):
             qc.rx(2*theta[2*j+1],q)
     return qc
 
-def solve(n, edges, reps=1, *, estimator=None, sampler=None, backend=None,
-          initial_point=None, shots=1024, seed=42, maxiter=100, baseline=False):
+def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
+          estimator=None, sampler=None, backend=None,
+          initial_point: Sequence[float] | None = None, shots: int = 1024,
+          seed: int = 42, maxiter: int = 100, baseline: bool = False) -> SolveResultWithBaseline:
     """Optimize expected cut, then return the highest-scoring sampled cut.
     Caller supplies authorized Runtime primitives and backend if desired.
     No remote service is created implicitly.
@@ -105,7 +126,7 @@ def solve(n, edges, reps=1, *, estimator=None, sampler=None, backend=None,
         raise RuntimeError("Sampler returned invalid measurement bitstrings")
     candidates=[(score(tuple(map(int,bits[::-1])),edges),bits) for bits in counts]
     best,bits=max(candidates)
-    result={"best_cut":bits[::-1],"best_score":best,"expectation":-float(opt.fun),
+    result: SolveResultWithBaseline={"best_cut":bits[::-1],"best_score":best,"expectation":-float(opt.fun),
             "parameters":opt.x.tolist(),"counts":counts,"optimizer_success":bool(opt.success),
             "optimizer_message":str(opt.message),"evaluations":int(opt.nfev)}
     if baseline:
