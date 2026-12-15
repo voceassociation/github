@@ -1,0 +1,3 @@
+# Italian Pre-OS translation reconciliation
+
+Source: 8e296d3d32d494823c8111a540f1e9efb5f967b9, fr/pre-os.md. Qwen run: https://agent.tinyfish.ai/runs/0ef59496-e61e-4d41-ae56-e5e663353e6f. Imported recovered text, removed response wrapper, translated all five Mermaid diagrams, corrected table header and hazard ratio wording, improved selected Italian terminology. NFC normalized; retrieved text already stripped of reported invisible marks by browser extraction. Structural checks: 20 question numbers and answer keys match French; 5 Mermaid blocks; source URL/DOI strings retained. Full scientific and sentence-by-sentence linguistic validation not certified. No production release.
