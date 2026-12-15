@@ -1,0 +1,82 @@
+{
+  "commit": "f81eca5d8f63a481a4d33c9ed094e69603470ff1",
+  "method": "normalized draft paragraphs excluding title and status",
+  "counts": [
+    {
+      "lang": "fr",
+      "id": "pre-os",
+      "path": "docs/education/longevity-drafts/fr/pre-os.md",
+      "characters": 503,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "fr",
+      "id": "pre-oncologie",
+      "path": "docs/education/longevity-drafts/fr/pre-oncologie.md",
+      "characters": 567,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "fr",
+      "id": "pre-cardio-renal",
+      "path": "docs/education/longevity-drafts/fr/pre-cardio-renal.md",
+      "characters": 509,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "en",
+      "id": "pre-os",
+      "path": "docs/education/longevity-drafts/en/pre-os.md",
+      "characters": 423,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "en",
+      "id": "pre-oncologie",
+      "path": "docs/education/longevity-drafts/en/pre-oncologie.md",
+      "characters": 460,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "en",
+      "id": "pre-cardio-renal",
+      "path": "docs/education/longevity-drafts/en/pre-cardio-renal.md",
+      "characters": 437,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "it",
+      "id": "pre-os",
+      "path": "docs/education/longevity-drafts/it/pre-os.md",
+      "characters": 450,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "it",
+      "id": "pre-oncologie",
+      "path": "docs/education/longevity-drafts/it/pre-oncologie.md",
+      "characters": 509,
+      "minimum": 60000,
+      "status": "FAIL"
+    },
+    {
+      "lang": "it",
+      "id": "pre-cardio-renal",
+      "path": "docs/education/longevity-drafts/it/pre-cardio-renal.md",
+      "characters": 472,
+      "minimum": 60000,
+      "status": "FAIL"
+    }
+  ],
+  "verdict": "FAIL",
+  "medical_review": "not obtained",
+  "argos": "not obtained",
+  "production": "not published"
+}

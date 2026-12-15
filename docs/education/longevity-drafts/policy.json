@@ -1,0 +1,23 @@
+{
+  "collection": "VOCE Longevity",
+  "minimum_lesson_characters": 60000,
+  "locales": [
+    "fr",
+    "en",
+    "it"
+  ],
+  "course_ids": [
+    "pre-os",
+    "pre-oncologie",
+    "pre-cardio-renal"
+  ],
+  "other_collections": "unchanged",
+  "publication_gate": [
+    "volume",
+    "source verification",
+    "medical review",
+    "ARGOS independent review",
+    "catalogue integration",
+    "production HTTP verification"
+  ]
+}
