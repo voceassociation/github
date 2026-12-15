@@ -12,7 +12,7 @@ license-files = ["LICENSE", "NOTICE"]
 readme = "README.md"
 [project.optional-dependencies]
 runtime = ["qiskit-ibm-runtime>=0.37,<1", "qiskit-aer>=0.17,<1"]
-test = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "build>=1.2,<2", "twine>=6,<7", "mypy>=1.15,<2", "pip-audit>=2.8,<3"]
+test = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "build>=1.2,<2", "twine>=6,<7", "mypy>=1.15,<2"]
 [tool.setuptools.packages.find]
 include = ["voce_quantum*"]
 
