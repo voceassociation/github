@@ -9,9 +9,10 @@ for lang in policy["locales"]:
     for course in policy["course_ids"]:
         path = root / lang / (course + ".md")
         raw = path.read_text(encoding="utf-8") if path.exists() else ""
-        body = " ".join(re.split(r"\n\s*\n", raw.strip())[2:])
+        body = re.split(r"^### (?:Reference resources|Repères documentaires|Riferimenti documentali)\s*$", raw, maxsplit=1, flags=re.MULTILINE)[0]
+        body = " ".join(re.split(r"\n\s*\n", body.strip())[2:])
         count = len(re.sub(r"\s+", " ", body).strip())
         ok = count >= policy["minimum_lesson_characters"]
-        print(f"{lang}/{course}: {count} / 60000 {'PASS' if ok else 'FAIL'}")
+        print(f"Preflight {lang}/{course}: {count} / {policy['minimum_lesson_characters']} {'PASS' if ok else 'FAIL'}")
         failed |= not ok
 sys.exit(1 if failed else 0)
