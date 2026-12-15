@@ -144,5 +144,13 @@ flowchart TD
  C --> D["Évaluer bénéfices et dommages"]
 ```
 
+### Exercice d'application : interpréter les preuves en matière de dépistage
+
+Avant d'évaluer un test de dépistage envisagé, préciser la population cible et l'objectif clinique. Un test conçu pour des personnes atteintes d'un cancer avéré peut répondre à une question sur les caractéristiques tumorales ou la récidive, alors qu'un programme de dépistage s'adresse à des personnes asymptomatiques. Une comparaison pertinente commence par distinguer ces situations plutôt que de classer les tests selon un seul indicateur de performance.
+
+À partir des exemples de prévalence hypothétique du cours, expliquer pourquoi la valeur prédictive positive peut varier même lorsque la sensibilité et la spécificité restent constantes. Distinguer la proportion de personnes atteintes détectées de la proportion de résultats positifs correspondant réellement à la maladie. Un résultat de dépistage positif nécessite un parcours de confirmation défini, non l'annonce d'un cancer sur la seule base de ce signal. Inversement, un résultat négatif ne dispense pas d'explorer les symptômes qui nécessitent une démarche diagnostique.
+
+À la lecture d'un essai, identifier son groupe comparateur, le critère de jugement clinique, la durée d'observation et les conséquences d'un suivi incomplet. Distinguer une avance du diagnostic d'une modification de la date du décès, et une réduction de l'exposition aux traitements d'une amélioration démontrée de la survie. Ces distinctions évitent d'extrapoler les résultats d'un essai de traitement adjuvant au dépistage populationnel. Une analyse écrite utile identifie aussi les risques des investigations, notamment les procédures invasives, les retards et l'anxiété, et examine l'accès de la population cible au suivi. Cet exercice développe l'évaluation critique des preuves ; il ne recommande aucun test de dépistage expérimental et ne remplace pas une évaluation médicale individuelle.
+
 ### Repères documentaires
-National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; OMS, guide HPV et génotypage, https://www.who.int/publications/i/item/9789240121744 . Les recommandations précises d'âge et de fréquence dépendent de la juridiction. Aucun examen expérimental ne reçoit ici une recommandation de dépistage populationnel.
+National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; OMS, guide HPV et génotypage, https://www.who.int/publications/i/item/9789240121744 . Les recommandations précises d'âge et de fréquence dépendent de la juridiction. Ce cours ne recommande aucun examen expérimental pour le dépistage populationnel.
