@@ -35,8 +35,19 @@ jobs:
       - run: python -m twine check dist/*
       - run: python -m pip install --force-reinstall --no-deps dist/*.whl
       - run: python -m pip install --force-reinstall --no-deps dist/*.tar.gz
-      - run: python -m pip freeze > resolved-dependencies.txt
-      - run: python -m pip_audit --local --format json --output dependency-audit.json
+      - run: python -m pip freeze --all > resolved-dependencies.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit complete target environment from isolated scanner
+        run: |
+          python -m venv "$RUNNER_TEMP/security-scanner"
+          "$RUNNER_TEMP/security-scanner/bin/python" -m pip install -c quantum-sdk/security-constraints.txt 'pip-audit>=2.8,<3'
+          "$RUNNER_TEMP/security-scanner/bin/python" -m pip_audit --no-deps --disable-pip -r resolved-dependencies.txt --format json --output dependency-audit.json
+      - uses: actions/setup-python@v5
+        if: always()
+        with:
+          python-version: ${{ matrix.python-version }}
       - name: Report vulnerable packages and remediation
         if: always()
         run: |
