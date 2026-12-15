@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0
+import pytest
+from qiskit.quantum_info import Statevector
+from qiskit.primitives import StatevectorEstimator, StatevectorSampler, BackendEstimatorV2, BackendSamplerV2
+from qiskit.providers.fake_provider import GenericBackendV2
+from voce_quantum import maxcut_circuit, observable, solve, exact_optimum
+
+def test_depth_and_weight():
+    for p in (1,2,4):
+        assert maxcut_circuit(10,[(0,9,2.5)],p).num_parameters==2*p
+    assert exact_optimum(3,[(0,1,2),(1,2,3),(0,2,1)])==5
+    assert maxcut_circuit(3,[],2).num_parameters==4
+
+def test_observable():
+    op=observable(3,[(0,1,2),(1,2,3)])
+    assert Statevector.from_label("010").expectation_value(op).real==5
+
+def test_local_optimization():
+    result=solve(3,[(0,1,2),(1,2,3)],2,estimator=StatevectorEstimator(),sampler=StatevectorSampler(seed=42),baseline=True,shots=512)
+    assert result["best_score"]==result["exact_optimum"]==5
+    assert sum(result["counts"].values())==512
+    assert result["evaluations"]>1
+
+def test_fake_backend():
+    backend=GenericBackendV2(num_qubits=3,seed=42,noise_info=False)
+    result=solve(3,[(0,1,2),(1,2,3)],backend=backend,estimator=BackendEstimatorV2(backend=backend),sampler=BackendSamplerV2(backend=backend),shots=128,maxiter=20)
+    assert sum(result["counts"].values())==128
+    assert 0<=result["best_score"]<=5
+
+def test_validation():
+    with pytest.raises(ValueError):
+        maxcut_circuit(3,[(0,0)],2)
+    with pytest.raises(ValueError):
+        maxcut_circuit(3,[(0,1)],0)
