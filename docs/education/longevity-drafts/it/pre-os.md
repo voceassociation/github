@@ -154,6 +154,18 @@ flowchart TD
  D --> E
 ```
 
+### Esercizio applicativo: collegare le misurazioni alle decisioni
+
+Questo esercizio consolida i concetti già introdotti nel corso. Non definisce un nuovo calendario di screening né una raccomandazione terapeutica.
+
+**Distinguere le domande cliniche.** Una misura della densità minerale ossea descrive un aspetto della resistenza scheletrica. Una frattura recente corrisponde a un evento già avvenuto. Un sintomo progressivo può sollevare un'altra domanda diagnostica sulla natura di una lesione. Queste domande non devono essere ridotte a un solo punteggio. Per esempio, una DXA apparentemente rassicurante non stabilisce se un dolore vertebrale inspiegato richieda ulteriori accertamenti. Identificare le informazioni mancanti, i riscontri che modificherebbero la decisione successiva e le misurazioni effettivamente in grado di fornire tali informazioni.
+
+**Valutare la qualità delle evidenze.** Nel leggere uno studio su una tecnica di imaging, identificare la popolazione, il protocollo di acquisizione, il metodo di riferimento, le esclusioni e l'esito. La concordanza tra metodi non coincide con la correlazione. Due metodi possono dare risultati che variano nella stessa direzione mentre uno li sovrastima o sottostima sistematicamente. Un risultato promettente in una popolazione non dimostra automaticamente le prestazioni in un'altra. Distinguere la ripetibilità della misura dall'efficacia di una strategia preventiva sugli esiti rilevanti per i pazienti.
+
+**Preparare una documentazione coerente del follow-up.** Registrare la domanda clinica e le circostanze dell'esame, distinguendo le osservazioni dalla loro interpretazione. In occasione di una DXA successiva, annotare il sito anatomico, l'apparecchiatura e l'incertezza di misura pertinente. Per gli esami di laboratorio conservare le unità, le informazioni sul metodo e le condizioni di prelievo, soprattutto nel confronto tra date diverse. Una differenza numerica non dimostra automaticamente una variazione biologica. Se le misurazioni e il quadro clinico non concordano, la discordanza stessa diventa una questione da approfondire.
+
+**Considerare le priorità della persona.** Una discussione preventiva considera la mobilità, le cadute precedenti, la capacità di svolgere le attività quotidiane e le circostanze che influenzano l'aderenza alle cure. Distingue gli interventi a sostegno della funzionalità quotidiana dagli accertamenti medici che richiedono un'indicazione. In presenza di frattura recente, dolore inspiegato o possibile coinvolgimento tumorale, l'équipe sanitaria deve valutare la sicurezza del carico. Lo scopo è formulare una domanda appropriata per il clinico, non scegliere un farmaco, prescrivere integratori o interpretare isolatamente un risultato di laboratorio.
+
 ### Riferimenti documentali
 
-ISCD, Official Adult Positions, https://iscd.org/official-positions-2023/ . Il confronto tra metodi, la precisione del follow-up e le indicazioni di VFA devono essere interpretati secondo queste posizioni e le raccomandazioni locali. Le innovazioni nella prevenzione delle fratture e i dispositivi fisici richiedono una lettura distinta dagli studi clinici e dalle autorizzazioni; qui non viene attribuito alcun beneficio di frattura a un dispositivo sulla sola base della sua disponibilità.
+ISCD, Official Adult Positions, https://iscd.org/official-positions-2023/ . Il confronto tra metodi, la precisione del follow-up e le indicazioni di VFA devono essere interpretati secondo queste posizioni e le raccomandazioni locali. Le innovazioni nella prevenzione delle fratture e i dispositivi fisici richiedono una lettura distinta dagli studi clinici e dalle autorizzazioni; qui non viene attribuito alcun beneficio nella prevenzione delle fratture a un dispositivo sulla sola base della sua disponibilità.
