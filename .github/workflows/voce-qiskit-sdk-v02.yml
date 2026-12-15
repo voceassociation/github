@@ -25,7 +25,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install './quantum-sdk[test,runtime]'
       - run: python -m ruff check quantum-sdk/voce_quantum quantum-sdk/tests
-      - run: python -m mypy --config-file quantum-sdk/pyproject.toml quantum-sdk/voce_quantum
+      - run: python -m mypy --python-version ${{ matrix.python-version }} --config-file quantum-sdk/pyproject.toml quantum-sdk/voce_quantum
       - run: python -m pytest quantum-sdk/tests -v --cov=voce_quantum --cov-report=term-missing --cov-fail-under=90
       - run: python -m build quantum-sdk --outdir dist
       - run: python -m twine check dist/*
@@ -33,7 +33,16 @@ jobs:
       - run: python -m pip install --force-reinstall --no-deps dist/*.tar.gz
       - run: python -m pip freeze > resolved-dependencies.txt
       - run: python -m pip_audit --local --format json --output dependency-audit.json
-      - run: sha256sum dist/* > SHA256SUMS
+      - name: Report vulnerable packages and remediation
+        if: always()
+        run: |
+          if [ -f dependency-audit.json ]; then
+            python -c 'import json; d=json.load(open("dependency-audit.json")); print(json.dumps([{"name": p["name"], "version": p["version"], "vulns": [{"id": v["id"], "fix_versions": v["fix_versions"]} for v in p.get("vulns", [])]} for p in d["dependencies"] if p.get("vulns")], indent=2))'
+          fi
+      - name: Hash built packages
+        if: always()
+        run: |
+          if [ -d dist ]; then sha256sum dist/* > SHA256SUMS; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
