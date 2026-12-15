@@ -19,5 +19,18 @@
     "ARGOS independent review",
     "catalogue integration",
     "production HTTP verification"
+  ],
+  "audience": "Practising specialist physicians, medical oncologists, senior residents, clinical investigators",
+  "level": "Advanced postgraduate medical education; not accredited",
+  "required_clinical_review": [
+    "medical oncologist for oncology and cancer-related toxicity",
+    "bone/metabolic specialist for skeletal content",
+    "cardiology/nephrology expertise for cardiorenal content"
+  ],
+  "required_evidence": [
+    "primary literature with DOI or PMID and claim-level citations",
+    "study design, population, endpoints, absolute effects, confidence intervals, bias and applicability",
+    "guideline version, jurisdiction and strength of recommendation",
+    "distinguish validated standard care, emerging evidence and experimental research"
   ]
 }
