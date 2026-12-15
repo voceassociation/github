@@ -6,7 +6,7 @@ The presence of circulating tumor DNA depends on tumor mass, its vascularization
 
 ## Liquid biopsy: from analytical validity to clinical utility
 
-A negative ctDNA result is not synonymous with the absence of cancer. The amount of tumor DNA released varies according to location, vascularization, and tumor volume. The limit of detection, the number of molecules analyzed, and technical errors must be included in the interpretation. A detected variant may originate from clonal hematopoiesis; a comparison with leukocyte DNA can help make clear its origin.
+A negative ctDNA result is not synonymous with the absence of cancer. The amount of tumor DNA released varies according to location, vascularization, and tumor volume. The limit of detection, the number of molecules analyzed, and technical errors must be included in the interpretation. A detected variant may originate from clonal hematopoiesis; a comparison with leukocyte DNA can help clarify its origin.
 
 The ESMO precision medicine group distinguished in 2022 the genotyping of advanced cancers, for certain validated indications, from the experimental use of ctDNA for screening or molecular surveillance. This historical document shouldn't be treated as proof that all MRD indications remain experimental in 2026: an updated review by tumor type is essential.
 
@@ -122,7 +122,7 @@ Case F: an asymptomatic person requests a multi-cancer test after reading an adv
 13. Which result requires specific interpretation and does not automatically constitute a pathogenic mutation? A variant of uncertain significance; B blood pressure; C bone density; D heart rate. Answer A: the classification must be documented.
 14. Does a negative FIT rule out any cause of bleeding? A yes; B no; C only after vaccination; D only in women. Answer B: the symptomatic situation requires distinct reasoning.
 15. Which criterion must be evaluated in addition to test yield? A pathway complications; B packaging color; C name of the computer model alone; D number of advertisements. Answer A: net benefit accounts for harms.
-16. Is an MRD test validated in one cancer automatically validated in all cancers? A yes; B non; C if the tube is identical; D if the age is identical. Answer B: the population and indication are decisive.
+16. Is an MRD test validated in one cancer automatically validated in all cancers? A yes; B no; C if the tube is identical; D if the age is identical. Answer B: the population and indication are decisive.
 17. Is low-dose CT recommended for any asymptomatic person? A yes; B no; C depending on the weather; D if PSA is normal. Answer B: programs have risk criteria.
 18. Which step normally follows a positive signal in a program? A adapted confirmation pathway; B automatic treatment; C cessation of all follow-up; D declaration of cure. Answer A: the signal isn't a final diagnosis.
 19. Is an analytical performance study sufficient to establish a public health benefit? A yes; B no; C only with AI; D if the cost is low. Answer B: program outcomes must be studied.
@@ -158,4 +158,4 @@ When reading a trial, identify its comparison group, clinical endpoint, observat
 
 ### Reference resources
 
-National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; WHO, HPV and genotyping guide, https://www.who.int/publications/i/item/9789240121744 . Precise age and frequency recommendations depend on the jurisdiction. No experimental exam receives a recommendation for population screening here.
+National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; WHO, HPV and genotyping guide, https://www.who.int/publications/i/item/9789240121744 . Precise age and frequency recommendations depend on the jurisdiction. This course does not recommend any experimental test for population screening.
