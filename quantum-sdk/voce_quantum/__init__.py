@@ -117,6 +117,9 @@ def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
         values=dict(zip(params,x))
         return circuit.assign_parameters({p:values[p] for p in circuit.parameters})
     def objective(x):
+        # A zero Hamiltonian has an exactly known expectation; V2 rejects empty observables.
+        if not any(w != 0 for _, _, w in edges):
+            return 0.0
         return -float(np.asarray(est.run([(bind(qc,x),op)]).result()[0].data.evs).item())
     opt=minimize(objective,x0,method="COBYLA",options={"maxiter":maxiter})
     counts=sam.run([bind(measured,opt.x)],shots=shots).result()[0].data.meas.get_counts()
