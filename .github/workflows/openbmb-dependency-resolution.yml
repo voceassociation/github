@@ -25,11 +25,11 @@ jobs:
           if [ "$MODEL" = minicpm ]; then
             python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/resolution.json transformers==5.18.0 accelerate
           else
-            python -m pip install --dry-run --ignore-installed --only-binary=:all: --no-binary=argbind --report /tmp/resolution.json voxcpm==1.5.0
+            python -m pip install --dry-run --ignore-installed --only-binary=:all: --no-binary=argbind,jieba,editdistance --report /tmp/resolution.json voxcpm==1.5.0 funasr==1.4.29
           fi
           python - <<'PY'
           import json
           r=json.load(open("/tmp/resolution.json"))
           for x in r["install"]:
-              print(x["metadata"]["name"],x["metadata"]["version"])
+              print(x["metadata"]["name"],x["metadata"]["version"],x.get("download_info",{}).get("archive_info",{}).get("hashes",{}))
           PY
