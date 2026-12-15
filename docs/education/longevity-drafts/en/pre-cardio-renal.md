@@ -10,7 +10,7 @@ Before anthracycline treatment, baseline assessment should document cardiovascul
 
 Surveillance depends on treatment and risk, consistent with the 2022 ESC cardio-oncology framework, subject to applicable updates. An isolated GLS decline should not automatically lead to cancer treatment withdrawal. Multidisciplinary decisions consider severity, reversibility, alternatives and expected oncological benefit. Acute chest pain or dyspnoea during immunotherapy warrants urgent assessment, including consideration of myocarditis.
 
-Renal risk is not captured by creatinine alone. Muscle mass, particularly in sarcopenic patients, influences creatinine production. Estimated filtration should be interpreted alongside albuminuria, time course and clinical context. The 2026 ESC/ERA framework emphasises multidimensional classification. Fictional case: low creatinine in a cachectic patient does not establish normal filtration. The exercise is to explain the discrepancy, discuss estimation limitations and identify information needed for safer treatment planning.
+Renal risk is not captured by creatinine alone. Muscle mass, particularly in sarcopenic patients, influences creatinine production. Estimated filtration should be interpreted alongside albuminuria, time course and clinical context. KDIGO 2024 distinguishes GFR and albuminuria. Fictional case: low creatinine in a cachectic patient does not establish normal filtration. The exercise is to explain the discrepancy, discuss estimation limitations and identify information needed for safer treatment planning.
 
 ## Renal function and sarcopenia: estimation versus measurement
 
@@ -19,3 +19,7 @@ Creatinine reflects muscle production as well as clearance. In a cachectic oncol
 ## SUCCOUR: an imaging biomarker does not establish clinical superiority by itself
 
 GLS measures longitudinal myocardial deformation and may detect changes before an overt fall in ejection fraction. Earlier detection does not prove that every resulting intervention improves prognosis. In SUCCOUR, 255 of 331 participants completed three-year follow-up. Mean ejection fraction change was −0.03 percentage points in the EF-guided group and −0.02 in the GLS-guided group (p=0.99). This does not establish superiority of the GLS strategy for that endpoint or universal equivalence. Clinical event counts and loss to follow-up constrain inference about heart failure and mortality. A strategy trial compares a set of management decisions, not merely two measuring instruments. For individual patients, acquisition quality, symptoms, blood pressure, other biomarkers and oncological risk remain essential. Surveillance should also be assessed by its ability to preserve beneficial cancer treatment. Source: PMID 36435732, DOI 10.1016/j.jcmg.2022.10.010.
+
+## Clinical interpretation of measurements
+
+In SUCCOUR, standard deviations of ejection fraction changes were 7.9 and 6.5 percentage points, respectively (DOI 10.1016/j.jcmg.2022.10.010). Individual variation was therefore substantial despite near-zero means. Inflammation and glucocorticoids can influence cystatin C; consider measured GFR when discordance would affect an important therapeutic decision. KDIGO renal classification incorporates cause, GFR and albuminuria.
