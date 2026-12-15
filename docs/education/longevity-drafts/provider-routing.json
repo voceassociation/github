@@ -16,7 +16,10 @@
     {
       "id": "glm",
       "role": "translation_review",
-      "state": "pending_auth_and_inference"
+      "state": "interactive_verified",
+      "api_verified": false,
+      "evidence": "https://agent.tinyfish.ai/runs/fe047aab-5feb-48a9-a9da-22ec4edf7d8e",
+      "limitation": "Interactive inference test passed; long review may encounter CAPTCHA; Qwen fallback; no API verified."
     },
     {
       "id": "kimi",
