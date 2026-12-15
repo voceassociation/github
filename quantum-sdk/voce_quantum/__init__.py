@@ -73,6 +73,10 @@ def solve(n, edges, reps=1, *, estimator=None, sampler=None, backend=None,
     edges=validate(n,edges)
     if type(shots) is not int or shots<1 or type(maxiter) is not int or maxiter<1:
         raise ValueError("shots and maxiter must be positive integers")
+    if baseline and n > 20:
+        raise ValueError("Optional exhaustive baseline exceeds configured limit")
+    if backend is not None and n > backend.num_qubits:
+        raise ValueError("Graph exceeds backend qubit capacity")
     qc=maxcut_circuit(n,edges,reps)
     op=observable(n,edges)
     measured=qc.copy()
@@ -95,6 +99,10 @@ def solve(n, edges, reps=1, *, estimator=None, sampler=None, backend=None,
         return -float(np.asarray(est.run([(bind(qc,x),op)]).result()[0].data.evs).item())
     opt=minimize(objective,x0,method="COBYLA",options={"maxiter":maxiter})
     counts=sam.run([bind(measured,opt.x)],shots=shots).result()[0].data.meas.get_counts()
+    if not counts or sum(counts.values()) != shots:
+        raise RuntimeError("Sampler returned an empty or incomplete result")
+    if any(len(bits) != n or set(bits) - {"0", "1"} for bits in counts):
+        raise RuntimeError("Sampler returned invalid measurement bitstrings")
     candidates=[(score(tuple(map(int,bits[::-1])),edges),bits) for bits in counts]
     best,bits=max(candidates)
     result={"best_cut":bits[::-1],"best_score":best,"expectation":-float(opt.fun),
