@@ -25,3 +25,7 @@ PanSeer (DOI 10.1038/s41467-020-17316-z) rappresenta un esempio di ricerca cines
 ## Applicazione quantitativa e limiti
 
 Con prevalenza ipotetica dello 0,1%, sensibilità e specificità invariate producono un VPP di circa 1,58% (8 veri positivi e 499,5 falsi positivi attesi ogni 10.000). Sono valori attesi, non conteggi osservati. Il criterio primario di efficacia di DYNAMIC era la sopravvivenza libera da recidiva a due anni; la chemioterapia adiuvante è stata utilizzata nel 15% contro il 28% dei pazienti (PMID 35657320). La non inferiorità non garantisce un beneficio identico per ogni paziente. PanSeer era un'analisi retrospettiva di campioni archiviati, non uno studio randomizzato sulla mortalità.
+
+## Validazione prospettica dei test multicancro
+
+In una coorte fittizia di 5.000 persone asintomatiche, 40 tumori sono diagnosticati entro dodici mesi, di cui 12 dopo un test iniziale positivo. La proporzione del 30% dipende dalla finestra temporale e dalla procedura di verifica e non misura direttamente tutti i tumori presenti al prelievo. Il follow-up dei negativi deve distinguere le diagnosi successive senza presumere che fossero tutte rilevabili inizialmente. PATHFINDER ha studiato prospetticamente la fattibilità del percorso diagnostico, non la riduzione randomizzata della mortalità. Indagini conseguenti, durata e complicanze fanno parte della valutazione. Uno spostamento di stadio non dimostra da solo un beneficio di sopravvivenza. Fonte primaria: PMID 37805216, DOI 10.1016/S0140-6736(23)01700-2.

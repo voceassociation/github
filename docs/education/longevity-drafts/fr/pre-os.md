@@ -23,3 +23,7 @@ Le dénosumab neutralise RANKL et freine la différenciation et l'activité ost�
 ## Précisions cliniques et méthodologiques
 
 Dans ABCSG-18, les nombres de fractures rapportés étaient de 92 sous dénosumab et 176 sous placebo (PMID 26040499). Ces nombres bruts ne remplacent pas une estimation actuarielle à horizon fixe. D-CARE concernait le traitement adjuvant à haut risque, non les métastases établies. Le recrutement chinois de Cheng est confirmé : 69 095 adultes (PMID 33145809). La tension du tube, le noyau de reconstruction et la calibration doivent être documentés avant transfert. Référentiel ASCO 2019 : DOI 10.1200/JCO.19.01696.
+
+## Maladie rénale chronique et remodelage osseux
+
+Une PTH à 420 pg/mL chez un patient dialysé fictif de 58 ans ne permet pas, à elle seule, de classer le remodelage osseux. Les tendances de PTH, le calcium, le phosphate, les traitements et la phosphatase alcaline osseuse doivent être considérés ensemble. KDIGO 2017 (recommandations 3.2.3 et 3.2.4) retient les valeurs très élevées ou très basses de PTH ou de phosphatase alcaline osseuse comme indicateurs du remodelage et déconseille le dosage systématique des marqueurs de synthèse et de dégradation du collagène. Le CTX dépend notamment de la fonction rénale et des conditions de prélèvement. Une biopsie osseuse peut être envisagée si la caractérisation histologique est susceptible de changer la prise en charge. Un panel biologique prometteur ne prouve pas une réduction des fractures. Source : https://pmc.ncbi.nlm.nih.gov/articles/PMC6340919/.

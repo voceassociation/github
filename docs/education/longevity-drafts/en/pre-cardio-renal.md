@@ -23,3 +23,7 @@ GLS measures longitudinal myocardial deformation and may detect changes before a
 ## Clinical interpretation of measurements
 
 In SUCCOUR, standard deviations of ejection fraction changes were 7.9 and 6.5 percentage points, respectively (DOI 10.1016/j.jcmg.2022.10.010). Individual variation was therefore substantial despite near-zero means. Inflammation and glucocorticoids can influence cystatin C; consider measured GFR when discordance would affect an important therapeutic decision. KDIGO renal classification incorporates cause, GFR and albuminuria.
+
+## Discordant estimates and multidisciplinary decisions
+
+Fictional case: a 71-year-old sarcopenic patient receiving glucocorticoids has creatinine- and cystatin C-based GFR estimates of 68 and 42 mL/min/1.73 m². The difference is 38.2% relative to the first estimate. Neither establishes actual filtration without a reference measurement. Muscle mass and glucocorticoids may introduce opposing biases. KDIGO 2024 supports combined estimation when creatinine is unreliable and GFR affects decisions; measured GFR may be needed when accuracy determines narrow-therapeutic-index treatment. Units and methods must match the drug protocol: where appropriate, absolute GFR in mL/min equals indexed GFR multiplied by body surface area divided by 1.73 m². Source: https://kdigo.org/guidelines/ckd-evaluation-and-management/ , sections 1.2 and 4.2.

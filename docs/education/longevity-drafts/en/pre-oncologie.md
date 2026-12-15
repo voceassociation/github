@@ -25,3 +25,7 @@ PanSeer (DOI 10.1038/s41467-020-17316-z) illustrates Chinese research using arch
 ## Quantitative application and limitations
 
 At a hypothetical prevalence of 0.1%, unchanged sensitivity and specificity yield a PPV of approximately 1.58% (8 expected true positives and 499.5 expected false positives per 10,000). These are expectations, not observed counts. DYNAMIC's primary efficacy endpoint was two-year recurrence-free survival; adjuvant chemotherapy use was 15% versus 28% (PMID 35657320). Noninferiority does not guarantee identical benefit for every patient. PanSeer was a retrospective analysis of archived samples, not a randomized mortality trial.
+
+## Prospective validation of multicancer tests
+
+In a fictional cohort of 5,000 asymptomatic people, 40 cancers are diagnosed within twelve months; 12 follow an initially positive test. The resulting 30% proportion depends on the follow-up window and verification pathway and does not directly quantify all cancers present at sampling. Follow-up of negative results must distinguish subsequent diagnoses without assuming all were initially detectable. PATHFINDER prospectively studied diagnostic pathway feasibility, not randomized mortality reduction. Downstream investigations, their duration and complications belong in evaluation. A stage shift alone cannot establish a survival benefit. Primary source: PMID 37805216, DOI 10.1016/S0140-6736(23)01700-2.

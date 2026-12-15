@@ -23,3 +23,7 @@ Denosumab neutralizza RANKL e inibisce differenziazione e attività osteoclastic
 ## Precisazioni cliniche e metodologiche
 
 ABCSG-18 ha riportato 92 fratture con denosumab e 176 con placebo (PMID 26040499). I conteggi grezzi non sostituiscono le stime attuariali a un orizzonte definito. D-CARE riguardava il trattamento adiuvante ad alto rischio, non metastasi già presenti. La coorte cinese di Cheng comprendeva 69.095 adulti (PMID 33145809). Tensione del tubo, algoritmo di ricostruzione e calibrazione vanno documentati prima del trasferimento. Linee guida ASCO 2019: DOI 10.1200/JCO.19.01696.
+
+## Malattia renale cronica e rimodellamento osseo
+
+In un paziente dializzato fittizio di 58 anni, una PTH di 420 pg/mL non identifica da sola il tipo di rimodellamento. Interpretare l'andamento insieme a calcio, fosfato, terapia e fosfatasi alcalina ossea. KDIGO 2017, raccomandazioni 3.2.3 e 3.2.4, considera valori molto elevati o bassi di PTH o fosfatasi alcalina ossea come indicatori del turnover e sconsiglia la misurazione sistematica dei marcatori di sintesi e degradazione del collagene. Il CTX risente della funzione renale e delle condizioni di prelievo. Una biopsia ossea può essere considerata se la caratterizzazione istologica modifica la gestione. Un pannello promettente non dimostra una riduzione delle fratture. Fonte: https://pmc.ncbi.nlm.nih.gov/articles/PMC6340919/.

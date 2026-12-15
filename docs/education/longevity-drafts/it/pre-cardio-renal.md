@@ -23,3 +23,7 @@ Il GLS misura la deformazione longitudinale miocardica e può rilevare alterazio
 ## Interpretazione clinica delle misure
 
 In SUCCOUR le deviazioni standard delle variazioni della frazione di eiezione erano rispettivamente 7,9 e 6,5 punti percentuali (DOI 10.1016/j.jcmg.2022.10.010). La variabilità individuale era quindi rilevante nonostante medie prossime a zero. Infiammazione e glucocorticoidi possono influenzare la cistatina C; considerare la misurazione del filtrato quando la discordanza modifica una decisione terapeutica importante. La classificazione KDIGO comprende causa, filtrato e albuminuria.
+
+## Discordanza delle stime e decisioni multidisciplinari
+
+Caso fittizio: una paziente sarcopenica di 71 anni in terapia con glucocorticoidi presenta stime del filtrato da creatinina e cistatina C di 68 e 42 mL/min/1,73 m². La differenza relativa alla prima stima è del 38,2%. Nessuna delle due determina la filtrazione reale senza una misura di riferimento. Massa muscolare e glucocorticoidi possono introdurre bias opposti. KDIGO 2024 sostiene la stima combinata quando la creatinina è poco affidabile e il filtrato influenza le decisioni; una misura diretta può essere necessaria per trattamenti a indice terapeutico ristretto. Metodo e unità devono corrispondere al protocollo farmacologico: quando appropriato, il filtrato assoluto in mL/min si ottiene moltiplicando il filtrato indicizzato per la superficie corporea divisa per 1,73 m². Fonte: https://kdigo.org/guidelines/ckd-evaluation-and-management/ , sezioni 1.2 e 4.2.

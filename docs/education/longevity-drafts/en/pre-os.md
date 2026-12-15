@@ -23,3 +23,7 @@ Denosumab neutralises RANKL and inhibits osteoclast differentiation and activity
 ## Clinical and methodological clarification
 
 ABCSG-18 reported 92 fractures with denosumab and 176 with placebo (PMID 26040499). Crude counts do not replace time-specific actuarial risk estimates. D-CARE addressed high-risk adjuvant treatment, not established metastases. Cheng's Chinese cohort of 69,095 adults is confirmed (PMID 33145809). Tube voltage, reconstruction kernel and calibration require documentation before transfer. ASCO 2019 guidance: DOI 10.1200/JCO.19.01696.
+
+## Chronic kidney disease and bone turnover
+
+In a fictional 58-year-old dialysis patient, a PTH concentration of 420 pg/mL does not independently establish a turnover category. Interpret trends alongside calcium, phosphate, treatment and bone-specific alkaline phosphatase. KDIGO 2017 recommendations 3.2.3 and 3.2.4 recognise markedly high or low PTH or bone-specific alkaline phosphatase as turnover indicators and advise against routine measurement of collagen synthesis and breakdown markers. CTX is affected by renal function and sampling conditions. Bone biopsy may be considered if histological characterisation would change management. A promising biomarker panel is not proof of fracture reduction. Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6340919/.
