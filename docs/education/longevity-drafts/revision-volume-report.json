@@ -1,53 +1,53 @@
 {
-  "base": "d0417bdcd3b4d78e5b57a2f40d1c6f5120a80da4",
+  "base": "0fcda45d0c46abf1535b9ba80455a3380d863cc2",
   "counts": [
     {
-      "lang": "fr",
       "id": "pre-os",
-      "characters": 2420
-    },
-    {
-      "lang": "en",
-      "id": "pre-os",
-      "characters": 1972
-    },
-    {
-      "lang": "it",
-      "id": "pre-os",
-      "characters": 2119
-    },
-    {
       "lang": "fr",
-      "id": "pre-oncologie",
-      "characters": 2541
+      "characters": 3527
     },
     {
+      "id": "pre-os",
       "lang": "en",
-      "id": "pre-oncologie",
-      "characters": 2043
+      "characters": 2915
     },
     {
+      "id": "pre-os",
       "lang": "it",
-      "id": "pre-oncologie",
-      "characters": 2187
+      "characters": 3111
     },
     {
+      "id": "pre-oncologie",
       "lang": "fr",
-      "id": "pre-cardio-renal",
-      "characters": 2388
+      "characters": 3526
     },
     {
+      "id": "pre-oncologie",
       "lang": "en",
-      "id": "pre-cardio-renal",
-      "characters": 1997
+      "characters": 2914
     },
     {
+      "id": "pre-oncologie",
       "lang": "it",
+      "characters": 3155
+    },
+    {
       "id": "pre-cardio-renal",
-      "characters": 2135
+      "lang": "fr",
+      "characters": 3488
+    },
+    {
+      "id": "pre-cardio-renal",
+      "lang": "en",
+      "characters": 2902
+    },
+    {
+      "id": "pre-cardio-renal",
+      "lang": "it",
+      "characters": 3116
     }
   ],
   "minimum": 60000,
-  "review": "requested, not granted",
-  "scope": "draft paragraphs including headings; final HTML audit required"
+  "scope": "draft paragraphs including headings and inline citations, excludes title/status; final HTML audit required",
+  "review": "not granted"
 }
