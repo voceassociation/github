@@ -22,3 +22,27 @@ print(solve(3, [(0,1,2),(1,2,3)], reps=2, backend=backend,
     sampler=BackendSamplerV2(backend=backend), shots=256))
 ```
 The transpiler uses the supplied backend and applies the resulting layout to the observable. Runtime EstimatorV2 and SamplerV2 can be injected with an authorized backend or session; the caller is responsible for quota and costs. No hardware results or advantage claims are made. See tests for executable examples.
+
+## API contract
+
+- `maxcut_circuit(n, edges, reps=1)`: returns a parameterized QuantumCircuit. Edges are (u,v) or (u,v,weight); finite signed weights are accepted; self-loops and duplicate undirected edges are rejected.
+- `observable(n, edges)`: weighted cut operator with Qiskit little-endian qubit ordering.
+- `exact_optimum(n, edges, max_vertices=20)`: optional exponential reference.
+- `solve(...)`: returns best observed bitstring in vertex order, score, expectation, counts, parameter vector, optimizer status and evaluations. A successful API call does not guarantee optimizer convergence or a globally optimal cut.
+
+## Native IBM Runtime local simulation
+
+```python
+from qiskit_ibm_runtime import EstimatorV2, SamplerV2
+from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+from voce_quantum import solve
+backend = FakeManilaV2()
+estimator = EstimatorV2(mode=backend)
+estimator.options.default_shots = 128
+result = solve(3, [(0,1,2),(1,2,3)], reps=2, backend=backend,
+               estimator=estimator, sampler=SamplerV2(mode=backend),
+               shots=128, maxiter=12, baseline=True)
+print(result)
+```
+
+No remote credentials are required for this example. The native test uses local simulation only. For remote execution the caller supplies authorized primitives and is responsible for provider quotas and charges.
