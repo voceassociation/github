@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "voce-quantum"
+version = "0.2.0"
+description = "Reusable Qiskit V2 weighted MaxCut optimization"
+requires-python = ">=3.10"
+dependencies = ["qiskit>=2,<3", "scipy>=1.11,<2", "numpy>=1.26"]
+license = {text = "Apache-2.0"}
+[project.optional-dependencies]
+runtime = ["qiskit-ibm-runtime>=0.37,<1"]
+test = ["pytest>=8,<10"]
+[tool.setuptools.packages.find]
+include = ["voce_quantum*"]
