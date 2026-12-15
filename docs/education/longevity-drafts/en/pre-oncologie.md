@@ -3,3 +3,13 @@
 Teaching draft — opening chapter, not clinically reviewed.
 
 Circulating tumour DNA depends on tumour burden, vascularisation and DNA shedding. A plasma mutation may also arise from clonal haematopoiesis. Methylation and fragmentomics provide complementary information. In a hypothetical population of 10,000, with 1% prevalence, 80% sensitivity and 95% specificity, 80 true positives and 495 false positives are expected. Positive predictive value is therefore 13.9%. Mortality reduction must be investigated separately.
+
+## Liquid biopsy: analytical validity versus clinical utility
+
+A negative ctDNA result does not establish absence of cancer. Tumour DNA shedding varies with location, vascularisation and tumour burden. Detection limits, the number of molecules analysed and technical errors inform interpretation. A detected variant may originate in clonal haematopoiesis; comparison with leukocyte DNA may clarify its origin.
+
+The 2022 ESMO precision medicine report distinguished genotyping in selected advanced cancers from investigational screening and molecular surveillance. That historical document does not establish that every MRD indication remains investigational in 2026: an updated tumour-specific evidence review is essential.
+
+Fictional case: after colorectal cancer resection, an asymptomatic patient receives a positive ctDNA result. It may be prognostic but does not by itself establish that treatment escalation improves survival. The multidisciplinary team must consider stage, prior therapy, assay, timing and relevant trials. An interventional study needs to evaluate benefit and harms of the biomarker-guided strategy, not merely its ability to anticipate recurrence.
+
+Earlier diagnosis may increase measured survival from diagnosis without changing the date of death. Lead-time bias therefore requires separating post-diagnosis survival from cancer-specific and overall mortality. Preferential detection of slow-growing tumours and overdiagnosis create further difficulties. A high ROC area does not remove the need to assess calibration and net benefit in the target population.

@@ -1,0 +1,53 @@
+{
+  "base": "d0417bdcd3b4d78e5b57a2f40d1c6f5120a80da4",
+  "counts": [
+    {
+      "lang": "fr",
+      "id": "pre-os",
+      "characters": 2420
+    },
+    {
+      "lang": "en",
+      "id": "pre-os",
+      "characters": 1972
+    },
+    {
+      "lang": "it",
+      "id": "pre-os",
+      "characters": 2119
+    },
+    {
+      "lang": "fr",
+      "id": "pre-oncologie",
+      "characters": 2541
+    },
+    {
+      "lang": "en",
+      "id": "pre-oncologie",
+      "characters": 2043
+    },
+    {
+      "lang": "it",
+      "id": "pre-oncologie",
+      "characters": 2187
+    },
+    {
+      "lang": "fr",
+      "id": "pre-cardio-renal",
+      "characters": 2388
+    },
+    {
+      "lang": "en",
+      "id": "pre-cardio-renal",
+      "characters": 1997
+    },
+    {
+      "lang": "it",
+      "id": "pre-cardio-renal",
+      "characters": 2135
+    }
+  ],
+  "minimum": 60000,
+  "review": "requested, not granted",
+  "scope": "draft paragraphs including headings; final HTML audit required"
+}
