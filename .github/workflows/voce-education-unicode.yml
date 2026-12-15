@@ -1,0 +1,24 @@
+name: VOCE Education Unicode
+on:
+  push:
+    paths:
+      - 'docs/education/**'
+      - '.github/workflows/voce-education-unicode.yml'
+  pull_request:
+    paths:
+      - 'docs/education/**'
+      - '.github/workflows/voce-education-unicode.yml'
+permissions:
+  contents: read
+jobs:
+  unicode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check Unicode regression tests
+        run: python3 docs/education/longevity-drafts/check_unicode.py --self-test
+      - name: Check nine FR EN IT course editions
+        run: python3 docs/education/longevity-drafts/check_unicode.py docs/education/longevity-drafts/fr docs/education/longevity-drafts/en docs/education/longevity-drafts/it
