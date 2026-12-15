@@ -66,11 +66,19 @@
       "production": false,
       "paid_fallback": false,
       "revision": "b9dce50fb3e5abd057003d83032cc7728e776df7",
-      "license": "NOASSERTION",
+      "license": "LicenseRef-MinerU",
       "provenance_run": 49266680534,
       "license_review_required": true,
-      "qualification": "license_review",
-      "runtime_verified": false
+      "qualification": "runtime_preflight",
+      "runtime_verified": false,
+      "license_metadata": "NOASSERTION",
+      "license_evidence": "https://github.com/opendatalab/MinerU/blob/b9dce50fb3e5abd057003d83032cc7728e776df7/LICENSE.md",
+      "license_conditions": [
+        "Apache-2.0 plus additional terms",
+        "Prominent attribution for third-party online service",
+        "Separate commercial license above 100 million MAU or USD 20 million monthly consolidated revenue",
+        "Review model and dependency terms"
+      ]
     },
     {
       "name": "WeKnora",
@@ -80,11 +88,17 @@
       "production": false,
       "paid_fallback": false,
       "revision": "f8b6bb11412f0ee43e7c04da90e25b4f06a16685",
-      "license": "NOASSERTION",
+      "license": "MIT AND Apache-2.0",
       "provenance_run": 49266680534,
       "license_review_required": true,
-      "qualification": "license_review",
-      "runtime_verified": false
+      "qualification": "runtime_preflight",
+      "runtime_verified": false,
+      "license_metadata": "NOASSERTION",
+      "license_evidence": "https://github.com/Tencent/WeKnora/blob/f8b6bb11412f0ee43e7c04da90e25b4f06a16685/LICENSE",
+      "license_conditions": [
+        "Preserve copyright and license notices",
+        "Review third-party components and model terms"
+      ]
     },
     {
       "name": "UltraRAG",
