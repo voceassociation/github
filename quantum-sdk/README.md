@@ -2,7 +2,25 @@
 
 A dependency-free JavaScript reference toolkit for small QAOA MaxCut evaluations and portable OpenQASM 2.0 circuit generation. Part of VOCE's research programme: https://voce.life/quantum.
 
-## Experimental native Qiskit integration
+## Python SDK v0.2.0 (release candidate)
+
+The installable Python package implements weighted MaxCut with configurable QAOA depth, native SciPy optimization and injectable Qiskit V2 primitives. There is no fixed eight-vertex limit; available memory and backend capacity constrain problem size. The exhaustive classical reference is optional and separately limited.
+
+```sh
+cd quantum-sdk
+python -m pip install '.[runtime,test]'
+python -m pytest tests -v
+```
+
+```python
+from voce_quantum import solve
+result = solve(3, [(0,1,2.0),(1,2,3.0)], reps=2, baseline=True)
+print(result["best_cut"], result["best_score"], result["exact_optimum"])
+```
+
+See [Qiskit workflow and API guide](QISKIT_WORKFLOW.md) for local and IBM Runtime simulation examples. Python v0.2.0 is a source-installable release candidate, not yet a published PyPI release. No physical QPU execution or quantum advantage is claimed.
+
+## Legacy Python reference (v0.1 integration)
 
 A research/educational application for unweighted MaxCut graphs of 2–8 vertices, not a production-ready biomedical SDK. The Python module exposes circuit construction, exact classical optimization and local Qiskit statevector evaluation.
 
@@ -36,7 +54,7 @@ node voce_quantum_gateway.mjs local-cpu example.json
 
 The reference evaluator uses an ideal CPU state-vector simulator for 2–8 vertices and compares the result with an exhaustive classical optimum. The gateway exports a portable circuit and can describe candidate providers; it does not submit to hardware. No clinical validation, hardware execution or quantum advantage is claimed by this SDK.
 
-The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The input is a small public or synthetic unweighted graph, not a patient record. See the validation rules in the source.
+The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The legacy reference uses small unweighted graphs; the v0.2 Python package also supports weighted graphs. Use public or synthetic inputs, not patient records. See the validation rules in the source.
 
 ## Scope and licence
 
