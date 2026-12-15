@@ -73,7 +73,7 @@
       },
       "listed_in_active_catalogue": true,
       "eligible_pedagogical_characters": 91018,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-AI-002",
@@ -155,7 +155,7 @@
       },
       "listed_in_active_catalogue": true,
       "eligible_pedagogical_characters": 130369,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-AI-003",
@@ -236,7 +236,7 @@
       },
       "listed_in_active_catalogue": true,
       "eligible_pedagogical_characters": 82019,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "content_hash": "e073480f1e4993792eeba72bb37f01f8f6a645f579cabea523f0fc2c65ff3078"
     },
     {
@@ -312,7 +312,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 29660,
       "content_hash": "0e84301a03e836077950dc983b7f562a5e7f74854384528f6ce56da6008d907a",
       "source_maintenance": "hand-authored HTML; legacy renderer guarded by engineering manifest"
@@ -386,7 +386,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 28922,
       "content_hash": "3c3dc7d55b7d961256dd3a9806f1acbb90aa3680a911123591723e61d2816dd5"
     },
@@ -465,7 +465,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 30183,
       "content_hash": "7a024faa4d76fdc04fe22688ca6fb72a99d6696601c3a00904b822fd3c161737",
       "public_text_verification": {
@@ -568,7 +568,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23741,
       "content_hash": "078a9f5082f5b39f03266ac124edc8c7acc1bf9693982e12ec461c008d4e62c7",
       "public_text_verification": {
@@ -670,7 +670,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26820,
       "content_hash": "66f011f999aadc82526a8e72df29bd32ea17f828f5d40a20671c772f033ecaa0",
       "public_text_verification": {
@@ -776,7 +776,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25315,
       "content_hash": "f00f17550959d0436b9847aebcf1956c7a3eff912053798afb21ac8d02ba3f13",
       "public_text_verification": {
@@ -878,7 +878,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26550,
       "content_hash": "b6700bc38e5930c16d1f0c11d79fec672638ff4ea4ce84294b4e92c50403b84f",
       "public_text_verification": {
@@ -979,7 +979,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 34459,
       "content_hash": "a94b57c177d4c52361bd2689a2e5592580fe02f036535c3e75ef227615e5568f",
       "public_text_verification": {
@@ -1085,7 +1085,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 29317,
       "content_hash": "51bf6545c544f67c7cec8fd98ee59bfc07483a23099903300001a60b893a754c",
       "public_text_verification": {
@@ -1191,7 +1191,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 24194,
       "content_hash": "2e10d28d7355d40e333a1982e6e4bbb8a17dba9efab36173bf62bee7be9d45b5",
       "public_text_verification": {
@@ -1297,7 +1297,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26690,
       "content_hash": "4c4af216da74100d8169f88d7c6feeef42e7206552a78852c3f7de9a3f9422cf",
       "public_text_verification": {
@@ -1399,7 +1399,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26540,
       "content_hash": "149430d46429b6eb7b7c5d2298d1a88d2bd3aa0a53f742609b5089f292e0b4f6",
       "public_text_verification": {
@@ -1501,7 +1501,7 @@
         "it": "under_reconstruction"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 22598,
       "content_hash": "816d8c984c8d961423b294d865d2631bc8b0026d100f0405a6d9ac9f86df4b0c",
       "public_text_verification": {
@@ -1591,7 +1591,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 24621,
       "content_hash": "4325b64e7d9ea73db23729de988148554d50e567c5ccb9654cc480ae0344f9e1",
       "public_text_verification": {
@@ -1689,7 +1689,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23617,
       "content_hash": "e81259ea2da4e5f885db4ae801e0aec17fa5d53f5efd375c51af608cc4f7ddb3",
       "public_text_verification": {
@@ -1779,7 +1779,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20694,
       "content_hash": "6f2638859e2f4e85a23342fc1957c40e839727ec98809911205b532e938baf4a",
       "public_text_verification": {
@@ -1873,7 +1873,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 24065,
       "content_hash": "4bbb6ac7e7ec2f5cede795f670987b3b81c9c115da7de651ca172d152eb33f7b",
       "public_text_verification": {
@@ -1959,7 +1959,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20532,
       "content_hash": "e8c6cf507d44db7830dbf5c38cb1bfab2a8134fc7bd4157c5cbad69090f8d7a1",
       "public_text_verification": {
@@ -2049,7 +2049,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 21037,
       "content_hash": "c958d849cff2d222d8e10b75ae26b4131e826e550144633f6653bdac82a14627",
       "public_text_verification": {
@@ -2139,7 +2139,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20182,
       "content_hash": "002f30899e38d72a7329594c386b60f6d8a446e386aec5b363219bc7224d9e02",
       "public_text_verification": {
@@ -2229,7 +2229,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26280,
       "content_hash": "9b464f8ad5af2ce8da9207bea53e3e1c23faaa3011f436a47905fcfe221485dc",
       "public_text_verification": {
@@ -2324,7 +2324,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23359,
       "content_hash": "3a8068f769488927a550647b87bb56a067792a1fe4ff4a620a71f7849ec30265",
       "public_text_verification": {
@@ -2419,7 +2419,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26050,
       "content_hash": "4ba2aa27ac7324fe3603fce5f0340865b17da09a824e5036d0d704b429d5f837",
       "public_text_verification": {
@@ -2521,7 +2521,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25726,
       "content_hash": "23dc3d93f0adef7678417efa13a37730c22293b5b0a015487f13afd42605e134",
       "public_text_verification": {
@@ -2615,7 +2615,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 24874,
       "content_hash": "bfee9cf86670f5ffb98769b4f70b2e9aed178715d3a2d92dbf857b9d0434e525",
       "public_text_verification": {
@@ -2710,7 +2710,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25131,
       "content_hash": "13eae5e8a8aa2ee794686199eea4b8592c81e2bb8e16a6c515874319008f726f",
       "public_text_verification": {
@@ -2804,7 +2804,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23168,
       "content_hash": "7e07411c53283d334a31517363e24dfe3ee4e1c0f33eb6ab03b1dc9d03a5a071",
       "public_text_verification": {
@@ -2898,7 +2898,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20193,
       "content_hash": "02a875febf64593c0d2bc987cc456f3737d49b71ba1aa5ee5e75d5fc9ff46ba0",
       "public_text_verification": {
@@ -2988,7 +2988,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20385,
       "content_hash": "b5bc602de7df2285b35d2777fc0ace0907db45509986d61ebf48ed71b6ac8f6d",
       "public_text_verification": {
@@ -3087,7 +3087,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 21248,
       "content_hash": "2a058b00d8fd1e76ca84b21306f811c986ec72525e5746458d181df0eee97068",
       "public_text_verification": {
@@ -3185,7 +3185,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20890,
       "content_hash": "5730e32d1eb3846e894fb72de2fda7b3adbb8c63b27f3c75baa791748a122869",
       "public_text_verification": {
@@ -3279,7 +3279,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23260,
       "content_hash": "1322ed1bdc00dae3df535328ee458b2b6dd6a0cb44ad8cc56a3899f1460b6ced",
       "public_text_verification": {
@@ -3377,7 +3377,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20303,
       "content_hash": "77715e28f5ec0b64d66fc67b31896a2792b70e891cd8540d9fb7e04e3868cd13",
       "public_text_verification": {
@@ -3475,7 +3475,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20997,
       "content_hash": "c0c5b8731abf82a629997078535909ed3563d4d50a04caa1b3143611bca85510",
       "public_text_verification": {
@@ -3570,7 +3570,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 22382,
       "content_hash": "46fbec720c85ab77c1da74925611e9161de987be418412bdf988482e8e0be45f",
       "public_text_verification": {
@@ -3669,7 +3669,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 21569,
       "content_hash": "084910b26ac590d63831e7132fbd2775b0493856d94ed6d23065e95707bfe236",
       "public_text_verification": {
@@ -3768,7 +3768,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25006,
       "content_hash": "2af2d58e3717fe29dfda084e0392114e1887af6871a1a5d772335152e1610ed3",
       "public_text_verification": {
@@ -3859,7 +3859,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23609,
       "content_hash": "ac37723b26aef33f21ad7ff32b0abf7ec447e6f296380d113d2334a0d79a537b",
       "public_text_verification": {
@@ -3949,7 +3949,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 32667,
       "content_hash": "4747fed952d1647598a8f12e1802bad595e3e6755b3f85b29fa5b1266ee6594d",
       "public_text_verification": {
@@ -4035,7 +4035,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 28842,
       "content_hash": "5c997e2593e2883e908089d7aaf0233ba8654c9c881997ace957fe931d5bc57b",
       "public_text_verification": {
@@ -4134,7 +4134,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26864,
       "content_hash": "40eb035b676354ac54a59ce02fa22f78011eed150750e0f082226c7ac1bd4a21",
       "public_text_verification": {
@@ -4229,7 +4229,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25481,
       "content_hash": "3c2ac73a8d70c7d47bbe0a3fd7a579cb60c7c693a9cb2bf4dcfdd6c8159ddf71",
       "public_text_verification": {
@@ -4328,7 +4328,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25960,
       "content_hash": "5aeb7e5d67c5ceb2ead8bf94cfaddc924360b2af3f081dfd5a83097634ebd13e",
       "public_text_verification": {
@@ -4439,7 +4439,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 22189,
       "content_hash": "a668a38a847303a7351987ef1d4e98bc656fc03566fcbd2c702ee8a15e4ce9d7",
       "public_text_verification": {
@@ -4554,7 +4554,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26832,
       "content_hash": "9fac276b87b4e9ffa49376059a145803df3945365515bd55da98617fdcc9ee57",
       "public_text_verification": {
@@ -4649,7 +4649,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20619,
       "content_hash": "41be727e9279785605a42fae43e325553ca63e14b7ae212608a9817dcefaea64",
       "public_text_verification": {
@@ -4744,7 +4744,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20192,
       "content_hash": "58b30841897970eff5a456df9bad5bd57afc12e47f2a90357c831bbc85c7a443",
       "public_text_verification": {
@@ -4840,7 +4840,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26290,
       "content_hash": "1bfee989306e63a2b521bd79529fafdad1c7c00b4212dc03e82828856e4e5108",
       "public_text_verification": {
@@ -4939,7 +4939,7 @@
         "fr": "public_reader_text_verified_mobile_visual_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23867,
       "content_hash": "7b8882599479fab2fbb68d382e392ee149864e4c5c2ba75530bf9a484970d1d0",
       "public_text_verification": {
@@ -5038,7 +5038,7 @@
         "fr": "public_reader_text_verified_desktop_visual_checked_mobile_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 25851,
       "content_hash": "b4a5ebcd35e25606c19497b8a3d0a1e94610959960adbe8e6893ec4e4ee83b84",
       "public_text_verification": {
@@ -5133,7 +5133,7 @@
         "fr": "public_reader_text_verified_desktop_visual_checked_mobile_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 26981,
       "content_hash": "2b9f2ad1127fe6aa4c01458977d7864367dfae5afa69246594e8858ea8c1b549",
       "public_text_verification": {
@@ -5244,7 +5244,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 22564,
       "content_hash": "3d267284ae51b311ceda385568acb81851fe14b4883fed8c95776f5bcd96974f",
       "public_text_verification": {
@@ -5316,7 +5316,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 22541,
       "content_hash": "7867fbd7bff31d630e555aeb202ca55f536284a469ca62350ab2c1a462479e45",
       "public_text_verification": {
@@ -5389,7 +5389,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23530,
       "content_hash": "58e478df70f582d5b883835f54daa02515bcd45774c305bda06710ecdd9b2572",
       "public_text_verification": {
@@ -5463,7 +5463,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 23319,
       "content_hash": "4fc365079504f51ee060bbfad991737cf21a8504b8c2d5e9e45b4bfa83d982fb",
       "public_text_verification": {
@@ -5536,7 +5536,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 20269,
       "content_hash": "9415cf9d88d294f66dcc39db4bb5e284ed01705d3d9c72db0ec29e2c0b34ffa3",
       "public_text_verification": {
@@ -5609,7 +5609,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 21354,
       "content_hash": "fba8052677fbec78bb8b03dc967da8d629af2d260cb5a6291c68b7c9f06c723f",
       "public_text_verification": {
@@ -5683,7 +5683,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 21463,
       "content_hash": "e9d93723792517545f65d53a69a2fe4fb36b957b1e495fb80298b31c0d4cfcb2",
       "public_text_verification": {
@@ -5760,7 +5760,7 @@
         "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 42327,
       "content_hash": "e19a33a4d7a5d3fc433e80e3b91f422421fd4fe1a8beac9ffc609cc99a0af59c",
       "public_text_verification": {
@@ -5838,7 +5838,7 @@
         "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 22234,
       "content_hash": "6631f59a8d0205cd5e609d15c9c72e548e13faeb9660f7a49bf2782d5ea3a47d",
       "public_text_verification": {
@@ -5915,7 +5915,7 @@
         "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "eligible_pedagogical_characters": 29047,
       "content_hash": "d41a0a5357f600630eac51d48ec0ed15e6b43a38b05492fd4eceb34b2054b08e",
       "public_text_verification": {
@@ -5976,7 +5976,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-006",
@@ -6029,7 +6029,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-007",
@@ -6082,7 +6082,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-008",
@@ -6135,7 +6135,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-009",
@@ -6189,7 +6189,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-010",
@@ -6242,7 +6242,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-011",
@@ -6295,7 +6295,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-012",
@@ -6349,7 +6349,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-013",
@@ -6403,7 +6403,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-014",
@@ -6456,7 +6456,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-015",
@@ -6509,7 +6509,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-016",
@@ -6562,7 +6562,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-017",
@@ -6615,7 +6615,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-018",
@@ -6668,7 +6668,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-019",
@@ -6722,7 +6722,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-020",
@@ -6776,7 +6776,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-021",
@@ -6829,7 +6829,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-022",
@@ -6883,7 +6883,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-023",
@@ -6937,7 +6937,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-024",
@@ -6991,7 +6991,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-025",
@@ -7045,7 +7045,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-026",
@@ -7100,7 +7100,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-027",
@@ -7155,7 +7155,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-028",
@@ -7209,7 +7209,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-029",
@@ -7262,7 +7262,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-ART-030",
@@ -7317,7 +7317,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-001",
@@ -7370,7 +7370,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-002",
@@ -7423,7 +7423,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-003",
@@ -7476,7 +7476,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-004",
@@ -7529,7 +7529,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-005",
@@ -7582,7 +7582,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-006",
@@ -7635,7 +7635,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-007",
@@ -7688,7 +7688,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-008",
@@ -7741,7 +7741,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-009",
@@ -7794,7 +7794,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-010",
@@ -7848,7 +7848,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-011",
@@ -7903,7 +7903,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-012",
@@ -7974,7 +7974,7 @@
       },
       "listed_in_active_catalogue": true,
       "eligible_pedagogical_characters": 67159,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "content_hash": "8d2c84a034cc843db81cdc78fe409245bad7f7edeccf3277d24e34040fae89fd"
     },
     {
@@ -8028,7 +8028,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-014",
@@ -8081,7 +8081,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-015",
@@ -8134,7 +8134,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-016",
@@ -8188,7 +8188,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-017",
@@ -8242,7 +8242,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-018",
@@ -8296,7 +8296,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-019",
@@ -8350,7 +8350,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-020",
@@ -8403,7 +8403,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-021",
@@ -8456,7 +8456,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-022",
@@ -8510,7 +8510,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-023",
@@ -8563,7 +8563,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-024",
@@ -8616,7 +8616,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-025",
@@ -8669,7 +8669,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-026",
@@ -8723,7 +8723,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-027",
@@ -8777,7 +8777,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-028",
@@ -8831,7 +8831,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-029",
@@ -8885,7 +8885,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     },
     {
       "id": "VOCE-COG-030",
@@ -8939,7 +8939,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 20000
+      "minimum_pedagogical_characters": 60000
     }
   ],
   "references": [
@@ -10964,8 +10964,8 @@
       "fr"
     ],
     "additional_course_note": "VOCE-NP-002 is a distinct additional course at https://voce.life/cours/voce-np-002; not equivalent to historical VOCE-COG-011.",
-    "technical_threshold_note": "Anciens lecteurs : minimum de 20 000 caractères pédagogiques utiles, éditions plus longues préservées. Nouvelle série architecture et bureaux d’études autorisée le 5 novembre 2026 ; minimum de 75 000 pour les nouveaux cours.",
-    "minimum_eligible_characters": 20000
+    "technical_threshold_note": "60 000 caractères pédagogiques par édition VOCE. Exception pour les trois cours gratuits VOCE Longevity, 20 000 par édition. Préserver les éditions plus longues.",
+    "minimum_eligible_characters": 60000
   },
   "additional_courses": [
     {
@@ -10977,7 +10977,7 @@
         "fr"
       ],
       "eligible_pedagogical_characters": 69904,
-      "minimum_pedagogical_characters": 20000,
+      "minimum_pedagogical_characters": 60000,
       "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
       "listed_in_active_catalogue": true,
       "independent_expert_validated": false,
