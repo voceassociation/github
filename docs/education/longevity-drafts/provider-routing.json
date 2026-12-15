@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "purpose": "VOCE Media translation provider routing",
+  "budget": {
+    "additional_spend_eur": 0,
+    "default_deny": true,
+    "require_verified_free_quota_and_permitted_automation": true
+  },
+  "providers": [
+    {
+      "id": "qwen",
+      "role": "translation",
+      "state": "interactive_verified",
+      "api_verified": false
+    },
+    {
+      "id": "glm",
+      "role": "translation_review",
+      "state": "pending_auth_and_inference"
+    },
+    {
+      "id": "kimi",
+      "role": "long_translation",
+      "state": "pending_auth_and_inference"
+    },
+    {
+      "id": "minimax",
+      "role": "translation",
+      "state": "pending_auth_and_inference"
+    },
+    {
+      "id": "hunyuan",
+      "role": "review",
+      "state": "pending_auth_and_inference"
+    },
+    {
+      "id": "deepseek",
+      "state": "disabled",
+      "review_not_before": "2026-12-18"
+    }
+  ],
+  "release": {
+    "unicode_required": true,
+    "argos_minimum": 95,
+    "critical_medical_errors": 0
+  },
+  "docs": "https://zcode.z.ai/en/docs/configuration"
+}
