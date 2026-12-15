@@ -29,3 +29,15 @@ Avec une prévalence hypothétique de 0,1 %, la même sensibilité et spécifici
 ## Validation prospective des tests multicancers
 
 Dans une cohorte fictive de 5 000 personnes asymptomatiques, 40 cancers sont diagnostiqués en douze mois, dont 12 après un test initial positif. La proportion de 30 % est conditionnée par la fenêtre de suivi et la procédure de vérification ; elle ne mesure pas directement tous les cancers présents au prélèvement. Le suivi des résultats négatifs doit distinguer les diagnostics ultérieurs sans présumer que tous étaient détectables initialement. PATHFINDER est une étude prospective de faisabilité du parcours diagnostique, pas un essai randomisé de réduction de mortalité. Les investigations consécutives aux résultats positifs, leur durée et leurs complications font partie de l'évaluation. Un déplacement de stade ne suffit pas à établir un bénéfice de survie. Source primaire : PMID 37805216, DOI 10.1016/S0140-6736(23)01700-2.
+
+## Fiches et exercices : dépistage moléculaire
+
+| Examen | Objet | Limite essentielle |
+|---|---|---|
+| ctDNA | Variants ou signatures tumorales circulantes | Un résultat négatif n'exclut pas un cancer. |
+| MRD moléculaire | Signal résiduel après traitement | Valeur pronostique distincte du bénéfice d'une intervention. |
+| Méthylation | Signature épigénétique | Dépend de la population et de l'algorithme validé. |
+| Fragmentomique | Profils de fragments d'ADN | Validation externe et contrôle des biais nécessaires. |
+| Séquençage leucocytaire | Identification de variants d'origine hématopoïétique | Ne résout pas toutes les ambiguïtés d'origine. |
+
+Cas fictif : un signal multicancer positif est suivi d'une imagerie non concluante. L'exercice consiste à définir la fenêtre de suivi et le parcours diagnostique prévu par le protocole, sans considérer le signal comme un diagnostic histologique. Un test ne remplace pas les dépistages recommandés. QCM : A une sensibilité de 80 % garantit une VPP de 80 %; B la VPP dépend de la prévalence; C un signal positif confirme un cancer. Réponse B : les faux positifs dépendent de la spécificité et du nombre de personnes sans cancer. QCM : une réduction de chimiothérapie dans DYNAMIC permet-elle d'extrapoler à tous les cancers? Non : population, stade, méthode et stratégie doivent correspondre à l'essai. Source : DOI 10.1056/NEJMoa2200075; DOI 10.1038/s41467-020-17316-z.

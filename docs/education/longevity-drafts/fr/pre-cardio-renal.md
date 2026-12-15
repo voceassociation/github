@@ -27,3 +27,16 @@ Dans SUCCOUR, les écarts-types des variations de fraction d’éjection étaien
 ## Discordance des estimateurs et décision multidisciplinaire
 
 Cas fictif : une patiente de 71 ans, sarcopénique et sous corticoïdes, présente deux estimations de DFG de 68 et 42 mL/min/1,73 m², respectivement par créatinine et cystatine C. Leur différence relative est de 38,2 % par rapport à la première estimation. Sans mesure de référence, aucun des deux chiffres ne peut être désigné comme filtration réelle. La masse musculaire et les glucocorticoïdes peuvent introduire des biais de sens opposés. KDIGO 2024 recommande une estimation combinée si la créatinine est peu fiable et si le résultat influence les décisions ; une mesure du DFG peut être nécessaire lorsque la précision conditionne un traitement à marge étroite. Les unités et la méthode doivent correspondre au protocole pharmacologique : le DFG absolu en mL/min s'obtient en multipliant le DFG indexé par la surface corporelle divisée par 1,73 m², lorsque cette conversion est indiquée. Source : https://kdigo.org/guidelines/ckd-evaluation-and-management/ , sections 1.2 et 4.2.
+
+## Fiches et exercices : risque cardio-rénal
+
+| Examen | Unité ou mesure | Limite |
+|---|---|---|
+| MAPA | mmHg, profil 24 h | Qualité des mesures, sommeil et activités. |
+| Albuminurie UACR | mg/g ou mg/mmol | Variabilité transitoire; confirmer la persistance. |
+| DFG estimé | mL/min/1,73 m² | Équations moins fiables en situation aiguë. |
+| Cystatine C | mg/L | Glucocorticoïdes, inflammation et autres déterminants. |
+| Troponine | ng/L selon méthode | Une élévation indique une lésion myocardique, pas nécessairement un infarctus. |
+| GLS | % | Dépend des conditions de charge et de la reproductibilité. |
+
+La maladie rénale chronique suppose une anomalie structurelle ou fonctionnelle durant au moins trois mois; un DFG préservé n'exclut pas une atteinte rénale persistante. Cas fictif : DFG estimé de 75 et albuminurie persistante sur quatre mois. Question : le DFG seul exclut-il une maladie rénale chronique? Non; les marqueurs d'atteinte rénale doivent être considérés. QCM : une troponine élevée prouve-t-elle un infarctus? Non; l'interprétation exige la dynamique, les symptômes et les preuves d'ischémie. QCM : une discordance créatinine/cystatine justifie-t-elle automatiquement une réduction de dose? Non; vérifier le protocole, les unités et discuter une mesure de référence si nécessaire. Sources : KDIGO 2024, https://kdigo.org/guidelines/ckd-evaluation-and-management/ ; ESC cardio-oncology 2022, DOI 10.1093/eurheartj/ehac244.
