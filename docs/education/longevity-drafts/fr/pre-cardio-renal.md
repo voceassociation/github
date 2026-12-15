@@ -40,3 +40,45 @@ Cas fictif : une patiente de 71 ans, sarcopénique et sous corticoïdes, présen
 | GLS | % | Dépend des conditions de charge et de la reproductibilité. |
 
 La maladie rénale chronique suppose une anomalie structurelle ou fonctionnelle durant au moins trois mois; un DFG préservé n'exclut pas une atteinte rénale persistante. Cas fictif : DFG estimé de 75 et albuminurie persistante sur quatre mois. Question : le DFG seul exclut-il une maladie rénale chronique? Non; les marqueurs d'atteinte rénale doivent être considérés. QCM : une troponine élevée prouve-t-elle un infarctus? Non; l'interprétation exige la dynamique, les symptômes et les preuves d'ischémie. QCM : une discordance créatinine/cystatine justifie-t-elle automatiquement une réduction de dose? Non; vérifier le protocole, les unités et discuter une mesure de référence si nécessaire. Sources : KDIGO 2024, https://kdigo.org/guidelines/ckd-evaluation-and-management/ ; ESC cardio-oncology 2022, DOI 10.1093/eurheartj/ehac244.
+
+## Mesures cardiovasculaires et métaboliques : cinq fiches
+
+**MAPA.** Pression en mmHg enregistrée sur 24 heures; distinguer mesure ambulatoire et automesure à domicile. La qualité des enregistrements, la taille du brassard, le sommeil et les mouvements influencent le résultat. Interpréter selon les seuils propres à la méthode et au référentiel. Les arythmies peuvent réduire la fiabilité de certains appareils.
+
+**ApoB.** Concentration en g/L ou mg/dL, reflet du nombre de particules contenant l'apolipoprotéine B. Elle peut compléter le LDL-cholestérol lorsque la composition des particules varie. Les objectifs dépendent du risque global et des recommandations; ce marqueur n'est pas une indication de traitement isolée. Le jeûne n'est généralement pas indispensable pour ApoB seul.
+
+**Lp(a).** Concentration en nmol/L ou mg/dL; détermination largement génétique. Ne pas convertir par un facteur fixe entre ces unités, car la masse dépend de l'isoforme. Interpréter avec le risque cardiovasculaire global et la méthode analytique. Une valeur élevée n'est pas une preuve de maladie artérielle présente.
+
+**UACR.** Rapport albumine/créatinine urinaire en mg/g ou mg/mmol. Une urine du matin, de préférence de milieu de jet, facilite la confirmation; un échantillon aléatoire peut servir à l'évaluation initiale. Fièvre, exercice et infection peuvent entraîner une élévation transitoire. KDIGO distingue A1 inférieur à 30 mg/g, A2 de 30 à 300 et A3 au-delà de 300. La persistance et la cause doivent être établies.
+
+**HbA1c et CGM.** L'HbA1c est exprimée en % ou mmol/mol; elle représente l'exposition glycémique des semaines précédentes. Le glucose interstitiel mesuré en continu est exprimé en mmol/L ou mg/dL. Les deux mesures ne sont pas interchangeables. Une altération de la durée de vie des globules rouges peut biaiser l'HbA1c; le CGM peut présenter un décalage ou des artefacts. La glycémie plasmatique selon les critères diagnostiques applicables garde son rôle; le CGM seul ne constitue pas un diagnostic de diabète.
+
+### Cardio-oncologie : le ventricule droit
+
+Les paramètres échographiques de déformation du ventricule droit apportent une information différente de la fraction d'éjection gauche. Les études réunies par Faggiano et collaborateurs dans une méta-analyse de 2024 rapportent des changements après anthracyclines. Elles ne démontrent pas qu'une stratégie guidée par le strain droit réduise les hospitalisations ou la mortalité. La charge hémodynamique, la qualité d'acquisition et la technique influencent les résultats. L'absence de corrélation statistique avec la fraction d'éjection gauche ne prouve pas un mécanisme toxique indépendant. L'évaluation du ventricule droit peut compléter l'analyse clinique; aucun seuil de variation isolé ne doit être interprété ici comme une indication d'interrompre un traitement. Référence : https://pubmed.ncbi.nlm.nih.gov/39594841/ .
+
+### Cas fictifs et évaluation
+Cas C : patient diabétique avec HbA1c moyenne apparemment satisfaisante mais épisodes nocturnes évocateurs d'hypoglycémie. Une moyenne ne décrit pas toute la distribution des valeurs. Vérifier les mesures et discuter une évaluation adaptée avec l'équipe soignante.
+Cas D : homme de 50 ans ayant un antécédent familial vasculaire précoce et LDL-cholestérol normal. La Lp(a) peut apporter une information supplémentaire sur le risque; la décision repose sur l'ensemble des facteurs.
+
+1. ApoB renseigne principalement sur : A HDL; B particules athérogènes; C glycémie; D filtration. Réponse B.
+2. Lp(a) est largement déterminée par : A alimentation immédiate; B génétique; C heure du prélèvement; D posture. Réponse B.
+3. UACR 450 mg/g appartient à : A A1; B A2; C A3; D G4. Réponse C : A3 est au-delà de 300 mg/g; G4 est une catégorie de filtration.
+4. L'HbA1c peut être biaisée par : A modification de la survie érythrocytaire; B couleur des yeux; C taille du brassard; D saturation du capteur. Réponse A.
+5. La MAPA aide à reconnaître : A hypertension de blouse blanche; B infarctus certain; C cancer; D fracture. Réponse A.
+
+```mermaid
+flowchart TD
+ A["Risque rénal"] --> B["DFG estimé"]
+ A --> C["Rapport albumine créatinine"]
+ B --> D["Confirmer chronicité et cause"]
+ C --> D
+```
+```mermaid
+flowchart LR
+ A["HbA1c moyenne"] --> C["Interprétation contextualisée"]
+ B["Profil glycémique et symptômes"] --> C
+ C --> D["Discussion clinique"]
+```
+
+Sources : https://kdigo.org/guidelines/ckd-evaluation-and-management/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7446301/ ; https://pubmed.ncbi.nlm.nih.gov/39594841/ .

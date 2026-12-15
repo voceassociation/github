@@ -41,3 +41,45 @@ Dans une cohorte fictive de 5 000 personnes asymptomatiques, 40 cancers sont dia
 | Séquençage leucocytaire | Identification de variants d'origine hématopoïétique | Ne résout pas toutes les ambiguïtés d'origine. |
 
 Cas fictif : un signal multicancer positif est suivi d'une imagerie non concluante. L'exercice consiste à définir la fenêtre de suivi et le parcours diagnostique prévu par le protocole, sans considérer le signal comme un diagnostic histologique. Un test ne remplace pas les dépistages recommandés. QCM : A une sensibilité de 80 % garantit une VPP de 80 %; B la VPP dépend de la prévalence; C un signal positif confirme un cancer. Réponse B : les faux positifs dépendent de la spécificité et du nombre de personnes sans cancer. QCM : une réduction de chimiothérapie dans DYNAMIC permet-elle d'extrapoler à tous les cancers? Non : population, stade, méthode et stratégie doivent correspondre à l'essai. Source : DOI 10.1056/NEJMoa2200075; DOI 10.1038/s41467-020-17316-z.
+
+## Dépistages établis et innovations : cinq fiches
+
+**FIT colorectal.** Recherche immunologique d'hémoglobine humaine dans les selles. Les résultats quantitatifs sont souvent exprimés en µg Hb/g de selles; les concentrations dans le tampon ne sont pas directement interchangeables entre dispositifs. Le seuil, l'âge et l'intervalle dépendent du programme local. Respecter le kit de recueil. Un résultat positif appelle une évaluation du côlon selon le parcours prévu; un résultat négatif ne doit pas retarder l'évaluation de symptômes.
+
+**ctDNA colorectal.** Fraction allélique, copies ou résultat qualitatif selon méthode. La recherche de maladie résiduelle est distincte de la recherche de mutations actionnables en maladie avancée. Les conditions de prélèvement dépendent du tube et de la procédure validée. La preuve pronostique ne démontre pas systématiquement le bénéfice d'une intervention.
+
+**Mammographie et tomosynthèse.** Imagerie radiologique du sein; BI-RADS est une classification de compte rendu, pas une unité physique. La densité mammaire, le risque individuel et la qualité des images influencent l'interprétation. Les examens complémentaires dépendent du risque, des résultats et des recommandations. La mammographie n'est pas remplacée par une biopsie liquide ou une thermographie non validée pour cet usage.
+
+**HPV à haut risque et cytologie.** Détection moléculaire d'infection à HPV oncogène et analyse des anomalies cellulaires. Ce sont des examens différents, utilisés selon l'âge et le protocole de dépistage ou de triage. Une infection positive ne signifie pas un cancer; une infection peut être transitoire. Le prélèvement et le transport doivent suivre les instructions du test.
+
+**PSA.** Concentration sérique en ng/mL. Une élévation peut accompagner une affection bénigne ou une inflammation prostatique; elle ne prouve pas un cancer. L'évaluation du bénéfice et des risques du dépistage relève d'une décision informée et du contexte national. Les circonstances de prélèvement sont documentées.
+
+### Évaluer un programme, pas seulement un test
+
+Une étude multicancer doit distinguer la répétabilité analytique, la validité clinique, le bénéfice du parcours d'investigation et l'effet sur la population. Le surdiagnostic désigne une maladie réellement présente qui ne serait pas devenue cliniquement manifeste sans dépistage. Il se distingue du faux positif. Son estimation nécessite un suivi et des méthodes adaptées; les essais randomisés sont particulièrement informatifs. Les études observationnelles ne prouvent pas à elles seules un effet causal sur la mortalité. Une étude rétrospective sur échantillons archivés peut être utile pour explorer une fenêtre préclinique mais ne permet pas automatiquement de prédire la performance dans un programme prospectif. Le coût, les complications, les délais et l'équité d'accès appartiennent au bilan de bénéfice et de risque. Un résultat positif doit être accompagné d'un parcours de confirmation défini; la détection ne vaut pas diagnostic histologique.
+
+### Cas fictifs et évaluation
+Cas C : après résection d'un cancer colorectal, un signal moléculaire réapparaît. Examiner la méthode, le stade et le contexte de surveillance en réunion multidisciplinaire; ne pas déclencher automatiquement un traitement ou une investigation invasive sur ce seul résultat.
+Cas D : femme de 52 ans, mammographie négative, seins denses et antécédent familial. La densité peut limiter la sensibilité. Évaluer le risque global et les indications d'imagerie complémentaire; la négativité n'est pas une garantie absolue.
+
+1. FIT recherche : A PSA; B hémoglobine humaine; C glucose; D calcium. Réponse B : il détecte du sang dans les selles par immunologie.
+2. Un signal MRD positif prouve-t-il un bénéfice de traitement? A oui; B non; C seulement après 60 ans; D selon la couleur du tube. Réponse B : une stratégie interventionnelle doit être évaluée.
+3. BI-RADS est : A une unité; B une classification radiologique; C une mutation; D une dose. Réponse B.
+4. HPV positif signifie : A cancer certain; B infection détectée; C métastase; D absence de risque. Réponse B : le triage dépend du protocole.
+5. PSA peut augmenter en cas de : A prostatite; B myopie; C fracture du poignet; D surdité. Réponse A : la spécificité n'est pas absolue.
+
+```mermaid
+flowchart TD
+ A["Personne éligible au dépistage"] --> B["FIT selon programme"]
+ B --> C{"Résultat positif"}
+ C -->|Oui| D["Évaluation colique selon protocole"]
+ C -->|Non| E["Suivi selon programme et symptômes"]
+```
+```mermaid
+flowchart LR
+ A["Validité analytique"] --> B["Validité clinique"]
+ B --> C["Utilité du parcours"]
+ C --> D["Bénéfice populationnel"]
+```
+
+Sources : https://www.cancer.gov/types/colorectal/hp/colorectal-screening-pdq ; https://www.who.int/publications-detail-redirect/9789240030824 ; DOI 10.1038/s41467-020-17316-z.

@@ -72,3 +72,43 @@ flowchart TD
 ```
 
 Sources de référence à contrôler : https://kdigo.org/guidelines/ckd-mbd/ ; https://kdigo.org/guidelines/ckd-evaluation-and-management/ ; PMID 36510335 ; DOI 10.1056/NEJMoa1205624. Les valeurs de référence dépendent du laboratoire; aucune plage universelle ni prescription individualisée n'est proposée.
+
+## Imagerie, risque et prévention : cinq fiches complémentaires
+
+**DXA.** La densité minérale surfacique est exprimée en g/cm². Le T-score est une différence standardisée, exprimée en nombre d'écarts-types, non une densité. Chez la femme ménopausée et l'homme de 50 ans ou plus, un T-score de −2,5 ou moins aux sites appropriés satisfait le critère densitométrique d'ostéoporose. Ce seuil ne résume pas le risque clinique. Positionnement, artefacts et comparaison sur appareil compatible conditionnent le suivi. Une arthrose lombaire peut augmenter artificiellement la mesure.
+
+**TBS.** Indice de texture calculé sur l'image DXA lombaire, sans unité. Il apporte une information complémentaire sur le risque de fracture; ce n'est pas une mesure directe de la microarchitecture. Respecter la plage d'IMC et les conditions validées du logiciel utilisé. Il ne doit pas déterminer seul un traitement.
+
+**QCT.** Estimation volumétrique en mg/cm³ selon une calibration validée; la méthode peut être dédiée ou opportuniste. L'utilisation d'un scanner existant ne nécessite pas une nouvelle irradiation, mais une acquisition dédiée expose aux rayons X. Les seuils ne sont pas interchangeables avec ceux de la DXA. Une prothèse ou une lésion focale peut également produire des artefacts.
+
+**VFA.** Imagerie latérale par densitométrie permettant de rechercher des déformations vertébrales compatibles avec des fractures. L'indication repose sur le contexte clinique et les critères applicables, non sur la seule perte de taille. Une image équivoque, une déformation atypique ou une suspicion tumorale nécessite une autre évaluation.
+
+**FRAX.** Estimation probabiliste à dix ans de fracture majeure et de hanche, en pourcentage, à partir de facteurs cliniques, avec ou sans densité du col fémoral. Le modèle dépend du pays et n'intègre pas parfaitement tous les risques, notamment les chutes répétées ou certaines expositions thérapeutiques. Il ne constitue pas une indication universelle de prescription.
+
+Le remodelage est couplé au fonctionnement musculaire et au maintien de l'équilibre. Une stratégie de prévention comporte une évaluation des chutes, de la mobilité, des apports nutritionnels et des médicaments susceptibles de favoriser les chutes. L'activité physique adaptée vise la fonction et la force, sans supposer que toute augmentation de densité entraîne une réduction proportionnelle des fractures. Chez une personne ayant une atteinte osseuse tumorale ou une fracture récente, les contraintes mécaniques doivent être évaluées par l'équipe de soins. Une image de composition corporelle sur un scanner oncologique peut contribuer à identifier une faible masse musculaire; elle ne suffit pas à diagnostiquer à elle seule la sarcopénie, qui comporte une dimension fonctionnelle. Une faible masse musculaire modifie aussi la production de créatinine. Les estimations rénales discordantes sont donc particulièrement pertinentes pour les personnes fragiles. Elles ne permettent pas d'identifier la filtration vraie sans référence indépendante.
+
+### Cas fictifs et évaluation
+Cas C : femme de 68 ans, T-score fémoral −2,4, antécédent de fracture du poignet après chute de sa hauteur. Le seuil densitométrique d'ostéoporose n'est pas atteint sur cette mesure. L'antécédent fracturaire peut néanmoins modifier fortement le risque clinique. Il faut préciser le mécanisme de fracture et les autres facteurs avant de discuter la prévention.
+Cas D : homme de 72 ans avec prothèse de hanche droite et arthrose lombaire. Vérifier si le col fémoral gauche est mesurable; selon le contexte, un autre site DXA ou une QCT peut être discuté. Aucun examen ne garantit l'absence d'artefact.
+
+6. Le T-score représente : A densité volumique; B écart standardisé; C concentration sanguine; D probabilité. Réponse B : il situe la mesure par rapport à une population de référence.
+7. Le TBS mesure-t-il directement les travées? A oui; B non; C uniquement chez l'homme; D uniquement après fracture. Réponse B : c'est un indice de texture.
+8. Une arthrose lombaire peut : A augmenter artificiellement la DXA; B abolir toute fracture; C normaliser le CTX; D réduire le DFG. Réponse A : les remaniements dégénératifs influencent la mesure.
+9. La QCT fournit : A mg/cm³; B mmHg; C pg/mL; D U/L. Réponse A : densité volumétrique.
+10. FRAX est : A une preuve de fracture; B un modèle de risque; C une IRM; D un traitement. Réponse B : sa calibration dépend du pays.
+
+```mermaid
+flowchart TD
+ A["Risque clinique"] --> B["DXA si indiquée"]
+ B --> C["Vérifier les artefacts"]
+ C --> D["Interpréter avec fractures et facteurs de risque"]
+ D --> E["Discuter prévention et suivi"]
+```
+```mermaid
+flowchart LR
+ A["Mobilité et force"] --> B["Risque de chute"]
+ C["Résistance osseuse"] --> D["Risque de fracture"]
+ B --> D
+```
+
+Référentiel : https://iscd.org/official-positions-2023/ . Les données de composition corporelle proposées par DeepSeek restent à documenter avant insertion de chiffres d'études.
