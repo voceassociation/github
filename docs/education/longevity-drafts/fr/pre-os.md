@@ -112,3 +112,43 @@ flowchart LR
 ```
 
 Référentiel : https://iscd.org/official-positions-2023/ . Les données de composition corporelle proposées par DeepSeek restent à documenter avant insertion de chiffres d'études.
+
+## Prévenir les fractures : relier le squelette à la vie quotidienne
+
+Le risque de fracture naît de la rencontre entre la résistance du squelette et la contrainte mécanique appliquée. La prévention ne doit donc pas se limiter au résultat densitométrique. Une personne dont la densité osseuse est modérément diminuée peut présenter un risque important si elle chute fréquemment. À l'inverse, une amélioration d'un marqueur biologique ne garantit pas qu'une personne conservera son autonomie. La consultation préventive examine les antécédents de chute, la marche, la vision, les chaussures, l'environnement et les médicaments qui peuvent perturber la vigilance ou l'équilibre. Le bilan évalue aussi les antécédents de fracture, leur mécanisme et la trajectoire de taille et de poids. Il est utile de distinguer une chute accidentelle d'une chute accompagnée d'une perte de connaissance : leur évaluation ne répond pas aux mêmes questions.
+
+Le tissu osseux est un tissu vivant qui s'adapte aux sollicitations. Les ostéocytes détectent les contraintes mécaniques, les ostéoclastes résorbent la matrice et les ostéoblastes contribuent à sa reconstruction. La perte de masse osseuse après la ménopause est liée notamment à la modification des signaux hormonaux qui régulent ce couplage. L'âge, l'inactivité, la dénutrition, certaines maladies et certains traitements peuvent modifier la qualité de la matrice ou la quantité de tissu. L'exercice adapté vise notamment la force musculaire et l'équilibre. Une personne ayant une douleur inexpliquée, une fracture récente ou une atteinte tumorale doit bénéficier d'une évaluation avant un programme de contraintes mécaniques importantes. L'objectif de prévention est une mobilité sûre, pas une performance sportive imposée à tous.
+
+L'alimentation apporte des protéines et des minéraux indispensables au maintien des tissus; le statut vitaminique D dépend également de facteurs individuels. Une évaluation nutritionnelle est pertinente lorsque le poids diminue involontairement, lorsque l'alimentation devient restrictive ou lorsque l'appétit diminue au cours d'une maladie. L'augmentation empirique des apports en calcium ne convient pas à toutes les situations, notamment en présence d'une maladie rénale ou d'un trouble du métabolisme calcique. La nécessité d'une supplémentation relève de l'évaluation clinique. Il faut également considérer la santé buccodentaire lorsque des traitements osseux sont discutés. Une fiche de prévention utile précise quels éléments peuvent être modifiés et quels signaux nécessitent une consultation.
+
+### Fiches supplémentaires
+**Imagerie par résonance magnétique.** Elle renseigne sur la moelle osseuse, les tissus mous et certaines fractures; les séquences sont choisies selon la question. Elle ne mesure pas la DMO au sens de la DXA. Vérifier la compatibilité des implants et la nécessité éventuelle de contraste. L'IRM n'est pas un test systématique de dépistage de l'ostéoporose.
+
+**Radiographie conventionnelle.** Elle aide à caractériser certaines fractures et déformations. Une radiographie normale n'exclut pas une fragilité osseuse. La localisation des symptômes, l'examen clinique et la comparaison avec des images antérieures guident son usage.
+
+**Évaluation fonctionnelle.** Les tests de lever de chaise, de marche ou d'équilibre peuvent documenter la fonction. Leur durée ou leur score dépend d'un protocole reproductible. Ils ne remplacent ni l'imagerie ni le diagnostic médical. Préciser les aides techniques utilisées et les raisons d'interruption du test.
+
+### Questions de consolidation
+11. Quel résultat constitue une mesure directe de la densité surfacique? A DXA; B PTH; C vitesse de marche; D calcium ionisé. Réponse A : la DXA quantifie la densité projetée.
+12. Une radiographie normale exclut-elle la fragilité? A oui; B non; C seulement chez les femmes; D uniquement après 70 ans. Réponse B : elle n'évalue pas directement toutes les propriétés du squelette.
+13. Quel acteur détecte notamment les contraintes mécaniques? A ostéocyte; B hématie; C lymphocyte circulant; D plaquette. Réponse A : les ostéocytes participent à la mécanotransduction.
+14. Une chute avec perte de connaissance doit-elle être assimilée à un simple défaut d'équilibre? A oui; B non; C toujours en présence d'arthrose; D seulement si DXA normale. Réponse B : les causes possibles imposent une évaluation distincte.
+15. Une augmentation d'un biomarqueur prouve-t-elle une prévention des fractures? A oui; B non; C uniquement si le calcium est normal; D seulement en dialyse. Réponse B : la validité d'un marqueur de substitution doit être établie.
+16. L'IRM remplace-t-elle la DXA pour la densitométrie standard? A oui; B non; C toujours en oncologie; D uniquement au col fémoral. Réponse B : les méthodes répondent à des questions différentes.
+17. Quel élément modifie le risque sans nécessairement modifier immédiatement la DMO? A fréquence des chutes; B numéro du dossier; C jour de naissance; D couleur des yeux. Réponse A : le risque mécanique dépend aussi de l'exposition aux chutes.
+18. Une dénutrition peut-elle contribuer à la fragilité? A oui; B non; C seulement si PTH supprimée; D uniquement après dialyse. Réponse A : la perte musculaire et les apports insuffisants peuvent intervenir.
+19. Faut-il interpréter une variation DXA sans connaître la précision du site? A oui; B non; C toujours si le T-score augmente; D selon le jour. Réponse B : la variation doit dépasser l'incertitude pertinente.
+20. Quelle finalité est centrale? A multiplier les examens; B réduire fractures et perte d'autonomie; C normaliser tous les chiffres; D supprimer toute activité. Réponse B : les décisions doivent viser des bénéfices pertinents pour la personne.
+
+```mermaid
+flowchart TD
+ A["Évaluation préventive"] --> B["Risque osseux"]
+ A --> C["Risque de chute"]
+ A --> D["Nutrition et fonction"]
+ B --> E["Plan de prévention contextualisé"]
+ C --> E
+ D --> E
+```
+
+### Repères documentaires
+ISCD, Official Adult Positions, https://iscd.org/official-positions-2023/ . La comparaison entre méthodes, la précision du suivi et les indications de VFA doivent être interprétées selon ces positions et les recommandations locales. Les innovations de prévention des fractures et les dispositifs physiques nécessitent une lecture distincte des essais cliniques et des autorisations; aucun bénéfice de fracture n'est attribué ici à un dispositif sur la seule base de sa disponibilité.

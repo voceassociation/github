@@ -82,3 +82,70 @@ flowchart LR
 ```
 
 Sources : https://kdigo.org/guidelines/ckd-evaluation-and-management/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7446301/ ; https://pubmed.ncbi.nlm.nih.gov/39594841/ .
+
+## Le système cardio-rénal-métabolique : mécanismes et prévention
+
+Le cœur et les reins participent ensemble à la régulation de la perfusion, du volume circulant et de la pression artérielle. Une baisse de perfusion, une congestion ou une modification du tonus vasculaire peut influencer la filtration rénale. Réciproquement, une atteinte rénale peut modifier l'équilibre hydrosodé et les mécanismes hormonaux qui participent à la régulation tensionnelle. Cette interaction ne signifie pas que toute variation de créatinine est une lésion irréversible. Le contexte hémodynamique, la trajectoire et les traitements doivent être examinés. Une mesure isolée est une photographie et non un diagnostic longitudinal.
+
+L'athérosclérose implique notamment la rétention de particules contenant ApoB dans la paroi artérielle et des réponses inflammatoires. La concentration de LDL-cholestérol et celle d'ApoB décrivent des dimensions liées mais différentes de la circulation des lipoprotéines. Une personne ayant un résultat lipidique apparemment rassurant peut avoir d'autres déterminants de risque, tels qu'une hypertension, un tabagisme, un diabète ou un antécédent familial. Une prévention adaptée examine ces facteurs conjointement, plutôt que de considérer un biomarqueur comme un verdict individuel.
+
+L'insuline contribue à la régulation du métabolisme du glucose. L'insulinorésistance et les altérations de la sécrétion peuvent participer à la dysglycémie. L'exposition glycémique prolongée affecte plusieurs tissus, mais les complications ne sont pas réductibles à une seule valeur. La glycémie varie au cours de la journée; l'HbA1c résume une exposition moyenne influencée par la biologie érythrocytaire. Les méthodes de mesure doivent être distinguées des critères diagnostiques. Les standards ADA 2026 ne retiennent pas le CGM seul comme méthode établie de dépistage ou de diagnostic du diabète. Lorsque la relation HbA1c-glycémie est perturbée, les critères de glucose plasmatique prennent une importance particulière.
+
+Une évaluation préventive examine également l'activité physique, la qualité du sommeil, le tabac, les apports alimentaires et les obstacles sociaux à la continuité du suivi. Une personne âgée ou fragile n'a pas nécessairement les mêmes priorités qu'une personne jeune présentant un facteur de risque isolé. L'objectif n'est pas de rechercher systématiquement tous les biomarqueurs disponibles. Il est de sélectionner les informations susceptibles de modifier une décision, en limitant les mesures redondantes. Les capteurs connectés peuvent aider à documenter certaines trajectoires, à condition de connaître leur validation, leurs erreurs et leurs usages autorisés.
+
+### Cinq fiches complémentaires
+**Glycémie plasmatique.** Concentration en mmol/L ou mg/dL. Le contexte de jeûne, le délai de traitement du prélèvement et une maladie aiguë influencent l'interprétation. Le diagnostic repose sur des critères validés et, en l'absence d'hyperglycémie évidente, sur une confirmation appropriée.
+
+**NT-proBNP.** Concentration en pg/mL ou ng/L. Marqueur de contrainte myocardique utilisé notamment dans l'évaluation d'une suspicion d'insuffisance cardiaque. L'âge, la fonction rénale, le rythme et l'adiposité influencent la valeur. Un résultat élevé n'établit pas à lui seul le mécanisme de la dyspnée.
+
+**Électrocardiogramme.** Enregistrement des signaux électriques cardiaques; fréquence, intervalles et morphologie sont interprétés selon le contexte. Un tracé standard normal ne permet pas d'exclure toutes les arythmies intermittentes ou toute maladie cardiaque.
+
+**Échocardiographie.** Imagerie ultrasonore de la structure et de la fonction cardiaque. La fraction d'éjection, les volumes, les valves et les paramètres de déformation répondent à des questions complémentaires. La qualité de la fenêtre et les conditions de charge limitent la précision; un résultat isolé ne résume pas la tolérance à l'effort.
+
+**Mesure du DFG par marqueur exogène.** Estimation de la filtration à partir de la clairance d'un marqueur administré selon un protocole. Elle peut être discutée lorsque la précision est déterminante et les estimations usuelles incertaines. Le protocole, les unités et la disponibilité importent. Elle n'est pas nécessaire pour chaque bilan de prévention.
+
+### Cas fictifs complémentaires
+Cas E : personne présentant une pression artérielle élevée au cabinet et des valeurs domestiques plus basses. Vérifier le matériel, les circonstances de mesure et discuter une confirmation adaptée. Il ne faut pas conclure sur la base d'une valeur isolée.
+Cas F : une personne présente une dyspnée et une élévation du NT-proBNP, avec une maladie rénale connue. Le biomarqueur ne suffit pas à attribuer la dyspnée à un mécanisme unique. L'évaluation clinique et l'imagerie adaptée sont nécessaires; un symptôme aigu ou sévère impose une prise en charge rapide.
+
+### Questions de consolidation
+6. Une créatinine basse garantit-elle un DFG normal? A oui; B non; C uniquement si femme; D si glycémie normale. Réponse B : sa production dépend notamment du muscle.
+7. Quel marqueur doit être confirmé dans le contexte de la chronicité? A albuminurie; B couleur des yeux; C numéro de téléphone; D taille du brassard. Réponse A : une élévation peut être transitoire.
+8. Quel examen analyse directement l'activité électrique cardiaque? A ECG; B DXA; C FIT; D PSA. Réponse A.
+9. Le NT-proBNP est-il indépendant de la fonction rénale? A oui; B non; C uniquement après 50 ans; D si jeûne. Réponse B : le contexte rénal influence son interprétation.
+10. Une valeur élevée de troponine prouve-t-elle automatiquement un infarctus? A oui; B non; C si HDL élevé; D si sommeil normal. Réponse B : il faut distinguer lésion myocardique et mécanisme ischémique.
+11. Peut-on convertir toutes les valeurs de Lp(a) par un facteur universel mg/dL vers nmol/L? A oui; B non; C seulement chez les hommes; D si à jeun. Réponse B : les isoformes diffèrent.
+12. Le CGM seul est-il une méthode diagnostique établie du diabète? A oui; B non; C toujours si capteur neuf; D après un seul repas. Réponse B : les critères diagnostiques validés restent nécessaires.
+13. Une HbA1c moyenne décrit-elle toutes les hypoglycémies? A oui; B non; C si LDL normal; D si MAPA normale. Réponse B : une moyenne masque la variabilité.
+14. Une fraction d'éjection normale exclut-elle toute dysfonction cardiaque? A oui; B non; C seulement si jeune; D si PTH normale. Réponse B : elle ne décrit pas toutes les dimensions fonctionnelles.
+15. Quel facteur peut fausser une mesure tensionnelle? A brassard inadapté; B couleur des chaussures; C nom du laboratoire; D groupe sanguin seul. Réponse A.
+16. Un DFG indexé est-il toujours identique au DFG absolu? A oui; B non; C seulement si diabète; D si calcium normal. Réponse B : la surface corporelle et le contexte de calcul importent.
+17. La cystatine C est-elle exempte de déterminants extrarénaux? A oui; B non; C si à jeun; D si jeune. Réponse B : des facteurs non rénaux peuvent modifier sa concentration.
+18. Une diminution du strain droit prouve-t-elle qu'une intervention améliore la survie? A oui; B non; C si l'IA est utilisée; D si la tension est normale. Réponse B : une stratégie doit démontrer son utilité clinique.
+19. Quelle information complète l'estimation du DFG dans la classification rénale? A albuminurie; B couleur des cheveux; C taille du capteur; D date du rendez-vous. Réponse A : elle renseigne sur une dimension différente.
+20. Quel objectif guide le choix des examens? A obtenir le plus de chiffres; B améliorer une décision pertinente; C remplacer tout entretien; D normaliser chaque marqueur isolé. Réponse B : les examens servent une question clinique.
+
+```mermaid
+flowchart LR
+ A["Perfusion et congestion"] --> B["Fonction rénale"]
+ B --> C["Volume et pression"]
+ C --> A
+```
+```mermaid
+flowchart TD
+ A["Évaluation métabolique"] --> B["Glycémie plasmatique"]
+ A --> C["HbA1c selon contexte"]
+ B --> D["Critères diagnostiques et confirmation"]
+ C --> D
+```
+```mermaid
+flowchart TD
+ A["Symptômes et risque"] --> B["Examen clinique"]
+ B --> C["Biomarqueurs si indiqués"]
+ B --> D["Imagerie si indiquée"]
+ C --> E["Interprétation intégrée"]
+ D --> E
+```
+
+### Repères documentaires
+KDIGO, https://kdigo.org/guidelines/ckd-evaluation-and-management/ ; ADA Standards of Care 2026, diagnostic et classification, https://diabetesjournals.org/care/article-split/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes . Les indications et les objectifs thérapeutiques doivent être individualisés dans le cadre médical approprié. Les capteurs grand public ne bénéficient pas automatiquement des mêmes validations que les dispositifs utilisés pour une indication clinique.

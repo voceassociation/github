@@ -83,3 +83,66 @@ flowchart LR
 ```
 
 Sources : https://www.cancer.gov/types/colorectal/hp/colorectal-screening-pdq ; https://www.who.int/publications-detail-redirect/9789240030824 ; DOI 10.1038/s41467-020-17316-z.
+
+## Prévention et détection : comprendre le parcours avant de choisir un test
+
+La prévention primaire agit sur la probabilité de développer un cancer; la détection précoce cherche à reconnaître une maladie ou une lésion précancéreuse avant certaines conséquences cliniques. Il est essentiel de distinguer le dépistage d'une personne sans symptômes, l'investigation d'une personne symptomatique, le diagnostic histologique et la surveillance après traitement. Un test proposé dans l'une de ces situations ne conserve pas automatiquement la même utilité dans les autres. Le tabac, les expositions professionnelles, les infections oncogènes, l'alcool, la susceptibilité familiale et certains facteurs métaboliques contribuent au risque selon le cancer considéré. La vaccination contre le HPV et celle contre l'hépatite B agissent sur des mécanismes infectieux précis. Elles ne dispensent pas de suivre les recommandations de dépistage pertinentes.
+
+Une cellule tumorale acquiert des modifications qui peuvent affecter la prolifération, la réparation de l'ADN, la différenciation ou les interactions avec le système immunitaire. L'accumulation de ces modifications n'est ni uniforme ni prévisible à partir d'un seul signal biologique. Des clones bénins peuvent également porter des variants somatiques. Certaines lésions évoluent lentement, d'autres rapidement. La précocité d'une détection dépend donc de la biologie du cancer, du seuil du test, de la fréquence des prélèvements et de la population étudiée. Lorsque des traces moléculaires sont détectables avant les symptômes, il reste à démontrer que la conduite qui en découle améliore des critères cliniques pertinents.
+
+L'information préalable au dépistage doit décrire les suites possibles. Un résultat positif peut conduire à des examens complémentaires, à une attente prolongée ou à une biopsie. Un résultat négatif ne doit pas être utilisé pour écarter un symptôme qui nécessite une investigation. Un résultat indéterminé demande parfois un nouveau prélèvement. Les personnes doivent pouvoir comprendre pourquoi le programme recommande un examen plutôt qu'un autre et quelles conséquences peuvent découler d'une détection. L'âge, les antécédents familiaux, les maladies associées, les ressources disponibles et les recommandations nationales modifient le choix. Un programme de prévention n'est pas un catalogue universel d'examens.
+
+### Cinq fiches supplémentaires
+**Coloscopie.** Examen endoscopique permettant d'inspecter la muqueuse colorectale et, lorsque cela est indiqué, de prélever ou retirer des lésions. La qualité de la préparation et la complétude de l'examen sont importantes. Les risques comprennent notamment ceux liés au geste invasif et à la sédation. Son indication dépend du parcours et des résultats antérieurs.
+
+**Scanner thoracique à faible dose.** Technique d'imagerie utilisée dans certains programmes ciblant les personnes présentant un risque élevé de cancer pulmonaire. Les critères d'éligibilité varient. Les nodules ne sont pas tous malins; leur interprétation exige un protocole de suivi. Ce n'est pas une justification pour réaliser des scanners répétés chez toute personne asymptomatique.
+
+**IRM mammaire.** Technique complémentaire dans certaines situations de risque élevé ou de bilan diagnostique. Elle peut détecter des anomalies non visibles sur la mammographie, mais génère aussi des résultats qui nécessitent clarification. Vérifier les contre-indications, le protocole et les précautions relatives au contraste. Elle n'est pas interchangeable avec la mammographie pour toutes les populations.
+
+**Histopathologie.** Analyse des tissus prélevés, intégrant morphologie et, si indiqué, immunohistochimie et tests moléculaires. La représentativité du prélèvement, la fixation et la qualité de l'échantillon conditionnent le résultat. Un signal sanguin n'est pas équivalent à une caractérisation tissulaire.
+
+**Conseil génétique et test constitutionnel.** Recherche de variants hérités dans un cadre approprié, distincte du profilage somatique tumoral. Un variant de signification incertaine ne doit pas être traité comme un variant pathogène. Le consentement et l'information sur les conséquences familiales font partie du parcours.
+
+### Cas fictifs complémentaires
+Cas E : une personne consulte pour du sang visible dans les selles et présente un FIT négatif réalisé en dehors d'un programme. La question est diagnostique, non celle du simple dépistage. Le résultat négatif ne suffit pas à écarter une cause nécessitant une investigation.
+Cas F : une personne sans symptômes demande un test multicancer après avoir lu une publicité mentionnant une spécificité élevée. L'entretien doit distinguer performance, prévalence, suites d'un résultat positif et preuves de bénéfice populationnel. Le test ne remplace pas les dépistages établis.
+
+### Évaluation structurée
+6. La vaccination HPV appartient principalement à : A prévention primaire; B diagnostic histologique; C surveillance MRD; D imagerie. Réponse A : elle vise la prévention de certaines infections oncogènes.
+7. Un variant constitutionnel diffère d'un variant somatique par : A son origine; B sa couleur; C le poids du patient; D le type de scanner. Réponse A : un variant constitutionnel peut être hérité, contrairement à une modification acquise limitée à un clone.
+8. Le surdiagnostic correspond à : A un cancer réel qui ne serait pas devenu manifeste sans dépistage; B toute erreur analytique; C une infection HPV; D une biopsie normale. Réponse A : il ne se confond pas avec un faux positif.
+9. Une survie depuis le diagnostic plus longue prouve-t-elle une mortalité réduite? A oui; B non; C toujours après cinq ans; D uniquement si biopsie positive. Réponse B : le biais d'avance au diagnostic peut expliquer cette différence.
+10. Quel paramètre influence fortement la VPP à sensibilité et spécificité constantes? A prévalence; B couleur du laboratoire; C jour de prélèvement seul; D numéro de lot seul. Réponse A : il détermine le rapport entre personnes atteintes et non atteintes.
+11. Une IRM mammaire remplace-t-elle universellement la mammographie? A oui; B non; C uniquement en été; D si absence de douleur. Réponse B : indications et stratégies diffèrent.
+12. Quelle technique permet une caractérisation tissulaire? A histopathologie; B MAPA; C DXA; D HbA1c. Réponse A : elle examine le prélèvement.
+13. Quel résultat demande une interprétation spécifique et ne constitue pas automatiquement une mutation pathogène? A variant de signification incertaine; B tension artérielle; C densité osseuse; D fréquence cardiaque. Réponse A : la classification doit être documentée.
+14. Un FIT négatif exclut-il toute cause de saignement? A oui; B non; C seulement après vaccination; D uniquement chez les femmes. Réponse B : la situation symptomatique nécessite un raisonnement distinct.
+15. Quel critère doit être évalué en plus du rendement d'un test? A complications du parcours; B couleur de l'emballage; C nom du modèle informatique seul; D nombre de publicités. Réponse A : le bénéfice net tient compte des dommages.
+16. Un test de MRD validé dans un cancer est-il automatiquement validé dans tous les cancers? A oui; B non; C si le tube est identique; D si l'âge est identique. Réponse B : la population et l'indication sont déterminantes.
+17. Le scanner à faible dose est-il recommandé à toute personne sans symptômes? A oui; B non; C en fonction de la météo; D si le PSA est normal. Réponse B : les programmes ont des critères de risque.
+18. Quelle étape suit normalement un signal positif dans un programme? A parcours de confirmation adapté; B traitement automatique; C arrêt de tout suivi; D déclaration de guérison. Réponse A : le signal n'est pas un diagnostic final.
+19. Une étude de performance analytique suffit-elle pour établir un bénéfice de santé publique? A oui; B non; C uniquement avec IA; D si le coût est faible. Réponse B : il faut étudier les résultats du programme.
+20. Quel élément doit être expliqué avant un dépistage? A bénéfices et risques; B promesse de certitude; C absence de tout faux positif; D obligation universelle. Réponse A : une décision informée reconnaît les limites.
+
+```mermaid
+flowchart TD
+ A["Question clinique"] --> B{"Symptômes présents"}
+ B -->|Oui| C["Évaluation diagnostique"]
+ B -->|Non| D["Éligibilité au dépistage"]
+ D --> E["Programme adapté"]
+```
+```mermaid
+flowchart LR
+ A["Risque infectieux"] --> B["Prévention primaire"]
+ C["Risque de lésion"] --> D["Dépistage adapté"]
+ D --> E["Confirmation et suivi"]
+```
+```mermaid
+flowchart TD
+ A["Signal moléculaire"] --> B["Vérifier validité et indication"]
+ B --> C["Parcours de confirmation"]
+ C --> D["Évaluer bénéfices et dommages"]
+```
+
+### Repères documentaires
+National Cancer Institute, Cancer Screening Overview, https://www.cancer.gov/about-cancer/screening/hp-screening-overview-pdq ; OMS, guide HPV et génotypage, https://www.who.int/publications/i/item/9789240121744 . Les recommandations précises d'âge et de fréquence dépendent de la juridiction. Aucun examen expérimental ne reçoit ici une recommandation de dépistage populationnel.
