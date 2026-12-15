@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ ${1:-} == --zai-review ]]; then
-  : "${ZAI_API_KEY:?Set ZAI_API_KEY to review a public mission with Z.ai}"
+  node scripts/voce_qwen_zai_review.mjs --check-config
 fi
 work=$(mktemp -d)
 pids=()
