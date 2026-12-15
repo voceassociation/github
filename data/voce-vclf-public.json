@@ -1,5 +1,5 @@
 {
-  "version": "0.5.14",
+  "version": "0.5.15",
   "publication_date": "2026-10-17",
   "courses": [
     {
@@ -5696,34 +5696,34 @@
     {
       "id": "VOCE-ART-002",
       "pillar": "ART",
-      "title": "La provenance raconte des transferts documentés",
-      "objective": "Construire une chronologie de propriété",
+      "title": "Recherche de provenance : chronologie, garde, titre et lacunes documentées",
+      "objective": "Établir, documenter et publier une chronologie de provenance révisable selon les standards professionnels des musées, archives et recherches de restitution.",
       "competence_id": "VCLF-ART-ART002",
       "references": [
         "GETTYPROV"
       ],
-      "version": "0.5.0",
-      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
+      "version": "0.6.0",
+      "review_status": "DEEPSEEK_DRAFT_QWEN_RETRO_CONTROL_CORRECTED / HUMAN_EXPERT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-002",
-      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
+      "publication_status": "PUBLIC_REWRITTEN_MODEL_RETRO_CONTROLLED",
       "independent_expert_validated": false,
       "resource_type": "developed_written_course",
-      "seo_description": "Construire une chronologie de provenance qui distingue propriété, garde, lieu, document, attribution et lacune, sans transformer une piste en transfert établi.",
+      "seo_description": "Construire une chronologie de provenance qui distingue propriété, garde, localisation, titre, source et lacune, sans transformer un indice en transfert établi.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
+        "status_note": "Historical noindex,follow retained. Reader rebuilt and quantitatively checked; DeepSeek draft and Qwen retro-control do not constitute independent human expert review."
       },
       "available_languages": [
         "fr"
       ],
-      "date_modified": "2026-12-14",
+      "date_modified": "2026-12-15",
       "planned_learning_minutes": {
-        "min": 260,
-        "max": 330,
+        "min": 420,
+        "max": 600,
         "basis": "Estimation pédagogique ; sans pilote apprenant"
       },
       "assessment_id": "VOCE-ART-002-CASE-20261018",
@@ -5743,6 +5743,11 @@
           "version": "0.5.0",
           "date": "2026-12-14",
           "change": "Lecteur français développé rétabli au catalogue ; 28451 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-15",
+          "change": "Réécriture professionnelle avec assistance DeepSeek, rétro-contrôle Qwen corrigé, sources institutionnelles vérifiées, 42327 caractères pédagogiques uniques. Relecture humaine indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5752,51 +5757,51 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
+        "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
       "minimum_pedagogical_characters": 20000,
-      "eligible_pedagogical_characters": 28451,
-      "content_hash": "4ebe009319b6d57e56e137514bda961de2d8477d9a16b7e1d9517dca6c02e0bd",
+      "eligible_pedagogical_characters": 42327,
+      "content_hash": "e19a33a4d7a5d3fc433e80e3b91f422421fd4fe1a8beac9ffc609cc99a0af59c",
       "public_text_verification": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "language": "fr",
-        "sha256": "4ebe009319b6d57e56e137514bda961de2d8477d9a16b7e1d9517dca6c02e0bd",
-        "characters": 28451
+        "sha256": "e19a33a4d7a5d3fc433e80e3b91f422421fd4fe1a8beac9ffc609cc99a0af59c",
+        "characters": 42327
       }
     },
     {
       "id": "VOCE-ART-003",
       "pillar": "ART",
-      "title": "Un inventaire décrit aussi les catégories d'une époque",
-      "objective": "Comparer les mots d'archive et les catégories actuelles",
+      "title": "Un inventaire décrit aussi les catégories d’une époque",
+      "objective": "Produire une transcription contrôlée, une description archivistique et une normalisation réversible qui rendent visibles les catégories historiques, les choix éditoriaux et les limites d’interprétation.",
       "competence_id": "VCLF-ART-ART003",
       "references": [
         "GETTYPROV",
         "GETTYVOC"
       ],
-      "version": "0.5.0",
-      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
+      "version": "0.6.0",
+      "review_status": "DEEPSEEK_DRAFT_QWEN_RETRO_CONTROL_CORRECTED / HUMAN_EXPERT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-003",
-      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
+      "publication_status": "PUBLIC_REWRITTEN_MODEL_RETRO_CONTROLLED",
       "independent_expert_validated": false,
       "resource_type": "developed_written_course",
-      "seo_description": "Transcrire et interpréter un inventaire ancien en conservant ses catégories, ses incertitudes et ses fonctions, puis construire une normalisation moderne explicitement réversible.",
+      "seo_description": "Transcrire et interpréter un inventaire ancien en conservant ses catégories, incertitudes et fonctions, puis construire une normalisation moderne explicite et réversible.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
+        "status_note": "Historical noindex,follow retained. Reader rebuilt and quantitatively checked; DeepSeek draft and Qwen retro-control do not constitute independent human expert review."
       },
       "available_languages": [
         "fr"
       ],
-      "date_modified": "2026-12-14",
+      "date_modified": "2026-12-15",
       "planned_learning_minutes": {
-        "min": 250,
-        "max": 320,
+        "min": 300,
+        "max": 450,
         "basis": "Estimation pédagogique ; sans pilote apprenant"
       },
       "assessment_id": "VOCE-ART-003-CASE-20261018",
@@ -5816,6 +5821,11 @@
           "version": "0.5.0",
           "date": "2026-12-14",
           "change": "Lecteur français développé rétabli au catalogue ; 29236 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-15",
+          "change": "Réécriture professionnelle avec assistance DeepSeek, rétro-contrôle Qwen corrigé, sources institutionnelles vérifiées, 22234 caractères pédagogiques uniques. Relecture humaine indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5825,50 +5835,50 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
+        "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
       "minimum_pedagogical_characters": 20000,
-      "eligible_pedagogical_characters": 29236,
-      "content_hash": "6ad3a4e0c9fd4554139fce6e0e12a6366192b435adc7e40ce1f55d0d88e64fc2",
+      "eligible_pedagogical_characters": 22234,
+      "content_hash": "6631f59a8d0205cd5e609d15c9c72e548e13faeb9660f7a49bf2782d5ea3a47d",
       "public_text_verification": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "language": "fr",
-        "sha256": "6ad3a4e0c9fd4554139fce6e0e12a6366192b435adc7e40ce1f55d0d88e64fc2",
-        "characters": 29236
+        "sha256": "6631f59a8d0205cd5e609d15c9c72e548e13faeb9660f7a49bf2782d5ea3a47d",
+        "characters": 22234
       }
     },
     {
       "id": "VOCE-ART-004",
       "pillar": "ART",
-      "title": "Le cadre modifie l'histoire visible d'un tableau",
-      "objective": "Analyser l'objet dans son dispositif de présentation",
+      "title": "Cadres historiques : objets matériels, dorures et dispositifs d’exposition",
+      "objective": "Documenter la matérialité, la fonction, les transformations et les risques d’un cadre historique afin de préparer une décision collégiale de conservation, restauration, présentation ou recadrage.",
       "competence_id": "VCLF-ART-ART004",
       "references": [
         "METFRAMES"
       ],
-      "version": "0.5.0",
-      "review_status": "PUBLIC_TEXT_HASH_AND_VOLUME_CHECKED / INDEPENDENT_REVIEW_NOT_PERFORMED",
+      "version": "0.6.0",
+      "review_status": "DEEPSEEK_DRAFT_QWEN_RETRO_CONTROL_CORRECTED / HUMAN_EXPERT_REVIEW_NOT_PERFORMED",
       "source_date": "2026-10-17",
       "author": "Brouillon original préparé avec assistance IA pour VOCE; responsable et relecteur à désigner",
       "url": "https://voce.life/cours/voce-art-004",
-      "publication_status": "PUBLIC_REWRITTEN_READER_VERIFIED",
+      "publication_status": "PUBLIC_REWRITTEN_MODEL_RETRO_CONTROLLED",
       "independent_expert_validated": false,
       "resource_type": "developed_written_course",
-      "seo_description": "Analyser le cadre comme objet matériel, historique et visuel : relation au tableau, transformations, provenance, présentation, conservation et décision documentée.",
+      "seo_description": "Analyser un cadre historique comme objet matériel, dispositif d’exposition et document de collection, puis argumenter une décision de conservation sans dépasser son champ de compétence.",
       "indexing_policy": {
         "eligible": false,
         "robots": "noindex,follow",
         "reason": "introductory_capsule_in_development",
-        "status_note": "Historical noindex,follow retained. Reader replaced and publicly verified; search-engine indexing is not claimed."
+        "status_note": "Historical noindex,follow retained. Reader rebuilt and quantitatively checked; DeepSeek draft and Qwen retro-control do not constitute independent human expert review."
       },
       "available_languages": [
         "fr"
       ],
-      "date_modified": "2026-12-14",
+      "date_modified": "2026-12-15",
       "planned_learning_minutes": {
-        "min": 250,
-        "max": 320,
+        "min": 360,
+        "max": 540,
         "basis": "Estimation pédagogique ; sans pilote apprenant"
       },
       "assessment_id": "VOCE-ART-004-CASE-20261018",
@@ -5888,6 +5898,11 @@
           "version": "0.5.0",
           "date": "2026-12-14",
           "change": "Lecteur français développé rétabli au catalogue ; 30711 caractères pédagogiques. Relecture indépendante et pilote non réalisés."
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-15",
+          "change": "Réécriture professionnelle avec assistance DeepSeek, rétro-contrôle Qwen corrigé, sources institutionnelles vérifiées, 29047 caractères pédagogiques uniques. Relecture humaine indépendante et pilote non réalisés."
         }
       ],
       "depth_source": "content/courses/art-depth.txt",
@@ -5897,17 +5912,17 @@
       "learner_pilot": "not_performed",
       "social_release_authorized": false,
       "language_revision_status": {
-        "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
+        "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
       "minimum_pedagogical_characters": 20000,
-      "eligible_pedagogical_characters": 30711,
-      "content_hash": "57fd8c3bfb3980e28c9692ecbd81ad2a9229686ab3f44e210246416e667149ba",
+      "eligible_pedagogical_characters": 29047,
+      "content_hash": "d41a0a5357f600630eac51d48ec0ed15e6b43a38b05492fd4eceb34b2054b08e",
       "public_text_verification": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "language": "fr",
-        "sha256": "57fd8c3bfb3980e28c9692ecbd81ad2a9229686ab3f44e210246416e667149ba",
-        "characters": 30711
+        "sha256": "d41a0a5357f600630eac51d48ec0ed15e6b43a38b05492fd4eceb34b2054b08e",
+        "characters": 29047
       }
     },
     {
@@ -10875,7 +10890,7 @@
     "development_capsules_noindex": null,
     "description": "Active catalogue lists only developed full readers. Historical subject URLs and references are retained for reconstruction. This registry update does not assert new crawler or indexing outcomes. Each language is reviewed separately."
   },
-  "revision_date": "2026-12-14",
+  "revision_date": "2026-12-15",
   "active_catalogue": {
     "course_ids": [
       "VOCE-AI-001",
