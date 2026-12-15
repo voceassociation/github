@@ -1,5 +1,400 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>VOCE Academy</title><link>https://voce.life/archive</link><description>The 50 latest VOCE publications, with full original text and permanent URLs. The complete corpus remains available at https://voce.life/data/corpus.json and https://voce.life/data/corpus.ndjson.</description><language>fr</language><lastBuildDate>Thu, 10 Dec 2026 18:06:27 +0000</lastBuildDate><item><title>Tokyo: l'application de rencontres qui mesure son succès au départ de ses utilisateurs</title><link>https://voce.life/archive/2026/12/10/tokyo-l-application-de-rencontres-qui-mesure-son-succes-au-depart-de-ses-7536672941946695681</link><guid isPermaLink="true">https://voce.life/archive/2026/12/10/tokyo-l-application-de-rencontres-qui-mesure-son-succes-au-depart-de-ses-7536672941946695681</guid><author>VOCE Association</author><description>Tokyo: l'application de rencontres qui mesure son succès au départ de ses utilisateurs
+<rss version="2.0"><channel><title>VOCE Academy</title><link>https://voce.life/archive</link><description>The 50 latest VOCE publications, with full original text and permanent URLs. The complete corpus remains available at https://voce.life/data/corpus.json and https://voce.life/data/corpus.ndjson.</description><language>fr</language><lastBuildDate>Tue, 15 Dec 2026 15:08:01 +0000</lastBuildDate><item><title>La mer n'a pas gagné 30 centimètres cette année. Certaines études l'avaient placée trop bas.</title><link>https://voce.life/archive/2026/12/15/la-mer-n-a-pas-gagne-30-centimetres-cette-annee-certaines-etudes-l-avaie-7538454701328035841</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/la-mer-n-a-pas-gagne-30-centimetres-cette-annee-certaines-etudes-l-avaie-7538454701328035841</guid><author>VOCE Association</author><description>La mer n'a pas gagné 30 centimètres cette année. Certaines études l'avaient placée trop bas.
+
+Un promoteur achète un terrain près du littoral. Un assureur calcule le risque d'inondation. Une municipalité décide de la hauteur d'une digue.
+
+Tous peuvent travailler avec des cartes très précises sans nécessairement savoir si elles utilisent le même niveau zéro.
+
+Le 4 mars 2026, Katharina Seeger et Philip Minderhoud, chercheurs à Wageningen, publient dans Nature une enquête portant sur 385 études consacrées aux risques côtiers.
+
+Dans plus de 99% des publications examinées, la correspondance entre altitude terrestre et niveau marin est incorrectement traitée ou insuffisamment documentée.
+
+La plupart utilisent le géoïde, une surface calculée à partir du champ gravitationnel terrestre. Or les courants océaniques, les vents et les différences de densité de l'eau modifient localement la hauteur réelle de la mer.
+
+Selon les deux références géodésiques étudiées, celle-ci a été sous-estimée en moyenne de 24 à 27 centimètres. Dans certaines régions indo-pacifiques, l'écart dépasse un mètre.
+
+En corrigeant les calculs pour un scénario hypothétique de hausse marine d'un mètre, les chercheurs estiment que 77 à 132 millions de personnes vivraient sous le niveau moyen de la mer, soit une exposition supérieure de 48 à 68% selon leur méthode de comparaison.
+
+Cela ne signifie pas que leurs logements seraient nécessairement inondés.
+
+Le 16 mai 2026, Julius Oelsmann et ses collègues publient une seconde découverte.
+
+Entre 1995 et 2020, la hausse relative du niveau marin subie en moyenne par les populations côtières atteint 6 millimètres par an, dont 2,8 proviennent de l'affaissement des sols.
+
+Dans certains territoires, le pompage des eaux souterraines contribue ainsi à rapprocher les habitations de la mer sans que celle-ci ait besoin de monter davantage.
+
+ULTRA®
+
+La topographie dynamique moyenne (MDT) mesure l'écart entre le géoïde et la surface océanique moyenne. L'altimétrie satellitaire et les marégraphes renseignent la hauteur marine; les observations GNSS et radar InSAR permettent de suivre les déplacements verticaux du terrain.
+
+Pour un assureur ou un gestionnaire d'infrastructures portuaires, une erreur de référence altimétrique peut fausser l'estimation de la durée d'exploitation d'un équipement, le dimensionnement des protections et le calcul des provisions financières.
+
+Avant d'actualiser les projections climatiques, encore faut-il vérifier l'altitude à laquelle commence le risque.
+
+PROSERPINA
+
+Le rivage ne connaît pas la hauteur que nos cartes lui attribuent.
+
+Sources 2026
+
+Seeger &amp; Minderhoud, Nature, 04/03 et complément du 25/08.
+Oelsmann et al., Nature Communications, 16/05
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538454701328035841?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>Groenland: la glace révèle comment les rejets nucléaires européens reviennent du ciel.</title><link>https://voce.life/archive/2026/12/15/groenland-la-glace-revele-comment-les-rejets-nucleaires-europeens-revien-7538575504824672256</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/groenland-la-glace-revele-comment-les-rejets-nucleaires-europeens-revien-7538575504824672256</guid><author>VOCE Association</author><description>Groenland: la glace révèle comment les rejets nucléaires européens reviennent du ciel.
+
+En 1959, l'armée américaine construit une petite ville sous la glace du Groenland. Camp Century possède des dortoirs, une bibliothèque, un salon de coiffure et même un réacteur nucléaire.
+
+Les journalistes découvrent une prouesse d'ingénierie. Ils ignorent que le Pentagone envisage secrètement d'y installer un réseau de missiles nucléaires.
+
+Le projet Iceworm est abandonné. La base ferme en 1967.
+
+Soixante ans plus tard, la glace raconte une autre histoire nucléaire, dans laquelle la France occupe une place importante.
+
+Le 7 décembre 2026, Xue Zhao, William Colgan, Xiaolin Hou et leurs collègues publient dans Nature Communications l'analyse d'une carotte glaciaire couvrant la période 1947-2015.
+
+Ils y recherchent l'iode 129, un isotope radioactif dont la demi-vie atteint 15,7 millions d'années.
+
+Les premières couches conservent la mémoire des essais nucléaires atmosphériques. Puis, à partir des années 1970, les dépôts commencent à évoluer indépendamment des émissions industrielles directes.
+
+Les chercheurs examinent notamment les rejets de La Hague, Marcoule, Sellafield et Maïak.
+
+Depuis la fin des années 1950, les installations de retraitement nucléaire ont rejeté mondialement plus de huit tonnes d'iode 129, principalement dans les océans, contre environ 150 kilogrammes produits par les essais atmosphériques entre 1945 et 1980.
+
+Or l'iode rejeté dans l'eau ne demeure pas nécessairement dans l'eau.
+
+L'activité biologique marine et certaines réactions chimiques permettent son retour vers l'atmosphère. Les vents en transportent ensuite une partie jusqu'au Groenland.
+
+Les scientifiques observent notamment une association entre les pics de dépôts radioactifs et certaines années de recul marqué de la banquise arctique.
+
+Le climat pourrait donc modifier le devenir de substances rejetées plusieurs décennies auparavant.
+
+ULTRA®
+
+À la surface des océans, l'ozone atmosphérique peut oxyder les iodures et produire des composés volatils, notamment HOI et I₂. Le phytoplancton participe également aux échanges d'iode entre l'océan et l'atmosphère.
+
+Le recul de la banquise peut favoriser certains de ces mécanismes en modifiant l'activité biologique et les échanges gazeux.
+
+À Camp Century, William Colgan avait déjà documenté en 2016 un autre héritage: environ 200.000 litres de diesel et 24 millions de litres d'eaux usées abandonnés sous la glace américaine.
+
+Ces deux phénomènes restent distincts.
+
+L'étude de 2026 ne démontre aucun danger sanitaire immédiat lié à l'iode mesuré. Elle révèle cependant que le devenir environnemental d'un rejet industriel peut évoluer longtemps après son émission.
+
+WOTAN
+
+Le pouvoir décide où enfouir ses secrets. Le temps décide lesquels reviendront.
+
+Sources
+
+Zhao et al., Nature Communications, 07/12/2026
+Colgan et al., Geophysical Research Letters, 2016
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538575504824672256?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>En Finlande, Mia Tuokko et ses collègues ont étudié les dossiers médicaux de 2.117 salariés présentant un trouble du déficit de l'attention avec ou sans hyperactivité.</title><link>https://voce.life/archive/2026/12/15/en-finlande-mia-tuokko-et-ses-collegues-ont-etudie-les-dossiers-medicaux-7538515126526730242</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/en-finlande-mia-tuokko-et-ses-collegues-ont-etudie-les-dossiers-medicaux-7538515126526730242</guid><author>VOCE Association</author><description>En Finlande, Mia Tuokko et ses collègues ont étudié les dossiers médicaux de 2.117 salariés présentant un trouble du déficit de l'attention avec ou sans hyperactivité.
+
+Ces personnes travaillent. Certaines disposent de qualifications élevées et exercent des responsabilités professionnelles.
+
+Pourtant, l'étude publiée le 7 octobre 2026 dans le British Journal of Psychiatry révèle que 51,8% souffrent également de troubles anxieux et 43,9% de dépression.
+
+Parmi les salariés étudiés, les femmes présentent un risque relatif d'arrêt psychiatrique supérieur à trente jours particulièrement élevé par rapport aux hommes: 2,75.
+
+Cette population clinique ne représente pas l'ensemble des adultes TDAH.
+
+En Suède, les chercheurs ont rapproché les dossiers médicaux des registres de l'emploi et des revenus.
+
+Dans une cohorte de 1,2 million de personnes, celles diagnostiquées TDAH percevaient en moyenne des revenus annuels inférieurs de 17% et connaissaient douze jours supplémentaires de chômage par an.
+
+Une seconde enquête, portant sur 12.875 adultes TDAH, apporte un résultat intéressant.
+
+Chez les femmes, la prise d'un traitement médicamenteux était associée à une diminution de 18% du risque de chômage prolongé. Chez les hommes, cette association n'était pas statistiquement significative.
+
+Ces travaux ne démontrent pas que le traitement suffit à préserver un emploi.
+
+Ils invitent cependant à examiner autrement certaines ruptures professionnelles.
+
+Un ingénieur peut maîtriser parfaitement son métier et s'épuiser dans une organisation qui multiplie les interruptions, les réunions et les changements de priorité.
+
+Lorsqu'il quitte l'entreprise, son départ apparaît dans les statistiques RH. Les conditions qui auraient éventuellement permis de conserver son expertise restent beaucoup plus difficiles à identifier.
+
+ULTRA®
+
+À fin 2025, l'Agefiph recensait 519.181 demandeurs d'emploi bénéficiaires de l'obligation d'emploi des travailleurs handicapés.
+
+Son tableau de bord ne permet pas d'isoler les adultes TDAH, notamment les cadres, les personnes non diagnostiquées ou celles dépourvues de reconnaissance administrative.
+
+Le 3 décembre 2026, Rachel Moseley-Braund et ses collègues rappellent dans BMC Medicine que l'augmentation des diagnostics doit aussi être examinée au regard du sous-diagnostic historique.
+
+Pour les entreprises françaises, une évaluation économique pertinente devrait comparer le coût des aménagements professionnels à celui des absences prolongées, du recrutement et de la perte d'expérience.
+
+Cette recherche pourrait être menée sans compromettre la confidentialité médicale des salariés.
+
+WOZZECK
+
+Il arrive qu'une personne finisse par croire qu'elle est incapable d'exercer un métier dans lequel personne ne lui a permis de travailler autrement.
+
+Sources
+
+Tuokko et al., British Journal of Psychiatry, 07/10/2026
+Li et al., JAMA Network Open, 2022
+Agefiph, tableau de bord 2025
+Moseley-Braund et al., BMC Medicine, 03/12/2026
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538515126526730242?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>Depuis août 2026, un ministre français peut s'opposer à la publication d'un livre avant même qu'un éditeur en ait pris connaissance.</title><link>https://voce.life/archive/2026/12/15/depuis-aout-2026-un-ministre-francais-peut-s-opposer-a-la-publication-d-7538424520840372224</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/depuis-aout-2026-un-ministre-francais-peut-s-opposer-a-la-publication-d-7538424520840372224</guid><author>VOCE Association</author><description>Depuis août 2026, un ministre français peut s'opposer à la publication d'un livre avant même qu'un éditeur en ait pris connaissance.
+
+Un ancien agent de la DGSE souhaite raconter une partie de sa carrière. Il a quitté le renseignement depuis six ans, retrouvé une vie civile et terminé son manuscrit.
+
+Avant de contacter un éditeur, il doit désormais passer par son ancien ministère.
+
+Cette disposition figure dans la loi de programmation militaire du 16 août 2026, publiée deux jours plus tard au Journal officiel.
+
+Son article 31 introduit dans le Code de la sécurité intérieure un mécanisme de contrôle préalable des œuvres portant sur les activités des services spécialisés de renseignement.
+
+L'obligation subsiste pendant dix ans après la cessation des fonctions.
+
+Le ministre compétent peut demander la modification de certains passages. Si l'auteur refuse, il peut s'opposer à la publication, à la diffusion ou à la transmission de l'œuvre à des tiers.
+
+La violation de cette procédure est passible d'un an d'emprisonnement et de 3.750 euros d'amende.
+
+Mais le détail le plus intéressant concerne la nature des informations protégées.
+
+Le texte dépasse le périmètre des informations classifiées. Il vise également certaines capacités techniques et procédures opérationnelles dont la révélation pourrait nuire à l'efficacité des services ou compromettre la sécurité de leurs agents.
+
+Le 6 août 2026, le Conseil constitutionnel répond aux députés qui contestent notamment l'étendue du pouvoir d'appréciation ministériel.
+
+Il considère que les garanties prévues assurent un équilibre entre la liberté d'expression et la protection des intérêts fondamentaux de la Nation.
+
+ULTRA®
+
+Le deuxième paragraphe de l'article L. 861-4 contient une particularité procédurale.
+
+Le silence du ministre vaut absence d'opposition après un délai fixé par décret, qui ne peut excéder quatre mois.
+
+Cependant, une demande de modification interrompt ce délai. Un nouveau délai commence à courir lorsque l'auteur transmet sa réponse.
+
+Le calendrier éditorial peut donc dépendre de plusieurs échanges administratifs successifs.
+
+L'auteur dispose de garanties contradictoires et peut saisir la juridiction compétente, y compris en urgence.
+
+Cette procédure ne concerne ni l'ensemble des fonctionnaires ni tous les ouvrages consacrés au renseignement.
+
+Elle soulève néanmoins une difficulté pour les historiens: les sources auxquelles ils auront accès dépendront aussi de décisions prises avant que certaines informations aient pu entrer dans le domaine public.
+
+SCARPIA
+
+Il existe des pages de l'Histoire dont nous ignorerons toujours jusqu'à l'existence.
+
+Sources 2026
+
+Journal officiel, loi n°2026-791, article 31, 18/08.
+Code de la sécurité intérieure, L. 861-4.
+Conseil constitutionnel, décision n°2026-907 DC, 06/08, paragraphes 17 à 38.
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538424520840372224?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>BNY révèle un coût caché de Wall Street: des comptables rémunérés pour vérifier des anomalies inexistantes.</title><link>https://voce.life/archive/2026/12/15/bny-revele-un-cout-cache-de-wall-street-des-comptables-remuneres-pour-ve-7538484906901962753</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/bny-revele-un-cout-cache-de-wall-street-des-comptables-remuneres-pour-ve-7538484906901962753</guid><author>VOCE Association</author><description>BNY révèle un coût caché de Wall Street: des comptables rémunérés pour vérifier des anomalies inexistantes.
+
+À la clôture des marchés, les comptables chargés de calculer la valeur liquidative des fonds doivent examiner les anomalies signalées par leurs logiciels.
+
+Chez BNY, l'une de ces procédures produisait jusqu'à 90% de fausses alertes.
+
+Autrement dit, des professionnels de la finance consacraient une partie de leur journée à rechercher des erreurs que leur système informatique avait lui-même imaginées.
+
+Le 5 octobre 2026, la banque américaine révèle avoir ramené cette proportion à moins de 20%.
+
+Auparavant, les logiciels s'appuyaient principalement sur des seuils prédéfinis. Désormais, ils peuvent comparer une transaction avec l'historique du fonds, celui des marchés et les opérations de fonds comparables.
+
+Le 9 décembre, invité à la conférence financière de Goldman Sachs, Robin Vince, directeur général de BNY, affirme que sa banque retire déjà davantage de valeur de l'IA qu'elle n'y investit. Il reconnaît cependant que cette rentabilité reste imparfaitement mesurée.
+
+Son rapport trimestriel fournit quelques éléments de contexte.
+
+En douze mois, les effectifs passent de 49.200 à 46.600 salariés. Les revenus trimestriels progressent de 12% et la marge avant impôts passe de 36,4% à 38,5%.
+
+Impossible d'isoler la contribution de l'IA à ces résultats.
+
+Mais combien d'entreprises connaissent réellement le coût salarial des imperfections de leurs propres logiciels?
+
+ULTRA®
+
+Pour vérifier certains états financiers, BNY décrit une architecture dans laquelle un système agentique et un modèle de langage analysent séparément les documents. Leurs divergences déclenchent un examen humain.
+
+Leur concordance ne constitue toutefois pas une preuve d'exactitude. Une donnée source erronée peut conduire deux modèles à produire la même erreur.
+
+L'évaluation doit donc mesurer les faux négatifs et les erreurs communes aux modèles. Réduire le nombre d'alertes sans mesurer les anomalies manquées pourrait simplement déplacer le risque.
+
+LI!GHT WORKFORCE ©
+
+Avec Eliza, sa plateforme propriétaire, BNY modifie progressivement le travail des comptables de fonds.
+
+Mais c'est souvent en examinant des transactions ordinaires qu'un jeune comptable apprend à reconnaître une opération inhabituelle.
+
+Si les agents absorbent ces tâches, les banques devront trouver d'autres moyens de former les spécialistes auxquels elles confieront les dossiers les plus complexes.
+
+Une partie des économies réalisées aujourd'hui pourrait devoir être réinvestie dans la formation des experts de 2035.
+
+SCARPIA
+
+Le véritable héritage d'un métier réside peut-être dans les erreurs qu'il nous a appris à reconnaître.
+
+Sources 2026
+
+BNY, AI in Fund Operations, 05/10
+SEC, BNY, Form 10-Q, T3 2026
+Robin Vince, Goldman Sachs Financial Services Conference, 09/12
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538484906901962753?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>BlackRock TCP Capital: un prêt de 16,9 millions de dollars désormais évalué à deux dollars.</title><link>https://voce.life/archive/2026/12/15/blackrock-tcp-capital-un-pret-de-16-9-millions-de-dollars-desormais-eval-7538545307035254784</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/blackrock-tcp-capital-un-pret-de-16-9-millions-de-dollars-desormais-eval-7538545307035254784</guid><author>VOCE Association</author><description>BlackRock TCP Capital: un prêt de 16,9 millions de dollars désormais évalué à deux dollars.
+
+Santa Monica, 5 novembre 2026.
+
+À la page 75 du rapport trimestriel de BlackRock TCP Capital figure le nom de Brook &amp; Whittle, fabricant américain d'étiquettes et d'emballages.
+
+Dans la colonne consacrée au coût de l'investissement, on peut lire 16.906.861 dollars. Dans celle de sa juste valeur, le chiffre tient sur un seul caractère: 2.
+
+Quelques lignes plus bas, un prêt accordé à Pluralsight, spécialiste de la formation technologique, affiche un coût de 9.666.639 dollars. Sa valeur estimée? Un dollar.
+
+Les deux créances bénéficient pourtant d'une sûreté de premier rang.
+
+Une troisième position, concernant Infinite Commerce (Razor), présente un coût de 15,76 millions de dollars pour une valorisation de deux dollars.
+
+Trois créances représentant plus de 42 millions de dollars d'investissements sont ainsi évaluées à cinq dollars.
+
+Il s'agit d'estimations comptables, non de prix de vente constatés.
+
+Au 30 septembre, douze entreprises du portefeuille présentent des investissements classés en "non-accrual", pour lesquels la reconnaissance des revenus est suspendue.
+
+Leur coût atteint 98,5 millions de dollars, contre une juste valeur de 18,5 millions.
+
+Dans sa communication financière, BlackRock TCP Capital indique que ces positions représentent 3,4% du portefeuille à leur valeur actuelle, mais 14,2% au coût historique.
+
+En juin, cette dernière proportion était de 7,4%.
+
+Entre-temps, le 4 août, Pantheon a acquis 95% d'un véhicule détenant environ 524 millions de dollars d'investissements. L'opération a généré 63,7 millions de pertes réalisées.
+
+Le levier net du fonds est passé de 1,38 à 0,16 fois ses fonds propres.
+
+ULTRA®
+
+Une créance de premier rang bénéficie d'une priorité sur certains actifs de l'emprunteur. Encore faut-il que ces actifs conservent une valeur suffisante lorsque survient la défaillance.
+
+Chez BlackRock TCP Capital, les prêts Brook &amp; Whittle et Pluralsight concernés comportent également des intérêts PIK, capitalisables dans la dette plutôt que payés immédiatement.
+
+Le montant contractuellement dû peut ainsi augmenter pendant que les perspectives de recouvrement se détériorent.
+
+FINVOCE ©
+
+Au troisième trimestre, le revenu net d'investissement atteint 0,16 dollar par action, contre un dividende de 0,17 dollar.
+
+Les revenus bruts comprennent 0,03 dollar d'intérêts PIK par action.
+
+La valeur nette d'actif passe parallèlement de 6,58 à 5,61 dollars en trois mois.
+
+Un fonds peut donc réduire considérablement son endettement tout en enregistrant une diminution du patrimoine de ses actionnaires.
+
+JANUS
+
+L'argent possède deux mémoires: celle des sommes que nous avons engagées et celle de ce qu'il nous sera finalement permis de récupérer.
+
+Sources 2026
+
+SEC, BlackRock TCP Capital, 05/11
+Résultats trimestriels, 05/11
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538545307035254784?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>Assurance-vie et retraite: 2.581 milliards d'euros d'actifs européens dont la valeur repose sur des estimations.</title><link>https://voce.life/archive/2026/12/15/assurance-vie-et-retraite-2-581-milliards-d-euros-d-actifs-europeens-don-7538560399110004737</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/assurance-vie-et-retraite-2-581-milliards-d-euros-d-actifs-europeens-don-7538560399110004737</guid><author>VOCE Association</author><description>Assurance-vie et retraite: 2.581 milliards d'euros d'actifs européens dont la valeur repose sur des estimations.
+
+Le 18 novembre 2026, Bercy se félicite du succès du plan d'épargne retraite. Près de 13,7 millions de Français en détiennent un, pour un encours de 165 milliards d'euros.
+
+Plus de 5,5 milliards étaient déjà investis dans des actifs non cotés fin 2025.
+
+Trois semaines plus tard, à Francfort, l'Autorité européenne des assurances (EIOPA) publie son rapport sur la stabilité financière.
+
+À la page 16, un tableau révèle que 2.581,4 milliards d'euros, soit 25,4% des placements des assureurs européens, sont évalués selon des méthodes alternatives, faute de prix observables sur des marchés actifs.
+
+En 2016, cette proportion était de 21,5%.
+
+Mais le changement le plus intéressant concerne la place des fonds d'investissement. Ils représentent désormais 51,6% de ces actifs évalués par des méthodes alternatives, contre 21,5% dix ans auparavant.
+
+Prenons une entreprise non cotée dont un fonds détient une participation estimée à 100 millions d'euros.
+
+Cette somme peut apparaître dans les comptes du fonds sans qu'un acheteur se soit engagé à la payer.
+
+Elle peut ensuite contribuer à déterminer la valeur d'une unité de compte détenue par un épargnant français.
+
+Celui-ci voit évoluer son patrimoine sans nécessairement connaître les hypothèses économiques qui déterminent sa valorisation.
+
+ULTRA®
+
+Imaginons un actif générant un million d'euros par an à perpétuité.
+
+Avec un taux d'actualisation de 5%, sa valeur théorique atteint 20 millions d'euros. À 7%, elle tombe à 14,3 millions.
+
+Près de 29% de baisse, sans aucune diminution des revenus.
+
+L'EIOPA attire notamment l'attention sur le lissage des valorisations lorsque les paramètres des modèles sont actualisés moins fréquemment que les prix de marché.
+
+Une faible volatilité apparente peut alors traduire un retard dans la reconnaissance des changements économiques.
+
+FINVOCE ©
+
+Le 24 novembre, l'AMF rappelle le renforcement des conditions de référencement de certains fonds alternatifs dans l'assurance-vie et les PER.
+
+Cette évolution accompagne la volonté française de mobiliser davantage l'épargne des ménages pour financer les entreprises.
+
+L'ACPR indique néanmoins que les assureurs français disposaient fin juin 2026 d'un taux de couverture du capital de solvabilité requis de 250%.
+
+Aucune crise imminente ne ressort de ces chiffres. Les méthodes alternatives constituent d'ailleurs une composante légitime du régime Solvabilité II.
+
+Mais lorsque les conditions économiques se dégradent, la différence entre la valeur estimée d'un patrimoine et le prix auquel il pourrait être vendu mérite toute l'attention des institutions qui préparent notre retraite.
+
+SHYLOCK
+
+On peut passer une vie à accumuler un patrimoine sans jamais rencontrer celui qui en déterminera le prix.
+
+Sources 2026
+
+EIOPA, Financial Stability Report, 09/12
+Bercy, communiqué 1208, 18/11
+AMF, 24/11
+ACPR, Analyse et synthèse n°185
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538560399110004737?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>Après une opération, le cerveau de certains patients âgés présente six mois de vieillissement supplémentaire en seulement trois mois.</title><link>https://voce.life/archive/2026/12/15/apres-une-operation-le-cerveau-de-certains-patients-ages-presente-six-mo-7538605711271014403</link><guid isPermaLink="true">https://voce.life/archive/2026/12/15/apres-une-operation-le-cerveau-de-certains-patients-ages-presente-six-mo-7538605711271014403</guid><author>VOCE Association</author><description>Après une opération, le cerveau de certains patients âgés présente six mois de vieillissement supplémentaire en seulement trois mois.
+
+La cicatrice est refermée, le patient est rentré chez lui. Ses proches ont retrouvé l'homme qu'ils connaissaient avant son opération, même s'il leur paraît parfois un peu plus lent.
+
+À l'hôpital, il avait traversé quelques journées de confusion durant lesquelles il ne savait plus très bien où il se trouvait. Les médecins appellent cet état le delirium postopératoire.
+
+Que reste-t-il de cet épisode lorsque la confusion a disparu?
+
+Le 20 novembre 2026, Edwin van Dellen et ses collègues d'Utrecht et de Berlin publient dans le British Journal of Anaesthesia une étude portant sur 287 patients âgés ayant subi une chirurgie majeure et 46 personnes non opérées.
+
+Les chercheurs disposent de deux IRM réalisées à trois mois d'intervalle. Un algorithme estime l'âge apparent du cerveau à partir de l'anatomie de sa substance grise.
+
+Chez les patients ayant présenté un delirium, cet indicateur révèle un vieillissement cérébral supplémentaire de six mois par rapport aux patients opérés sans épisode confusionnel.
+
+Les chercheurs ont également demandé aux participants de relier, dans l'ordre, des nombres dispersés sur une feuille.
+
+Chaque année supplémentaire d'écart d'âge cérébral est associée à un ralentissement de 2,3 secondes dans cet exercice.
+
+L'intérêt clinique de cette découverte réside dans ce que les familles pourraient ne pas remarquer immédiatement: une personne peut retrouver ses souvenirs, tenir une conversation cohérente et néanmoins traiter certaines informations plus lentement qu'auparavant.
+
+Le conseil d'ATLANTE
+
+Toute confusion nouvelle après une intervention doit être rapidement signalée à l'équipe médicale. Des difficultés attentionnelles persistantes après le retour à domicile méritent également une réévaluation.
+
+ULTRA®
+
+Le brainPAD correspond à la différence entre l'âge cérébral prédit par un modèle morphométrique et l'âge chronologique. Sa variation ne constitue pas une mesure directe de la perte neuronale.
+
+L'association observée concerne le Trail Making Test A, mobilisant notamment la vitesse visuomotrice et l'attention. Elle n'est pas retrouvée dans les exercices évaluant plus spécifiquement la flexibilité exécutive (TMT-B et B-A).
+
+Cette dissociation écarte toute conclusion hâtive sur une détérioration cognitive généralisée.
+
+L'inflammation périopératoire et une fragilité cérébrale préexistante pourraient contribuer aux résultats. L'étude ne permet pas d'établir si le delirium accélère le vieillissement cérébral ou révèle une vulnérabilité antérieure.
+
+ATLANTE
+
+Il faut parfois apprendre à reconnaître ce que la guérison n'a pas entièrement rendu.
+
+Source 2026
+
+Van Dellen et al., British Journal of Anaesthesia, 20/11
+
+#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:activity:7538605711271014403?trk=public_post_embed_social-actions-reactions">Linkedin</source></item><item><title>Tokyo: l'application de rencontres qui mesure son succès au départ de ses utilisateurs</title><link>https://voce.life/archive/2026/12/10/tokyo-l-application-de-rencontres-qui-mesure-son-succes-au-depart-de-ses-7536672941946695681</link><guid isPermaLink="true">https://voce.life/archive/2026/12/10/tokyo-l-application-de-rencontres-qui-mesure-son-succes-au-depart-de-ses-7536672941946695681</guid><author>VOCE Association</author><description>Tokyo: l'application de rencontres qui mesure son succès au départ de ses utilisateurs
 
 Dans l'industrie numérique, perdre un utilisateur constitue généralement un mauvais signal. À Tokyo, cela peut annoncer un mariage.
 
@@ -1988,390 +2383,4 @@ National Gallery, catalogue NG583, Dillian Gordon, 2003
 Ashok Roy &amp; Dillian Gordon, Technical Bulletin, vol. 22, 2001
 Francesco Caglioti, recherches archivistiques
 
-#VOCEAssociation #Medici #Renaissance #Firenze #PaoloUccello #Art #Patrimoine #Museologie</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535751863216926720/">Linkedin</source></item><item><title>Handicap: quand obtenir un droit exige précisément les capacités que l'on a perdues</title><link>https://voce.life/archive/2026/12/07/handicap-quand-obtenir-un-droit-exige-precisement-les-capacites-que-l-on-7535766962589732864</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/handicap-quand-obtenir-un-droit-exige-precisement-les-capacites-que-l-on-7535766962589732864</guid><author>VOCE Association</author><description>Handicap: quand obtenir un droit exige précisément les capacités que l'on a perdues
-
-Une jeune femme souhaite effectuer son service civique dans un centre hospitalier universitaire français, au sein d'un espace consacré à la santé des jeunes.
-
-Sa candidature est écartée en raison des difficultés de déplacement liées à son handicap.
-
-Le 2 avril 2026, le Défenseur des droits rappelle que l'établissement aurait dû examiner les possibilités d'aménagement.
-
-Dans cette institution consacrée à la santé, il fallait donc être suffisamment valide pour pouvoir prendre soin des autres.
-
-En novembre, une enquête IFOP pour l'Agefiph, le FIPHFP et LADAPT révèle que 51% des personnes en situation de handicap interrogées ont déjà renoncé à demander une aide ou un aménagement professionnel en raison de la complexité des démarches.
-
-Cette proportion atteint 63% chez les personnes présentant un handicap cognitif et 71% chez les personnes autistes.
-
-Ces renoncements échappent aux statistiques des demandes refusées.
-
-En octobre 2026, Elizabeth Anderson, philosophe à l'Université du Michigan, revient dans la revue Think sur sa conception de l'égalité démocratique. L'accès aux ressources ne suffit pas lorsque les relations institutionnelles maintiennent leurs bénéficiaires dans une position d'infériorité.
-
-Karl-Emil Bendtsen, de l'Université de Copenhague, apporte un éclairage expérimental à cette réflexion.
-
-Sa méta-analyse de 51 études montre que les interventions informatives augmentent en moyenne de 3,39 points le recours aux prestations sociales. Avec une assistance concrète, le gain atteint 8,31 points dans l'analyse initiale.
-
-Connaître l'existence d'un droit et pouvoir l'exercer constituent deux réalités profondément différentes.
-
-ULTRA®
-
-LA DETTE COGNITIVE ADMINISTRATIVE
-
-Après une lésion cérébrale, une personne présentant des troubles exécutifs peut éprouver des difficultés à organiser les étapes nécessaires à l'obtention de son accompagnement.
-
-La procédure mobilise précisément les fonctions cognitives que cet accompagnement devrait compenser.
-
-En novembre 2026, Noam Tarshish, de l'Université de Haïfa, distingue également le poids de la complexité administrative de la souffrance liée au sentiment d'être socialement déconsidéré.
-
-L'anxiété anticipatoire peut favoriser l'évitement des démarches. Le soulagement immédiat procuré par le report d'une tâche risque alors d'entretenir cet évitement.
-
-Pour les banques, les assureurs et les administrations, un dossier abandonné devrait constituer un indicateur de défaillance potentielle du service, plutôt qu'une simple absence de demande.
-
-ELIZABETH ANDERSON
-
-Une société devrait mesurer sa justice à l'énergie qu'elle épargne aux personnes dont l'existence en exige déjà davantage.
-
-SOURCES 2026
-
-Défenseur des droits, décision 2026-047, guide de décembre
-IFOP, Agefiph, FIPHFP &amp; LADAPT, novembre
-Anderson &amp; Law, Think, octobre
-Tarshish, Journal of Public Administration Research and Theory, novembre
-
-#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535766962589732864/">Linkedin</source></item><item><title>DULCAMARA E IL PREZZO DELLA RESISTENZA BATTERICA</title><link>https://voce.life/archive/2026/12/07/dulcamara-e-il-prezzo-della-resistenza-batterica-7535555586890039296</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/dulcamara-e-il-prezzo-della-resistenza-batterica-7535555586890039296</guid><author>VOCE Association</author><description>DULCAMARA E IL PREZZO DELLA RESISTENZA BATTERICA
-
-OPÉRA VOCE - Bruxelles: un antibiotique pourra financer un médicament destiné à une autre maladie
-
-ATTO I
-
-Imaginez une biotech qui développe un antibiotique contre une bactérie multirésistante et découvre que son actif le plus précieux pourrait intéresser un laboratoire spécialisé en dermatologie.
-
-Cette possibilité figure depuis le 3 décembre 2026 au Journal officiel de l'Union européenne.
-
-Le règlement pharmaceutique 2026/2648 introduit le TEV, un bon d'exclusivité transférable permettant de prolonger de douze mois la protection réglementaire des données d'un médicament éligible.
-
-Son bénéficiaire pourra utiliser ce droit ou le vendre à un autre laboratoire. Le prix de la transaction devra être rendu public.
-
-La réforme entre en vigueur le 23 décembre.
-
-ATTO II
-
-L'industrie pharmaceutique rencontre avec les antibiotiques une difficulté économique exceptionnelle: plus une nouvelle molécule est précieuse contre certaines bactéries résistantes, plus les médecins peuvent chercher à en limiter l'utilisation.
-
-Le succès sanitaire peut ainsi compromettre le succès commercial.
-
-En novembre 2026, l'ECDC révèle que l'incidence européenne des infections sanguines à Klebsiella pneumoniae résistante aux carbapénèmes a augmenté de 72% depuis 2019.
-
-L'OCDE estime à 11,7 milliards d'euros annuels, en parité de pouvoir d'achat, le coût sanitaire et économique moyen de l'antibiorésistance dans l'Union jusqu'en 2050.
-
-ATTO III
-
-Pour les fonds spécialisés en biotechnologies, le TEV introduit une nouvelle composante dans la valorisation d'un antibiotique.
-
-Mais Bruxelles limite le dispositif à cinq bons sur quinze ans.
-
-Lorsqu'il concerne un autre médicament, celui-ci ne doit pas avoir dépassé 490 millions d'euros de ventes annuelles brutes dans l'Union durant chacune des quatre premières années suivant son autorisation.
-
-FINVOCE ©
-
-La valeur du bon dépendra des marges que son acquéreur pourrait préserver en différant la concurrence des génériques ou des biosimilaires.
-
-Pour une biotech, cette perspective modifie les scénarios de financement et de sortie du capital.
-
-Pour l'Assurance maladie française, elle soulève une autre question: combien coûtera le report des économies pharmaceutiques, comparativement aux dépenses hospitalières que pourraient éviter de nouveaux antibiotiques efficaces?
-
-FINALE
-
-Dans "L'elisir d'amore" de Donizetti, Dulcamara fait fortune en promettant les vertus imaginaires de son élixir.
-
-Deux siècles plus tard, l'Europe cherche à donner une valeur financière à des médicaments dont l'efficacité dépend aussi de notre capacité à ne pas les utiliser excessivement.
-
-DULCAMARA
-
-Une société révèle parfois son intelligence économique dans ce qu'elle accepte de payer pour ne pas avoir à s'en servir.
-
-SOURCES
-
-Union européenne, règlement 2026/2648, articles 41 à 44
-EMA, 3 décembre
-ECDC, 18 novembre
-OCDE, Health at a Glance: Europe 2026
-
-#VOCEAssociation #OperaVOCE #FINVOCE #Biotech</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535555586890039296/">Linkedin</source></item><item><title>Combien d'ordinateurs quantiques pourrait-on refroidir avec les ressources naturelles de la Lune?</title><link>https://voce.life/archive/2026/12/07/combien-d-ordinateurs-quantiques-pourrait-on-refroidir-avec-les-ressourc-7535661269849124865</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/combien-d-ordinateurs-quantiques-pourrait-on-refroidir-avec-les-ressourc-7535661269849124865</guid><author>VOCE Association</author><description>Combien d'ordinateurs quantiques pourrait-on refroidir avec les ressources naturelles de la Lune?
-
-À Helsinki, cette question possède déjà une traduction contractuelle.
-
-Le 16 septembre 2025, Bluefors annonce un accord avec l'américain Interlune pour acquérir jusqu'à 10.000 litres d'hélium-3 par an entre 2028 et 2037. La valeur annoncée du contrat dépasse 300 millions de dollars.
-
-Ce volume représente environ un tiers de la production terrestre annuelle actuelle.
-
-L'exploitation minière lunaire n'a pourtant pas commencé.
-
-Le 3 décembre 2026, Blackstone Strategic Partners et Coller EQT conduisent une levée de 1,1 milliard d'euros pour un fonds de continuation de DevCo Partners, consacré exclusivement à Bluefors.
-
-Depuis 2021, le chiffre d'affaires de l'industriel finlandais a triplé pour atteindre environ 240 millions d'euros. Selon Coller EQT, ses quelque 2.000 installations constituent un parc plusieurs fois supérieur à celui de ses concurrents.
-
-La dépendance française est déjà tangible. Le 30 avril 2026, l'université Paris-Saclay conclut avec Bluefors un marché de 392.699 euros pour un cryostat à dilution.
-
-Derrière la compétition médiatisée sur le nombre de qubits se joue donc une autre bataille industrielle: celle des équipements capables de les maintenir à quelques millièmes de degré du zéro absolu.
-
-ULTRA®
-
-Le réfrigérateur XLD1000 de Bluefors nécessite 40 litres d'hélium-3. Sous 0,87 kelvin, son mélange avec l'hélium-4 se sépare en deux phases. Le transfert des atomes vers la phase diluée absorbe de la chaleur.
-
-Les 10.000 litres annuels réservés auprès d'Interlune correspondent théoriquement à la charge initiale de 250 machines XLD1000.
-
-Cet isotope circule en circuit fermé. Sa rareté constitue donc une contrainte d'équipement plutôt qu'une dépense énergétique permanente.
-
-En mai 2026, la NASA attribue 6,9 millions de dollars à Interlune pour développer ses technologies d'exploitation des ressources lunaires. Leur viabilité commerciale reste à démontrer.
-
-FINVOCE ©
-
-La famille Herlin, actionnaire historique de KONE, le fonds de pension finlandais Keva et la fondation de l'université du Wisconsin participent également à l'opération DevCo.
-
-En France, le programme CRYONEXT bénéficie de 34 millions d'euros d'aide publique pour développer une filière cryogénique nationale.
-
-Les 1,1 milliard d'euros du fonds de continuation ne constituent ni une injection intégrale de capitaux dans Bluefors ni sa valorisation.
-
-Ils témoignent néanmoins de l'intérêt financier pour une infrastructure dont dépendent plusieurs architectures quantiques concurrentes.
-
-PROSPERO
-
-Les nations revendiquent volontiers la souveraineté de leurs inventions. Plus rarement celle des conditions physiques qui leur permettent d'exister.
-
-SOURCES
-
-Bluefors, DevCo &amp; Coller EQT, 3 décembre 2026
-Interlune &amp; NASA, mai 2026
-Bluefors, Washington Post, septembre 2025
-CEA, CRYONEXT, 2026
-BOAMP, 26-49700
-
-#VOCEAssociation #Telegiornale #Blackstone #EQT #Quantique #FINVOCE</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535661269849124865/">Linkedin</source></item><item><title>Clermont-Ferrand: pourquoi une main posée sur la peau peut calmer un chatouillement qu'une piqûre ne suffit pas à interrompre</title><link>https://voce.life/archive/2026/12/07/clermont-ferrand-pourquoi-une-main-posee-sur-la-peau-peut-calmer-un-chat-7535797165214982144</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/clermont-ferrand-pourquoi-une-main-posee-sur-la-peau-peut-calmer-un-chat-7535797165214982144</guid><author>VOCE Association</author><description>Clermont-Ferrand: pourquoi une main posée sur la peau peut calmer un chatouillement qu'une piqûre ne suffit pas à interrompre
-
-Un cheveu effleure votre nuque pendant que vous lisez. Presque instinctivement, vous posez la main à cet endroit. La sensation désagréable s'atténue.
-
-Ce geste ordinaire vient de trouver un éclairage neurophysiologique.
-
-Le 1er décembre 2026, Christian Dualé, Gisèle Pickering et leurs collègues du CHU de Clermont-Ferrand et de l'Inserm publient une étude consacrée à une sensation possédant son propre nom: la knismésie.
-
-Chez 26 volontaires, les chercheurs déplacent un filament calibré sur la peau. Une poignée électronique permet aux participants d'enregistrer l'intensité de leur inconfort.
-
-La découverte apparaît lorsqu'un doigt touche simultanément la peau à proximité du filament: la sensation désagréable diminue.
-
-Une piqûre effectuée à proximité ne produit pas cet effet. Un contact éloigné reste également inefficace.
-
-Les chercheurs constatent par ailleurs que des contacts discontinus peuvent provoquer une sensation comparable à celle d'un effleurement continu. L'intensité augmente avec la vitesse du déplacement jusqu'à 10 cm par seconde. Le visage et les extrémités sont particulièrement sensibles.
-
-Cette forme de chatouillement pourrait participer à la détection d'organismes minuscules se déplaçant sur notre corps.
-
-Notre peau semble ainsi posséder une manière particulière de signaler des événements qui ne constituent pas encore une menace douloureuse, mais qui méritent notre attention.
-
-ULTRA®
-
-La knismésie se distingue de la gargalésie, le chatouillement intense généralement associé au rire, ainsi que de l'allodynie mécanique, dans laquelle un contact normalement indolore devient douloureux.
-
-Les observations françaises orientent vers une participation des mécanorécepteurs à bas seuil, potentiellement associés aux fibres nerveuses Aβ myélinisées.
-
-L'inhibition par un contact adjacent suggère une interaction spatiale dans le traitement des informations tactiles. La microneurographie, permettant d'enregistrer l'activité de fibres nerveuses individuelles, pourrait préciser les circuits impliqués.
-
-L'enjeu clinique concerne notamment les patients présentant des hypersensibilités cutanées. Décrire correctement une sensation constitue une étape essentielle avant d'en rechercher l'origine neurologique.
-
-L'étude porte toutefois sur des volontaires sains et ne démontre aucune application thérapeutique.
-
-MÉLISANDE
-
-Il existe des formes de vigilance dont notre corps avait acquis la connaissance bien avant que notre intelligence leur donne un nom.
-
-SOURCES 2026
-
-Christian Dualé, François Gabrielli, Nicolas Macian, Gisèle Pickering et al., Scientific Reports, 1er décembre
-
-CHU de Clermont-Ferrand, Inserm Neuro-Dol, Université Clermont Auvergne
-
-#VOCEAssociation #CorpoESilenzio #Neurophysiologie #Neurosciences #Perception</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535797165214982144/">Linkedin</source></item><item><title>Amazon Athena et DuckDB: un million de requêtes pour 24,30 dollars, le nouveau défi de McKinsey et Accenture</title><link>https://voce.life/archive/2026/12/07/amazon-athena-et-duckdb-un-million-de-requetes-pour-24-30-dollars-le-nou-7535570671066771456</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/amazon-athena-et-duckdb-un-million-de-requetes-pour-24-30-dollars-le-nou-7535570671066771456</guid><author>VOCE Association</author><description>Amazon Athena et DuckDB: un million de requêtes pour 24,30 dollars, le nouveau défi de McKinsey et Accenture
-
-L'information la plus stratégique du salon AWS re:Invent de Las Vegas ne figure peut-être pas dans les discours des dirigeants d'Amazon, mais dans leur grille tarifaire.
-
-Le 1er décembre 2026, AWS présente Athena powered by DuckDB. Une requête simple mobilisant 0,25 unité de calcul pendant une seconde coûte 0,0000243 dollar.
-
-Un million de requêtes identiques revient à 24,30 dollars, hors services annexes.
-
-À l'origine de cette technologie, deux chercheurs du Centrum Wiskunde &amp; Informatica d'Amsterdam, Mark Raasveldt et Hannes Mühleisen, développent dès 2018 un moteur analytique capable d'exploiter efficacement les ressources d'une seule machine.
-
-Le 31 août 2026, leur société DuckLabs rejoint AWS.
-
-Trois mois plus tard, DuckDB Scales traite un benchmark de 100 téraoctets, représentant 866 milliards de lignes, avec un temps médian de 57,1 secondes sur 256 machines.
-
-Un précédent essai sur une seule machine nécessitait 1,19 heure. Les ressources mobilisées diffèrent considérablement.
-
-Pour un groupe hôtelier de 200 établissements, l'intérêt économique réside désormais dans la possibilité d'explorer continuellement des hypothèses commerciales plutôt que de commander périodiquement des études.
-
-Amazon annonce jusqu'à 50% de réduction des coûts sur certaines requêtes volumineuses par rapport à Athena v3.
-
-L'Europe conserve la propriété intellectuelle du projet libre DuckDB, sous licence MIT, tandis qu'Amazon dispose de l'infrastructure permettant sa commercialisation mondiale.
-
-ULTRA®
-
-DuckDB Scales décompose les plans SQL en tâches autonomes. Les résultats intermédiaires transitent par S3. Une tâche défaillante peut être réexécutée indépendamment.
-
-L'exécution spéculative met en concurrence un calcul local et un calcul distribué. Apache Arrow permet aux agents d'exploiter progressivement les résultats.
-
-La facturation à la milliseconde, avec un minimum de 100 millisecondes, favorise l'analyse exploratoire continue.
-
-FINVOCE ©
-
-Pour les analystes de Goldman Sachs, BlackRock et JPMorgan, cette évolution invite à réexaminer la valorisation des prestations analytiques standardisées.
-
-McKinsey, Accenture, Capgemini, Snowflake et Databricks pourraient voir évoluer leurs modèles de revenus à mesure que diminue le coût marginal de l'exploration des données.
-
-LI!GHT WORKFORCE ©
-
-Les agents associés à DuckDB peuvent automatiser certaines opérations réalisées avec Excel, Power BI ou Tableau.
-
-Mais ces travaux répétitifs formaient aussi les jeunes consultants. Leur disparition progressive pourrait fragiliser la transmission de l'expertise nécessaire pour contester les conclusions des machines.
-
-MERCURIO
-
-Lorsque les réponses deviennent presque gratuites, la valeur du jugement humain dépend davantage de la pertinence des questions.
-
-SOURCES 2026
-
-AWS, Athena Pricing et re:Invent, 1er décembre
-DuckLabs, DuckDB Scales, 1er décembre
-
-#VOCEAssociation</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535570671066771456/">Linkedin</source></item><item><title>À Londres, deux danseurs sourient. Dans la salle, les cerveaux des spectateurs se synchronisent</title><link>https://voce.life/archive/2026/12/07/a-londres-deux-danseurs-sourient-dans-la-salle-les-cerveaux-des-spectate-7535676365275324416</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/a-londres-deux-danseurs-sourient-dans-la-salle-les-cerveaux-des-spectate-7535676365275324416</guid><author>VOCE Association</author><description>À Londres, deux danseurs sourient. Dans la salle, les cerveaux des spectateurs se synchronisent
-
-À la 37e minute de "Detective Work", Seke Chimutengwende et Stephanie McMann abandonnent leurs mouvements indépendants. Ils tendent les bras vers le public, sourient et reculent lentement.
-
-Cette séquence, baptisée "Unison", restera dans la mémoire de 51,47% des spectateurs ayant assisté au spectacle vivant, contre 17,86% de ceux ayant regardé son enregistrement individuellement.
-
-Une différence que les chercheurs de l'University College London ont entrepris d'explorer.
-
-Pendant trois représentations, 59 spectateurs portent des électrodes EEG. Jusqu'à 23 cerveaux sont enregistrés simultanément.
-
-Laura Rai et Guido Orgs publient leurs résultats en juillet 2025 dans iScience. La synchronisation cérébrale collective est particulièrement marquée lorsque les danseurs établissent un contact visuel direct avec le public.
-
-L'expérience intéresse autant les neuroscientifiques que les directeurs d'institutions culturelles.
-
-Une représentation possède une dimension sociale que sa reproduction audiovisuelle individuelle restitue imparfaitement.
-
-Le 19 octobre 2026, Albane Arthuis et Guido Orgs prolongent cette recherche avec "How Shall We Begin Again?", une performance londonienne réunissant 50 interprètes pendant 16 heures.
-
-Les mouvements oculaires et l'activité cérébrale de 88 spectateurs sont enregistrés.
-
-Cette fois, une distinction apparaît entre la direction du regard et l'attention ressentie. Observer longuement un artiste ne suffit pas à établir une connexion affective avec lui.
-
-À l'heure où les institutions culturelles investissent massivement dans la diffusion numérique, ces travaux invitent à considérer la présence physique comme une composante de l'expérience artistique elle-même.
-
-ULTRA®
-
-L'étude de 2025 identifie une synchronisation interindividuelle dans la bande delta, entre 1 et 4 Hz, à partir d'une analyse des composantes corrélées des signaux EEG.
-
-Habituellement associées aux oscillations lentes de l'activité cérébrale, ces fréquences constituent ici un marqueur de l'engagement collectif.
-
-La synchronie ne signifie cependant ni partage des pensées ni identité des émotions.
-
-En 2026, Arthuis observe que l'association entre regard et connexion sociale passe statistiquement par l'attention déclarée. Le regard seul ne présente pas d'association globale significative avec cette connexion.
-
-Pour les professionnels du spectacle, la durée pendant laquelle un spectateur regarde un artiste constitue donc un indicateur incomplet de son engagement.
-
-CARAVAGGIO
-
-La présence des autres peut transformer notre rencontre avec une œuvre sans que nous ayons besoin d'échanger un seul mot avec eux.
-
-SOURCES
-
-Rai et al., iScience, 7 juillet 2025
-Arthuis et al., Annals of the New York Academy of Sciences, 19 octobre 2026
-University College London, programme NEUROLIVE
-
-#VOCEAssociation #Neuroesthetique #Danse #Neurosciences</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535676365275324416/">Linkedin</source></item><item><title>À Istanbul, trois séances d'injections de glucose multiplient par quatre le temps assis sans douleur</title><link>https://voce.life/archive/2026/12/07/a-istanbul-trois-seances-d-injections-de-glucose-multiplient-par-quatre-7535706612204920833</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/a-istanbul-trois-seances-d-injections-de-glucose-multiplient-par-quatre-7535706612204920833</guid><author>VOCE Association</author><description>À Istanbul, trois séances d'injections de glucose multiplient par quatre le temps assis sans douleur
-
-Dix-huit minutes: c'est le temps moyen pendant lequel seize femmes souffrant de coccygodynie chronique pouvaient rester assises sans douleur.
-
-Trois mois plus tard, elles atteignent près de 72 minutes.
-
-Entre ces deux mesures, les médecins n'ont pratiqué aucune intervention chirurgicale sur leur coccyx. Ils ont ciblé une structure anatomique beaucoup moins connue: le nerf cutané perforant.
-
-Ce petit nerf sensitif, issu généralement des racines sacrées S2 et S3, traverse le ligament sacrotubéral avant de rejoindre la peau de la partie inférieure de la fesse. Son trajet constitue une zone possible de compression.
-
-À l'hôpital Şişli Hamidiye Etfal d'Istanbul, Jülide Öncü Alptekin et ses collègues ont réparti 32 femmes souffrant de douleurs chroniques en deux groupes.
-
-Le premier reçoit des injections de glucose à 5%, guidées par échographie, à proximité du nerf. Le second reçoit une solution saline.
-
-Après trois séances hebdomadaires, les résultats commencent à diverger.
-
-À trois mois, l'intensité moyenne de la douleur passe de 81,8 à 37 sur 100 dans le groupe glucose. Aucune amélioration significative n'est observée chez les témoins.
-
-L'étude, publiée le 23 mai 2026, ne rapporte aucun effet indésirable. Son faible effectif et la durée du suivi imposent néanmoins de rester prudent.
-
-Quelques jours auparavant, à l'université de Zurich, Georg Wilhelm Kajdi publiait une autre recherche sur 63 patients. Certaines anomalies anatomiques visibles à l'IRM multipliaient par trois à cinq les chances de soulagement durable après une infiltration péricoccygienne.
-
-Ces deux publications illustrent la diversité des mécanismes susceptibles de produire une douleur dans une même région anatomique.
-
-ULTRA®
-
-LA GÉOGRAPHIE IMPARFAITE DE LA DOULEUR
-
-La localisation consciente d'une douleur résulte d'une interprétation cérébrale des informations sensitives périphériques. Elle ne permet pas toujours d'identifier précisément le tissu responsable.
-
-Dans une douleur persistante, l'anticipation peut également modifier les comportements moteurs: surveillance des appuis, contractions musculaires protectrices et évitement de certaines positions.
-
-L'intérêt clinique de l'expérience turque réside donc aussi dans la récupération fonctionnelle mesurée. Pouvoir rester assise près d'une heure supplémentaire transforme potentiellement la vie professionnelle et sociale.
-
-Les mécanismes neurologiques du glucose périneural restent cependant à établir. Cette approche expérimentale nécessite des essais plus larges avant une généralisation clinique.
-
-LEONORE
-
-La souffrance désigne parfois avec une précision trompeuse l'endroit où nous devrions chercher son origine.
-
-SOURCES 2026
-
-Öncü Alptekin et al., Irish Journal of Medical Science, 23 mai
-
-Kajdi et al., European Radiology, 13 mai
-
-#VOCEAssociation #DouleurChronique #Neuropsychologie #Neuropathie #Coccygodynie #MedecinePhysique</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535706612204920833/">Linkedin</source></item><item><title>À Bologne, 300 négatifs inédits révèlent le Puccini technophile que l'histoire de l'opéra avait oublié</title><link>https://voce.life/archive/2026/12/07/a-bologne-300-negatifs-inedits-revelent-le-puccini-technophile-que-l-his-7535782066609803265</link><guid isPermaLink="true">https://voce.life/archive/2026/12/07/a-bologne-300-negatifs-inedits-revelent-le-puccini-technophile-que-l-his-7535782066609803265</guid><author>VOCE Association</author><description>À Bologne, 300 négatifs inédits révèlent le Puccini technophile que l'histoire de l'opéra avait oublié
-
-Des 81 enregistrements de chants chinois conservés à Vienne et réalisés en 1909 et 1910 par le missionnaire Joseph van Oost en Mongolie intérieure, un seul a survécu dans les archives autrichiennes.
-
-Giacomo Puccini était venu les écouter le 26 octobre 1920. Il travaillait alors sur "Turandot".
-
-Les scientifiques profitent de sa visite au Phonogrammarchiv de l'Académie des sciences pour enregistrer sa voix sur un disque de cire. Le document, techniquement médiocre, restera longtemps méconnu, avant d'être publié sur CD en 1999.
-
-Cette curiosité technologique du compositeur prend aujourd'hui une dimension nouvelle.
-
-Depuis le 3 décembre 2026, la Galleria Modernissimo de Bologne présente un ensemble exceptionnel issu de la découverte de plus de 300 négatifs photographiques dans ses archives.
-
-Puccini avait acheté son premier Kodak en 1897, entre les créations de "La Bohème" et de "Tosca". Il adopte ensuite un appareil panoramique dont les images évoquent, par leur composition, de véritables scénographies.
-
-Devant les pyramides d'Égypte, il s'amuse à prendre une pose rappelant Radamès, le héros d'"Aida".
-
-Mais la photographie constitue également un instrument de travail. Puccini utilise ses images pour nourrir ses recherches artistiques et construire sa propre représentation publique.
-
-L'exposition "Uno sguardo inedito", ouverte jusqu'au 4 avril 2027, restitue ainsi la modernité d'un artiste qui avait compris les possibilités créatives de la reproduction mécanique.
-
-ULTRA®
-
-En 2015, le musicologue américain W. Anthony Sheppard révèle dans le Journal of the Royal Musical Association que deux thèmes majeurs de "Madama Butterfly", longtemps considérés comme japonais, proviennent en réalité d'une boîte à musique suisse reproduisant des mélodies chinoises.
-
-Une partie du Japon musical imaginé par Puccini avait donc transité par l'industrie horlogère européenne.
-
-Cette découverte rejoint la réflexion de Bernard Stiegler sur la technique comme mémoire extérieure à l'être humain.
-
-Un dispositif mécanique permet à une expression culturelle de survivre à son interprète, de franchir les frontières et d'être réinvestie dans une création étrangère à son contexte initial.
-
-L'intelligence artificielle donne aujourd'hui une ampleur industrielle à cette circulation des matériaux culturels. Elle rend d'autant plus nécessaire la connaissance de leur provenance.
-
-TOSCA
-
-Il arrive qu'une œuvre immortelle doive une partie de sa beauté à des inconnus dont l'histoire n'a même pas conservé la voix.
-
-SOURCES
-
-Cineteca di Bologna, décembre 2026
-Fondazione Simonetta Puccini, 2026
-Académie autrichienne des sciences, Phonogrammarchiv
-W. Anthony Sheppard, Journal of the Royal Musical Association, 2015
-
-#VOCEAssociation #Puccini #Opera #Photographie #Bologne #Patrimoine #Philosophie</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535782066609803265/">Linkedin</source></item></channel></rss>
+#VOCEAssociation #Medici #Renaissance #Firenze #PaoloUccello #Art #Patrimoine #Museologie</description><source url="https://www.linkedin.com/feed/update/urn:li:ugcPost:7535751863216926720/">Linkedin</source></item></channel></rss>

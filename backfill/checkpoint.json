@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T18:06:26.263292+00:00",
+  "updated_at": "2026-12-15T15:08:00.685021+00:00",
   "complete": false,
   "window": {
     "from": "2026-03-01",
@@ -1806,11 +1806,20 @@
       ],
       "source": "authenticated_linkedin_browser",
       "coverage_complete": false
+    },
+    "2026-12-15": {
+      "status": "rows_returned",
+      "rows": 8,
+      "source_packets": [
+        "backfill/raw/browser/2026-12-15.json"
+      ],
+      "source": "authenticated_linkedin_browser",
+      "coverage_complete": false
     }
   },
-  "retrieved_unique_publications": 1941,
-  "newly_archived": 0,
-  "academy_corpus_items": 1938,
+  "retrieved_unique_publications": 1949,
+  "newly_archived": 8,
+  "academy_corpus_items": 1946,
   "text_conflicts": 334,
   "adobe_provenance_verified": 0,
   "adobe_provenance_status": "candidates_only",
@@ -1892,23 +1901,17 @@
     },
     "current_publication_ingest": {
       "dates": [
-        "2026-12-07",
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10"
+        "2026-12-15"
       ],
       "verified_source": "VOCE verified source packets with explicit platform provenance",
-      "items_processed": 51,
-      "corpus_items_after": 1938,
+      "items_processed": 8,
+      "corpus_items_after": 1946,
       "classification": "A editorial/archive",
-      "static_pages_verified_for_generation": 51,
+      "static_pages_verified_for_generation": 8,
       "daily_archives": [
-        "archive/2026-12-07.html",
-        "archive/2026-12-08.html",
-        "archive/2026-12-09.html",
-        "archive/2026-12-10.html"
+        "archive/2026-12-15.html"
       ],
-      "completed_at": "2026-12-10T18:06:27.029294+00:00"
+      "completed_at": "2026-12-15T15:08:01.227539+00:00"
     },
     "catchup": {
       "checked_at": "2026-10-02T14:14:36.448689+00:00",
