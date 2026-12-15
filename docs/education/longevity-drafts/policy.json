@@ -1,6 +1,6 @@
 {
   "collection": "VOCE Longevity",
-  "minimum_lesson_characters": 60000,
+  "minimum_lesson_characters": 20000,
   "locales": [
     "fr",
     "en",
@@ -20,8 +20,8 @@
     "catalogue integration",
     "production HTTP verification"
   ],
-  "audience": "Practising specialist physicians, medical oncologists, senior residents, clinical investigators",
-  "level": "Advanced postgraduate medical education; not accredited",
+  "audience": "Free public longevity education; distinct from advanced specialist medical training",
+  "level": "University/professional-level educational public collection; not accredited or clinically validated",
   "required_clinical_review": [
     "medical oncologist for oncology and cancer-related toxicity",
     "bone/metabolic specialist for skeletal content",
@@ -32,5 +32,7 @@
     "study design, population, endpoints, absolute effects, confidence intervals, bias and applicability",
     "guideline version, jurisdiction and strength of recommendation",
     "distinguish validated standard care, emerging evidence and experimental research"
-  ]
+  ],
+  "separate_specialist_curriculum_minimum_lesson_characters": 60000,
+  "volume_preflight": "Markdown estimate excluding title, administrative status and final reference section; not the final rendered lesson count"
 }
