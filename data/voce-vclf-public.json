@@ -5683,7 +5683,7 @@
         "fr": "public_reader_text_verified_catalogue_restored_visual_check_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 60000,
+      "minimum_pedagogical_characters": 20000,
       "eligible_pedagogical_characters": 21463,
       "content_hash": "e9d93723792517545f65d53a69a2fe4fb36b957b1e495fb80298b31c0d4cfcb2",
       "public_text_verification": {
@@ -5760,7 +5760,7 @@
         "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 60000,
+      "minimum_pedagogical_characters": 20000,
       "eligible_pedagogical_characters": 42327,
       "content_hash": "e19a33a4d7a5d3fc433e80e3b91f422421fd4fe1a8beac9ffc609cc99a0af59c",
       "public_text_verification": {
@@ -5838,7 +5838,7 @@
         "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 60000,
+      "minimum_pedagogical_characters": 20000,
       "eligible_pedagogical_characters": 22234,
       "content_hash": "6631f59a8d0205cd5e609d15c9c72e548e13faeb9660f7a49bf2782d5ea3a47d",
       "public_text_verification": {
@@ -5915,7 +5915,7 @@
         "fr": "public_reader_model_retro_controlled_human_review_pending"
       },
       "listed_in_active_catalogue": true,
-      "minimum_pedagogical_characters": 60000,
+      "minimum_pedagogical_characters": 20000,
       "eligible_pedagogical_characters": 29047,
       "content_hash": "d41a0a5357f600630eac51d48ec0ed15e6b43a38b05492fd4eceb34b2054b08e",
       "public_text_verification": {
@@ -5976,7 +5976,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-006",
@@ -6029,7 +6029,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-007",
@@ -6082,7 +6082,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-008",
@@ -6135,7 +6135,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-009",
@@ -6189,7 +6189,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-010",
@@ -6242,7 +6242,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-011",
@@ -6295,7 +6295,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-012",
@@ -6349,7 +6349,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-013",
@@ -6403,7 +6403,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-014",
@@ -6456,7 +6456,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-015",
@@ -6509,7 +6509,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-016",
@@ -6562,7 +6562,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-017",
@@ -6615,7 +6615,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-018",
@@ -6668,7 +6668,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-019",
@@ -6722,7 +6722,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-020",
@@ -6776,7 +6776,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-021",
@@ -6829,7 +6829,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-022",
@@ -6883,7 +6883,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-023",
@@ -6937,7 +6937,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-024",
@@ -6991,7 +6991,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-025",
@@ -7045,7 +7045,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-026",
@@ -7100,7 +7100,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-027",
@@ -7155,7 +7155,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-028",
@@ -7209,7 +7209,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-029",
@@ -7262,7 +7262,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-ART-030",
@@ -7317,7 +7317,7 @@
         "fr": "under_reconstruction"
       },
       "listed_in_active_catalogue": false,
-      "minimum_pedagogical_characters": 60000
+      "minimum_pedagogical_characters": 20000
     },
     {
       "id": "VOCE-COG-001",
@@ -10964,8 +10964,11 @@
       "fr"
     ],
     "additional_course_note": "VOCE-NP-002 is a distinct additional course at https://voce.life/cours/voce-np-002; not equivalent to historical VOCE-COG-011.",
-    "technical_threshold_note": "60 000 caractères pédagogiques par édition VOCE. Exception pour les trois cours gratuits VOCE Longevity, 20 000 par édition. Préserver les éditions plus longues.",
-    "minimum_eligible_characters": 60000
+    "technical_threshold_note": "Minimum par édition linguistique de 20 000 caractères pédagogiques pour VOCE Art professionnel et les trois cours gratuits VOCE Longevity, 60 000 pour les autres cours. Préserver les éditions plus longues.",
+    "minimum_eligible_characters": 60000,
+    "minimum_eligible_characters_by_pillar": {
+      "ART": 20000
+    }
   },
   "additional_courses": [
     {

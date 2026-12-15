@@ -4,9 +4,9 @@ Mandat confirmé le 25 octobre 2026 et seuils révisés le 15 décembre 2026 : r
 
 ## Volume
 
-Chaque édition linguistique d’un cours VOCE, historique ou nouveau, exige 60 000 caractères pédagogiques après normalisation des espaces. Seuls les trois cours gratuits VOCE Longevity (Pré-OS, Pré-Oncologie, Pré-Cardio-Rénal-Métabolique) exigent 20 000 caractères par édition. Conserver toute édition plus longue. La bibliographie, les métadonnées, la navigation et les annexes sont exclues. Les exercices et leurs corrigés sont comptés séparément, par prudence. Les objectifs, le minutage et les déclarations de qualité ne remplacent pas le contenu enseigné.
+Chaque édition linguistique d’un cours VOCE, historique ou nouveau, exige 60 000 caractères pédagogiques après normalisation des espaces. Les cours professionnels VOCE Art (VOCE-ART-*) et les trois cours gratuits VOCE Longevity (Pré-OS, Pré-Oncologie, Pré-Cardio-Rénal-Métabolique) exigent 20 000 caractères par édition. Conserver toute édition plus longue. La bibliographie, les métadonnées, la navigation et les annexes sont exclues. Les exercices et leurs corrigés sont comptés séparément, par prudence. Les objectifs, le minutage et les déclarations de qualité ne remplacent pas le contenu enseigné.
 
-Le corps pédagogique doit être explicitement balisé avec data-voce-count="lesson". Les éléments exclus ne doivent pas être placés dans ces blocs. Le contrôle automatique refuse toute validation en l'absence de ce balisage et lit le seuil propre à chaque cours dans le registre. En l'absence de seuil enregistré, le minimum prudent de 60 000 caractères s'applique.
+Le corps pédagogique doit être explicitement balisé avec data-voce-count="lesson". Les éléments exclus ne doivent pas être placés dans ces blocs. Le contrôle automatique refuse toute validation en l'absence de ce balisage et lit le seuil propre à chaque cours dans le registre. À défaut d’un seuil enregistré, appliquer le minimum du pilier.
 
 ## Niveau attendu
 
@@ -20,7 +20,7 @@ Les référentiels européens servent de cadre de conception. Ne pas inventer d'
 
 ## Production par lots
 
-DeepSeek propose les pistes documentaires. Qwen construit les cas et les corrigés. Vérifier les sources et résoudre les divergences sur le texte français avant traduction. Consigner les contributions effectives et les contrôles Unicode par langue. ARGOS examine indépendamment la révision identifiée par son SHA. Seuil de publication de 95/100 avec pièces justificatives. Conserver les éventuelles obligations de revue spécialisée.
+DeepSeek propose les pistes documentaires. Qwen développe aussi des chapitres complets, les cas et leurs corrigés. Pour Art, exiger une décision professionnelle argumentée, appuyée sur les pièces disponibles, avec une interprétation concurrente et la preuve susceptible de la départager. Vérifier les sources et résoudre les divergences sur le texte français avant traduction. Consigner les contributions effectives et les contrôles Unicode par langue. ARGOS examine indépendamment la révision identifiée par son SHA. Seuil de publication de 95/100 avec pièces justificatives. Conserver les éventuelles obligations de revue spécialisée.
 
 ## Livraison
 

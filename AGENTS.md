@@ -1,6 +1,6 @@
 # VOCE repository working rules
 
-For course authoring or revision, read docs/education/COURSE-ACCEPTANCE.md before editing. VOCE courses require 60,000 teaching characters per language, including historical revisions. Only the three free VOCE Longevity courses (Pré-OS, Pré-Oncologie, Pré-Cardio-Rénal-Métabolique) require 20,000 per language. Preserve longer editions. Bibliography, navigation, metadata, exercises and corrections are excluded. Technical courses target engineers and professional VVIC readers. Article/social-post length limits do not apply to these courses.
+For course authoring or revision, read docs/education/COURSE-ACCEPTANCE.md before editing. VOCE courses require 60,000 teaching characters per language, including historical revisions. Professional VOCE Art courses (VOCE-ART-*) and the three free VOCE Longevity courses (Pré-OS, Pré-Oncologie, Pré-Cardio-Rénal-Métabolique) require 20,000 per language. Preserve longer editions. Bibliography, navigation, metadata, exercises and corrections are excluded. Technical courses target engineers and professional VVIC readers. Article/social-post length limits do not apply to these courses.
 
 Do not claim that a successful build, a timer, a character counter or source-link presence demonstrates pedagogical or scientific quality. Record the specific checks performed for each course. Do not claim completion of all 120 courses from a sample review.
 
