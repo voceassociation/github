@@ -1,53 +1,53 @@
 {
-  "base": "0fcda45d0c46abf1535b9ba80455a3380d863cc2",
+  "base": "18a8edbd03337c4704dd4b6fcd02f274ea9b6185",
   "counts": [
     {
       "id": "pre-os",
       "lang": "fr",
-      "characters": 3527
+      "characters": 4818
     },
     {
       "id": "pre-os",
       "lang": "en",
-      "characters": 2915
+      "characters": 4006
     },
     {
       "id": "pre-os",
       "lang": "it",
-      "characters": 3111
+      "characters": 4271
     },
     {
       "id": "pre-oncologie",
       "lang": "fr",
-      "characters": 3526
+      "characters": 4916
     },
     {
       "id": "pre-oncologie",
       "lang": "en",
-      "characters": 2914
+      "characters": 4096
     },
     {
       "id": "pre-oncologie",
       "lang": "it",
-      "characters": 3155
+      "characters": 4347
     },
     {
       "id": "pre-cardio-renal",
       "lang": "fr",
-      "characters": 3488
+      "characters": 4798
     },
     {
       "id": "pre-cardio-renal",
       "lang": "en",
-      "characters": 2902
+      "characters": 3950
     },
     {
       "id": "pre-cardio-renal",
       "lang": "it",
-      "characters": 3116
+      "characters": 4237
     }
   ],
   "minimum": 60000,
-  "scope": "draft paragraphs including headings and inline citations, excludes title/status; final HTML audit required",
+  "scope": "draft paragraphs including headings and inline citations; final HTML audit required",
   "review": "not granted"
 }
