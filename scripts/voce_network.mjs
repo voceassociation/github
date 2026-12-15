@@ -12,10 +12,17 @@ function stringList(value) {
 
 export async function configuredWorkers(path = process.env.VOCE_WORKERS_FILE) {
   if (!path) {
-    return [
+    const defaults = [
       {id:"ministral",model:"Ministral-3-8B-Instruct-2512-Q4_K_M",port:Number(process.env.MINISTRAL_PORT || 8081),priority:0,kinds},
       {id:"qwen",model:"Qwen3-8B-Q4_K_M",port:Number(process.env.QWEN_PORT || 8082),priority:1,kinds}
     ];
+    // Explicit opt-in only: existing local runtime, no cloud allocation or automatic download.
+    if (process.env.VOCE_THINKINGCAP_ENABLE === "1") {
+      const port = Number(process.env.VOCE_THINKINGCAP_PORT || 8083);
+      if (!Number.isInteger(port) || port < 1 || port > 65535 || defaults.some(r=>r.port===port)) throw Error("Invalid ThinkingCap port");
+      defaults.push({id:"thinkingcap",model:"bottlecapai/ThinkingCap-Qwen4-35B-A3B",port,priority:2,kinds:["general","research","coding"],backend:"cuda",languages:["en"]});
+    }
+    return defaults;
   }
   const rows = JSON.parse(await readFile(path,"utf8"));
   if (!Array.isArray(rows)) throw Error("Expected a JSON array of local workers");
