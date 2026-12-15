@@ -1,0 +1,3 @@
+# Batch 4 — French master additions
+
+DeepSeek run https://agent.tinyfish.ai/runs/4dacc578-4e78-4e82-a3fa-a3b1249af965 ; Qwen run https://agent.tinyfish.ai/runs/f557acfd-4205-4005-8c93-3ce6ef8508dd . Editorially rewritten excerpts, not full outputs. Removed duplicate and unverified quantitative claims, corrected T-score -2.4 interpretation, TBS indirect texture, VFA indication, FIT units, UACR A3, non-interchangeable Lp(a) units, and observational causal overclaims. Checked official ISCD positions, NCI colorectal screening, WHO HPV guidance, KDIGO nomenclature, PubMed 39594841. Other claims and existing references require review. French master only; EN/IT not yet synchronized. No publication approval. ARGOS read-only gate required.

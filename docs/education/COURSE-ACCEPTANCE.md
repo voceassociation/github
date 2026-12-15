@@ -27,3 +27,7 @@ La réécriture des 120 cours ne remplace pas l'ajout quotidien déjà demandé.
 ## Publication progressive autorisée
 
 Consigne du 25 octobre 2026 : sauvegarder chaque lot sur GitHub et publier chaque cours prêt après ses contrôles, sans attendre la reprise des 120. Les chapitres incomplets restent sur la branche de travail. Conserver séparément les états sauvegardé, contrôlé et publié ; une fusion ne prouve pas le déploiement.
+
+## Exception VOCE Longévité — 15 décembre 2026
+
+Pour les neuf éditions publiques gratuites VOCE Media des cursus Pré-OS, Pré-Oncologie et Pré-Cardio-Rénal-Métabolique, le référentiel EDITORIAL-STANDARD.md fixe le minimum à 20 000 caractères de corps pédagogique par édition FR, EN et IT, hors bibliographie et métadonnées. Le cursus distinct de formation médicale spécialisée conserve son minimum de 60 000 caractères par édition. Le seuil de 75 000 caractères demeure applicable aux autres nouveaux cours. Une revue médicale et un avis ARGOS indépendant sont requis avant publication ; le précontrôle Markdown ne remplace pas le contrôle des blocs pédagogiques et du rendu final.

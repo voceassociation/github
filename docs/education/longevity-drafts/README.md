@@ -1,0 +1,3 @@
+# VOCE Longevity — collection publique trilingue
+
+Neuf éditions FR / EN / IT. Seuil public gratuit : 20 000 caractères de corps pédagogique par édition, selon EDITORIAL-STANDARD.md ; le cursus médical spécialisé distinct conserve 60 000 caractères. Les textes sont sauvegardés en brouillon et soumis aux contrôles documentaires, linguistiques, Unicode, pédagogiques, cliniques et ARGOS. Le volume Markdown est un précontrôle, non une validation du rendu. Aucun changement du site public dans ce lot ; intégration aux trois catalogues, hreflang, sitemap et vérification HTTP seulement après validation.

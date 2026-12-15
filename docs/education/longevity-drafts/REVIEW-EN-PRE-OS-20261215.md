@@ -1,0 +1,3 @@
+# English Pre-OS translation reconciliation
+
+Source commit: b849ae8c47131a42ca8cb978295526ec5cdc7002. Translation run: https://agent.tinyfish.ai/runs/bd85939a-fd4e-40f3-ab27-69a3be4a18fd. All 20 numbered answer keys, five translated Mermaid blocks, URL/DOI strings and numeric token frequencies (after locale normalization) matched the French source before enrichment. English wording edited and an explicitly labeled applied-learning section added, using existing source concepts without new numerical or treatment claims. Estimated pedagogical characters: 21356; not an exact independent count of every administrative or reference fragment. Scientific review and complete sentence-level fidelity verification remain pending. Not released.
