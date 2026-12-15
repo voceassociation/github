@@ -2,7 +2,7 @@
 
 Educational draft — initial chapter, not clinically validated.
 
-A dense bone is not necessarily a strong bone. DXA measures areal density, while QCT estimates volumetric density. Cortical porosity, the trabecular network, and the collagen matrix contribute to strength. Osteocytes coordinate mechanical adaptation, notably via sclerostin and the Wnt pathway. In a patient with renal insufficiency, CTX may increase because of its reduced clearance: an isolated value isn't sufficient to demonstrate excessive resorption.
+A dense bone is not necessarily a strong bone. DXA measures areal density, while QCT estimates volumetric density. Cortical porosity, the trabecular network, and the collagen matrix contribute to strength. Osteocytes coordinate mechanical adaptation, notably via sclerostin and the Wnt pathway. In a patient with kidney impairment, CTX may increase because of its reduced clearance: an isolated value isn't sufficient to demonstrate excessive resorption.
 
 ## Bone fragility in the oncology patient: differential reasoning
 
