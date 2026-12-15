@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "scope": "Recent VOCE LinkedIn archive update; November excluded by user instruction",
+  "source_captures": "backfill/reports/linkedin-recent-source-captures-2026-12-15.json",
+  "status": "partial_recent_update_published_live_verified",
+  "corpus_before": 1938,
+  "corpus_after": 1949,
+  "newly_archived": 11,
+  "newly_archived_by_date": {
+    "2026-12-14": 3,
+    "2026-12-15": 8
+  },
+  "captured": 68,
+  "previously_archived_exact_text_matches": 7,
+  "pending_date_and_permalink_verification": 50,
+  "coverage_complete": false,
+  "pages": [
+    {
+      "id": "linkedin:7538605711271014403",
+      "url": "https://voce.life/archive/2026/12/15/apres-une-operation-le-cerveau-de-certains-patients-ages-presente-six-mo-7538605711271014403",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538605711271014403?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538575504824672256",
+      "url": "https://voce.life/archive/2026/12/15/groenland-la-glace-revele-comment-les-rejets-nucleaires-europeens-revien-7538575504824672256",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538575504824672256?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538560399110004737",
+      "url": "https://voce.life/archive/2026/12/15/assurance-vie-et-retraite-2-581-milliards-d-euros-d-actifs-europeens-don-7538560399110004737",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538560399110004737?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538545307035254784",
+      "url": "https://voce.life/archive/2026/12/15/blackrock-tcp-capital-un-pret-de-16-9-millions-de-dollars-desormais-eval-7538545307035254784",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538545307035254784?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538515126526730242",
+      "url": "https://voce.life/archive/2026/12/15/en-finlande-mia-tuokko-et-ses-collegues-ont-etudie-les-dossiers-medicaux-7538515126526730242",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538515126526730242?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538484906901962753",
+      "url": "https://voce.life/archive/2026/12/15/bny-revele-un-cout-cache-de-wall-street-des-comptables-remuneres-pour-ve-7538484906901962753",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538484906901962753?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538454701328035841",
+      "url": "https://voce.life/archive/2026/12/15/la-mer-n-a-pas-gagne-30-centimetres-cette-annee-certaines-etudes-l-avaie-7538454701328035841",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538454701328035841?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538424520840372224",
+      "url": "https://voce.life/archive/2026/12/15/depuis-aout-2026-un-ministre-francais-peut-s-opposer-a-la-publication-d-7538424520840372224",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538424520840372224?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538333926969401344",
+      "url": "https://voce.life/archive/2026/12/14/en-france-une-partie-du-potentiel-intellectuel-de-demain-se-perd-avant-m-7538333926969401344",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538333926969401344?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538303738181160960",
+      "url": "https://voce.life/archive/2026/12/14/l-ecole-francaise-evalue-la-maitrise-de-soi-des-trois-ans-mais-sait-elle-7538303738181160960",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538303738181160960?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    },
+    {
+      "id": "linkedin:7538273529599954944",
+      "url": "https://voce.life/archive/2026/12/14/a-la-maternite-entre-le-deuxieme-et-le-troisieme-jour-de-vie-quelques-go-7538273529599954944",
+      "original_source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538273529599954944?trk=public_post_embed_social-actions-reactions",
+      "source_to_history_text_exact": true,
+      "live_visible_text_exact": true,
+      "live_structured_article_body_exact": true,
+      "date_verified": true,
+      "canonical_verified": true
+    }
+  ],
+  "workflows": [
+    {
+      "id": 49571735479,
+      "conclusion": "success",
+      "source_commit": "d7f7e358a9912ed598f04e70c5c5bb4ba2be7804"
+    },
+    {
+      "id": 49572228037,
+      "conclusion": "success",
+      "source_commit": "f788ba7084cc36f9b38c58ff840e35cb2f63b874"
+    }
+  ],
+  "sitemap_all_11_present": true,
+  "feed_all_11_present": true,
+  "historical_conflicts_preserved": 334,
+  "original_r2_backup_complete": true,
+  "derived_r2_backup_complete": false,
+  "metricool_used": false,
+  "paid_tool_execution_used": false,
+  "media_downloaded": false,
+  "november_imported": false,
+  "social_network_republication_performed": false,
+  "unattended_backfill_started": false,
+  "remaining_blocker": "The 50 remaining captured posts need an authoritative civil publication date and individually observed permalink before ingestion. Relative day labels are ambiguous; no dates inferred from numeric identifiers or scientific dates in the text.",
+  "resume": "Continue from saved literal captures, obtain explicit publication dates and original permalinks through an authorized free source, deduplicate, ingest using the existing pipeline and verify live pages. Do not resume November."
+}

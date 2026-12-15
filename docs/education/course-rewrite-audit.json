@@ -817,49 +817,58 @@
     "id": "VOCE-ART-002",
     "url": "https://voce.life/cours/voce-art-002",
     "distinct_depth_words": 162,
-    "words_rendered": 4148,
+    "words_rendered": 6595,
     "planned_minutes": [
-      35,
-      45
+      420,
+      600
     ],
     "timing_validated": false,
-    "reference_review": "official entry points consulted 2026-12-14; independent disciplinary review pending",
-    "sha256": "4ebe009319b6d57e56e137514bda961de2d8477d9a16b7e1d9517dca6c02e0bd",
-    "eligible_pedagogical_characters": 28451,
+    "reference_review": "institutional primary-source links verified 2026-12-15; DeepSeek draft and Qwen retro-control corrected; independent human disciplinary review pending",
+    "sha256": "e19a33a4d7a5d3fc433e80e3b91f422421fd4fe1a8beac9ffc609cc99a0af59c",
+    "eligible_pedagogical_characters": 42327,
     "minimum_pedagogical_characters": 20000,
-    "volume_status": "pass"
+    "volume_status": "pass",
+    "duplicate_long_sentences": 0,
+    "cross_course_duplicate_long_sentences": 0,
+    "model_retro_control": "Qwen3.7-Plus findings corrected 2026-12-15; not an expert validation"
   },
   {
     "id": "VOCE-ART-003",
     "url": "https://voce.life/cours/voce-art-003",
     "distinct_depth_words": 162,
-    "words_rendered": 4218,
+    "words_rendered": 3230,
     "planned_minutes": [
-      35,
-      45
+      300,
+      450
     ],
     "timing_validated": false,
-    "reference_review": "official entry points consulted 2026-12-14; independent disciplinary review pending",
-    "sha256": "6ad3a4e0c9fd4554139fce6e0e12a6366192b435adc7e40ce1f55d0d88e64fc2",
-    "eligible_pedagogical_characters": 29236,
+    "reference_review": "institutional primary-source links verified 2026-12-15; DeepSeek draft and Qwen retro-control corrected; independent human disciplinary review pending",
+    "sha256": "6631f59a8d0205cd5e609d15c9c72e548e13faeb9660f7a49bf2782d5ea3a47d",
+    "eligible_pedagogical_characters": 22234,
     "minimum_pedagogical_characters": 20000,
-    "volume_status": "pass"
+    "volume_status": "pass",
+    "duplicate_long_sentences": 0,
+    "cross_course_duplicate_long_sentences": 0,
+    "model_retro_control": "Qwen3.7-Plus findings corrected 2026-12-15; not an expert validation"
   },
   {
     "id": "VOCE-ART-004",
     "url": "https://voce.life/cours/voce-art-004",
     "distinct_depth_words": 167,
-    "words_rendered": 4394,
+    "words_rendered": 4292,
     "planned_minutes": [
-      35,
-      45
+      360,
+      540
     ],
     "timing_validated": false,
-    "reference_review": "official entry points consulted 2026-12-14; independent disciplinary review pending",
-    "sha256": "57fd8c3bfb3980e28c9692ecbd81ad2a9229686ab3f44e210246416e667149ba",
-    "eligible_pedagogical_characters": 30711,
+    "reference_review": "institutional primary-source links verified 2026-12-15; DeepSeek draft and Qwen retro-control corrected; independent human disciplinary review pending",
+    "sha256": "d41a0a5357f600630eac51d48ec0ed15e6b43a38b05492fd4eceb34b2054b08e",
+    "eligible_pedagogical_characters": 29047,
     "minimum_pedagogical_characters": 20000,
-    "volume_status": "pass"
+    "volume_status": "pass",
+    "duplicate_long_sentences": 0,
+    "cross_course_duplicate_long_sentences": 0,
+    "model_retro_control": "Qwen3.7-Plus findings corrected 2026-12-15; not an expert validation"
   },
   {
     "id": "VOCE-ART-005",

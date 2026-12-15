@@ -28,5 +28,5 @@ def plan(registry):
 if __name__=="__main__":
     registry=json.loads((ROOT/"technology-registry.json").read_text())
     tasks=plan(registry)
-    assert len(tasks)==12 and not any(t["production"] or t["paid_fallback"] for t in tasks)
-    print(json.dumps({"scope":"qualification only","tasks":tasks},indent=2))
+    assert len(tasks)==12 and not any(t["production"] or t["paid_fallback"] or t["execution_authorized"] for t in tasks)
+    print(json.dumps({"scope":"qualification only","base_review":"scripts/voce_qwen_zai_review.mjs","slot_supervision":"integrations/openbmb/supervision.mjs","tasks":tasks},indent=2))
