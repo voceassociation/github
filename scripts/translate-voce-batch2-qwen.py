@@ -42,7 +42,8 @@ def infer(parts,lang):
     if choice.get("finish_reason")=="length": raise ValueError("output truncated")
     raw=choice["message"]["content"].strip()
     if raw.startswith("```"): raw=raw.split("\n",1)[1].rsplit("```",1)[0]
-    parsed=json.loads(raw)["translations"]
+    decoded=json.loads(raw)
+    parsed=decoded if isinstance(decoded,list) else decoded["translations"]
     if not isinstance(parsed,list) or len(parsed)!=len(parts): raise ValueError("item count mismatch")
     return parsed
 
