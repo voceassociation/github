@@ -25,7 +25,7 @@ Le consensus AWGS 2025 (Asian Working Group for Sarcopenia, PMID 41188603) actua
 ## 4. Limites des méthodes d'évaluation
 
 ### DXA (absorptiométrie biphotonique)
-La DXA produit une estimation de la masse maigre appendiculaire, qui n'est pas une mesure directe du muscle contractile. Ses limites sont néanmoins substantielles : sensibilité à l'état d'hydratation, variabilité inter-appareils et inter-logiciels, accessibilité réduite en routine dans de nombreux contextes, exposition bien que faible aux rayonnements. Il ne renseigne pas sur la qualité intramusculaire.
+La DXA produit une estimation de la masse maigre appendiculaire, qui n'est pas une mesure directe du muscle contractile. Ses limites sont néanmoins substantielles : sensibilité à l'état d'hydratation, variabilité inter-appareils et inter-logiciels, accessibilité réduite en routine dans de nombreux contextes, exposition bien que faible aux rayonnements. Cette technique ne renseigne pas directement sur la qualité intramusculaire.
 
 ### BIA (bio-impédancemétrie)
 La BIA est plus accessible et moins coûteuse, mais ses résultats sont très sensibles à l'état hydrique, à la température cutanée, à la prise alimentaire récente et à la présence d'œdèmes. Ses équations de prédiction sont dérivées de populations spécifiques, et leur transposition à des sujets âgés fragiles reste discutée. Les estimations de BIA et de DXA ne sont pas automatiquement interchangeables.
@@ -317,7 +317,7 @@ B. Oui, à l'alimentation uniquement
 C. Oui, à la marche uniquement
 D. Oui, au dispositif numérique uniquement
 
-Réponse : A. Explication : Le plan d'étude ne permet pas d'isoler chaque composante.
+Réponse : A. Explication : Le plan d'étude compare un programme combinant activité physique, accompagnement technologique et conseils nutritionnels à un groupe témoin ; il ne permet pas d'isoler l'effet propre de chaque composante.
 
 QCM 13 : Quelle information définit mieux une trajectoire longitudinale ?
 
