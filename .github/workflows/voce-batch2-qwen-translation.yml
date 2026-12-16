@@ -1,0 +1,66 @@
+name: VOCE batch 2 - Qwen translation drafts
+on:
+  push:
+    branches: [education/batch2-qwen-translation-20261216]
+    paths: ['.github/workflows/voce-batch2-qwen-translation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-batch2-translation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/education/batch2-qwen-translation-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        course: [pre-neuro, pre-immunite, pre-fonctionnel]
+        language: [en, it]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Translate full French master with pinned local Qwen
+        env:
+          COURSE: ${{ matrix.course }}
+          LANGUAGE: ${{ matrix.language }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          pid=""
+          trap 'if [ -n "$pid" ]; then kill "$pid" 2>/dev/null || true; fi; rm -rf "$work"' EXIT
+          mkdir -p translation-drafts
+          curl -fsSL --retry 2 --max-time 600 https://github.com/ggml-org/llama.cpp/releases/download/b8500/llama-b8500-bin-ubuntu-x64.tar.gz -o "$work/server.tgz"
+          (cd "$work" && echo 'f143ec751cc9cb5b2276305dd7264d02d95cb8f825e1b914a18d8cc08f1a0039  server.tgz' | sha256sum --check)
+          tar -xzf "$work/server.tgz" -C "$work"
+          server=$(find "$work" -type f -name llama-server -print -quit)
+          test -n "$server"
+          export LD_LIBRARY_PATH="$(dirname "$server")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          curl -fsSL --retry 2 --max-time 600 https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf -o "$work/qwen.gguf"
+          (cd "$work" && echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  qwen.gguf' | sha256sum --check)
+          "$server" --host 127.0.0.1 --port 8082 -m "$work/qwen.gguf" --alias Qwen3-8B-Q4_K_M -ngl 0 -c 8192 -np 1 -t "$(nproc)" --jinja --reasoning off --no-warmup > "$work/server.log" 2>&1 &
+          pid=$!
+          for attempt in $(seq 1 120); do
+            if curl -fs http://127.0.0.1:8082/health >/dev/null; then break; fi
+            kill -0 "$pid" || { tail -30 "$work/server.log"; exit 1; }
+            sleep 2
+          done
+          curl -fs http://127.0.0.1:8082/health
+          python scripts/translate-voce-batch2-qwen.py "$COURSE" "$LANGUAGE"
+          python docs/education/longevity-drafts/check_unicode.py --self-test translation-drafts
+      - name: Store draft and segment evidence (never deploy)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-${{ matrix.course }}-${{ matrix.language }}-draft
+          path: translation-drafts/
+          if-no-files-found: error
+          retention-days: 3
