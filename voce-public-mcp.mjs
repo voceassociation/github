@@ -12,8 +12,8 @@ const INSTRUCTIONS='Search public VOCE citation records and fetch one by its ID.
 const hitSchema={type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'}},required:['id','title','url'],additionalProperties:false};
 const annotation={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export const TOOLS=[
- {name:'search',title:'Search VOCE public research',description:'Search public VOCE citation records, including health, governance, cognitive assurance, Post-SaaS, legal orientation, education and the public archive. Keyword query in EN, FR or IT, with selected Hindi, Chinese and Arabic topic equivalents; up to eight results. No personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',minLength:2,maxLength:MAX_QUERY}},required:['query'],additionalProperties:false},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
- {name:'fetch',title:'Read a VOCE citation record',description:'Retrieve one public citation record by the exact ID returned by search. Includes brief overview or bounded archival excerpt, citation, date if known and rights. Not a full-text export. No arbitrary URL or private record access.',inputSchema:{type:'object',properties:{id:{type:'string',minLength:1,maxLength:160}},required:['id'],additionalProperties:false},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
+ {name:'search',title:'Search VOCE public research',description:'Read-only search of public VOCE citations on health, governance, cognitive assurance, Post-SaaS, legal orientation and education. Returns up to eight IDs, titles and URLs. Keywords in EN, FR or IT and selected Hindi, Chinese and Arabic equivalents; no personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Public research keywords, 2–240 characters; e.g. agent identity. Do not include personal or sensitive information.',minLength:2,maxLength:MAX_QUERY,examples:['agent identity']}},required:['query'],additionalProperties:false,examples:[{query:'agent identity'}]},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
+ {name:'fetch',title:'Read a VOCE citation record',description:'Read-only lookup of one public VOCE citation by the exact ID returned by search. Returns overview or bounded excerpt, citation, date if known and rights. No arbitrary URL, private records or full-text export.',inputSchema:{type:'object',properties:{id:{type:'string',description:'Exact public citation ID from search results, not a URL; for example topic:atlas.',minLength:1,maxLength:160,examples:['topic:atlas']}},required:['id'],additionalProperties:false,examples:[{id:'topic:atlas'}]},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
 ];
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
@@ -62,8 +62,10 @@ function searchRecords(records,query){
  for(const {x} of scored){if(urls.has(x.url))continue;urls.add(x.url);out.push({id:x.id,title:x.title,url:x.url});if(out.length>=LIMIT)break}
  return out
 }
-function headers(origin){
+function headers(origin,secure){
  const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','x-voce-mcp-version':'1.0.1','vary':'Origin'};
+ // HSTS on HTTPS only; no subdomain or preload policy is asserted.
+ if(secure)h['strict-transport-security']='max-age=31536000';
  if(origin&&ORIGINS.has(origin)){h['access-control-allow-origin']=origin;h['access-control-allow-methods']='POST, GET, OPTIONS';h['access-control-allow-headers']='Content-Type, Accept, MCP-Protocol-Version';}
  return h
 }
@@ -77,7 +79,7 @@ async function readLimited(request){
  try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>MAX_BODY){await reader.cancel();throw Error('too-large')}s+=decoder.decode(value,{stream:true})}s+=decoder.decode();return JSON.parse(s)}finally{reader.releaseLock()}
 }
 export async function handlePublicMcp(request,env){
- const origin=request.headers.get('origin'),h=headers(origin);
+ const origin=request.headers.get('origin'),h=headers(origin,new URL(request.url).protocol==='https:');
  if(origin&&!ORIGINS.has(origin))return fault(null,-32600,'Origin not allowed',403,h);
  if(request.method==='OPTIONS')return reply(null,204,h);
  if(request.method!=='POST')return reply(null,405,{...h,allow:'POST, GET, OPTIONS'});
