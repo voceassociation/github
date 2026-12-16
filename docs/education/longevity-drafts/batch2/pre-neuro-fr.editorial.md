@@ -15,7 +15,7 @@ Le vieillissement cognitif n'est pas synonyme de pathologie. Il s'agit d'un proc
 * Trouble cognitif léger (TCL) : Il se caractérise par une altération objective d'un ou plusieurs domaines cognitifs (mémoire, langage, fonctions exécutives, attention, visuospatial) qui dépasse les attentes liées à l'âge et au niveau d'éducation, mais qui n'interfère pas encore de manière significative avec l'autonomie dans les activités instrumentales de la vie quotidienne (IADL).
 * Domaines cognitifs clés et leur trajectoire :
   + Attention : La capacité à maintenir une concentration soutenue diminue légèrement, tandis que l'attention divisée (multitâche) est beaucoup plus vulnérable au vieillissement normal.
-  + Mémoire : La mémoire épisodique (rappel d'événements contextuels) est la plus touchée, alors que la mémoire procédurale (gestes automatisés, comme faire du vélo) est préservée jusqu'à un stade avancé des pathologies neurodégénératives.
+  + Mémoire : Les troubles de la mémoire épisodique (rappel d'événements contextuels) peuvent être au premier plan. La mémoire procédurale (apprentissage et réalisation de gestes automatisés) peut être relativement préservée selon la maladie, son stade et la tâche ; cette observation ne doit pas être généralisée à toutes les pathologies neurodégénératives.
   + Fonctions exécutives : La planification, la flexibilité mentale et l'inhibition des réponses automatiques peuvent montrer des signes de rigidité progressive, mais restent fonctionnelles dans la vie quotidienne normale.
 
 Module 2 : Biais sensoriels et biais éducatifs dans l'évaluation cognitive
@@ -90,7 +90,7 @@ Interprétation : Déclin cognitif subjectif. Peut être lié à l'anxiété, à
 Action : Évaluer l'humeur, le sommeil et les facteurs de risque vasculaire. Le rythme de suivi dépend de l'évaluation clinique.
 
 Cas fictif d'analyse 1
-Présentation : Monsieur D., 72 ans, retraité, niveau d'études secondaires. Il consulte accompagné de son épouse qui rapporte qu'il "n'écoute plus" et répète souvent les mêmes questions. Il a perdu 8 kg en 6 mois. Il porte des lunettes mais a refusé d'acheter des prothèses auditives malgré une presbyacousie diagnostiquée il y a 3 ans. Au cabinet, il est distant, répond à côté des questions. Le score MoCA est de 21/30, avec des erreurs majeures à l'attention et au rappel différé.
+Présentation : Monsieur D., 72 ans, retraité, niveau d'études secondaires. Il consulte accompagné de son épouse qui rapporte qu'il "n'écoute plus" et répète souvent les mêmes questions. Il a perdu 8 kg en 6 mois. Si cet amaigrissement est involontaire, il appelle une évaluation médicale distincte et ne doit pas être imputé d'emblée à un trouble cognitif ou de l'humeur (AAFP, 2021, PMID 34264616). Il porte des lunettes mais a refusé d'acheter des prothèses auditives malgré une presbyacousie diagnostiquée il y a 3 ans. Au cabinet, il est distant, répond à côté des questions. Le score MoCA est de 21/30, avec des erreurs majeures à l'attention et au rappel différé.
 Analyse structurée :
 1. Hypothèses diagnostiques : Déclin cognitif léger ou début de syndrome démentiel, fortement aggravé par une perte auditive non compensée (biais sensoriel majeur) et un possible syndrome dépressif (perte de poids, retrait social).
 2. Biais identifiés : Le score MoCA de 21/30 est probablement sous-estimé. Le patient n'a pas correctement encodé les consignes et les mots en raison de son déficit auditif non traité.
@@ -159,7 +159,7 @@ Les technologies numériques offrent des perspectives prometteuses mais présent
 * Confidentialité et sécurité des données : questions éthiques et légales importantes.
 * Déshumanisation potentielle des soins : risque de réduction des interactions humaines essentielles.
 * Effets sur la cognition : efficacité à long terme et transfert dans la vie réelle restent sujets à débat (Commission Lancet 2024).
-* Recommandations OMS 2026 : approche équilibrée, technologies comme outils complémentaires, avec emphase sur l'évaluation humaine et les interactions sociales.
+* Repères pédagogiques : considérer la technologie comme un outil complémentaire et examiner ses effets sur le fonctionnement réel. Pour le cadre de réduction des risques, consulter les recommandations OMS de 2026 (2e édition, référence B09867).
 
 Fiches 6 à 15 (interprétation clinique) :
 Fiche 6 : Atrophie hippocampique — observation imagée ; limite : elle n'est pas spécifique d'une maladie. Discussion : interprétation spécialisée avec les symptômes, leur trajectoire et les autres données.
@@ -316,7 +316,7 @@ graph LR
     E --> E2[Isolement social]
     style A fill:#e2e3e5,stroke:#383d41,stroke-width:2px
 
-Diagramme 5 (approche multidomaine — inspiré FINGER et OMS) :
+Diagramme 5 (synthèse pédagogique multidomaine, inspirée de FINGER et de cadres OMS, non reproduction du protocole FINGER 2015 ; le sommeil et la santé mentale ne sont pas des composantes séparément évaluées dans cet essai) :
 graph TD
     A[Intervention Multidomaine] --> B(Santé cardiovasculaire)
     A --> C(Nutrition Saine)
@@ -354,5 +354,6 @@ Un enseignement sur le vieillissement ne présuppose pas une maladie chez les pe
 - Ngandu et al., FINGER, essai randomisé : https://pubmed.ncbi.nlm.nih.gov/25771249/
 - NICE NG97, évaluation et accompagnement de la démence : https://www.nice.org.uk/guidance/ng97/chapter/Recommendations
 - NICE CG103, delirium : https://www.nice.org.uk/guidance/cg103/chapter/Recommendations
+- Unintentional Weight Loss in Older Adults, AAFP, 2021 : https://www.aafp.org/afp/2021/0700/p34
 
 Ce document ne constitue pas une recommandation clinique individuelle. Il nécessite encore une revue scientifique indépendante, la vérification de chaque affirmation contre sa source, la revue de la pédagogie et le contrôle ARGOS avant toute mise en ligne. Les références de cadrage ne remplacent pas un registre affirmation-source détaillé.
