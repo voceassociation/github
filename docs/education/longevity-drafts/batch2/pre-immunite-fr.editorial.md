@@ -6,7 +6,7 @@
 
 ### 1. Immunité innée et immunité adaptative
 
-Le système immunitaire comporte deux grands ensembles complémentaires qui coopèrent pour détecter et éliminer les agents potentiellement nocifs. L'immunité innée constitue la ligne de défense immédiate, présente dès le début de la vie, sans la mémoire antigénique classique de l'immunité adaptative. Elle repose sur des barrières physiques et chimiques (peau, muqueuses, sécrétions acides), sur des cellules effectrices telles que les macrophages, les neutrophiles, les cellules dendritiques et les cellules natural killer, ainsi que sur des protéines circulantes comme le système du complément. La reconnaissance y est assurée par des récepteurs germinaux, notamment les toll-like receptors, qui détectent des motifs moléculaires conservés partagés par de nombreux pathogènes (PAMP) ou libérés par des cellules endommagées (DAMP). La réponse est généralement rapide. Des modifications durables de la réactivité innée, appelées immunité entraînée, sont toutefois étudiées ; elles diffèrent de la mémoire antigénique adaptative.
+Le système immunitaire comporte deux grands ensembles complémentaires qui coopèrent pour détecter et éliminer les agents potentiellement nocifs. L'immunité innée constitue la ligne de défense immédiate, présente dès le début de la vie, sans la mémoire antigénique classique de l'immunité adaptative. Elle repose sur des barrières physiques et chimiques (peau, muqueuses, sécrétions acides), sur des cellules effectrices telles que les macrophages, les neutrophiles, les cellules dendritiques et les cellules natural killer, ainsi que sur des protéines circulantes comme le système du complément. La reconnaissance y est assurée par des récepteurs germinaux, notamment les toll-like receptors, qui détectent des motifs moléculaires conservés partagés par de nombreux pathogènes (PAMP) ou libérés par des cellules endommagées (DAMP). La réponse est généralement rapide. Des modifications durables de la réactivité innée, appelées immunité entraînée, sont toutefois étudiées ; elles diffèrent de la mémoire antigénique adaptative et font intervenir des modifications épigénétiques et métaboliques de la réactivité innée (Netea et al., 2020).
 
 L'immunité adaptative, en revanche, se met en place plus lentement mais se caractérise par sa spécificité et sa mémoire. Elle est portée par les lymphocytes B, dont certains se différencient en cellules sécrétant des anticorps, et les lymphocytes T, qui comprennent notamment des populations auxiliaires CD4 et cytotoxiques CD8. La reconnaissance s'opère par des récepteurs antigéniques issus de réarrangements génétiques, ce qui permet de cibler un nombre considérable de structures. Après un premier contact, une fraction des lymphocytes activés persiste sous forme de cellules mémoires, qui confèrent une réponse plus rapide et plus intense lors d'une rencontre ultérieure avec le même antigène. Les cellules dendritiques font le pont entre les deux bras : elles captent l'antigène dans les tissus, maturent et le présentent aux lymphocytes T dans les organes lymphoïdes secondaires, déclenchant ainsi la réponse adaptative.
 
@@ -26,7 +26,7 @@ L'inflammation aiguë est une réponse généralement rapide, déclenchée par u
 
 L'inflammation chronique, en revanche, s'installe lorsque la résolution échoue ou que le stimulus persiste. Elle se prolonge sur des semaines, des mois, voire des années, et implique préférentiellement des lymphocytes, des macrophages et des plasmocytes. L'infiltrat cellulaire diffère, l'évolution est souvent silencieuse ou paucisymptomatique, et les conséquences tissulaires s'accumulent : fibrose, destruction architecturale, dysfonction progressive d'organes. La CRP, dosable en routine, constitue un marqueur non spécifique mais utile de l'intensité de l'inflammation systémique : une valeur élevée peut être liée à plusieurs circonstances ; une valeur basse n'exclut pas toute inflammation. Ni la valeur isolée ni sa persistance ne diagnostiquent le mécanisme ou l'inflammaging.
 
-Le passage de l'aiguë au chronique n'est pas un simple prolongement temporel : il traduit un défaut de résolution, une stimulation continue, ou une dérégulation des mécanismes régulateurs. Comprendre cette bascule est central pour le concept de pré-immunité, qui est ici un intitulé pédagogique, non une méthode clinique validée.
+Le passage de l'inflammation aiguë à l'inflammation chronique n'est pas un simple prolongement temporel : il traduit un défaut de résolution, une stimulation continue, ou une dérégulation des mécanismes régulateurs. Comprendre cette bascule est central pour le concept de pré-immunité, qui est ici un intitulé pédagogique, non une méthode clinique validée.
 
 ### 4. Limites : distinction entre association et mécanisme
 
@@ -38,7 +38,7 @@ Enfin, le présent cours se limite à la description de concepts et de cadres ph
 
 ### Références de cadrage
 - Franceschi et al., 2018 : https://pubmed.ncbi.nlm.nih.gov/30046148/
-- Revue récente (référence à revoir dans le registre scientifique) : https://pubmed.ncbi.nlm.nih.gov/42986599/
+- Song et al., 2026, revue des mécanismes et pistes thérapeutiques de l'inflammaging, Infection, DOI 10.1007/s15010-026-03042-z : https://pubmed.ncbi.nlm.nih.gov/42986599/ (notice bibliographique vérifiée ; niveau de preuve de chaque affirmation à contrôler).
 - MedlinePlus, fiche CRP : https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/
 - ECDC, Vaccine Scheduler : https://vaccine-schedule.ecdc.europa.eu/
 - Netea et al., immunité entraînée : https://www.nature.com/articles/s41577-020-0285-6
@@ -55,7 +55,7 @@ Les cytokines sont des médiateurs qui participent à des communications entre c
 
 ### 2. Des dysfonctionnements différents
 
-Les déficits immunitaires concernent des fonctions de défense insuffisantes ou altérées. Les maladies auto-immunes comportent des réponses dirigées contre des éléments du soi. Les hypersensibilités regroupent des réponses immunitaires pouvant provoquer des manifestations indésirables. Ces catégories décrivent des problèmes différents et peuvent présenter des manifestations qui se recoupent. Elles ne correspondent pas à un simple axe allant d'une immunité trop faible à une immunité trop forte, et ne sont pas identifiables par une mesure unique de CRP. Il ne faut pas chercher à les distinguer à partir de ce cours. Une modification des symptômes chez une personne ayant une affection connue relève de l'appréciation de son équipe soignante.
+Les déficits immunitaires concernent des fonctions de défense insuffisantes ou altérées. Les maladies auto-immunes comportent des réponses dirigées contre des éléments du soi. Les hypersensibilités regroupent des réponses immunitaires pouvant provoquer des manifestations indésirables. Ces catégories décrivent des problèmes différents et peuvent présenter des manifestations qui se recoupent. Elles ne correspondent pas à un simple axe allant d'une immunité trop faible à une immunité trop forte, et ne sont pas identifiables par une mesure unique de CRP. Ce cours distingue les concepts, mais n'a pas pour objectif d'établir un diagnostic différentiel individuel, qui relève d'une évaluation médicale. Une modification des symptômes chez une personne ayant une affection connue relève de l'appréciation de son équipe soignante.
 
 Le concept de vieillissement immunitaire étudie la façon dont certaines fonctions évoluent au cours de la vie. Un résultat moyen observé dans une classe d'âge n'est pas une mesure individualisée. Les populations étudiées peuvent avoir des antécédents d'exposition différents, des facteurs environnementaux, des contextes génétiques et des situations de santé distinctes. L'analyse doit donc examiner les mécanismes et les conditions de comparaison plutôt que d'isoler une variable censée incarner l'âge immunitaire.
 
@@ -63,7 +63,7 @@ Le concept de vieillissement immunitaire étudie la façon dont certaines foncti
 
 L'accès aux soins, aux informations compréhensibles et aux recommandations officielles contribue à la prévention. Les choix concernant la vaccination reposent notamment sur les recommandations nationales à jour, le contexte épidémiologique et la situation médicale. Le Vaccine Scheduler de l'ECDC est une ressource de comparaison des calendriers déclarés par les pays européens participants. Il ne remplace pas les indications du pays concerné ni l'appréciation d'un professionnel de santé dans une situation particulière. La vaccination et les traitements prescrits ne doivent pas être modifiés sur la base d'une formation générale.
 
-Le cadre ICOPE constitue une référence pour intégrer les capacités et les objectifs de la personne dans les parcours de soins de proximité. Une démarche centrée sur la personne ne se limite pas à la collecte d'indicateurs. Elle examine les limitations, la participation, les ressources disponibles et les besoins de soutien. En santé publique, une approche adaptée au contexte évite que les obstacles linguistiques, économiques, physiques ou numériques privent certaines populations d'informations utiles.
+Le cadre ICOPE de l'OMS (Integrated care for older people, soins intégrés pour les personnes âgées, 2e édition 2025, https://www.who.int/publications/i/item/9789240103726) constitue une référence pour intégrer les capacités et les objectifs de la personne dans les parcours de soins de proximité. Une démarche centrée sur la personne ne se limite pas à la collecte d'indicateurs. Elle examine les limitations, la participation, les ressources disponibles et les besoins de soutien. En santé publique, une approche adaptée au contexte évite que les obstacles linguistiques, économiques, physiques ou numériques privent certaines populations d'informations utiles.
 
 ### 4. Recherche sur le microbiome et le vieillissement cellulaire
 
@@ -316,7 +316,7 @@ B. Elle supprime les effets indésirables
 C. Elle rend inutiles les mesures
 D. Elle vise à limiter les différences systématiques entre groupes
 
-Réponse : D. Explication : Elle ne dispense pas d'évaluer le protocole et les limites de suivi.
+Réponse : D. Explication : La randomisation vise à limiter les différences systématiques initiales entre groupes, sans garantir leur identité ni dispenser d'évaluer le protocole et les limites de suivi.
 
 QCM 13 : Une baisse d'un marqueur prouve-t-elle un bénéfice clinique ?
 
