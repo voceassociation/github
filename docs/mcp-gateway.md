@@ -9,6 +9,12 @@ The index is derived from the verified public corpus and canonical route mapping
 
 Compatible clients may configure a custom server using the endpoint. Actual platform registration requires their own connection/approval process. Official MCP Registry registration verified: io.github.voceassociation/voce-research, version 1.0.1. Public JSON-RPC initialization, search and fetch were verified via GitHub Actions run 47568084630. This is not a marketplace approval or a connection in any individual user's account. Pricing or free-tier suitability must be checked with the hosting plan.
 
+## Public tool contract and transport assurance
+
+`search` example: `{"query":"agent identity"}`. `fetch` example: `{"id":"topic:atlas"}`; use the exact ID from a search result in normal client flows. Both tools are read-only and return structured citation data. Their names, required parameters and output shapes are unchanged. HTTPS gateway responses advertise HSTS (`max-age=31536000`, without subdomain or preload directives); the live probe checks a positive HSTS max-age. DNSSEC is a separate zone/registrar deployment gate and is not enabled by this code.
+
+External baseline: [VerifyMCP report](https://verifymcp.io/servers/voceassociation-voce-research/voce), scan 2026-12-16: 73/100, 2 tools, TLS and HTTPS enforcement passed; HSTS, DNSSEC, schema examples and parameter descriptions reported missing. Stability credit depends on 30 days of observation (11 days at that scan). This change is a remediation candidate until production checks and the next independent scan confirm it; the score is not a certification.
+
 ## Platform connection and review
 
 - ChatGPT: https://chatgpt.com/plugins → + → Add custom MCP server → VOCE Public Research → https://voce.life/mcp → no authentication. Documentation: https://developers.openai.com/plugins/deploy/connect-chatgpt
