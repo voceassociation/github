@@ -1,15 +1,17 @@
 name: VOCE MCP gateway
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-topics.json','data/mcp-public-index.json','scripts/build-mcp-public-index.py','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
   push:
     branches: [main]
-    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json','server.json']
+    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json','server.json','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
 permissions:
   contents: read
 jobs:
   verify:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -23,7 +25,8 @@ jobs:
           node-version: '22'
       - run: python3 scripts/build-mcp-public-index.py
       - run: node tests/mcp-gateway.mjs
-      - run: npm install --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - run: node tests/mcp-dnssec-probe.mjs --self-test
+      - run: npm install --ignore-scripts --no-save --no-package-lock @modelcontextprotocol/sdk@1
       - run: node tests/mcp-sdk.mjs
       - name: Save generated index to VOCE feature branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/voce-mcp-gateway'
@@ -44,3 +47,38 @@ jobs:
             sleep 10
           done
           exit 1
+  dnssec:
+    name: Public DNSSEC assurance
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/mcp-dnssec-probe.mjs --self-test
+      - name: Check authenticated DNS responses from two public resolvers
+        run: node tests/mcp-dnssec-probe.mjs
+  manual-live:
+    name: Manual public MCP assurance
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/mcp-public-probe.mjs
+      - run: npm install --ignore-scripts --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - name: Actual public SDK client
+        run: VOCE_MCP_LIVE=1 timeout 30s node tests/mcp-sdk.mjs

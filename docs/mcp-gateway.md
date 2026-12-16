@@ -13,7 +13,18 @@ Compatible clients may configure a custom server using the endpoint. Actual plat
 
 `search` example: `{"query":"agent identity"}`. `fetch` example: `{"id":"topic:atlas"}`; use the exact ID from a search result in normal client flows. Both tools are read-only and return structured citation data. Their names, required parameters and output shapes are unchanged. HTTPS gateway responses advertise HSTS (`max-age=31536000`, without subdomain or preload directives); the live probe checks a positive HSTS max-age. DNSSEC is a separate zone/registrar deployment gate and is not enabled by this code.
 
-External baseline: [VerifyMCP report](https://verifymcp.io/servers/voceassociation-voce-research/voce), scan 2026-12-16: 73/100, 2 tools, TLS and HTTPS enforcement passed; HSTS, DNSSEC, schema examples and parameter descriptions reported missing. Stability credit depends on 30 days of observation (11 days at that scan). This change is a remediation candidate until production checks and the next independent scan confirm it; the score is not a certification.
+External baseline: [VerifyMCP report](https://verifymcp.io/servers/voceassociation-voce-research/voce), scan 2026-12-16: 73/100, 2 tools, TLS and HTTPS enforcement passed; HSTS, DNSSEC, schema examples and parameter descriptions reported missing. Stability credit depends on 30 days of observation (11 days at that scan). The HSTS and schema remediation was verified in production on 2026-12-16 in [run 49895202970](https://github.com/voceassociation/github/actions/runs/49895202970); the independent score remains pending a fresh scan. The score is not a certification.
+
+## Repeatable public assurance
+
+The registrar and authoritative DNS operator are distinct. On 2026-12-16 the existing Cloudflare zone was pending DNSSEC and the domain owner saved its matching public DS in GoDaddy. [Evidence and propagation check](https://github.com/voceassociation/github/pull/159#issuecomment-7784963897). At that time public DNS still returned authenticated denial of DS and an unauthenticated (AD=false) apex A answer. Registration at the registrar alone is not a validation verdict.
+
+- Offline decision fixtures: `node tests/mcp-dnssec-probe.mjs --self-test`.
+- Live read-only check: `node tests/mcp-dnssec-probe.mjs`. Queries only DS and A for voce.life via Google Public DNS and Cloudflare 1.1.1.1; no DNSKEY data or DS digest is printed. `VALIDATED` requires matching nonempty DS RRsets and authenticated DS and A responses from both resolvers. This is the two resolvers' DNSSEC verdict, not a self-contained cryptographic validation. `DS_NOT_VISIBLE` and `PROPAGATING` exit 2; inconsistent, unvalidated or failed checks exit 1; only `VALIDATED` exits 0.
+- Open [VOCE MCP gateway Actions](https://github.com/voceassociation/github/actions/workflows/mcp-gateway.yml) and select Run workflow on main for the independent DNSSEC and actual production SDK checks. The DNSSEC job reports separately from gateway availability so pending propagation is never represented as a DNSSEC pass. No new scheduled workflow, publication, credential or environment write is introduced.
+- Official resolver API documentation: [Google JSON DoH](https://developers.google.com/speed/public-dns/docs/doh/json) and [Cloudflare JSON DoH](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/).
+
+Do not rewrite working tool names to game an evaluator; validate the actual read-only behavior and wait for external scanning and the 30-day stability window.
 
 ## Platform connection and review
 
