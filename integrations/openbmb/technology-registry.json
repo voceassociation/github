@@ -160,15 +160,30 @@
       "name": "VoxCPM",
       "upstream": "OpenBMB/VoxCPM",
       "role": "Speech",
-      "status": "dependency_resolution_failed",
+      "status": "cpu_synthetic_pass_local_cuda_resolution_pass",
       "production": false,
       "paid_fallback": false,
       "revision": "300e4260b509066151d623dc9c0aa922cf82232b",
       "license": "Apache-2.0",
       "provenance_run": 49266680534,
       "license_review_required": true,
-      "qualification": "dependency_conflict",
-      "runtime_verified": false
+      "qualification": "gpu_runtime_and_storage_preflight",
+      "runtime_verified": false,
+      "pilot": {
+        "package": "voxcpm==1.5.0",
+        "model": "openbmb/VoxCPM1.5",
+        "model_revision": "cdaae72f8ca2d51971c93f0a02430c4209016f6b",
+        "python": "3.12",
+        "runtime": "integrations/openbmb/kaggle/voxcpm.py",
+        "wheelhouse": "integrations/openbmb/kaggle/voxcpm_wheelhouse.py",
+        "evaluation": "synthetic EN/ZH WAV integrity",
+        "production_authorized": false,
+        "cpu_synthetic_verified": true,
+        "cuda_resolution_verified": true,
+        "cuda_inference_verified": false,
+        "local_evidence": "integrations/openbmb/evidence/voxcpm-20261216/qualification.json",
+        "independent_ci_required": true
+      }
     },
     {
       "name": "FlagEmbedding",

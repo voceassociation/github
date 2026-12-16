@@ -1,0 +1,42 @@
+{
+  "schema": "voce.voxcpm.local-qualification.v1",
+  "date": "2026-12-16",
+  "scope": "operator-local reproducible evidence; not independent ARGOS approval",
+  "cpu": {
+    "model": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "x86_64",
+    "wheel_count": 140,
+    "offline_install": "passed",
+    "pip_check": "passed",
+    "synthetic_audio": "passed",
+    "receipt": "cpu-receipt.json",
+    "runtime_lock": "cpu-runtime-lock.txt",
+    "receipt_sha256": "407a2eb5e9eddf65db0cb0ba4635890718cfe5c7e248e8bd72bd954313fc8b61",
+    "runtime_lock_sha256": "9a031593bbcaa331daa27441deb62fe6ac4229df511ef920e7172bbd3ca5071c",
+    "draft_mode": "passed",
+    "draft_receipt": "cpu-draft-receipt.json",
+    "draft_receipt_sha256": "114a2224821bee016cc2e8725f7d81c92a5ea52b135a08fb239eca1a5bb93079",
+    "repeat_test_pcm_sha256_match": true
+  },
+  "cuda": {
+    "resolution": "passed",
+    "packages": 155,
+    "wheelhouse_built": false,
+    "gpu_inference_verified": false
+  },
+  "source_builds": [
+    "antlr4-python3-runtime",
+    "argbind",
+    "crcmod",
+    "jieba",
+    "oss2"
+  ],
+  "pinned_model_files": 6,
+  "negative_contract_tests": 7,
+  "runtime_adapter_sha256": "4707e184867b1d8b8cf0522f2dbfdb3124084157faee73258fcd435a9cf04c31",
+  "cpu_resolution_sha256": "f9e7c11e7f636ba392a8c636f2821d6de023b6d9b1afc1b4f4e7878ec6301531",
+  "cuda_resolution_sha256": "f5acc6f5d74584d82dd5e191324e9fcebe77fa8bbac4d93e56f4c48d2ebd434e",
+  "production_authorized": false,
+  "argos_verdict": null,
+  "provider_calls": 0
+}

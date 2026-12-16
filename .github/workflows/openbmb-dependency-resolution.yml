@@ -7,29 +7,68 @@ on:
 permissions:
   contents: read
 jobs:
-  resolve:
-    strategy:
-      fail-fast: false
-      matrix:
-        model: [minicpm, voxcpm]
+  minicpm:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Resolve model dependencies
-        env:
-          MODEL: ${{ matrix.model }}
+      - run: |
+          python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/resolution.json transformers==5.18.0 accelerate
+  voxcpm-cuda-resolution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python integrations/openbmb/kaggle/voxcpm_wheelhouse.py --backend cuda --resolve-only --output "$RUNNER_TEMP/voxcpm-cuda"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voxcpm-cuda-resolution
+          path: |
+            ${{ runner.temp }}/voxcpm-cuda/resolution.json
+            ${{ runner.temp }}/voxcpm-cuda/source-lock.txt
+          retention-days: 7
+  voxcpm-cpu-offline:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build complete hash-locked CPU wheelhouse
+        run: python integrations/openbmb/kaggle/voxcpm_wheelhouse.py --backend cpu --output "$RUNNER_TEMP/voxcpm-cpu"
+      - name: Install offline from built wheels
         run: |
-          if [ "$MODEL" = minicpm ]; then
-            python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/resolution.json transformers==5.18.0 accelerate
-          else
-            python -m pip install --dry-run --ignore-installed --only-binary=:all: --no-binary=argbind,jieba,editdistance,oss2 --report /tmp/resolution.json voxcpm==1.5.0 funasr==1.4.29
-          fi
-          python - <<'PY'
-          import json
-          r=json.load(open("/tmp/resolution.json"))
-          for x in r["install"]:
-              print(x["metadata"]["name"],x["metadata"]["version"],x.get("download_info",{}).get("archive_info",{}).get("hashes",{}))
-          PY
+          python -m venv "$RUNNER_TEMP/voxcpm-env"
+          "$RUNNER_TEMP/voxcpm-env/bin/python" -m pip --isolated install --no-index --require-hashes --find-links "$RUNNER_TEMP/voxcpm-cpu/wheels" -r "$RUNNER_TEMP/voxcpm-cpu/runtime-lock.txt"
+          "$RUNNER_TEMP/voxcpm-env/bin/python" -m pip check
+          "$RUNNER_TEMP/voxcpm-env/bin/python" -c 'import torch, torchaudio; from voxcpm import VoxCPM; assert torch.__version__ == torchaudio.__version__ == "2.8.0+cpu"'
+      - name: Fetch pinned model assets
+        run: python integrations/openbmb/kaggle/voxcpm_fetch_model.py --output "$RUNNER_TEMP/voxcpm-model"
+      - name: Synthetic CPU audio test with local assets only
+        run: |
+          "$RUNNER_TEMP/voxcpm-env/bin/python" integrations/openbmb/kaggle/voxcpm.py --model-dir "$RUNNER_TEMP/voxcpm-model" --device cpu --output "$RUNNER_TEMP/voxcpm-audio" --runtime-lock "$RUNNER_TEMP/voxcpm-cpu/runtime-lock.txt"
+      - name: Verify the operator draft interface
+        run: |
+          printf '%s\n' 'VOCE intelligence for everyone.' > "$RUNNER_TEMP/voxcpm-draft.txt"
+          "$RUNNER_TEMP/voxcpm-env/bin/python" integrations/openbmb/kaggle/voxcpm.py --model-dir "$RUNNER_TEMP/voxcpm-model" --device cpu --output "$RUNNER_TEMP/voxcpm-draft" --runtime-lock "$RUNNER_TEMP/voxcpm-cpu/runtime-lock.txt" --text-file "$RUNNER_TEMP/voxcpm-draft.txt" --language en --data-class synthetic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voxcpm-cpu-evidence
+          path: |
+            ${{ runner.temp }}/voxcpm-cpu/resolution.json
+            ${{ runner.temp }}/voxcpm-cpu/source-lock.txt
+            ${{ runner.temp }}/voxcpm-cpu/runtime-lock.txt
+            ${{ runner.temp }}/voxcpm-audio/voce-receipt.json
+            ${{ runner.temp }}/voxcpm-draft/voce-receipt.json
+          retention-days: 7
