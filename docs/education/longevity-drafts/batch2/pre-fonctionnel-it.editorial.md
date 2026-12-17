@@ -1,12 +1,12 @@
-> Documento di lavoro editoriale. fuori dal catalogo. Rivista scientifica indipendente e ARGOS prima della pubblicazione. Redazione GLM completata e corretta da ChatGPT.
+> Documento di lavoro editoriale. Fuori catalogo. Revisione scientifica indipendente e ARGOS prima della pubblicazione. Testo GLM completato e corretto da ChatGPT.
 
-# VOCE Pre-Funzionale – Lunghezza Muscolare e Mobilità
+# VOCE Pre-Funzionale — Longevità muscolare e mobilità
 
-## 1Il quadro concettuale: tre dimensioni da distinguere
+## 1. Il quadro concettuale: tre dimensioni da distinguere
 
 La longevità muscolare non si limita a una massa preservata. Tre dimensioni devono essere attentamente distinte in ogni valutazione prefunzionale: la quantità muscolare (volume tessile misurabile), la qualità muscolare (integrità architettonica, infiltrazione grassa, contraddittività) e la prestazione funzionale (capacità di mobilitare questo risorsa in compiti motori concreti). La forza, spesso esplorata dalla pregiudizio, occupa una posizione intermedia: dipende sia dalla quantità che dalla qualità, ma non si confondono. Un soggetto può presentare una massa appendicolare nei valori usurabili e una forza ridotta; inversamente, una forza conservata può essere un muscolo con un infiltrato di misura e misura.
 
-## 2Sarcopenia, fragilità e cachexia: tre entità distinte
+## 2. Sarcopenia, fragilità e cachessia: tre entità distinte
 
 La sarcopenia è definita come una condizione muscolare associata a una diminuzione della forza e a cambiamenti nella quantità o nella qualità muscolare; l'età è un fattore, ma ci sono cause secondarie. La sua evoluzione è variabile, e può sorgere di molti meccanismi: squilibrio proteico, resistenza anabolica, alterazioni mitocondriali, sedentarietà.
 
@@ -14,15 +14,15 @@ La fragilità (frailty) è una distinta sindrome clinica, caratterizzata da una 
 
 La cachexia è una sindrome associata a una malattia di base, con una perdita di muscolo e a volte di tessuto grasso; la traiettoria e la gravità sono variabili. Una perdita di peso involontaria o una diminuzione inesplicata della funzione giustifica una valutazione medica, piuttosto che un'attribuzione all'invecchiamento. Le categorie possono coesistere. trattare questi tre soggetti come intercambiabili è un errore comune con conseguenze tangibili.
 
-## 3I quadri nazologici di riferimento
+## 3. I quadri nazologici di riferimento
 
-Il consenso EWGSOP2 (European Working Group on Sarcopenia in Older People, 2019, PMID 30312372) propone una definizione operativa della sarcopenia basata sulla forza muscolare come parametro principale, una quantità o qualità muscolare ridotta come elemento di conferma e la prestazione fisica come indicatore di gravità.
+Il consenso EWGSOP2 (European Working Group on Sarcopenia in Older People, 2019, PMID 30312372) propone una definizione operativa della sarcopenia basata sulla forza muscolare come parametro principale, su una ridotta quantità o qualità muscolare come elemento di conferma e sulla prestazione fisica come indicatore di gravità. Si tratta di un quadro europeo destinato alla pratica geriatrica e alla ricerca clinica, con particolare attenzione all'identificazione precoce.
 
 L'esame SPRINTT (Sarcopenia and Physical fRAIlty IN older people: multi-component Treatment strategies, PMID 35545258) è uno studio controllato europeo che valuta un intervento multi-componente (attività fisica adatta, consigli nutrizionali) in anziani vulnerabili che vivono in comunità. I suoi risultati, pubblicati separatamente, non devono essere fussi con la definizione EWGSOP2: lo studio si rivolge alla prevenzione della limitazione della mobilità in una popolazione anziana con una fragilità fisica e una sarcopenia, e non sulla nostra stessa grafica.
 
 Il consenso AWGS 2025 (Asian Working Group for Sarcopenia, PMID 41188603) aggiornano le proposte di valutazione asiatiche. Estende il suo perimetro all'età media e mantiene congiuntamente una massa muscolare e una forza ridotta, con la prestazione fisica utilizzata come risultato funzionale. I segni sono propri per le popolazioni e i metodi studiati. AWGS 2025 non si confonda con EWGSOP2: i valori segni, la gerarchia dei test e alcune priorità diagnostiche differiscono. Qualsiasi trasmissione diretta da un quadro all'altro, senza considerare le popolazioni interessate, è inappropriata.
 
-## 4Limiti dei metodi di valutazione
+## 4. Limiti dei metodi di valutazione
 
 ### DXA (absorpzione bifotonica)
 La DXA produce una stima della massa magra appendicolare, che non è una misura diretta del muscolo contraccettivo. I suoi limiti sono tuttavia sostanziali: sensibilità allo stato di idratazione, variabilità inter-apparecchi e inter-software, accessibilità ridotta in routine in molti contesti, esposizione anche se debole alle radiazioni. Questa tecnica non informa direttamente sulla qualità intramuscolare.
@@ -36,13 +36,13 @@ La misurazione della forza di pregiudizio è semplice, veloce e riproduttibile. 
 ### SPPB (Short Physical Performance Battery) – Batteria di prestazioni fisiche brevi
 Il SPPB combina equilibrio, velocità di cammino e sollevamento della sedia. Esplora le prestazioni funzionali piuttosto che la sarcopenia stessa. Le sue prestazioni variano con l'apprendimento, il dolore, la paura di cadere, l'ambiente di passaggio. Un SPPB basso segna una ridotta prestazione nelle condizioni di prova; le sue cause non sono determinate dal punteggio.
 
-## 5Implicazioni per la pratica prefunzionale
+## 5. Implicazioni per la pratica prefunzionale
 
 In una prospettiva pre-funzionale, l'obiettivo non è quello di fare una diagnosi individuale né di sostituire la valutazione medica specializzata. Si tratta di identificare i segnali di allarme che giustificano un'orientamento e una ricerca complementare. La distinzione tra dimensioni muscolari, tra sindromi e tra quadri nosologici è essenziale: un soggetto anziano con una forza ridotta, un SPPB limitato e una massa conservata non è soggetto allo stesso approccio di un paziente con una rapida perdita di peso in un contesto di malattia cronica evolutiva. La confusione tra queste situazioni compromette la pertinenza delle decisioni.
 
 La longevità muscolare si basa su tutto il percorso di vita. L'attività fisica regolare, la dieta equilibrata e la conservazione della mobilità costituiscono i livelli di fondo le cui modalità sono soggette alle raccomandazioni generali di salute pubblica. Qualsiasi raccomandazione individualizzata, qualsiasi prescrizione di intervento mirato e qualsiasi definizione di soglie di azione sono soggette a una valutazione clinica personalizzata, condotta da un professionista sanitario a partire dai quadri di riferimento esistenti e dai dati aggiornati.
 
-## 6Dal meccanismo biologico alla funzione
+## 6. Dal meccanismo biologico alla funzione
 
 Una fibra muscolare produce una tensione a seguito di un'attivazione nervosa. La tensione misurata sulla scala di una articolazione dipende dal reclutamento delle unità motori, dalla coordinazione, dalle proprietà meccaniche del tendone, dalla geometria del movimento e dalle caratteristiche del muscolo. La forza non è quindi una semplice lettura della quantità di tessuto. Una persona può mantenere un aspetto corporeo stabile mentre presenta una crescente difficoltà a svolgere un compito. Al contrario, un cambiamento della composizione corporea non significa automaticamente una perdita di partecipazione alla vita quotidiana.
 
@@ -50,7 +50,7 @@ L'invecchiamento è accompagnato da cambiamenti eterogeni nei sistemi nervosi e 
 
 La potenza traduzisce la velocità con la quale viene fornito un lavoro meccanico. Si differenzia dalla forza massima misurata in un determinato protocollo. La capacità di effettuare un trasferimento o di reagire ad un ostacolo mobilita anche la coordinazione e il controllo posturale. Di conseguenza, un breve test di pregiudizio, una misurazione della composizione corporea e un test motore rispondono a diverse domande. È importante documentare le condizioni di passaggio, le limitazioni articolari o sensoriali, gli aiuti utilizzati e gli obiettivi della persona.
 
-## 7Misure, variabilità e traiettori
+## 7. Misure, variabilità e traiettorie
 
 Una misurazione ripetuta dà più contesto di un risultato isolato, a condizione che il protocollo sia abbastanza comparabile. Una variazione apparente può corrispondere a un cambiamento biologico, a un apprendimento del test, a un dolore transitorio, alla stanchezza o a un cambiamento dell'instrumento. Prima di attribuire un cambiamento all'invecchiamento o a un intervento, il lettore deve esaminare il metodo, la precisione e le circostanze di misura. Un risultato puntuale non è sufficiente per determinare una traiettoria.
 
@@ -60,7 +60,7 @@ Una velocità di cammino è un risultato funzionale legato a diversi sistemi. Il
 
 Le tecniche di composizione corporea producono stime secondo un metodo determinato. I risultati di due dispositivi o di due metodi non devono essere combinati senza dimostrare la loro comparabilità. Una stima della massa magra non riflette direttamente la forza prodotta, e una misura anatomica non descrive da sola la qualità o l'efficacia del movimento. Una misura può essere utile per una dimensione e non per un'altra. La pertinenza dipende dalla questione scelta, dalla popolazione e dalla disponibilità dei metodi validi.
 
-## 8Mobilità, caduta e ambiente
+## 8. Mobilità, cadute e ambiente
 
 La mobilità è una capacità di agire nel mondo, e non semplicemente una proprietà del tessuto muscolare. Il mantenimento dell'equilibrio durante un compito richiede, in particolare, l'integrazione di informazioni sensoriali, la coordinazione motrice e la presa in considerazione delle limitazioni del luogo. Una persona può camminare facilmente in una sala di consultazione ma incontrare difficoltà in una scala insufficientemente illuminata. I fattori individuali e ambientali interagiscono; è riducente considerare le cadute come una conseguenza inevitabile dell'età o un indicatore diretto di sarcopenia.
 
@@ -68,7 +68,7 @@ L'OMS presenta le cadute come un problema di salute pubblica le conseguenze che 
 
 In una prospettiva di formazione, si può studiare una situazione fictiva in cui un viaggio richiede di attraversare un limite, di portare una carica e di attraversare una strada. Ognuna di queste restrizioni richiede capacità diverse. Il risultato di un test di pregiudizio informa una parte della tabella, mentre una misura di equilibrio o una manutenzione sull'ambiente informa altre parti. Lo scopo è di capire perché un'osservazione completa dipende da più fonti, e non di produrre una nota generale di invecchiamento.
 
-## 9Intervento di ricerca e risultato funzionale: SPRINTT
+## 9. Intervento di ricerca e risultato funzionale: SPRINTT
 
 L'esame SPRINTT è un esempio di un programma multicomponente valutato tra persone di 70 anni o più che vivono nella comunità e che presentano una fragilità fisica con sarcopenia. Il programma studiato si basava su attività fisica strutturata, accompagnata da supporto e consigli nutrizionali. Il comparatore era un programma educativo sulla salute dell'invecchiamento. Non si trattava di un confronto di due dispositivi, né di un test di un integratore isolato.
 
@@ -78,7 +78,7 @@ Il rapporto di rischio istantaneo non si confonda con la differenza assoluta di 
 
 Un'altra categoria di partecipanti, con risultati SPPB iniziali di 8 o 9, è stata esaminata come esplorativa. Le conclusioni non sono state così stabilite. Un limite importante della generalizzazione riguarda i criteri di selezione e le risorse necessarie per attuare il programma. Un test multi-componente non dimostra che uno dei suoi elementi produce da solo l'effetto osservato. La pubblicazione stessa deve essere consultata per i dettagli del protocollo e gli eventi indesiderati. Fonte: https://pubmed.ncbi.nlm.nih.gov/35545258/
 
-## 10Attività fisica e supporto nutrizionale: principi non prescritti
+## 10. Attività fisica e supporto nutrizionale: principi non prescrittivi
 
 Le raccomandazioni di salute pubblica sull'attività fisica distinguono obiettivi come la resistenza, la forza e l'equilibrio, nonché la riduzione del tempo trascorso in comportamenti sedentari. Includono considerazioni relative all'età e alle limitazioni della salute. La loro applicazione a una persona richiede un adattamento alla sua capacità funzionale, alla sua storia e al suo contesto. Il fatto che una forma di attività sia studiata in una popolazione non dimostra la sua sicurezza o la sua rilevanza per ogni individuo.
 
@@ -86,7 +86,7 @@ L'assunzione nutrizionale, l'appetito, la capacità di fare le corse e preparare
 
 La differenza tra l'accompagnamento educativo e l'intervento professionale è essenziale. Il primo aiuta a comprendere gli obiettivi e i termini. L'altro suppone una valutazione, una scelta di intervento, una sorveglianza e adattamenti in base alla risposta. Una persona che presenta dolore, instabilità, una condizione cronica o un recupero post-operatorio può richiedere consigli specifici. Il contenuto non sostituisce un percorso di riabilitazione.
 
-## 11Tecnologie di misurazione, assistenza e riabilitazione
+## 11. Tecnologie di misurazione, assistenza e riabilitazione
 
 I sensori di movimento e altri dispositivi digitali registrano i segnali che devono essere trasformati in stime di comportamento o prestazioni. Una misura di attività può essere utile per documentare una tendenza, ma la sua precisione dipende dalla posizione, dall'algoritmo, dal contesto e dalla popolazione di validazione. Un dispositivo può sottovalutare o sovvalutare determinati movimenti, in particolare quando la persona utilizza aiuti tecnici. La comparazione tra i dispositivi richiede di conoscere le definizioni utilizzate e i metodi di validazione.
 
@@ -94,7 +94,7 @@ L'assistenza motorizzata e gli esosqueletti rispondono a casi specifici di utili
 
 Il trattamento dei dati di mobilità richiede attenzione alla riservatezza e al consenso. Una misura costante può rivelare gli abitudini di vita di una persona. In un contesto educativo o di ricerca, gli obiettivi, le informazioni necessarie, le persone autorizzate a consultarli e i limiti devono essere espliciti. Le persone che non dispongono di un dispositivo digitale devono essere in grado di accedere alle informazioni e ai percorsi pertinenti.
 
-## 12Lezione critica e sintesi
+## 12. Lettura critica e sintesi
 
 Un modello di longevità funzionale esamina le forze e le limitazioni senza ridurre la persona a una nota. I quadri di sarcopenia servono a strutturare alcune questioni cliniche; i metodi di ricerca rispondono ad altre domande. I due non possono essere confusi. Le classificazioni europee e asiatiche presentate qui utilizzano logiche separate; i metodi e le popolazioni di riferimento devono accompagnare ogni confronto.
 
