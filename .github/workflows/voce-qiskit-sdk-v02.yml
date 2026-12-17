@@ -1,0 +1,72 @@
+name: VOCE Qiskit SDK v0.2
+on:
+  push:
+    branches: [qiskit-1509-sdk, main]
+    paths:
+      - 'quantum-sdk/**'
+      - '.github/workflows/voce-qiskit-sdk-v02.yml'
+  pull_request:
+    paths:
+      - 'quantum-sdk/**'
+      - '.github/workflows/voce-qiskit-sdk-v02.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade 'setuptools>=84.1.0'
+      - run: python -m pip install -c quantum-sdk/security-constraints.txt './quantum-sdk[test,runtime]'
+      - run: python -m ruff check quantum-sdk/voce_quantum quantum-sdk/tests
+      - run: python -m mypy --python-version ${{ matrix.python-version }} --config-file quantum-sdk/pyproject.toml quantum-sdk/voce_quantum
+      - run: python -m pytest quantum-sdk/tests -v --cov=voce_quantum --cov-report=term-missing --cov-fail-under=90
+      - run: python -m build quantum-sdk --outdir dist
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/quantum-sdk/security-constraints.txt
+          PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/quantum-sdk/security-constraints.txt
+      - run: python -m twine check dist/*
+      - run: python -m pip install --force-reinstall --no-deps dist/*.whl
+      - run: python -m pip install --force-reinstall --no-deps dist/*.tar.gz
+      - run: python -m pip freeze --all > resolved-dependencies.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit complete target environment from isolated scanner
+        run: |
+          python -m venv "$RUNNER_TEMP/security-scanner"
+          "$RUNNER_TEMP/security-scanner/bin/python" -m pip install -c quantum-sdk/security-constraints.txt 'pip-audit>=2.8,<3'
+          "$RUNNER_TEMP/security-scanner/bin/python" -m pip_audit --no-deps --disable-pip -r resolved-dependencies.txt --format json --output dependency-audit.json
+      - uses: actions/setup-python@v5
+        if: always()
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Report vulnerable packages and remediation
+        if: always()
+        run: |
+          if [ -f dependency-audit.json ]; then
+            python -c 'import json; d=json.load(open("dependency-audit.json")); print(json.dumps([{"name": p["name"], "version": p["version"], "vulns": [{"id": v["id"], "fix_versions": v["fix_versions"]} for v in p.get("vulns", [])]} for p in d["dependencies"] if p.get("vulns")], indent=2))'
+          fi
+      - name: Hash built packages
+        if: always()
+        run: |
+          if [ -d dist ]; then sha256sum dist/* > SHA256SUMS; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: python-package-${{ matrix.python-version }}
+          path: |
+            dist/
+            resolved-dependencies.txt
+            dependency-audit.json
+            SHA256SUMS
+      - run: python -m pip check
+      - run: python -c "import voce_quantum; print(voce_quantum.__file__)"
+        working-directory: /tmp
