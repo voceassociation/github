@@ -67,7 +67,7 @@ def main():
                 flags.append({"item":i,"line":mapping[i][0]+1,"reason":"number or URL mismatch; no publication"})
             if len(src)>150 and not .5*len(src)<=len(dst)<=2.5*len(src):
                 flags.append({"item":i,"line":mapping[i][0]+1,"reason":"unusual length ratio"})
-            if src==dst and len(src)>40 and not URL.fullmatch(src.strip()):
+            if src==dst and len(src)>40 and not structure.URL.fullmatch(src.strip()):
                 flags.append({"item":i,"line":mapping[i][0]+1,"reason":"unchanged segment; inspect language"})
             result.append(dst)
         report.write_text(json.dumps({"status":"incomplete","completed":len(result),"total":len(units),"flags":flags},ensure_ascii=False),encoding="utf-8")
