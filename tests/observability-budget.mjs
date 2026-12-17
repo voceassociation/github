@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {telemetryPolicy,safeEvent} from '../observability-budget.mjs';
+const now=10000000;
+for(const [spentCents,sample,alert] of [[0,.01,'OK'],[499,.01,'OK'],[500,.01,'WARNING'],[800,.001,'CRITICAL'],[1000,0,'STOP']]) assert.deepEqual(telemetryPolicy({spentCents,measuredAt:now,now}),{sample,alert});
+for(const spentCents of [NaN,-1,undefined,Infinity]) assert.equal(telemetryPolicy({spentCents,measuredAt:now,now}).sample,0);
+assert.equal(telemetryPolicy({spentCents:0,measuredAt:0,now}).sample,0);
+assert.equal(telemetryPolicy({spentCents:0,measuredAt:now+1,now}).sample,0);
+assert.deepEqual(safeEvent('mcp','ok'),{kind:'mcp',status:'ok'});
+assert.equal(safeEvent('patient data','ok'),null);
+assert.equal(safeEvent('mcp','secret'),null);
+console.log('Observability policy tests passed');
