@@ -6,7 +6,7 @@
 Pre-Neuro – Cognitive and brain longevity
 Internal Editorial Bulletin — independent scientific journal required
 
-This course distinguishes biological mechanisms, epidemiological observations, randomized trials and clinical recommendations. It is based in particular on the Lancet 2024 Commission, WHO publications dedicated to risk reduction and ICOPE, NICE NG97 and CG103, as well as the FINGER test. The aim is to learn to examine the evidence and the limits of the tools, not to make a diagnosis or to choose a treatment. A sudden change of the cognitive state or behavior requires a quick medical evaluation; a balance should not be different from a seemingly satisfying score.
+Brain and cognitive longevity concerns preserving abilities and autonomy throughout life. This course distinguishes biological mechanisms, epidemiological observations, randomized trials and clinical recommendations. It draws notably on the 2024 Lancet Commission, WHO publications on risk reduction and ICOPE, NICE NG97 and CG103, and the FINGER trial. The purpose is to learn to assess evidence and the limitations of tools, not to diagnose or choose treatment. A sudden change in cognitive status or behaviour requires prompt medical assessment; assessment should not be delayed because of an apparently reassuring score.
 
 Module 1: Normal aging vs functional decline
 Cognitive aging is not synonymous with pathology. It is a heterogeneous process characterized by progressive neurobiological changes, distinct from neurodegenerative processes.
@@ -15,7 +15,7 @@ Cognitive aging is not synonymous with pathology. It is a heterogeneous process 
 * Light Cognitive Disorder (TCL) is characterized by an objective alteration of one or more cognitive areas (memory, language, executive functions, attention, visuospatial) that exceeds the expectations related to age and education level, but that does not significantly interfere with autonomy in the instrumental activities of daily life (IADL).
 * Key fields and their trajectory:
   + Attention: The ability to maintain a sustained concentration is slightly decreased, while divided attention (multitasch) is much more vulnerable to normal aging.
-  + Memory: Episodic memory disorders (memory of contextual events) can be at the forefront.Procedural memory (learning and performing automated gestures) can be relatively preserved according to the disease, its stage and task; this observation should not be generalized to all neurodegenerative pathologies.
+  + Memory: episodic memory problems (recall of contextual events) may be prominent. Procedural memory (learning and performing automatic actions) may be relatively preserved depending on the disease, its stage and the task; this observation must not be generalized to all neurodegenerative disorders.
   + Executive functions: planning, mental flexibility and inhibition of automatic responses may show signs of increasing rigidity but remain functional in normal daily life.
 
 Module 2: Sensory Beings and Educational Beings in Cognitive Evaluation
@@ -26,7 +26,7 @@ Cognitive assessment in clinical practice is intrinsically vulnerable to measure
 Module 3: Cognitive and vascular risk
 Brain health is inseparable from vascular health. The paradigm "what is good for the heart is good for the brain" is strongly supported by epidemiological data.
 * Vascular mechanisms: High blood pressure, diabetes and dyslipidemia (including a high LDL cholesterol level, added as a risk factor by the Commission Lancet 2024) lead to brain microangiopathy, chronic hypoperfusion and low-degree inflammation. These factors are associated with a risk of vascular injury and cognitive disorders; individual mechanisms and trajectory are heterogeneous.
-* Sleep: Sleep disorders, including obstructive apnea and insomnia, can affect daily attention and performance.Mechanisms linking sleep to brain metabolism are studied; their existence does not prove that a sleep treatment prevents dementia.
+* Sleep: sleep disorders, notably obstructive sleep apnea and insomnia, may affect attention and daytime performance. Mechanisms linking sleep to brain metabolism are under study; their existence does not prove that treating sleep disorders prevents dementia.
 * Humor and social isolation: Depression, especially late, is both a risk factor, a prodroma and a consequence of cognitive decline. Social isolation reduces cognitive stimulation and is associated with an increased risk of dementia, regardless of other factors.
 * Hearing: Hearing loss is associated with an increased risk of cognitive decline. Hearing effort and social participation difficulties are among the explanatory assumptions; a simple causal relationship cannot be deducted from it.
 
@@ -104,7 +104,7 @@ QCM 2: In the FINGER test (Ngandu et al.), what was the main judgment criterion 
 A. Incidence of Alzheimer's disease, with a 30 % reduction.  B. Change in global cognitive performance (NTB Z score), with an annual between-group difference of 0,022 (95 % CI 0,002–0,042).  C. Reduction in all-cause mortality.  D. Improvement exclusively in episodic memory.
 Answer: B. Explanation: The test assessed a complex intervention over two years in a selected group. The reported difference concerns cognitive scores and not the proven prevention of dementia.
 
-QCM 3: A 80 year old, highly educated (doctoral) patient gets a score of 27/30 at the MoCA. He complains of increasing difficulties in managing his finances.
+Multiple-choice question 3: an 80-year-old, highly educated patient (doctorate) scores 27/30 on the MoCA. He reports increasing difficulties managing his finances. What is the most cautious interpretation?
 A. The score is normal, there is no problem. B. It has a threshold effect; the normal score can hide a real decline compared to its previous reference level. C. The MoCA test is not valid for people over the age of 75. D. An acetylcholinesterase inhibitor should be prescribed immediately.
 Answer: B. Explanation: People with a high level of education have an important cognitive reserve. A score in the standard can hide a significant decline compared to their basic level. The evaluation of instrumental activities of daily life (IADL) is here primary.
 
@@ -113,7 +113,7 @@ A. Hearing loss directly causes the death of the hippocampic neurons. B. It is a
 Answer: B. Explanation: the association is documented; possible pathways include listening effort and communication difficulties. The association does not demonstrate causality at the individual level.
 
 QCM 5: According to the WHO ICOPE 2025 Directive, what is the first recommended step in the face of cognitive complaints in a primary care person?
-A. Prescribe an emergency brain scanner. B. perform a person-centered assessment, including the screening of sensory deficits, mobility, nutrition and mood. C. Systematically orient to a specialized neurology service. D. Manage an antidepressant test treatment.
+A. Prescribe an urgent brain CT scan.  B. Conduct a person-centred assessment, including screening for sensory impairments and assessment of mobility, nutrition and mood.  C. Routinely refer to a specialist neurology service.  D. Administer a trial of antidepressant treatment.
 Answer: B. Explanation: The ICOPE (Integrated Care for Older People) approach privileges a comprehensive, primary-care-focused, generic assessment aimed at identifying intrinsic deficits (vision, hearing, cognitive, mobility, nutrition, mood) before considering expensive or invasive specialized examinations.
 
 
@@ -129,9 +129,9 @@ Functional assessment is the cornerstone of the distinction between mild cogniti
 Module 5: Cognitive Instruments and their Limitations
 No short screening test alone has absolute diagnostic value. Their usefulness lies in detection, observation standardization and longitudinal monitoring.
 * MMSE: a short tool, the results of which are sensitive to school, language and other factors; comply with the conditions of use.
-* MoCA is an instrument that explores multiple cognitive fields; its interpretation requires validated version, appropriate conditions and relevant standards.
+* MoCA: a tool exploring several cognitive domains; its interpretation requires a validated version, appropriate conditions and relevant norms. No single cut-off determines a diagnosis.
 * Mini-Cog is a short-telling tool; its format is not exempt from taking into account sensory, culture and language capabilities.
-* The interpretation should always contextualize the score in relation to the patient's estimated premorbid level, his sensory state and his mood.
+* Fundamental principle: an isolated score is not a diagnosis. Interpretation must always contextualize the score in relation to the patient's estimated premorbid level, sensory status and mood.
 
 Module 6: Acute Confusion (Delirium) vs chronic decline
 The distinction between delirium and dementia is a clinical emergency. Delirium is an acute and fluctuating change in attention and cognitive. It can persist despite the treatment of triggering factors, but it also constitutes a major risk factor for accelerated cognitive decline and subsequent diagnosis of dementia.
@@ -170,12 +170,12 @@ Fact sheet 10: Confusion after hospitalization — an acute change requiring pro
 Fact sheet 11: Hearing impairment and cognition (75 years old, poorly fitted hearing aids) — interpretation: uncorrected hearing loss is a major risk factor; increased listening effort, cognitive load and social isolation. Action: optimize hearing aid settings; consult an ENT specialist; inform the patient and close contacts.
 Fact sheet 12: Cognitive monitoring application — interpretation: potentially interesting data, but limited scientific validity and predictive capacity; it may cause anxiety or false reassurance. Action: explain the limitations; do not base a clinical decision solely on the application.
 Fact sheet 13: History of head injuries (50 years old) — interpretation: repeated head injuries are associated with an increased risk of long-term cognitive problems (attention, memory, personality). Action: assess functional impact; compensatory strategies; prevention of further injuries.
-Figure 14: Sleep and cognition — sleep difficulties and performance can be linked; do not draw out a neurodegenerative disease from this only conclusion.
+Fact sheet 14: Sleep and cognition — sleep difficulties and performance may be related; do not infer a neurodegenerative disease from this observation alone. Professional assessment may investigate a cause.
 Fact sheet 15: Multidomain intervention — multiple risk factors may coexist. Trials study specific programmes; their results do not demonstrate universal superiority. Discussion: distinguish the tested intervention from individualized decision-making.
 
 Fictional cases 2 to 4:
 Fictional case 2: a person of 78 years does not signal difficulty while a close person describes a loss of signs and errors in daily activities. Analysis: collect observations in a respectful way; a short test result does not allow to distinguish the causes. A professional assessment of difficulty and safety is appropriate.
-Fictional case 3: a person hospitalized after a fracture suddenly becomes disoriented. analysis: the acute occurrence justifies an urgent medical assessment; multiple causes and pre-existing cognitive disorder are possible.
+Fictional case 3: a person hospitalized after a fracture suddenly becomes disoriented. Analysis: acute onset warrants urgent medical assessment; multiple causes and a pre-existing cognitive disorder are possible. Do not wait for a memory test before seeking help.
 Fictional Case 4: a person aged 70 has planning and memory difficulties, and his IRM shows anomalies of the white substance. Analysis: anomalies can contribute to the table but are not enough to establish an exclusive cause. Examine the timeliness, symptoms, other conditions and their functional consequences as part of a specialized assessment.
 
 QCM 6: What principle should guide the choice of a short cognitive test?
@@ -356,4 +356,4 @@ A teaching on aging does not presuppose a disease in the elderly. Valorize the c
 - NICE CG103, delirium: https://www.nice.org.uk/guidance/cg103/chapter/Recommendations
 - Unintentional Weight Loss in Older Adults, AAFP, 2021: https://www.aafp.org/afp/2021/0700/p34
 
-This document does not constitute an individual clinical recommendation. It still requires an independent scientific review, the verification of each affirmation against its source, the review of the pedagogics and the ARGOS check before any online.
+This document does not constitute individualized clinical guidance. It still requires independent scientific review, verification of each claim against its source, pedagogical review and ARGOS control before online publication. The background references do not replace a detailed claim-to-source register.
