@@ -1,0 +1,67 @@
+{
+  "candidate_commit": "47d5094de9b54da9e3623b161b052290d6bcbd98",
+  "prior_audit_pr": "https://github.com/voceassociation/github/pull/163",
+  "argos_omissions_corrected": 6,
+  "additional_lines_revised": 33,
+  "changed_lines_this_round": 39,
+  "checks": [
+    {
+      "file": "pre-immunite-en.editorial.md",
+      "match": true,
+      "lines": 392,
+      "source_lines": 392,
+      "mismatches": 0,
+      "nfc": true
+    },
+    {
+      "file": "pre-neuro-en.editorial.md",
+      "match": true,
+      "lines": 360,
+      "source_lines": 360,
+      "mismatches": 0,
+      "nfc": true
+    },
+    {
+      "file": "pre-neuro-it.editorial.md",
+      "match": true,
+      "lines": 360,
+      "source_lines": 360,
+      "mismatches": 0,
+      "nfc": true
+    },
+    {
+      "file": "pre-fonctionnel-en.editorial.md",
+      "match": true,
+      "lines": 393,
+      "source_lines": 393,
+      "mismatches": 0,
+      "nfc": true
+    },
+    {
+      "file": "pre-fonctionnel-it.editorial.md",
+      "match": true,
+      "lines": 393,
+      "source_lines": 393,
+      "mismatches": 0,
+      "nfc": true
+    },
+    {
+      "file": "pre-immunite-it.editorial.md",
+      "match": true,
+      "lines": 392,
+      "source_lines": 392,
+      "mismatches": 0,
+      "nfc": true
+    }
+  ],
+  "status": "corrected_drafts_not_released",
+  "remaining": [
+    "exhaustive bilingual semantic and terminology check",
+    "claim-level source verification and independent medical/scientific review",
+    "fresh ARGOS release verdict",
+    "catalogue integration and production HTTP verification"
+  ],
+  "clinical_validation": false,
+  "argos_release_pass": false,
+  "published": false
+}
