@@ -34,3 +34,9 @@ Do not rewrite working tool names to game an evaluator; validate the actual read
 - Codex CLI: `codex mcp add voce --url https://voce.life/mcp`
 
 Public registry: https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research
+
+## Strategic branch discovery
+
+The existing registered MCP endpoint and read-only search/fetch interface serve a unified public index. Search examples include hybrid CPU GPU QPU, open benchmark, quantum computing, post-quantum cryptography, intelligence API, Academy course catalogue, scientific publications, media editorial assets, international scientific industrial networks and intellectual capital. Selected Chinese, Arabic and Hindi equivalents are normalized to the same queries; French and Italian keywords are included in the index.
+
+Each overview has a canonical public URL. The catalog is not an execution gateway, accreditation, security certificate, financial appraisal or clinical validation. Private networks, patient data, credentials and non-public documents remain excluded. Tests verify branch retrieval, exact-ID resolution, public URL boundaries and multilingual equivalence. Independent review and production probes remain required before claiming live rollout.
