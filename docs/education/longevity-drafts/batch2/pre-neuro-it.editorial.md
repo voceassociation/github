@@ -1,6 +1,6 @@
-# VOCE – Pre Neuro (FR)
+# VOCE — Pre-Neuro (IT)
 
-> Documento di lavoro editoriale. fuori catalogo e non autorizzato per la pubblicazione prima rivista indipendente. 16 dicembre 2026.
+> Documento di lavoro editoriale. Fuori catalogo e non autorizzato alla pubblicazione prima della revisione indipendente. 16 dicembre 2026.
 
 
 Pre-Neuro – Longevità cerebrale e cognitiva
@@ -10,7 +10,7 @@ La longevità cerebrale e cognitiva riguarda la conservazione delle capacità e 
 
 Modulo 1: invecchiamento normale vs declino funzionale
 L'invecchiamento cognitivo non è sinonimo di patologia. Si tratta di un processo eterogeno caratterizzato da cambiamenti neurobiologici progressivi, distinti dai processi neurodegenerativi.
-* Normale invecchiamento cognitivo: si manifesta con un rallentamento psicomotore, una leggera diminuzione della velocità di elaborazione dell'informazione e occasionali difficoltà di recupero mnesico (ad esempio: dimenticare temporaneamente un nome, ma ricordarlo più tardi o con un indice).
+* Invecchiamento cognitivo normale: si manifesta con rallentamento psicomotorio, una lieve riduzione della velocità di elaborazione delle informazioni e occasionali difficoltà di recupero mnemonico (ad esempio dimenticare temporaneamente un nome, ma ricordarlo più tardi o con un suggerimento). La memoria semantica (conoscenze generali) e il vocabolario rimangono stabili o possono migliorare con l'esperienza.
 * Decisione cognitiva soggettiva: il paziente segna una diminuzione delle sue capacità, ma i test obiettivi rimangono nelle norme adeguate per l'età e il livello di istruzione. Questa fase richiede monitoraggio, poiché a volte può prevedere cambiamenti patologici.
 * Il disturbo cognitivo leggero (TCL) è caratterizzato da un’alterazione oggettiva di uno o più aree cognitive (memoria, linguaggio, funzioni esecutive, attenzione, visuospaziale) che superano le aspettative legate all’età e al livello educativo, ma che non interferisce ancora in modo significativo con l’autonomia nelle attività strumentali della vita quotidiana (IADL).
 * Le principali aree cognitive e il loro percorso:
@@ -90,11 +90,11 @@ Il declino cognitivo può essere legato all'ansia, alla depressione, ai disturbi
 Azione: Valutare l'umore, il sonno e i fattori di rischio vascolare. Il ritmo di monitoraggio dipende dalla valutazione clinica.
 
 Caso fisso di analisi 1
-Presentazione: il signor D. 72 anno, pensionato, livello di istruzione secondaria. si consulta accompagnato dalla moglie che riferisce che "non ascolta più" e ripete spesso le stesse domande. 8 kg in 6 Se tale diminuzione è involontaria, richiede una valutazione medica separata e non deve essere attribuita all'inizio a un disturbo cognitivo o di umore (AAFP, 2021Il PMID 34264616Ha indossato occhiali ma ha rifiutato di acquistare protesi auditive nonostante una presbiacosia diagnosticata. 3 anno. al gabinetto, è lontano, risponde accanto alle domande. il punteggio MoCA è di 21/ di30, con gravi errori all'attenzione e al ricordo ritardato.
+Presentazione: il signor D., 72 anni, pensionato, con istruzione secondaria. Si presenta accompagnato dalla moglie, che riferisce che "non ascolta più" e ripete spesso le stesse domande. Ha perso 8 kg in 6 mesi. Se involontaria, questa perdita di peso richiede una valutazione medica distinta e non va attribuita a priori a un disturbo cognitivo o dell'umore (AAFP, 2021, PMID 34264616). Porta gli occhiali ma ha rifiutato gli apparecchi acustici nonostante una presbiacusia diagnosticata 3 anni fa. Durante la visita appare distaccato e risponde in modo non pertinente alle domande. Il punteggio MoCA è di 21/30, con errori importanti nell'attenzione e nella rievocazione differita.
 Analisi strutturata :
-1Le ipotesi diagnostiche: lieve cognitività o inizio di sindrome dementiale, fortemente aggravato da una perdita auditiva non compensata (più grande sofferenza sensoriale) e un possibile sindrome depressivo (perdita di peso, ritiro sociale).
-2Il risultato: il punteggio MoCA di 21/ di30 Il paziente non ha codificato correttamente le istruzioni e le parole a causa del suo deficit uditivo non trattato.
-3La perdita di peso e la modifica del funzionamento meritano una valutazione clinica senza ritardo arbitrario; i deficit sensoriali e l'umore possono cambiare i risultati.
+1. Ipotesi diagnostiche: lieve declino cognitivo o esordio di una sindrome demenziale, notevolmente aggravato da una perdita uditiva non compensata (importante fattore di distorsione sensoriale) e da una possibile sindrome depressiva (perdita di peso, ritiro sociale).
+2. Distorsioni identificate: il punteggio MoCA di 21/30 probabilmente sottostima le capacità. Il paziente non ha codificato correttamente le istruzioni e le parole a causa del deficit uditivo non trattato.
+3. Discussione: non concludere che vi sia demenza sulla base del solo punteggio. La perdita di peso e il cambiamento del funzionamento richiedono una valutazione clinica senza ritardi arbitrari; i deficit sensoriali e l'umore possono modificare i risultati.
 
 QCM 1: Secondo la Commissione Lancet 2024, quale dei seguenti elementi è stato aggiunto come nuovo fattore di rischio modificabile della demenza rispetto al rapporto 2020?
 A. L'ipertensione B. La perdita visiva non trattata C. Il fumo D. L'isolamento sociale
@@ -159,12 +159,12 @@ Le tecnologie digitali offrono prospettive promettenti ma presentano sfide impor
 * Privacy e sicurezza dei dati: questioni etiche e legali importanti.
 * Desumanizzazione potenziale delle cure: il rischio di riduzione delle interazioni umane essenziali.
 * Effetti sulla cognitione: l’efficacia a lungo termine e il trasferimento nella vita reale rimangono soggetti a dibattito (Commissione Lancet 2024).
-* Riflessioni pedagogiche: considerare la tecnologia come strumento complementare e esaminare i suoi effetti sul funzionamento reale.Per il quadro di riduzione dei rischi, consultare le raccomandazioni dell'OMS 2026 ( il2edizione, riferimento B09867)
+* Indicazioni didattiche: considerare la tecnologia uno strumento complementare e valutarne gli effetti sul funzionamento reale. Per il quadro di riduzione dei rischi, consultare le raccomandazioni OMS del 2026 (2ª edizione, riferimento B09867).
 
 Fiche da 6 a 15 (interpretazione clinica):
 Figura 6: Atrofia ipocampica — osservazione immagine; limite: non è specifica di una malattia. Discussione: interpretazione specializzata con i sintomi, la loro traiettoria e altri dati.
 Figura 7: Ipersignali di sostanza bianca – osservazione: iperintensità della sostanza bianca periventricolare e subcorticale estese. interpretazione: infarto microvascolare cronico (HTA, diabete, invecchiamento vascolare); può contribuire al rallentamento cognitivo e ai disturbi esecutivi. azione: ottimizzare il trattamento dei fattori di rischio vascolare; interventi multidomani.
-Figura 8 : Score cognitivo elevato in una persona che segnala difficoltà — limite: un risultato nella norma non esclude un disturbo.
+Scheda 8: Punteggio cognitivo elevato in una persona che segnala difficoltà — limite: un risultato nella norma non esclude un disturbo. Discussione: tenere conto del funzionamento e del cambiamento osservato.
 Figura 9: Lamentele e sintomi depressivi — l'umore può influenzare la cognitione, e entrambi i disturbi possono coesistere. discussione: valutazione globale, evitare di attribuire tutti i sintomi all'umore.
 Figura 10: Confusione che si verifica dopo l’ospedalizzazione – cambiamento acuto che richiede una valutazione medica rapida; sono possibili diverse cause e può coesistere un disturbo cronico.
 Figura 11: Disturbi dell'udito e della cognitione (75 anni, prostate mal regolate) - Interpretazione: perdita dell'udito non corretta = fattore di rischio principale; aumento dell'udito, carico cognitivo, isolamento sociale. azione: ottimizzare la regolazione delle prostate; consultare un ORL; informare il paziente/ambiente.
@@ -352,8 +352,8 @@ Un insegnamento sull'invecchiamento non presuppone una malattia tra gli anziani.
 - OMS, ICOPE, 2a edizione: https://www.who.int/publications/i/item/9789240103726
 - Livingston et al., Lancet Commissione 2024: https://pubmed.ncbi.nlm.nih.gov/39096926/
 - Ngandu et al., FINGER, test randomizzato: https://pubmed.ncbi.nlm.nih.gov/25771249/
-- di NICE NG97Valutazione e accompagnamento della demenza: https://www.nice.org.uk/guidance/ng97/chapter/Recommendations
-- di Nice CG103Il delirium: https://www.nice.org.uk/guidance/cg103/chapter/Recommendations
+- NICE NG97, valutazione e assistenza nella demenza: https://www.nice.org.uk/guidance/ng97/chapter/Recommendations
+- NICE CG103, delirium: https://www.nice.org.uk/guidance/cg103/chapter/Recommendations
 - Unintentional Weight Loss in Older Adults, AAFP, 2021 : https://www.aafp.org/afp/2021/0700/p34
 
 Questo documento non costituisce una raccomandazione clinica individuale. richiede ancora una revisione scientifica indipendente, la verifica di ogni affermazione contro la sua fonte, la revisione della pedagogia e il controllo ARGOS prima di ogni pubblicazione. Le referenze di cadraggio non sostituiscono un registro dettagliato affermazione-fonte.
