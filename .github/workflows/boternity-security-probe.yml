@@ -1,0 +1,17 @@
+name: VOCE Boternity security audit probe
+on:
+  push:
+    branches: [test/boternity-api-probe]
+    paths: ['.github/workflows/boternity-security-probe.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Request fresh public MCP audit
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 45 -H 'Content-Type: application/json' --data '{"url":"https://voce.life/mcp"}' https://boternity.com/api/public/v4/tools/test_mcp_server -o audit.json
+          python -m json.tool audit.json
