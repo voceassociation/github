@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "policy": {
+    "additionalBudgetEUR": 0,
+    "productionGate": "ARGOS",
+    "unknownIsNotZero": true
+  },
+  "axes": [
+    {
+      "id": "VerifyMCP",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "Glama",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "OpenSSF",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "Interop",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "Performance",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "TrustCenter",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "ExternalAdoption",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    }
+  ],
+  "targets": {
+    "verifyMcp": 95,
+    "glamaTdqs": 5,
+    "openSSF": 9,
+    "p95Ms": 500,
+    "availabilityPercent": 99.9
+  },
+  "requirements": {
+    "interop": "Native client and version, initialize/list/read-only call, dated evidence; SDK tests separate",
+    "performance": "Region, sample count, time window, errors, p50/p95 and cost estimate",
+    "adoption": "Independent voluntary confirmation; no self-listings counted",
+    "release": "Exact SHA, CI evidence, independent ARGOS verdict"
+  }
+}
