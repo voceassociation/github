@@ -5,7 +5,14 @@ on:
     paths:
       - 'integrations/federation/**'
       - '.github/workflows/voce-federation-live.yml'
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
+    inputs:
+      rotation:
+        description: 'Run bounded rotation after coordinator deployment'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -13,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   live:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && ((github.event_name != 'schedule' && inputs.rotation != true) || vars.VOCE_ROTATION_ENABLED == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 9
     permissions:
@@ -23,21 +30,50 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Require signed ARGOS authorization before rotation
+        if: (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1'))
+        env:
+          ARGOS_LEDGER_BASE: ${{ vars.ARGOS_LEDGER_BASE }}
+          ARGOS_PUBLIC_KEY: ${{ vars.ARGOS_PUBLIC_KEY }}
+          ARGOS_EXPECTED_CONTEXT: ${{ vars.ARGOS_EXPECTED_CONTEXT }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module -e 'import {releaseGate} from "./integrations/federation/argos-release-gate.mjs"; const v=await releaseGate(process.env); const {execFileSync}=await import("node:child_process"); const git=(...args)=>execFileSync("git",args,{encoding:"utf8"}).trim(); const actual=git("rev-parse","HEAD"); if(actual!==process.env.GITHUB_SHA) throw Error("Checkout SHA mismatch"); if(actual!==v.headSha){ const parents=git("show","-s","--format=%P",actual).split(" "); if(parents.length!==2||parents[0]!==v.baseSha||parents[1]!==v.headSha) throw Error("Unauthorized merge ancestry"); if(git("rev-parse",actual+"^{tree}")!==git("rev-parse",v.headSha+"^{tree}")) throw Error("Merged tree differs from authorized candidate"); } console.log("ARGOS signature and checkout verified")'
+      - name: Read authenticated rotation plan
+        if: (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1'))
+        env:
+          VOCE_ROTATION_PLAN_ONLY: '1'
+        id: rotation_plan
+        run: |
+          node integrations/federation/live-client.mjs
+          node -e 'const p=require("./voce-rotation-shadow.json"); if(p.slots.length>0 && p.dispatchAuthorized!==true) throw Error("Rotation dispatch not authorized by coordinator"); console.log("has_slots="+(p.dispatchAuthorized===true && p.slots.length>0))' >> "$GITHUB_OUTPUT"
       - name: Execute bounded Smolagents and AgentScope tool missions
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         run: |
           python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
+          if [ "${{ (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) }}" = "true" ]; then
+            export VOCE_ROTATION_PLAN=voce-rotation-shadow.json
+          fi
           python integrations/federation/framework-pilot.py
       - name: Prepare verified editorial mission envelopes
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         run: node integrations/media-distribution/build-missions.mjs
       - name: Authenticate to production, submit receipts, verify persistent readback
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
+        env:
+          VOCE_ROTATION_SHADOW: '0'
+          VOCE_ROTATION_COMMIT: ${{ (inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) && '1' || '0' }}
         run: node integrations/federation/live-client.mjs
       - uses: actions/upload-artifact@v4
+        if: !(inputs.rotation == true || (github.event_name == 'schedule' && vars.VOCE_ROTATION_ENABLED == '1')) || steps.rotation_plan.outputs.has_slots == 'true'
         with:
           name: voce-media-planned-missions
           path: |
@@ -45,10 +81,12 @@ jobs:
             voce-media-reservations.json
           retention-days: 7
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('voce-federation-receipts.json') != ''
+        if: always() && (hashFiles('voce-federation-receipts.json') != '' || hashFiles('voce-rotation-shadow.json') != '')
         with:
           name: voce-federation-production-proof
           path: |
             voce-federation-receipts.json
             voce-federation-production-proof.json
+            voce-rotation-shadow.json
+            voce-rotation-checkpoint.json
           retention-days: 7
