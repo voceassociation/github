@@ -4,7 +4,7 @@
 
 ## 1. Conceptual framework: three dimensions to distinguish
 
-Three dimensions must be carefully distinguished in any pre-functional assessment: the muscle quantity (measable tissue volume), the muscle quality (architectural integrity, fat infiltration, contracility) and functional performance (capacity to mobilize this resource in concrete motor tasks). The force, often explored by prehension, occupies an intermediate position: it depends both on the quantity and quality, but does not confuse. A subject can present an appendicular mass in the usual values and a reduced force; reverse, a conservated force with an infiltrated muscle can lead to these inheritance dimensions.
+Muscle longevity is not simply a matter of preserving muscle mass. Three dimensions must be carefully distinguished in any pre-functional assessment: muscle quantity (measurable tissue volume), muscle quality (architectural integrity, fat infiltration and contractility) and functional performance (the ability to mobilize these resources in concrete motor tasks). Strength, often assessed by grip strength, occupies an intermediate position: it depends on both quantity and quality but is not identical to either. A person may have appendicular mass within the usual range and reduced strength; conversely, preserved strength may coexist with fat-infiltrated muscle. Confusing these dimensions leads to erroneous interpretations and inappropriate decisions.
 
 ## 2. Sarcopenia, frailty and cachexia: three distinct entities
 
@@ -46,7 +46,7 @@ Muscle longevity is built on the entire life path. Regular physical activity, ba
 
 A muscle fiber produces tension as a result of a nerve activation. The tension measured at the scale of an articulation depends on the recruitment of the motor units, the coordination, the mechanical properties of the tendon, the geometry of movement and the characteristics of the muscle. The strength is therefore not a simple reading of the amount of tissue. A person can maintain a stable body appearance while presenting a growing difficulty in performing a task. In turn, a change in body composition does not automatically mean a loss of participation in daily life.
 
-Ageing is accompanied by heterogeneous changes in the nervous and muscular systems. Among the mechanisms studied are the remodeling of the motor units, the regulation of synthesis and protein degradation, the mitochondrial function and response to mechanical constraints. The direction and scope of these changes depends primarily on the trajectory of life, diseases, activity and the environment. The mechanisms are interdependent: a limitation of mobility can reduce exposure to physical tasks, while changes in strength and balance can influence the activities of a person participating.
+Aging is accompanied by heterogeneous changes in the nervous and muscular systems. Mechanisms under study include motor-unit remodeling, regulation of protein synthesis and degradation, mitochondrial function and responses to mechanical stresses. The direction and magnitude of these changes depend in particular on life trajectory, disease, activity and environment. The mechanisms are interdependent: mobility limitation may reduce exposure to physical tasks, while changes in strength and balance may affect the activities in which a person participates. The model is not an irreversible chain imposed by a given age.
 
 The power translates the speed with which a mechanical work is provided. It differs from the maximum force measured in a given protocol. The ability to perform a transfer or to respond to an obstacle also mobilizes coordination and postural control. As a result, a short pre-hension test, a body composition measurement and a motor test answer different questions. It is important to document the conditions of passing, joint or sensory limitations, the aid used and the objectives of the person.
 
@@ -54,7 +54,7 @@ The power translates the speed with which a mechanical work is provided. It diff
 
 A repeated measurement gives more context than an isolated result, provided that the protocol is sufficiently comparable. A apparent variation may correspond to a biological change, to a test learning, to a transitional pain, to fatigue or to an instrument change. Before attributing a change to aging or to an intervention, the reader must examine the method, accuracy and measurement circumstances. A punctual result is not enough to determine a trajectory.
 
-A protocol can specify the device, the position, the measured side, the number of tests and the method of synthesis of the results. But the ability of a person to manipulate the device can be limited by a hand pain, a neurological disorder, a lack of understanding or a wound. The result remains an observation to understand; it does not provide in itself an etiology. The same principle applies to a test of lifting chair, strongly depending on the height of the seat, joint limitations, the balance and safety conditions.
+Grip strength is particularly useful for illustrating the difference between a result and its interpretation. A protocol may specify the device, position, side measured, number of attempts and method for summarizing the results. However, a person's ability to operate the device may be limited by hand pain, a neurological disorder, lack of understanding or injury. The result remains an observation to interpret; it does not in itself establish an etiology. The same principle applies to a chair-rise test, which depends substantially on seat height, joint limitations, balance and safety conditions.
 
 A walking speed is a functional result linked to several systems. The value obtained depends in particular on the length of the path, the demanded pace, the help to walk and the environment. A ability to walk in the laboratory is not identical to the possibility of moving in a neighborhood without accessible trottoir, taking public transport or returning home with races. The ICOPE frame reminds the interest of examining these dimensions in the path of the person.
 
@@ -124,7 +124,7 @@ Figure 10: Longitudinal trajectory. examine the comparability of conditions, the
 
 Fact sheet 11: Frailty. Identify its multidimensional nature and vulnerability to stressors. Do not equate frailty with sarcopenia or use the course as a diagnostic tool.
 
-Figure 12: involuntary weight loss. Such observation deserves a clinical examination and should not be returned from the beginning to muscle aging.
+Fact sheet 12: Unintentional weight loss. Such an observation warrants clinical assessment and should not initially be attributed to muscle aging. Various causes and consequences may coexist.
 
 Figure 13: Fall. Distinguish circumstances, environment and capabilities. Multiple causes are possible. A repetition or significant consequences require professional assessment.
 
@@ -138,7 +138,7 @@ Fictional Case 1: a person has a decrease in pre-hension strength despite a appa
 
 Fictional Case 2: After a hospitalization, a person sign a difficulty in performing transfers. Analysis: life conditions, recent illness, motor limitations and support needs can occur. The situation justifies a clinical and functional assessment rather than a generic recurrence protocol.
 
-Fictional case 3: a person living with a chronic disease observes involuntary weight loss and a change in mobility. analysis: not automatically qualify the age-related sarcopenia table; seek a medical assessment of the various possible causes.
+Fictional case 3: a person living with a chronic disease experiences unintentional weight loss and a change in mobility. Analysis: do not automatically classify the presentation as age-related sarcopenia; seek medical assessment of the different possible causes.
 
 Fictional Case 4: A publication announces an improvement in the speed of running under mechanical assistance in a controlled environment. Analysis: study safety, comparator, relevance for everyday life, support conditions and duration of profit. Do not conclude to a proven prevention of falls.
 
