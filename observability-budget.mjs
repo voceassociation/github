@@ -9,3 +9,11 @@ export function safeEvent(kind, status) {
  if (!["mcp","health","scheduled"].includes(kind) || !["ok","error","timeout"].includes(status)) return null;
  return {kind,status};
 }
+
+// Convert estimated USD cents to EUR cents conservatively; reject stale FX and billing periods.
+export function normalizeBilling({usdCents, eurPerUsd, taxMultiplier, measuredAt, fxAt, periodStart, periodEnd, now=Date.now()} = {}) {
+ if (!Number.isSafeInteger(usdCents) || usdCents<0 || ![eurPerUsd,taxMultiplier,measuredAt,fxAt,periodStart,periodEnd,now].every(Number.isFinite) || eurPerUsd<=0 || taxMultiplier<1 || periodStart>measuredAt || measuredAt>now || now>=periodEnd || now-measuredAt>3600000 || fxAt>now || now-fxAt>86400000) return null;
+ const spentCents=Math.ceil(usdCents*eurPerUsd*taxMultiplier);
+ return Number.isSafeInteger(spentCents)?{spentCents,measuredAt,now}:null;
+}
+export function billingPolicy(snapshot) { return telemetryPolicy(normalizeBilling(snapshot) ?? {}); }
