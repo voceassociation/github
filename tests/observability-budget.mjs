@@ -9,3 +9,14 @@ assert.deepEqual(safeEvent('mcp','ok'),{kind:'mcp',status:'ok'});
 assert.equal(safeEvent('patient data','ok'),null);
 assert.equal(safeEvent('mcp','secret'),null);
 console.log('Observability policy tests passed');
+
+import {billingPolicy} from '../observability-budget.mjs';
+const snapshot={usdCents:900,eurPerUsd:0.95,taxMultiplier:1.2,measuredAt:now,fxAt:now,periodStart:0,periodEnd:now+1000,now};
+assert.equal(billingPolicy(snapshot).alert,'STOP');
+assert.equal(billingPolicy({...snapshot,usdCents:500}).alert,'WARNING');
+assert.equal(billingPolicy({...snapshot,fxAt:now-86400001}).sample,0);
+assert.equal(billingPolicy({...snapshot,periodEnd:now}).sample,0);
+assert.equal(billingPolicy({...snapshot,taxMultiplier:0.9}).sample,0);
+assert.equal(billingPolicy({...snapshot,periodStart:now+1}).sample,0);
+assert.equal(billingPolicy(undefined).sample,0);
+console.log('Billing normalization tests passed');
