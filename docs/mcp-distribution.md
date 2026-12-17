@@ -70,3 +70,7 @@ Candidate services (not separate registered servers yet): VOCE Atlas evidence gr
 | SealKeeper | No accessible public evidence obtained | Unverified; do not claim attestation |
 
 No credentials, paid listing, external usage metrics, new submissions, client marketplace approval or independent certification inferred from these checks.
+
+### TestedMCP review request — 2026-12-17
+
+One free claim/review request for the existing `voce-research-remote` listing was sent through TestedMCP's official form. It included the canonical endpoint, GitHub source, MCP docs, changelog, limited rights notice, successful gateway/DNSSEC job, and the existing organizational contact. The browser displayed “Thanks, it's in the review queue” at https://testedmcp.com/submit/thanks/ and confirmed private queue receipt; no unique request ID was displayed. Status: submitted / in review, not accepted or retested. No paid placement, duplicate, new licensing grant or score claim. Monitor the existing listing and organizational follow-up; do not send another request unless explicitly needed.
