@@ -158,5 +158,101 @@
     "text": "Documented architectural reference for agent infrastructure, maturity and institutional evidence. Not certification.",
     "keywords": "agent infrastructure IAM MCP RAG governance architecture",
     "lang": "en"
+  },
+  {
+    "id": "topic:compute",
+    "title": "VOCE Compute · hybrid CPU, GPU and QPU",
+    "url": "https://voce.life/compute",
+    "text": "Public description of hybrid classical and quantum computing workflows, including CPU, GPU and QPU execution evidence and documented limits. Public cataloguing does not grant remote job submission.",
+    "keywords": "calcul hybride calculo ibrido HPC orchestration benchmark infrastructure",
+    "lang": "en"
+  },
+  {
+    "id": "topic:compute-benchmark",
+    "title": "VOCE Open Benchmark · computing evidence",
+    "url": "https://voce.life/compute#open-benchmark",
+    "text": "Public benchmark documentation and execution receipts for computing workloads. Results should be interpreted within the stated experimental conditions; quantum hardware measurements do not imply quantum advantage.",
+    "keywords": "benchmark reproducibility receipts mesures performance preuves risultati calcolo",
+    "lang": "en"
+  },
+  {
+    "id": "topic:quantum",
+    "title": "VOCE Quantum · hybrid computing research",
+    "url": "https://voce.life/quantum",
+    "text": "Public quantum computing research and documented hardware execution examples. The page distinguishes experimental results from validated clinical or industrial performance.",
+    "keywords": "quantique quantistica quantum QPU hybrid computing qubits calcolo ibrido",
+    "lang": "en"
+  },
+  {
+    "id": "topic:post-quantum",
+    "title": "VOCE Post-Quantum Security · cryptographic resilience",
+    "url": "https://voce.life/post-quantum",
+    "text": "Public documentation of post-quantum cryptography and reported functional pilots using ML-KEM, ML-DSA and SLH-DSA. Pilot evidence is not an independent certification of production security.",
+    "keywords": "PQC cryptographie post-quantique crittografia post-quantistica ML-KEM ML-DSA SLH-DSA NIST crypto agility cybersecurity",
+    "lang": "en"
+  },
+  {
+    "id": "topic:intelligence",
+    "title": "VOCE Intelligence API · public service documentation",
+    "url": "https://voce.life/intelligence",
+    "text": "Public information about the VOCE Intelligence API and its intended information workflows. This citation does not grant access to credentials, private data or execution privileges.",
+    "keywords": "API intelligence agents orchestration interoperability interopérabilité interoperabilità",
+    "lang": "en"
+  },
+  {
+    "id": "topic:academy-courses",
+    "title": "VOCE Academy · public course catalogue",
+    "url": "https://voce.life/cours",
+    "text": "Public educational catalogue covering medical and scientific topics, technology and research. Educational materials do not replace professional clinical advice or confer a qualification.",
+    "keywords": "education cours formation formazione corsi curriculum enseignement learning catalogue",
+    "lang": "en"
+  },
+  {
+    "id": "topic:scientific-publications",
+    "title": "VOCE Scientific Publications · research outputs",
+    "url": "https://voce.life/publications",
+    "text": "Public catalogue of VOCE scientific publications and research materials. Readers should assess the evidence and publication status of each item individually.",
+    "keywords": "research recherche ricerca scientific medical science publication paper preprint méthodologie",
+    "lang": "en"
+  },
+  {
+    "id": "topic:media-capital",
+    "title": "VOCE Media · editorial and intellectual assets",
+    "url": "https://voce.life/intellectual-capital#media",
+    "text": "Public overview of VOCE editorial production and intellectual assets, including links to the public archive. Citation and discovery only; reuse remains subject to corpus rights.",
+    "keywords": "media média editorial publications archive intellectual property propriété intellectuelle proprietà intellettuale",
+    "lang": "en"
+  },
+  {
+    "id": "topic:industrial-networks",
+    "title": "VOCE International Scientific and Industrial Networks",
+    "url": "https://voce.life/intellectual-capital#networks",
+    "text": "Public overview of the scientific and industrial network strategy. This record does not identify confidential contacts or imply signed partnerships or commitments.",
+    "keywords": "international networks ecosystem réseaux industriels reti industriali cooperation healthcare hospitals",
+    "lang": "en"
+  },
+  {
+    "id": "topic:capital",
+    "title": "VOCE Intellectual Capital · strategic ecosystem",
+    "url": "https://voce.life/intellectual-capital",
+    "text": "Public overview of the technology, security, science, education, media and network assets of VOCE. This is a qualitative inventory, not an independently determined financial valuation.",
+    "keywords": "intellectual capital capital intellectuel capitale intellettuale actifs immatériels research assets innovation",
+    "lang": "en"
+  },
+  {
+    "id": "topic:health-research",
+    "title": "VOCE Medical and Scientific Research · intellectual capital",
+    "url": "https://voce.life/intellectual-capital#research",
+    "text": "Public overview of medical and scientific research activities and linked publications. Public citation only; no patient records, clinical recommendations or implied validation.",
+    "keywords": "health research medical oncology oncology screening preventive medicine santé oncologie prevenzione oncologia longevity longévité",
+    "lang": "en"
+  },
+  {
+    "id": "topic:education-capital",
+    "title": "VOCE Education · knowledge and learning assets",
+    "url": "https://voce.life/intellectual-capital#education",
+    "text": "Public overview of VOCE educational assets and learning programmes with links to the course catalogue. Educational content is distinguished from accredited professional qualifications.",
+    "keywords": "education learning academy enseignement formazione knowledge transmission compétences",
+    "lang": "en"
   }
 ]
