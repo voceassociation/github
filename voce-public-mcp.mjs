@@ -12,7 +12,7 @@ const INSTRUCTIONS='Search public VOCE citation records and fetch one by its ID.
 const hitSchema={type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'}},required:['id','title','url'],additionalProperties:false};
 const annotation={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export const TOOLS=[
- {name:'search',title:'Search VOCE public research',description:'Read-only search of public VOCE citations on health, governance, cognitive assurance, Post-SaaS, legal orientation and education. Returns up to eight IDs, titles and URLs. Keywords in EN, FR or IT and selected Hindi, Chinese and Arabic equivalents; no personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Public research keywords, 2–240 characters; e.g. agent identity. Do not include personal or sensitive information.',minLength:2,maxLength:MAX_QUERY,examples:['agent identity']}},required:['query'],additionalProperties:false,examples:[{query:'agent identity'}]},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
+ {name:'search',title:'Search VOCE public research',description:'Read-only search of public VOCE citations on health, governance, cognitive assurance, Post-SaaS, hybrid CPU/GPU/QPU compute, quantum and post-quantum security, scientific publications, media, intellectual capital, legal orientation and education. Returns up to eight IDs, titles and URLs. Keywords in EN, FR or IT and selected Hindi, Chinese and Arabic equivalents; no personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Public research keywords, 2–240 characters; e.g. agent identity. Do not include personal or sensitive information.',minLength:2,maxLength:MAX_QUERY,examples:['agent identity']}},required:['query'],additionalProperties:false,examples:[{query:'agent identity'}]},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
  {name:'fetch',title:'Read a VOCE citation record',description:'Read-only lookup of one public VOCE citation by the exact ID returned by search. Returns overview or bounded excerpt, citation, date if known and rights. No arbitrary URL, private records or full-text export.',inputSchema:{type:'object',properties:{id:{type:'string',description:'Exact public citation ID from search results, not a URL; for example topic:atlas.',minLength:1,maxLength:160,examples:['topic:atlas']}},required:['id'],additionalProperties:false,examples:[{id:'topic:atlas'}]},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
 ];
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -21,12 +21,16 @@ const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const STOP=new Set('a an the and or of for to in on with what how is are about can you me find search please voce un une des de du la le les et en sur pour par avec que qui quoi comment quels quelles est sont dans une il lo gli i di del della dei delle e o per con come quale quali che su nel nella'.split(' '));
 const words=s=>[...new Set(normalize(s).split(' ').filter(x=>x.length>=2&&!STOP.has(x)))].slice(0,8);
 const idOK=s=>typeof s==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,159}$/.test(s);
-const allowedPages=new Set(['agents','health-agent','archive','cours','atlas','applied','applied/post-saas','human-cognitive-assurance','agent-conformance','argos','legis','legis/help','legis/aide','legis/aiuto','philanthropy','research','standards','agent-infrastructure','governance']);
+const allowedPages=new Set(['agents','health-agent','archive','cours','atlas','applied','applied/post-saas','human-cognitive-assurance','agent-conformance','argos','legis','legis/help','legis/aide','legis/aiuto','philanthropy','research','standards','agent-infrastructure','governance','compute','quantum','post-quantum','intelligence','intellectual-capital','publications']);
 function publicURL(s){
  try{const u=new URL(s);if(u.origin!==BASE||u.username||u.password||u.search)return false;
  const p=u.pathname.replace(/^\/(?:fr\/|it\/)?/,'').replace(/\/$/,'');
  if(/^archive\/\d{4}\/\d{2}\/\d{2}\/[a-zA-Z0-9%_-]+$/.test(p)&&!u.hash)return true;
- return allowedPages.has(p)&&(!u.hash||u.hash==='#medical-technologies'||/^#medical-tech-[a-z-]+$/.test(u.hash));
+ if(!allowedPages.has(p))return false;
+ if(!u.hash)return true;
+ if(p==='compute')return new Set(['#compute','#intelligence-api','#open-benchmark']).has(u.hash);
+ if(p==='intellectual-capital')return new Set(['#technology','#security','#research','#education','#media','#networks']).has(u.hash);
+ return p==='health-agent'&&(u.hash==='#medical-technologies'||/^#medical-tech-[a-z-]+$/.test(u.hash));
  }catch{return false}
 }
 let indexCache=null;
