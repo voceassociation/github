@@ -163,7 +163,7 @@ graph LR
 A[EWGSOP2] --> B[Forza]
 B --> C[Quantità o qualità]
 C --> D[Performance e severità]
-E[Giochi di AWGS 2025] --> F[Forza e massa]
+E[AWGS 2025] --> F[Forza e massa]
 F --> G[Performance come risultato]
 ```
 
@@ -214,9 +214,9 @@ Il contenuto di cui sopra è destinato alla formazione generale; la scelta degli
 QCM 1: Quale affermazione distingue correttamente forza e massa?
 
 A. Sono sempre proporzionati
-La forza è una capacità meccanica, la massa descrive una quantità
+B. La forza è una capacità meccanica, la massa descrive una quantità
 C. La massa è un test di marcia
-La forza è un’immagine
+D. La forza è un’immagine
 
 Risposta: B. Spiegazione: Le due dimensioni sono complementari ma non intercambiabili.
 
@@ -279,7 +279,7 @@ QCM 8: Quale fattore può falsificare la dinamometria di pre-sconnessione?
 A. Il dolore della mano
 B. Il numero di riferimenti bibliografici
 C. Il giorno della pubblicazione dello studio
-Il colore delle pareti
+D. Il colore delle pareti
 
 Risposta: A. Spiegazione: La tecnica, il dolore e la capacità di svolgere il compito influenzano il risultato.
 
@@ -321,7 +321,7 @@ Risposta: A. Spiegazione: Il piano di studio confronta un programma che combina 
 
 QCM 13: Quale informazione definisce meglio una traiettoria longitudinale?
 
-Due valori senza contesto
+A. Due valori senza contesto
 B. Il nome del dispositivo solo
 C. Una impressione puntuale
 D. Misure comparabili ripristinate nel loro contesto
