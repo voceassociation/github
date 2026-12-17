@@ -1,0 +1,17 @@
+name: VOCE Boternity audit result
+on:
+  push:
+    branches: [test/boternity-api-probe]
+    paths: ['.github/workflows/boternity-audit-result.yml']
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retrieve existing audit
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 45 -H 'Content-Type: application/json' --data '{"report_id":"4f980704536a9ac214a47d05"}' https://boternity.com/api/public/v4/tools/test_mcp_server -o report.json
+          python -m json.tool report.json
