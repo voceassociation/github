@@ -15,7 +15,7 @@ L'invecchiamento cognitivo non è sinonimo di patologia. Si tratta di un process
 * Il disturbo cognitivo leggero (TCL) è caratterizzato da un’alterazione oggettiva di uno o più aree cognitive (memoria, linguaggio, funzioni esecutive, attenzione, visuospaziale) che superano le aspettative legate all’età e al livello educativo, ma che non interferisce ancora in modo significativo con l’autonomia nelle attività strumentali della vita quotidiana (IADL).
 * Le principali aree cognitive e il loro percorso:
   + Attenzione: la capacità di mantenere una concentrazione sostenuta diminuisce leggermente, mentre l'attenzione divisa (multitasche) è molto più vulnerabile all'invecchiamento normale.
-  + La memoria procedurale (apprendimento e realizzazione di gesti automatizzati) può essere relativamente preservata in base alla malattia, alla sua fase e alla sua attività; questa osservazione non deve essere generalizzata a tutte le patologie neurodegenerative.
+  + Memoria: i disturbi della memoria episodica (rievocazione di eventi contestualizzati) possono essere predominanti. La memoria procedurale (apprendimento ed esecuzione di gesti automatizzati) può essere relativamente preservata a seconda della malattia, del suo stadio e del compito; questa osservazione non va generalizzata a tutte le patologie neurodegenerative.
   + Funzioni esecutive: Pianificazione, flessibilità mentale e inibizione delle risposte automatiche possono mostrare segni di rigidità progressiva, ma rimangono funzionali nella vita quotidiana normale.
 
 Modulo 2: Bioi sensoriali e educativi nella valutazione cognitiva
@@ -104,13 +104,13 @@ QCM 2: Nel test FINGER (Ngandu et al.), quale era il criterio di giudizio princi
 A. L'incidenza della malattia di Alzheimer, con una riduzione del 30%. B. Il cambiamento del rendimento cognitivo globale (score Z NTB), con una differenza inter-gruppo annuale di 0,022 (IC 95% 0,002-0,042). C. La riduzione della mortalità tutte le cause confuse. D. Il miglioramento esclusivo della memoria episodica.
 Risposta: B. Spiegazione: Lo studio ha valutato un intervento complesso di due anni in un gruppo selezionato. La differenza riportata riguarda i punteggi cognitivi e non la prevenzione dimostrata di una demenza.
 
-QCM 3: Un paziente di 80 anni, molto istruito (doctorato), ottiene una punteggio di 27/30 al MoCA. Si lamentano di crescenti difficoltà nella gestione delle sue finanze.
+Domanda a scelta multipla 3: un paziente di 80 anni, con istruzione elevata (dottorato), ottiene un punteggio di 27/30 al MoCA. Lamenta crescenti difficoltà nella gestione delle proprie finanze. Qual è l'interpretazione più prudente?
 A. Il punteggio è normale, non ci sono problemi. B. Ha un effetto di plafo; il punteggio normale può nascondere un reale calo rispetto al suo livello di riferimento precedente. C. Il test MoCA non è valido per le persone di età superiore a 75 anni. D. È necessario prescrivere immediatamente un inibitore dell'acetilcolinesterasi.
 Risposta: B. Spiegazione: Le persone con un alto livello di istruzione hanno una riserva cognitiva importante. Un punteggio nella norma può nascondere una diminuzione significativa rispetto al loro livello di base. La valutazione delle attività strumentali della vita quotidiana (IADL) è fondamentale qui.
 
 QCM 4: Qual è il legame principale tra la perdita auditiva non trattata e la diminuzione cognitiva, secondo i dati attuali?
 A. La perdita dell'udito causa direttamente la morte dei neuroni ipocampici. B. È associata al rischio cognitivo; lo sforzo di ascolto e l'isolamento sono meccanismi possibili. C. Non ha alcun legame, è una semplice correlazione casuale. D. Migliora la cognitione costringendo il cervello a lavorare di più.
-Risposta: B. Spiegazione: L'associazione è documentata; i percorsi possibili includono il carico di ascolto e le difficoltà di comunicazione.
+Risposta: B. Spiegazione: l'associazione è documentata; i possibili meccanismi includono lo sforzo di ascolto e le difficoltà di comunicazione. L'associazione non dimostra un rapporto di causalità individuale.
 
 QCM 5: Secondo le direttive dell’OMS ICOPE 2025, quale è il primo passo raccomandato per affrontare una denuncia cognitiva in una persona anziana in cure primarie?
 A. Prescrivere uno scanner cerebrale in caso di emergenza. B. Eseguire una valutazione focalizzata sulla persona, compresa la rilevazione dei deficit sensoriali, della mobilità, della nutrizione e dell'umore. C. Orientare sistematicamente verso un servizio di neurologia specializzato. D. Amministrare un trattamento antidepressivo di prova.
@@ -129,12 +129,12 @@ La valutazione funzionale è la pietra angolare della distinzione tra il disturb
 Modulo 5: Gli strumenti cognitivi e le loro limitazioni
 Nessun test di scansione breve possiede un valore diagnostico assoluto da solo. La loro utilità è la rilevazione, la standardizzazione dell'osservazione e il monitoraggio longitudinale.
 * MMSE: strumento breve, i cui risultati sono sensibili alla scuola, alla lingua e ad altri fattori; rispettare le condizioni di utilizzo.
-* MoCA: strumento che esplora diversi campi cognitivi; la sua interpretazione richiede una versione valida, condizioni adeguate e standard pertinenti.
+* MoCA: strumento che esplora diversi domini cognitivi; l'interpretazione richiede una versione validata, condizioni appropriate e norme pertinenti. Nessuna soglia isolata determina la diagnosi.
 * Mini-Cog: strumento di rilevamento breve; il suo formato non esclude di tenere conto delle capacità sensoriali, della cultura e della lingua.
 * Principio fondamentale: un punteggio isolato non vale la diagnosi.L'interpretazione deve sempre contextualizzare il punteggio rispetto al livello premorbido stimato del paziente, alla sua condizione sensoriale e al suo umore.
 
 Modulo 6: Confusione acuta (Delirium) vs declino cronico
-Il delirium è un cambiamento acuto e fluttuante dell'attenzione e della cognitione. Può persistere nonostante il trattamento di fattori provocatori, ma costituisce anche un fattore di rischio principale di rapido declino cognitivo e diagnosi successiva di demenza.
+La distinzione fra delirium e demenza è un'urgenza clinica. Il delirium è una modificazione acuta e fluttuante dell'attenzione e della cognizione. Può persistere nonostante il trattamento dei fattori scatenanti, ma costituisce anche un importante fattore di rischio di declino cognitivo accelerato e successiva diagnosi di demenza.
 * Delirium: inizio brutale (ora a giorno), evoluzione fluttuante nel corso della giornata, alterazione della coscienza e dell’attenzione, disorganizzazione del pensiero, spesso associata ad una causa medica acuta (infezione, disidratazione, iatrogenia, dolore, ritenzione urinaria).
 * Demenza: una diminuzione progressiva che influisce sul funzionamento può orientare ad un disturbo cronico; alcune forme fluttuano e possono coesistere con un delirium.
 * Nota NICE CG103: cambiamenti recenti, che si verificano in poche ore o giorni, giustificano una valutazione del delirium. Una improvvisata confusione è una ragione per chiedere assistenza medica urgente.
@@ -163,18 +163,18 @@ Le tecnologie digitali offrono prospettive promettenti ma presentano sfide impor
 
 Fiche da 6 a 15 (interpretazione clinica):
 Figura 6: Atrofia ipocampica — osservazione immagine; limite: non è specifica di una malattia. Discussione: interpretazione specializzata con i sintomi, la loro traiettoria e altri dati.
-Figura 7: Ipersignali di sostanza bianca – osservazione: iperintensità della sostanza bianca periventricolare e subcorticale estese. interpretazione: infarto microvascolare cronico (HTA, diabete, invecchiamento vascolare); può contribuire al rallentamento cognitivo e ai disturbi esecutivi. azione: ottimizzare il trattamento dei fattori di rischio vascolare; interventi multidomani.
+Scheda 7: Iperintensità della sostanza bianca — osservazione: estese iperintensità della sostanza bianca periventricolare e sottocorticale. Interpretazione: danno microvascolare cronico (HTA, diabete, invecchiamento vascolare); può contribuire al rallentamento cognitivo e ai disturbi esecutivi. Azione: ottimizzare la gestione dei fattori di rischio vascolare; interventi multidominio.
 Scheda 8: Punteggio cognitivo elevato in una persona che segnala difficoltà — limite: un risultato nella norma non esclude un disturbo. Discussione: tenere conto del funzionamento e del cambiamento osservato.
 Figura 9: Lamentele e sintomi depressivi — l'umore può influenzare la cognitione, e entrambi i disturbi possono coesistere. discussione: valutazione globale, evitare di attribuire tutti i sintomi all'umore.
 Figura 10: Confusione che si verifica dopo l’ospedalizzazione – cambiamento acuto che richiede una valutazione medica rapida; sono possibili diverse cause e può coesistere un disturbo cronico.
 Figura 11: Disturbi dell'udito e della cognitione (75 anni, prostate mal regolate) - Interpretazione: perdita dell'udito non corretta = fattore di rischio principale; aumento dell'udito, carico cognitivo, isolamento sociale. azione: ottimizzare la regolazione delle prostate; consultare un ORL; informare il paziente/ambiente.
 Figura 12: Applicazione di monitoraggio cognitivo - Interpretazione: dati interessanti ma validità scientifica e capacità predittiva limitata; possono generare ansia o falso senso di sicurezza. azione: ricordare le limitazioni; non basare una decisione clinica solo sull'applicazione.
 Figura 13: Ancedenti traumi cranici (50 anni) - Interpretazione: traumi cranici ripetuti associati ad un aumento del rischio di disturbi cognitivi a lungo termine (attenzione, memoria, personalità). azione: valutazione dell'impatto funzionale; strategie compensatorie; prevenzione di nuovi traumi.
-Figura 14: sonno e cognitione – difficoltà di sonno e prestazioni possono essere collegate; non derivare una malattia neurodegenerativa da questo solo risultato.
+Scheda 14: Sonno e cognizione — difficoltà del sonno e prestazioni possono essere correlate; non dedurre una malattia neurodegenerativa da questa sola osservazione. Una valutazione professionale può ricercarne la causa.
 Figura 15: Intervenzione multidimensionale – diversi fattori di rischio possono coesistere. Gli studi studiano programmi specifici; i loro risultati non dimostrano una superiorità universale. Discussione: distinguere intervento testato e decisione individualizzata.
 
 Cassi fettici da 2 a 4:
-Caso fictionale 2: una persona di 78 anni non segna difficoltà mentre un vicino descrive una perdita di segni e errori nelle attività quotidiane. Analisi: raccogliere le osservazioni in modo rispettoso; un breve risultato di test non consente di distinguere le cause.
+Caso fittizio 2: una persona di 78 anni non segnala difficoltà, mentre una persona vicina descrive disorientamento ed errori nelle attività quotidiane. Analisi: raccogliere le osservazioni in modo rispettoso; il risultato di un test breve non permette di distinguere le cause. È appropriata una valutazione professionale delle difficoltà e della sicurezza.
 Caso fisso 3: una persona ospedalizzata dopo la frazione diventa improvvisamente disorientata. analisi: l'incidente acuto giustifica una valutazione medica urgente; sono possibili cause multiple e un disturbo cognitivo preesistente. non aspettare un test di memoria per chiedere aiuto.
 Fatto 4: una persona di 70 anni presenta difficoltà di pianificazione e di memoria, e il suo IRM mostra anomalie della sostanza bianca. Analisi: le anomalie possono contribuire al quadro ma non sono sufficienti per stabilire una causa esclusiva. Esaminare la tempestività, i sintomi, le altre condizioni e le loro conseguenze funzionali nell'ambito di una valutazione specializzata.
 
