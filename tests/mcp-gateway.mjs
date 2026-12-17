@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {handlePublicMcp} from '../voce-public-mcp.mjs';
 const index=JSON.parse(await readFile(new URL('../data/mcp-public-index.json',import.meta.url),'utf8'));
+for(const [id,url] of [['topic:private-test','https://voce.life/art/vault'],['topic:external-test','https://evil.example/compute'],['topic:fragment-test','https://voce.life/intellectual-capital#private'],['topic:query-test','https://voce.life/compute?token=test']]){
+ index.records.push({id,url,title:'Forbidden',text:'Forbidden',keywords:'forbidden',kind:'topic-overview'});
+}
+
 let reads=0;
 const env={ASSETS:{fetch:async r=>{assert.equal(r.url,'https://voce.life/data/mcp-public-index.json');assert.equal(r.headers.has('authorization'),false);reads++;return Response.json(index)}}};
 const url='https://voce.life/mcp', H={'content-type':'application/json','accept':'application/json, text/event-stream'};
@@ -24,11 +28,24 @@ for(const q of ['एआई एजेंट की पहचान','智能体身
  assert.deepEqual(translated,await search('agent identity'),q);
  assert.equal(translated[0].url,'https://voce.life/agent-conformance');
 }
+// Strategic branch discovery and public-only citation resolution.
+for(const [q,id] of [["hybrid CPU GPU QPU","topic:compute"],["open benchmark","topic:compute-benchmark"],["quantum computing QPU","topic:quantum"],["post-quantum cryptography","topic:post-quantum"],["intelligence API","topic:intelligence"],["academy course catalogue","topic:academy-courses"],["scientific publications","topic:scientific-publications"],["media editorial intellectual assets","topic:media-capital"],["international scientific industrial networks","topic:industrial-networks"],["intellectual capital","topic:capital"],["medical scientific research","topic:health-research"],["education knowledge learning assets","topic:education-capital"]]){
+ const hits=await search(q);assert(hits.some(x=>x.id===id),q+' missing '+id);
+ const fetched=(await (await rpc('tools/call',{name:'fetch',arguments:{id}})).json()).result.structuredContent;
+ assert.equal(fetched.id,id);assert.equal(fetched.url,hits.find(x=>x.id===id).url);assert.match(fetched.metadata.rights,/CORPUS_RIGHTS/);
+}
+for(const [q,id] of [['cryptographie post-quantique','topic:post-quantum'],['crittografia post-quantistica','topic:post-quantum'],['calcul hybride CPU GPU QPU','topic:compute'],['calcolo ibrido CPU GPU QPU','topic:compute']]){
+ assert((await search(q)).some(x=>x.id===id),q);
+}
+for(const [q,canonical] of [['后量子密码学','post-quantum cryptography'],['التشفير ما بعد الكم','post-quantum cryptography'],['क्वांटम कंप्यूटिंग','quantum computing'],['知识资本','intellectual capital'],['科学出版物','scientific publications']]){
+ assert.deepEqual(await search(q),await search(canonical),q);
+}
+
 const exampleHits=await search(tools[0].inputSchema.examples[0].query);assert(exampleHits.length>0);
 const exampleFetch=await (await rpc('tools/call',{name:'fetch',arguments:tools[1].inputSchema.examples[0]})).json();assert.equal(exampleFetch.result.structuredContent.id,'topic:atlas');assert.equal(exampleFetch.result.structuredContent.url,'https://voce.life/atlas');
 const hits=await search('mammographie DXA');
 r=await rpc('tools/call',{name:'fetch',arguments:{id:hits[0].id}});const result=(await r.json()).result;assert.equal(result.structuredContent.id,hits[0].id);assert.deepEqual(JSON.parse(result.content[0].text),result.structuredContent);assert.match(result.structuredContent.metadata.rights,/CORPUS_RIGHTS/);
-for(const id of ['https://evil.example/x','../art/vault','topic:nonexistent','__proto__']){const p=await (await rpc('tools/call',{name:'fetch',arguments:{id}})).json();assert.equal(p.result.isError,true)}
+for(const id of ['https://evil.example/x','../art/vault','topic:nonexistent','__proto__','topic:private-test','topic:external-test','topic:fragment-test','topic:query-test']){const p=await (await rpc('tools/call',{name:'fetch',arguments:{id}})).json();assert.equal(p.result.isError,true)}
 const unknown=await (await rpc('tools/call',{name:'write',arguments:{}})).json();assert.equal(unknown.error.code,-32602);
 for(const args of [{query:''},{query:'  '},{query:'x'.repeat(241)},{query:'agent identity',unexpected:true}]){const p=await (await rpc('tools/call',{name:'search',arguments:args})).json();assert.equal(p.result.isError,true)}
 assert.equal((await rpc('ping',{},1,{origin:'https://evil.example'})).status,403);
