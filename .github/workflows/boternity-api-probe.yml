@@ -1,0 +1,22 @@
+name: VOCE Boternity read-only API probe
+on:
+  push:
+    branches: [test/boternity-api-probe]
+    paths: ['.github/workflows/boternity-api-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Retrieve public report
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail-with-body --max-time 30 \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json' \
+            --data '{"server":"io.github.voceassociation/voce-research"}' \
+            https://boternity.com/api/public/v4/tools/get_mcp_report \
+            -o report.json
+          python -m json.tool report.json
