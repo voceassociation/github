@@ -1,26 +1,26 @@
-> Editorial work document. Out of catalogue. independent scientific journal and ARGOS before publication. Section 1 GLM corrected; Sections 2 and 3, exercises and QCM written by ChatGPT from cadrage sources, after Z.ai’s CAPTCHA blockage.
+> Editorial working document. Outside the catalogue. Independent scientific review and ARGOS required before publication. Section 1: corrected GLM draft; sections 2 and 3, exercises and multiple-choice questions written by ChatGPT from the framing sources, after Z.ai's CAPTCHA block.
 
 # Pre-Immunity – Immunity and chronic inflammation
 
 ## Section 1 – Immunological Foundations and Chronic Inflammation
 
-### 1Immunity and Adaptive Immunity
+### 1. Innate immunity and adaptive immunity
 
-The immune system contains two large complementary sets that cooperate to detect and eliminate potentially harmful agents. Inner immune constitutes the immediate line of defense, present from the beginning of life, without the classical antigen memory of adaptative immunity. It is based on physical and chemical barriers (the skin, mucous, acidic secretions), on effective cells such as macrophages, neutrophiles, dendritic cells and natural killer cells, as well as on circulating proteins such as the supplement system. Recognition is secured by germinal receptors, in particular, the toll-like receptors, which deactivate the inactivate molecules (the skin, mucous, acidic secretions), on adaptative cells such as macrophages, neutrophiles, dendritic cells and natural killer cells. 2020and
+The immune system comprises two major complementary systems that cooperate to detect and eliminate potentially harmful agents. Innate immunity provides the immediate line of defence, present from the beginning of life, without the classical antigen-specific memory of adaptive immunity. It relies on physical and chemical barriers (skin, mucous membranes, acidic secretions), effector cells such as macrophages, neutrophils, dendritic cells and natural killer cells, and circulating proteins such as the complement system. Recognition is mediated by germline-encoded receptors, notably toll-like receptors, which detect conserved molecular patterns shared by many pathogens (PAMPs) or released by damaged cells (DAMPs). The response is generally rapid. However, lasting changes in innate responsiveness known as trained immunity are being investigated; they differ from adaptive antigen-specific memory and involve epigenetic and metabolic modifications of innate responsiveness (Netea et al., 2020).
 
 Adaptive immunity, on the other hand, is established slower but characterized by its specificity and memory. It is carried by the B lymphocytes, some of which differ in cells secreting antibodies, and the T lymphocytes, which include in particular the CD4 and CD8 cytotoxic auxiliary populations. Recognition is performed by the adaptative antigen receptors from genetic rearrangements, which allows to target a considerable number of structures. After a first contact, a fraction of the activated lymphocytes persists in the form of memory cells, which provide a faster and more intense response when later the same antigen cells. The two braces make the adaptative antigen receptors from genetic rearrangements, which allows to target a considerable number of structures.
 
 This complementarity is essential: the innate immunity provides early detection and initial inflammation, while the adaptative immunity provides targeted elimination and sustainable protection. A imbalance between these two systems, or prolonged activation of one of them, contributes to the emergence of a chronic inflammation.
 
-### 2Inflammation and immunosensitivity
+### 2. Inflammaging and immunosenescence
 
-Immunosenescence refers to the whole of quantitative and functional alterations that affect the immune components with age: thymic involution reducing the production of naive T lymphocytes, decrease of the T directory, accumulation of senescent T lymphocytes (sometimes CD28 negative), imbalance of the lymphoid/myloid ratio in favour of myeloid cells, and reduction of the capacity of response to new antigen.
+Aging of the immune system involves two closely interconnected but distinct phenomena. Immunosenescence refers to quantitative and functional alterations in immune components with age: thymic involution reducing production of naive T lymphocytes, a reduced T-cell repertoire, accumulation of senescent T lymphocytes (often CD28-negative), an imbalance of the lymphoid-to-myeloid ratio favouring myeloid cells, and reduced capacity to respond to new antigens. Vaccination, particularly in older adults, may consequently be less effective, highlighting the importance of vaccination schedules and their age-specific adaptations.
 
-Inflammation, inflammation and aging contraction, indicates a low-grade, persistent and systematic inflammation state, which accompanies aging. It results in a moderate and chronic rise of circulating markers such as C-reactive protein (CRP), interleukin-6 and the alpha tumor necrosis factor, in the absence of manifest acute infection. Several contributing mechanisms are mentioned: accumulation of stimulants activators (cellular DAMP, metabolic signals, dysbiosis), alteration of clearance of debris, and tissue modifications, which becomes a producer of cytokines.
+Inflammaging, a contraction of inflammation and aging, describes persistent, systemic, low-grade inflammation accompanying aging. It involves a moderate and chronic elevation of circulating markers such as C-reactive protein (CRP), interleukin-6 and tumour necrosis factor alpha, in the absence of overt acute infection. Several contributing mechanisms have been proposed: accumulation of activating stimuli (cellular DAMPs, metabolic signals, dysbiosis), impaired clearance of debris, and changes in adipose tissue, which becomes a source of cytokines. In the literature, inflammaging is associated with increased frailty and a higher risk of chronic diseases, without a simple, unambiguous causal relationship having been established for each association.
 
 The conceptual distinction between immunosénescence (functional decline) and inflammation (inflammatory tone of the background) is useful, even if, in practice, these dimensions recover and strengthen each other.
 
-### 3Acute inflammation versus chronic inflammation
+### 3. Acute inflammation versus chronic inflammation
 
 Acute inflammation is a generally quick response, triggered by a tissue aggression (infection, trauma, injury). Classically, it associates four cardinal signs: redness, heat, tumief and pain, which are often added to function loss. On the vascular level, it is translated by vasodilation, an increase in vascular permeability and recruitment of leukocytes, mainly of neutrophiles, to the injured site. Its purpose is to contain the aggressive agent, to engage tissue repair and to prepare, if necessary, the adaptative response. When the stimulation, the resolution and repair output can not be guaranteed with variations.
 
@@ -28,7 +28,7 @@ Chronic inflammation, on the contrary, occurs when the resolution fails or the s
 
 The transition from acute inflammation to chronic inflammation is not a simple prolongation of time: it translates a failure in resolution, a continuous stimulation, or a deregulation of regulatory mechanisms. Understanding this switch is central to the concept of pre-immunity, which is here a pedagogical title, not a validated clinical method.
 
-### 4Limitations: Difference Between Association and Mechanism
+### 4. Limitations: Difference Between Association and Mechanism
 
 Methodological prudence is required in interpreting the links between chronic inflammation, aging and pathologies. The existence of a statistical association between an inflammatory mark (e.g. CRP or interleukin-6) and a disease is not enough to establish a causal link. Several scales must be remembered: confusion by a third factor (age, fat, sedentarity, comorbidity), uncertain timeliness (the markers are precede the disease or is there a consequence of it?) and the possible role of a reverse reaction. A correlation can translate a cause, an effect, an epiphene mark or a factor that is not aggravated by any of these transmissions.
 
@@ -45,7 +45,7 @@ Finally, this course is limited to the description of physiopathological concept
 
 ## Section 2 — Marker, clinical context and prevention
 
-### 1Understand the measurement of an acute phase protein
+### 1. Understand the measurement of an acute phase protein
 
 The C-reactive protein (CRP) is a biological markers used in defined medical contexts. Its concentration informs about certain inflammatory processes, but does not allow to locate the cause, identify an infectious agent or make a diagnosis alone. The results are read according to the units, the protocol and the reference values of the laboratory. It is necessary to integrate what motivated the collection, the symptoms, the known diseases, the recent events and the possible treatments. A variation between two measures does not demonstrate that an intervention improved or worsened the health.
 
@@ -53,25 +53,25 @@ The high-sensitivity method, hs-CRP, aims to make measured low concentrations of
 
 Cytokines are mediators who participate in intercellular communications. A circulating measurement does not necessarily represent what happens at a specific tissue level. Some studies establish distribution in populations, while others seek relationships with clinical events. Between an analytical signal and a care decision, the validity of the measurement, the clinical relevance and the possible consequences of interpretation must be examined. A commercially proposed panel should not receive an indication on the only basis of the mechanisms described in a publication.
 
-### 2Different dysfunctions
+### 2. Different dysfunctions
 
 Immunal deficits relate to insufficient or altered defense functions. Autoimmune diseases involve responses directed against elements of self. Hypersensitivities group immune responses that can cause unwanted manifestations. These categories describe different problems and may present manifestations that reverse. They do not correspond to a simple axis ranging from a too low immunity to a too strong immunity, and are not identifiable by a single measure of CRP. This course distinguishes the concepts, but does not aim to establish a differential individual diagnosis, which is subject to a medical evaluation. A symptomatic modification in a person with a suffering relates to his supporting team.
 
 The concept of immune aging studies how certain functions evolve throughout life. A average result observed in an age class is not an individualized measurement. The populations studied may have different exposure history, environmental factors, genetic contexts and separate health situations. The analysis should therefore examine the mechanisms and conditions of comparison rather than isolate a variable supposedly incarnate the immune age.
 
-### 3Prevention of Infections and Public Health
+### 3. Prevention of Infections and Public Health
 
 Access to care, comprehensible information and official recommendations contributes to prevention. The choices regarding vaccination rely primarily on the up-to-date national recommendations, the epidemiological context and the medical situation. The ECDC Vaccin Scheduler is a resource for comparison of the schedules declared by the participating European countries. It does not replace the indications of the country concerned or the assessment of a health care professional in a particular situation. The vaccination and prescribed treatments should not be modified on the basis of a general training.
 
 The WHO ICOPE framework (Integrated Care for Elderly, Integrated Care for Elderly, 2nd edition 2025, https://www.who.int/publications/i/item/9789240103726) is a reference to integrating the capabilities and objectives of the person into the care pathways of proximity. A person-centered approach is not limited to the collection of indicators. It examine the limits, participation, available resources and support needs. In public health, a context-adjusted approach prevents that the language, economic, physical or digital barriers private certain populations of useful information.
 
-### 4Research on microbiome and cell aging
+### 4. Research on microbiome and cell aging
 
 Research on the microbiome examines the interactions between microbial communities, environment, metabolism and immunity. These data are often exploratory and sensitive to methods of collection and analysis. The associations between a microbial composition and a condition do not establish that this composition causes the condition, and do not demonstrate that a product would usefully change the risk. The study of mechanisms, reproductivity between populations and the validation of clinical effects are separate stages.
 
 Research on cellular senescence and so-called senotherapeutic interventions explore other possible mechanisms of aging. An experiment that highlights a biological effect in a model does not necessarily indicate the effectiveness, safety or clinical relevance in humans. It is necessary to distinguish the potentially useful functions of senescence, its contextual effects and the results of an experimental intervention. The term "anti-age" does not provide neither clinical indication nor security guarantee. This training does not recommend neither a molecule nor a product or experimental protocol.
 
-### 5Exercise: Build a source-affirmation registry
+### 5. Exercise: Build a source-affirmation registry
 
 Choose an affirmation on chronic inflammation, then specify the type of source that supports it: conceptual definition, laboratory experience, population observation, comparative test or recommendation of an authority. Note the measured result, the limits and the population concerned. If the text affirms a clinical effect while the source only describes a mechanism, reformulate the conclusion. If a figure appears, check that its definition and its context are available. The register is a transparency tool designed to detect exaggerations, not an automatic scientific certification.
 
@@ -80,13 +80,13 @@ In a public communication, the word "prevention" must be accompanied by the obje
 
 ## Section 3 — The analysis method and the prevention path
 
-### 1A precise hypothesis, not a longevity promise
+### 1. A precise hypothesis, not a longevity promise
 
 The word "immunity" covers different properties. An effective defense against an infectious agent, a protective memory, self-tolerance and the resolution of an inflammation do not respond to the same mechanism. Increasing indifferently an immune signal could be unwanted, especially if it intervenes in an excessive response. In a teaching of longevity, the concept of regulation is therefore more appropriate than that of overall stimulation. A experimental result showing a change of a cytokine does not allow to conclude to a better resistance to infections, nor to an extension of life.
 
 Adaptive immunity and inherent mechanisms have distinct time dimensions. an acute event sometimes transforms the measurement environment for several days or more. A study that recruits people after hospitalization and a study carried out in the community are not interchangeable. The first job of the learner is to locate the context of the data, to determine what the instrument measures effectively and to explain the research issue. The definition of inflammaging as a biological framework of research does not allow to automatically classify participants into individual clinical categories.
 
-### 2Learn to read a protocol
+### 2. Learn to read a protocol
 
 In an observational study, people exposed to a factor can differ from people not exposed from the beginning. Their conditions of life, the treatments received, the presence of diseases and the particularities of recruitment play a role in comparisons. A statistical adjustment can mitigate some measurement, but not remove all of these. A inflammatory markers can also reflect an already present condition rather than being the cause of it.
 
@@ -94,7 +94,7 @@ A randomized trial aims to reduce the systematic differences between groups. How
 
 The transition from a cell experiment to an animal experiment, then to research in humans, exposes to biological and methodological differences. A study at healthy volunteers does not allow to deduce the consequences for a person living with a inflammatory disease, an immune deficit or a treatment that changes immunity. The stage of development of evidence should always accompany the presentation of an experimental strategy.
 
-### 3Responsible Communication and Care Track
+### 3. Responsible Communication and Care Track
 
 The ICOPE framework puts the person’s capabilities, needs and goals at the center of the assessment. In an immunity-sized course, this means avoiding transforming a blood measure into a global health judgment. Clinical history, autonomy, social interactions, access to professionals and preferences are distinct elements of a laboratory result. Students must be able to explain uncertainty without causing unjustified anxiety.
 
@@ -102,7 +102,7 @@ The vaccines are aimed at specific protective responses and their place depends 
 
 The general prevention and medical decisions are complementary, non-competitive. The quality of information, accessibility, the absence of stigmatization and the respect of choices contribute to a coherent path. The course does not recommend neither commercial product, neither supplement, nor experimental intervention. An unusual result or an unusual change of the health status must be discussed in a clinical context, rather than interpreted from this document.
 
-### 4Critical reading of a commercial ad
+### 4. Critical reading of a commercial ad
 
 A company announces that a product reduces an inflammatory markers in volunteer participants. No clinical result is mentioned. The first question is the definition of the population: who was included and who was not? The second question is about the comparison: was a witness group present and the measures were defined before the study? The third question is about uncertainty, the missing data, the duration of the effect and the adverse events.
 
@@ -136,7 +136,7 @@ Figure 12: Immunomodulating treatment. Distinguish its mechanism and its medical
 
 Figure 13: Microbiome. A difference in composition observed between groups does not demonstrate a cause or the possibility of effective action by a product. Examine the way, the methods of analysis and reproductivity.
 
-by Fiche 14 Pre-clinical results and exploration trials constitute distinct levels of evidence. A plausible mechanism does not demonstrate an improvement in human health or life. Experimental interventions are not recommended here.
+Fact sheet 14: Senotherapeutics. Preclinical findings and exploratory trials constitute distinct levels of evidence. A plausible mechanism does not demonstrate an improvement in human health or lifespan. Experimental interventions are not recommended here.
 
 Figure 15: Longitudinal measurement. Two drawings may vary due to the biological context, methods or a recent event. Tracking must answer a clinical question and respect confidentiality. Repeating a measurement does not constitute a causal validation.
 
@@ -146,7 +146,7 @@ Fictional Case 1: After a recent infection, a person receives an unusual result 
 
 Fictional Case 2: a person followed for autoimmune disease read a publication presenting immunity stimulation as a universal goal. Analysis: an excessive or poorly directed response can also be problematic; the choices regarding treatment belong to the care team. The commercial message is not a proof of relevance.
 
-Fictional Case 3: a training group compares two European vaccine calendar and discovers differences. analysis: identify the national authority, date, population and nature of the recommendations.
+Fictional case 3: a training group compares two European vaccination schedules and discovers differences. Analysis: identify the national authority, date, population and nature of the recommendations. Do not confuse comparison of policies with an individual vaccination decision.
 
 Fictional Case 4: an article describes an association between microbiome and inflammation in elderly participants. Analysis: examine the study size, the selection of participants, the medical context, timeliness and the method of measurement. An association can be informative, without establishing that an action on the microbiome would change the clinical risk.
 
