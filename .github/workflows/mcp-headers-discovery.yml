@@ -1,0 +1,20 @@
+name: VOCE MCP headers and discovery probe
+on:
+  push:
+    branches: [test/boternity-api-probe]
+    paths: ['.github/workflows/mcp-headers-discovery.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Inspect actual MCP response headers and discovery
+        run: |
+          set -euo pipefail
+          curl -sS --max-time 30 -D headers.txt -o initialize.json -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"voce-audit","version":"1.0"}}}' https://voce.life/mcp
+          cat headers.txt
+          cat initialize.json
+          curl -sS --max-time 30 -D - -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data '{"jsonrpc":"2.0","id":2,"method":"server/discover"}' https://voce.life/mcp
+          curl -sS --max-time 30 -D - -o /dev/null -H 'Origin: https://example.org' -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":3,"method":"ping"}' https://voce.life/mcp
