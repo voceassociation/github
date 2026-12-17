@@ -6,12 +6,12 @@
 Pre-Neuro – Longevità cerebrale e cognitiva
 Sviluppo editoriale interno — rivista scientifica indipendente richiesta
 
-La longevità cerebrale e cognitiva riguarda la conservazione delle capacità e dell'autonomia per tutta la vita. Questo corso distingue meccanismi biologici, osservazioni epidemiologiche, test randomizzati e raccomandazioni cliniche. Si basa in particolare sulla Commissione Lancet 2024, le pubblicazioni dell'OMS dedicata alla riduzione dei rischi e ICOPE, NICE NG97 e CG103, così come il test FINGER. Lo scopo è quello di imparare a esaminare le prove e i limiti degli strumenti, non fare una diagnosi o scegliere un trattamento. Un cambiamento improvviso dello stato cognitivo o del comportamento richiede una valutazione medica rapida; un bilancio non deve essere differenziato in una ragione apparente.
+La longevità cerebrale e cognitiva riguarda la conservazione delle capacità e dell'autonomia lungo tutta la vita. Il corso distingue meccanismi biologici, osservazioni epidemiologiche, studi randomizzati e raccomandazioni cliniche. Si basa in particolare sulla Commissione Lancet 2024, sulle pubblicazioni OMS dedicate alla riduzione del rischio e a ICOPE, su NICE NG97 e CG103 e sullo studio FINGER. Lo scopo è imparare a esaminare le prove e i limiti degli strumenti, non formulare una diagnosi o scegliere una terapia. Un cambiamento improvviso dello stato cognitivo o del comportamento richiede una valutazione medica rapida; la valutazione non va rinviata per un punteggio apparentemente rassicurante.
 
 Modulo 1: invecchiamento normale vs declino funzionale
 L'invecchiamento cognitivo non è sinonimo di patologia. Si tratta di un processo eterogeno caratterizzato da cambiamenti neurobiologici progressivi, distinti dai processi neurodegenerativi.
 * Invecchiamento cognitivo normale: si manifesta con rallentamento psicomotorio, una lieve riduzione della velocità di elaborazione delle informazioni e occasionali difficoltà di recupero mnemonico (ad esempio dimenticare temporaneamente un nome, ma ricordarlo più tardi o con un suggerimento). La memoria semantica (conoscenze generali) e il vocabolario rimangono stabili o possono migliorare con l'esperienza.
-* Decisione cognitiva soggettiva: il paziente segna una diminuzione delle sue capacità, ma i test obiettivi rimangono nelle norme adeguate per l'età e il livello di istruzione. Questa fase richiede monitoraggio, poiché a volte può prevedere cambiamenti patologici.
+* Declino cognitivo soggettivo: il paziente riferisce una riduzione delle capacità, ma i test obiettivi restano entro le norme adeguate per età e livello di istruzione. Questo stadio richiede monitoraggio, poiché talvolta può precedere cambiamenti patologici.
 * Il disturbo cognitivo leggero (TCL) è caratterizzato da un’alterazione oggettiva di uno o più aree cognitive (memoria, linguaggio, funzioni esecutive, attenzione, visuospaziale) che superano le aspettative legate all’età e al livello educativo, ma che non interferisce ancora in modo significativo con l’autonomia nelle attività strumentali della vita quotidiana (IADL).
 * Le principali aree cognitive e il loro percorso:
   + Attenzione: la capacità di mantenere una concentrazione sostenuta diminuisce leggermente, mentre l'attenzione divisa (multitasche) è molto più vulnerabile all'invecchiamento normale.
@@ -46,7 +46,7 @@ graph TD
 Diagramma 2 (Mermaid): I 14 fattori di rischio modificabili del declino cognitivo e della demenza (Sintesi Commissione Lancet 2024).
 graph LR
     A[Fattori associati al rischio] --> B[Inizio della vita]
-    A --> C[Medio di vita]
+    A --> C[Mezza età]
     A --> D[Più tardi nella vita]
     B --> B1[Basso livello di istruzione]
     C --> C1[Perdita dell’udito]
@@ -98,7 +98,7 @@ Analisi strutturata :
 
 QCM 1: Secondo la Commissione Lancet 2024, quale dei seguenti elementi è stato aggiunto come nuovo fattore di rischio modificabile della demenza rispetto al rapporto 2020?
 A. L'ipertensione B. La perdita visiva non trattata C. Il fumo D. L'isolamento sociale
-La Commissione Lancet 2024 ha aggiunto la perdita visiva non trattata e un elevato livello di LDL-colesterolo ai 12 fattori precedentemente identificati, portando il totale a 14 fattori di rischio modificabili.
+Risposta: B. La Commissione Lancet 2024 ha aggiunto la perdita visiva non trattata e un elevato livello di LDL-colesterolo ai 12 fattori precedentemente identificati, portando il totale a 14 fattori di rischio modificabili.
 
 QCM 2: Nel test FINGER (Ngandu et al.), quale era il criterio di giudizio principale e il risultato chiave?
 A. L'incidenza della malattia di Alzheimer, con una riduzione del 30%. B. Il cambiamento del rendimento cognitivo globale (score Z NTB), con una differenza inter-gruppo annuale di 0,022 (IC 95% 0,002-0,042). C. La riduzione della mortalità tutte le cause confuse. D. Il miglioramento esclusivo della memoria episodica.
@@ -179,7 +179,7 @@ Caso fisso 3: una persona ospedalizzata dopo la frazione diventa improvvisamente
 Fatto 4: una persona di 70 anni presenta difficoltà di pianificazione e di memoria, e il suo IRM mostra anomalie della sostanza bianca. Analisi: le anomalie possono contribuire al quadro ma non sono sufficienti per stabilire una causa esclusiva. Esaminare la tempestività, i sintomi, le altre condizioni e le loro conseguenze funzionali nell'ambito di una valutazione specializzata.
 
 QCM 6: Quale principio deve guidare la scelta di un breve test cognitivo?
-Un punteggio è sufficiente per determinare la malattia.
+A. Un punteggio è sufficiente per determinare la malattia.
 B. Scegliere un strumento valido adatto alla persona e alle condizioni.
 C. Preferisci sempre lo strumento più breve.
 D. Utilizzare lo stesso soggetto in tutte le popolazioni.
@@ -209,7 +209,7 @@ Risposta: A. Spiegazione: Il punteggio misurava la prestazione cognitiva; non co
 QCM 10: Quali ostacoli possono rendere un programma digitale ingiusto?
 A. L’assenza di limite di età.
 B. L'accesso e le competenze digitali ineguali.
-L’utilizzo di un testo leggibile.
+C. L’utilizzo di un testo leggibile.
 D. L’esistenza di media non digitali.
 Risposta: B. Spiegazione: L’attrezzatura, l’accesso e le competenze influenzano la partecipazione.
 
@@ -245,12 +245,12 @@ QCM 15: Qual è il principio della valutazione ICOPE?
 A. Ridurre la persona al suo punteggio di memoria.
 B. Valutare le capacità e le esigenze nel loro contesto.
 C. Scegliere un esame unico.
-Ignorare gli obiettivi individuali.
+D. Ignorare gli obiettivi individuali.
 Risposta: B. Spiegazione: L’approccio articola capacità, ambiente e esigenze.
 
 QCM 16: Perché evitare il controllo indiscriminato da parte dei biomarcatori?
-Ogni biomarcatore è inutile.
-I marcatori dimostrano sempre una malattia.
+A. Ogni biomarcatore è inutile.
+B. I marcatori dimostrano sempre una malattia.
 C. La popolazione, la validità e le conseguenze devono essere considerate.
 D. Il test è sempre utile.
 Risposta: C. Spiegazione: Le prestazioni variano in base alle condizioni e al bilancio profitto-rischio.
@@ -271,24 +271,24 @@ Risposta: A. Spiegazione: Un segno isolato ha diverse interpretazioni possibili.
 
 QCM 19: Come si caratterizza l’associazione tra l’udito e la cognitione?
 A. Una prova di causalità individuale.
-Un’associazione popolare con diversi meccanismi possibili.
+B. Un’associazione popolare con diversi meccanismi possibili.
 C. Garanzia che una correzione prevenga la demenza.
-Un rapporto senza interesse clinico.
+D. Un rapporto senza interesse clinico.
 Risposta: B. Spiegazione: I meccanismi e gli effetti delle interventi devono essere studiati separatamente.
 
 QCM 20: Perché distinguere la capacità intrinseca e la capacità funzionale?
 A. Sono sinonimi perfetti.
-La capacità funzionale dipende anche dall’ambiente.
-La capacità intrinseca è solo la memoria.
-L’ambiente non interviene mai.
+B. La capacità funzionale dipende anche dall’ambiente.
+C. La capacità intrinseca è solo la memoria.
+D. L’ambiente non interviene mai.
 Risposta: B. Spiegazione: La valutazione basata sulla persona esamina le capacità, l’ambiente e la loro interazione.
 
 Diagrammi Mermaid 3 a 5 (Parte 2) :
 Diagramma 3 (albero decisionale – cambiamento cognitivo):
 graph TD
     A[Cambiamenti cognitivi o comportamentali] --> B{Inizio e evoluzione}
-    B -->|orari/giorni, fluttuanti| C[Il sospetto delirium]
-    B -->|Insidio mese/anno, stabile| D[Sospettato declino cronico / demenza]
+    B -->|Esordio improvviso in ore/giorni, fluttuante| C[Sospettare delirium]
+    B -->|Esordio insidioso in mesi/anni, stabile| D[Sospettare declino cronico / demenza]
     C --> E[Ricerca urgente di causa provocante: infezione, iatrogenia, dolore, squilibrio metabolico]
     D --> F[Valutazione cognitiva strutturata, funzionale e dei fattori di rischio]
     C --> G[Il delirium può verificarsi su un terreno di demenza preesistente]
