@@ -56,3 +56,21 @@ Track separately: listing published, listing claimed, client connected, successf
 ## Expansion
 
 Candidate services (not separate registered servers yet): VOCE Atlas evidence graph, Agent Conformance/ARGOS, Academy and public health research. Only publish a distinct service if it has a specific tool contract, separately tested endpoint and clear user value; no duplicate mirrors, no private or patient data.
+
+## External verification snapshot — 2026-12-17
+
+| Directory | Evidence | Status / next action |
+| --- | --- | --- |
+| [VerifyMCP](https://verifymcp.io/servers/voceassociation-voce-research/voce) | 73/100 on 2026-12-16, public report; latest internal DNSSEC and HSTS evidence: [gateway run](https://github.com/voceassociation/github/actions/runs/49899838441) | Re-scan pending; no new external score claimed |
+| [TestedMCP](https://testedmcp.com/tools/voce-research-remote/) | 50/100 on 2026-12-08; handshake and 1/1 read-only call passed; docs, changelog and licence not discovered | Existing listing; source, dated changelog, rights notice and connection docs now present; use existing [free claim/review form](https://testedmcp.com/suggest/?slug=voce-research-remote&type=claim) or support contact to request fresh assessment. Never imply general OSS licence. |
+| [GetMCPIndex](https://getmcpindex.com/s/io-github-voceassociation-voce-research) | Public entry for version 1.0.1, canonical endpoint, source repository and registry link | Indexed; not an endpoint test or adoption measure |
+| [MCP Servers Atlas](https://mcpserversatlas.com/mcp-server/voce-public-research-mcp) | Public listing surfaced in search; endpoint and publisher match | Indexed; do not duplicate |
+| Toolpulse | [Search-discovered listing](https://toolpulse.avanciq.com/s/io-github-voceassociation-voce-research-43466c/) references version 1.0.1 | Direct page retrieval failed; verify before counting as confirmed |
+| Serverdex | Prior production backlink proof recorded in global-recognition.md | Listing acceptance not newly verified; no resubmission |
+| SealKeeper | No accessible public evidence obtained | Unverified; do not claim attestation |
+
+No credentials, paid listing, external usage metrics, new submissions, client marketplace approval or independent certification inferred from these checks.
+
+### TestedMCP review request — 2026-12-17
+
+One free claim/review request for the existing `voce-research-remote` listing was sent through TestedMCP's official form. It included the canonical endpoint, GitHub source, MCP docs, changelog, limited rights notice, successful gateway/DNSSEC job, and the existing organizational contact. The browser displayed “Thanks, it's in the review queue” at https://testedmcp.com/submit/thanks/ and confirmed private queue receipt; no unique request ID was displayed. Status: submitted / in review, not accepted or retested. No paid placement, duplicate, new licensing grant or score claim. Monitor the existing listing and organizational follow-up; do not send another request unless explicitly needed.
