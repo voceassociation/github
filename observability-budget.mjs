@@ -17,3 +17,15 @@ export function normalizeBilling({usdCents, eurPerUsd, taxMultiplier, measuredAt
  return Number.isSafeInteger(spentCents)?{spentCents,measuredAt,now}:null;
 }
 export function billingPolicy(snapshot) { return telemetryPolicy(normalizeBilling(snapshot) ?? {}); }
+
+// Dependency-injected adapter: no credentials or patient payloads enter telemetry.
+export async function guardedTelemetry({readBilling, emit, kind, status, random=Math.random, now=Date.now()} = {}) {
+ const event=safeEvent(kind,status);
+ if (!event) return {emitted:false,alert:'INVALID_EVENT'};
+ let policy;
+ try { const snapshot=await readBilling(); policy=billingPolicy(snapshot ? {...snapshot,now} : undefined); }
+ catch { return {emitted:false,alert:'STALE'}; }
+ if (!policy.sample) return {emitted:false,alert:policy.alert};
+ try { const draw=random(); if (!Number.isFinite(draw)||draw<0||draw>=1||draw>=policy.sample) return {emitted:false,alert:policy.alert}; await emit(event); return {emitted:true,alert:policy.alert}; }
+ catch { return {emitted:false,alert:'EMIT_ERROR'}; }
+}
