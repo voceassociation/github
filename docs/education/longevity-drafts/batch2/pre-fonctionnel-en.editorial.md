@@ -160,10 +160,10 @@ E --> F
 Diagram 2: Conceptual Comparison of Consensus
 ```mermaid
 graph LR
-A[by EWGSOP2] --> B[Force]
+A[EWGSOP2] --> B[Strength]
 B --> C[Quantity or Quality]
 C --> D[Performance and severity]
-E[by AWGS 2025] --> F[Force and Mass]
+E[AWGS 2025] --> F[Strength and mass]
 F --> G[Performance as a result]
 ```
 
@@ -189,8 +189,8 @@ D --> E[Participation]
 Diagram 5: Reading of Sprint
 ```mermaid
 graph TD
-A[Selected population] --> B[Multicomposing intervention]
-A --> C[Educational Comparison]
+A[Selected population] --> B[Multicomponent intervention]
+A --> C[Educational comparator]
 B --> D[Results of mobility]
 C --> D
 D --> E[Effect and Uncertainty]
@@ -213,19 +213,19 @@ The above content is intended for general training; the choice of examinations, 
 
 QCM 1: Which statement distinguishes force and mass correctly?
 
-They are always proportionate.
-The force is a mechanical capacity, the mass describes a quantity.
+A. They are always proportionate.
+B. The force is a mechanical capacity, the mass describes a quantity.
 C. The mass is a test of walking
-The force is an image.
+D. The force is an image.
 
 Answer: B. Explanation: The two dimensions are complementary but not interchangeable.
 
 QCM 2: What element occupies a central place in EWGSOP2?
 
-The Reduced Force
-The size alone
-The heart rate
-The color of the muscle
+A. The Reduced Force
+B. The size alone
+C. The heart rate
+D. The color of the muscle
 
 Answer: A. Explanation: The frame uses strength as a key feature, then confirms sarcopenia by reduced quantity or quality.
 
@@ -233,8 +233,8 @@ QCM 3: Which pair characterizes AWGS 2025?
 
 A. Speed and weight
 B. Size and Balance
-Reduced force and reduced mass
-Age and heart rate
+C. Reduced force and reduced mass
+D. Age and heart rate
 
 Answer: C. Explanation: The 2025 consensus combines these two dimensions and treats performance as a functional result.
 
@@ -243,67 +243,67 @@ Multiple-choice question 4: Is frailty always synonymous with sarcopenia?
 A. Yes to advanced ages
 B. Yes in the presence of a fall
 C. Yes with a reduced mass
-No, the concepts may coexist but differ.
+D. No, the concepts may coexist but differ.
 
 Answer: D. Explanation: frailty involves a broader vulnerability.
 
 QCM 5: What is the sign of involuntary weight loss in a sick person?
 
-A change to be discussed in consultation
-A normal ageing
-An indication of a specific supplement
-A healing
+A. A change to be discussed in consultation
+B. A normal ageing
+C. An indication of a specific supplement
+D. A healing
 
 Answer: A. Explanation: A number of causes are possible; the course does not allow diagnosis of a cachexy.
 
 QCM 6: What is the size of the DXA directly in the practice of body composition?
 
-The Force of Prehension
-A estimate of the weak mass
-The speed of walking
-Individual risk of fall
+A. The Force of Prehension
+B. A estimate of the weak mass
+C. The speed of walking
+D. Individual risk of fall
 
 Answer: B. Explanation: The lean mass is not a direct measure of the contractile muscle.
 
 QCM 7: What factors limit the interpretation of BIA?
 
-The Language of the Scientific Journal
-The name of the operator
-The water situation
-The number of pages
+A. The Language of the Scientific Journal
+B. The name of the operator
+C. The water situation
+D. The number of pages
 
 Answer: C. Explanation: The estimates depend, among other things, on hydration and equations.
 
 QCM 8: What factors can fail the dynamometry of pre-hension?
 
 A. A pain in the hand
-The number of bibliographic references
-Date of publication of the study
-The Color of the Walls
+B. The number of bibliographic references
+C. Date of publication of the study
+D. The Color of the Walls
 
 Answer: A. Explanation: The technique, the pain and the ability to perform the task influence the result.
 
 QCM 9: What is a SPPB?
 
-The cytokines
-The bone mass
-The genome
-The physical performance
+A. The cytokines
+B. The bone mass
+C. The genome
+D. The physical performance
 
 Answer: D. Explanation: The battery combines several functional tasks.
 
 QCM 10: What was the main SPRINTT criterion?
 
 A. Mortality
-The limitation of mobility defined in the test
-The muscle mass alone
-The Quality of Sleep
+B. The limitation of mobility defined in the test
+C. The muscle mass alone
+D. The Quality of Sleep
 
 Answer: B. Explanation: The main result was on walking and mobility according to a defined protocol.
 
 QCM 11: Does SPRINTT’s instant risk report describe a personal prediction?
 
-Anyway, no matter the profile.
+A. Anyway, no matter the profile.
 B. Yes, if the person is over 70 years old
 C. No, it summarizes a comparison in the analyzed population
 D. Yes, if the SPPB score is known
@@ -315,16 +315,16 @@ QCM 12: Can all the SPRINTT effect be attributed to one component?
 A. No, the tested intervention was multi-composing
 B. Yes, only for food
 C. Yes, only on the walk
-A. Yes, only for digital devices
+D. Yes, only for digital devices
 
 Answer: A. Explanation: The study plan compares a program combining physical activity, technological accompaniment and nutritional advice to a witness group; it does not allow to isolate the proper effect of each component.
 
 QCM 13: What information defines a longitudinal trajectory better?
 
 A. Two values without context
-The name of the device alone
-A punctual impression
-Comparable measures replaced in their context
+B. The name of the device alone
+C. A punctual impression
+D. Comparable measures replaced in their context
 
 Answer: D. Explanation: The variability of measurement and intermediate events are to be examined.
 
@@ -332,26 +332,26 @@ QCM 14: Does a measured walking speed in the room describe all real mobility?
 
 A. Yes if the course is short
 B. No, the environment and the aid are intervening
-If the person is older
-Yes for all devices
+C. If the person is older
+D. Yes for all devices
 
 Answer: B. Explanation: Autonomy also depends on life situations.
 
 QCM 15: What is a relevant fall factor to consider?
 
-Only the muscle mass
-Only the age
-Interactions between capacity and environment
-Only the size
+A. Only the muscle mass
+B. Only the age
+C. Interactions between capacity and environment
+D. Only the size
 
 Answer: C. Explanation: Falls have multiple determinants.
 
 QCM 16: What should a support technology study examine?
 
-Security, results, comparator and context
-Only his appearance
-The only novelty
-Only the maximum speed
+A. Security, results, comparator and context
+B. Only his appearance
+C. The only novelty
+D. Only the maximum speed
 
 Answer: A. Explanation: Technical performance is not a proven clinical benefit.
 
@@ -360,16 +360,16 @@ QCM 17: Is physical activity of public health a universal prescription?
 A. Yes, without exception
 B. Yes, beyond a given age
 C. Yes if it is studied
-No, individual application requires adaptation
+D. No, individual application requires adaptation
 
 Answer: D. Explanation: Capacities, diseases and context change the relevance of an intervention.
 
 QCM 18: What statement about nutrition is appropriate?
 
 A. A supplement guarantees strength
-The context and individual needs must be examined.
-A single dose is suitable for everyone.
-Food explains all the limitations
+B. The context and individual needs must be examined.
+C. A single dose is suitable for everyone.
+D. Food explains all the limitations
 
 Answer: B. Explanation: An individualized assessment is required for specific recommendations.
 
@@ -378,15 +378,15 @@ QCM 19: What is the risk of a continuous mobility sensor?
 A. It is necessarily uninterrupted.
 B. It does not produce any personal data
 C. It may reveal lifestyle habits and requires data protection
-Diagnoses any vulnerability.
+D. Diagnoses any vulnerability.
 
 Answer: C. Explanation: Confidentiality and the purpose of collection are essential.
 
 QCM 20: What is the main educational purpose of Pre-Functional?
 
 A. Understanding measures, limits and evidence
-Identify a diagnosis alone
-Require an individual training
-Automatically select a supplement
+B. Identify a diagnosis alone
+C. Require an individual training
+D. Automatically select a supplement
 
 Answer: A. Explanation: The course supports understanding, not an autonomous clinical decision.
