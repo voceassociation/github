@@ -1,6 +1,6 @@
-# VOCE — Pre Neuro (FR)
+# VOCE — Pre-Neuro (EN)
 
-> Out of catalogue and not authorized for publication before independent review. December 16, 2026.
+> Editorial working document. Outside the catalogue and not authorized for publication before independent review. 16 December 2026.
 
 
 Pre-Neuro – Cognitive and brain longevity
@@ -10,13 +10,13 @@ This course distinguishes biological mechanisms, epidemiological observations, r
 
 Module 1: Normal aging vs functional decline
 Cognitive aging is not synonymous with pathology. It is a heterogeneous process characterized by progressive neurobiological changes, distinct from neurodegenerative processes.
-* Normal cognitive aging: It is manifested by a psychomotor slowdown, a slight decrease in the speed of information processing and occasional difficulties in menus recovery (e.g. forgotten a name temporarily, but remember it later or with an index).
+* Normal cognitive aging: it manifests as psychomotor slowing, a slight reduction in information-processing speed and occasional difficulties with memory retrieval (e.g. temporarily forgetting a name but recalling it later or with a cue). Semantic memory (general knowledge) and vocabulary remain stable or may improve with experience.
 * Subjective cognitive decline: The patient a decrease in his abilities, but objective tests remain in the adjusted standards for age and level of education. This stage requires monitoring, because sometimes he can pre-pathological changes.
 * Light Cognitive Disorder (TCL) is characterized by an objective alteration of one or more cognitive areas (memory, language, executive functions, attention, visuospatial) that exceeds the expectations related to age and education level, but that does not significantly interfere with autonomy in the instrumental activities of daily life (IADL).
 * Key fields and their trajectory:
   + Attention: The ability to maintain a sustained concentration is slightly decreased, while divided attention (multitasch) is much more vulnerable to normal aging.
   + Memory: Episodic memory disorders (memory of contextual events) can be at the forefront.Procedural memory (learning and performing automated gestures) can be relatively preserved according to the disease, its stage and task; this observation should not be generalized to all neurodegenerative pathologies.
-  + Planning, mental flexibility and automatic responses inhibition can show signs of progressive rigidity, but remain functional in normal daily life.
+  + Executive functions: planning, mental flexibility and inhibition of automatic responses may show signs of increasing rigidity but remain functional in normal daily life.
 
 Module 2: Sensory Beings and Educational Beings in Cognitive Evaluation
 Cognitive assessment in clinical practice is intrinsically vulnerable to measurement, which can lead to diagnostic errors (false positive or false negative).
@@ -24,7 +24,7 @@ Cognitive assessment in clinical practice is intrinsically vulnerable to measure
 * Educational and cultural beings: The level of education strongly affects scores at short screening tests (e.g. MMSE, MoCA). An individual with a low level of education can obtain a pathological score despite a normal cognitive functioning for his cultural baggage (fake positive). On the contrary, a highly educated individual can hide a real decline thanks to his cognitive reserve, obtaining a score in the standard (top effect), thus delaying the diagnosis (fake negative). The selection of an instrument and its interpretation must take into account the language, scolarity and sensory capabilities.
 
 Module 3: Cognitive and vascular risk
-The paradigm “what is good for the heart is good for the brain” is firmly supported by epidemiological data.
+Brain health is inseparable from vascular health. The paradigm "what is good for the heart is good for the brain" is strongly supported by epidemiological data.
 * Vascular mechanisms: High blood pressure, diabetes and dyslipidemia (including a high LDL cholesterol level, added as a risk factor by the Commission Lancet 2024) lead to brain microangiopathy, chronic hypoperfusion and low-degree inflammation. These factors are associated with a risk of vascular injury and cognitive disorders; individual mechanisms and trajectory are heterogeneous.
 * Sleep: Sleep disorders, including obstructive apnea and insomnia, can affect daily attention and performance.Mechanisms linking sleep to brain metabolism are studied; their existence does not prove that a sleep treatment prevents dementia.
 * Humor and social isolation: Depression, especially late, is both a risk factor, a prodroma and a consequence of cognitive decline. Social isolation reduces cognitive stimulation and is associated with an increased risk of dementia, regardless of other factors.
@@ -35,7 +35,7 @@ graph TD
     A[Cognitive Ageing] --> B(The normal ageing)
     A --> C(Subjective Cognitive Decrease)
     A --> D(Light Cognitive Disorder – TCL)
-    A --> E(Demential Syndrome – a distinct clinical situation)
+    A --> E(Dementia syndrome — a distinct clinical situation)
     B -->|Relative stability of functions| F[Conserved autonomy]
     C -->|Objective deficit in the test| F
     D -->|Objective Deficit, Conserved Autonomy| G[Variable trajectory]
@@ -90,18 +90,18 @@ Interpretation: Subjective cognitive decline.It can be linked to anxiety, depres
 Action: Evaluate mood, sleep and vascular risk factors. The track rate depends on the clinical assessment.
 
 Fictional Case Analysis 1
-Presentation by Mr. D. 72 He consults accompanied by his wife who reports that he "hears no longer" and often repeats the same questions. 8 by kg 6 If this reduction is involuntary, it calls for a separate medical assessment and should not be attributed from the beginning to a cognitive or mood disorder (AAFP, 2021by PMID 34264616He wears glasses but has refused to buy hearing prostheses despite a presbycousy diagnosed there 3 In the office, he is far away, answering next to the questions. The MoCA score is 21and30with major errors in attention and delayed reminder.
+Presentation: Mr D., aged 72, retired, with secondary education. He attends with his wife, who reports that he "no longer listens" and frequently repeats the same questions. He has lost 8 kg in 6 months. If unintentional, this weight loss warrants a separate medical assessment and should not be attributed initially to a cognitive or mood disorder (AAFP, 2021, PMID 34264616). He wears glasses but has refused hearing aids despite presbycusis diagnosed 3 years ago. During the consultation, he appears withdrawn and gives answers unrelated to the questions. His MoCA score is 21/30, with major errors in attention and delayed recall.
 Structured analysis :
-1Diagnostic hypotheses: Light cognitive decline or the beginning of demential syndrome, severely aggravated by uncompensed hearing loss (major sensory beam) and a possible depressive syndrome (weight loss, social withdrawal).
-2Identified Bea: The MoCA score of 21and30 The patient has not correctly encoded the instructions and words due to his untreated hearing deficit.
-3Weight loss and functional change deserve a clinical assessment without arbitrary delay; sensory deficits and mood can change the results.
+1. Diagnostic hypotheses: mild cognitive decline or early dementia syndrome, substantially exacerbated by uncorrected hearing loss (a major sensory confounder) and a possible depressive syndrome (weight loss, social withdrawal).
+2. Identified biases: the MoCA score of 21/30 probably underestimates ability. The patient did not correctly encode the instructions and words because of untreated hearing impairment.
+3. Discussion: do not conclude that dementia is present on the basis of the score alone. Weight loss and altered functioning warrant clinical assessment without arbitrary delay; sensory impairments and mood may affect the results.
 
 QCM 1: According to the Commission Lancet 2024, which of the following elements has been added as a new variable risk factor for dementia compared to the 2020 report?
 A. High blood pressure B. Untreated visual loss C. Smoking D. Social isolation
 Answer: B. Explanation: The Commission Lancet 2024 added untreated visual loss and high LDL cholesterol levels to the 12 previously identified factors, bringing the total to 14 variable risk factors.
 
 QCM 2: In the FINGER test (Ngandu et al.), what was the main judgment criterion and key result?
-The incidence of Alzheimer’s disease, with a reduction in 30 B. The change in overall cognitive performance (NTB Z score), with an annual inter-group difference of 0,022 by IC 95 % of 0,002–0,042C. Reduction of mortality all causes confused. D. The exclusive improvement of episodic memory.
+A. Incidence of Alzheimer's disease, with a 30 % reduction.  B. Change in global cognitive performance (NTB Z score), with an annual between-group difference of 0,022 (95 % CI 0,002–0,042).  C. Reduction in all-cause mortality.  D. Improvement exclusively in episodic memory.
 Answer: B. Explanation: The test assessed a complex intervention over two years in a selected group. The reported difference concerns cognitive scores and not the proven prevention of dementia.
 
 QCM 3: A 80 year old, highly educated (doctoral) patient gets a score of 27/30 at the MoCA. He complains of increasing difficulties in managing his finances.
@@ -110,7 +110,7 @@ Answer: B. Explanation: People with a high level of education have an important 
 
 QCM 4: What is the main link between untreated hearing loss and cognitive decline, according to current data?
 A. Hearing loss directly causes the death of the hippocampic neurons. B. It is associated with cognitive risk; listening effort and isolation are possible mechanisms. C. It has no connection, it is a simple random correlation. D. It improves cognitive by forcing the brain to work more.
-Answer: B. Explanation: The association is documented; possible paths include hearing burden and communication difficulties.
+Answer: B. Explanation: the association is documented; possible pathways include listening effort and communication difficulties. The association does not demonstrate causality at the individual level.
 
 QCM 5: According to the WHO ICOPE 2025 Directive, what is the first recommended step in the face of cognitive complaints in a primary care person?
 A. Prescribe an emergency brain scanner. B. perform a person-centered assessment, including the screening of sensory deficits, mobility, nutrition and mood. C. Systematically orient to a specialized neurology service. D. Manage an antidepressant test treatment.
@@ -120,7 +120,7 @@ Answer: B. Explanation: The ICOPE (Integrated Care for Older People) approach pr
 
 
 Module 4: Functional Assessment
-Functional assessment is the cornerstone of the distinction between light cognitive disorder (TCL) and demential syndrome, in accordance with the NICE NG97 and the WHO ICOPE 2025 framework.
+Functional assessment is the cornerstone of the distinction between mild cognitive impairment (MCI; TCL in French) and dementia syndrome, in accordance with NICE NG97 recommendations and the WHO ICOPE 2025 framework.
 * Everyday life activities (AVQ or ADL): They evaluate autonomy for basic personal care (toilet, clothing, food, continence, transfers). A difficulty in the AVQ can have cognitive, physical, sensory or environmental causes; it does not define itself a stage of dementia.
 * Instrumental activities of everyday life (AIVQ or IADL): They measure the ability to manage complex tasks necessary for an independent community life (finance management, drug use, telephone use, races, meals preparation, transport). A infection of the AIVQ is often the first functional sign of an objective cognitive decline, even when the AVQ is preserved.
 * Role of the assistant: Patient’s self-evaluation is often overwhelmed by a lack of awareness of disorders (anosognosis) or, on the contrary, by exaggerated anxiety. With agreement and in respect of confidentiality, an interview with a trusted person can help to confirm functional changes in the patient’s natural environment.
@@ -148,7 +148,7 @@ Imaging and biomarkers have revolutionized research, but their use in first-inte
 
 Module 8: Multidisciplinary Testing and Proof Reading
 FINGER (Ngandu and collaborators, 2015) studied an intervention combining nutritional advice, physical activity, cognitive training and vascular factors monitoring in 1 260 participants aged 60 to 77 selected for an increased risk of cognitive decline. The comparator group received general health advice. The main criterion was the evolution of a battery of neuropsychological tests, not the incidence of dementia.
-Over two years, the annual difference between groups on the standardized composite score was 0,022 (The confidence interval 95 and %: 0,002 to 0,042This standardized measurement and its uncertainty must be interpreted in the context of the recruited population and the protocol. A statistically discernable effect on tests does not mean that each participant feels an improvement, nor that the intervention prevents dementia. The effects on daily life, sustainability after intervention, transferability to other groups and the necessary resources are separate issues.
+Over two years, the annual between-group difference in the standardized composite score was 0,022 (95 % confidence interval: 0,002 to 0,042). This standardized measure and its uncertainty must be interpreted in the context of the recruited population and protocol. A statistically discernible effect on tests does not mean that each participant experiences improvement or that the intervention prevents dementia. Effects on daily life, durability after the intervention, transferability to other groups and the resources required are separate questions.
 A complex intervention does not allow all effect to be attributed to an isolated component. Multidomain tests must be examined according to the selection criteria, adherence, tracking losses, evaluation methods, adverse effects and the nature of the comparator. A research program does not constitute a universal prescription.
 Source: https://pubmed.ncbi.nlm.nih.gov/25771249/
 
@@ -159,19 +159,19 @@ Digital technologies offer promising perspectives but present major challenges.
 * Privacy and data security: important ethical and legal issues.
 * Dishumanization of care: the risk of reduction of essential human interactions.
 * Effects on Cognitive: Long-term efficiency and transfer to real life remain subject to debate (Commission Lancet 2024).
-* Educational notes: consider technology as a complementary tool and examine its effects on real functioning. for the risk reduction framework, see WHO’s recommendations 2026 ( The2edition, reference B09867and
+* Teaching points: consider technology a complementary tool and assess its effects on actual functioning. For the risk reduction framework, consult the 2026 WHO recommendations (2nd edition, reference B09867).
 
 Figure 6 to 15 (Clinical Interpretation):
-Figure 6: Hypocampic atrophy — imaged observation; limit: it is not specific to a disease.
+Fact sheet 6: Hippocampal atrophy — imaging finding; limitation: it is not specific to one disease. Discussion: specialist interpretation alongside symptoms, their trajectory and other data.
 Figure 7: White substance hypersignals — Observation: extended periventricular and subcortical white substance hyperintensities. Interpretation: chronic microvascular infection (HTA, diabetes, vascular aging); can contribute to cognitive slowdown and executive disorders. Action: optimize the support of vascular risk factors; multidomain interventions.
-Figure 8: High cognitive score in a person reporting difficulties — limit: a result in the standard does not exclude a disorder.
-Figure 9: Mnesic complaint and depressive symptoms — the mood can affect cognitive, and both disorders can coexist.
-by Fiche 10 Confusion occurred after hospitalization — acute change requiring a quick medical assessment; several causes are possible and a chronic disorder can coexist.
-Figure 11: Hearing and cognitive disorders (75 years, poorly adjusted prostheses) — Interpretation: unreparated hearing loss = major risk factor; increased hearing effort, cognitive burden, social isolation.
-Figure 12: Cognitive Tracking Application — Interpretation: interesting data but limited scientific validity and predictive ability; can generate anxiety or false sense of safety.
-Figure 13: Ancients of cranial trauma (50 years) — Interpretation: repeated cranial trauma associated with an increased risk of long-term cognitive disorders (attention, memory, personality).
+Fact sheet 8: High cognitive score in a person reporting difficulties — limitation: a score within the normal range does not rule out a disorder. Discussion: take functioning and observed change into account.
+Fact sheet 9: Memory complaints and depressive symptoms — mood may influence cognition, and the two disorders may coexist. Discussion: assess the whole situation; avoid attributing all symptoms to mood.
+Fact sheet 10: Confusion after hospitalization — an acute change requiring prompt medical assessment; several causes are possible and a chronic disorder may coexist.
+Fact sheet 11: Hearing impairment and cognition (75 years old, poorly fitted hearing aids) — interpretation: uncorrected hearing loss is a major risk factor; increased listening effort, cognitive load and social isolation. Action: optimize hearing aid settings; consult an ENT specialist; inform the patient and close contacts.
+Fact sheet 12: Cognitive monitoring application — interpretation: potentially interesting data, but limited scientific validity and predictive capacity; it may cause anxiety or false reassurance. Action: explain the limitations; do not base a clinical decision solely on the application.
+Fact sheet 13: History of head injuries (50 years old) — interpretation: repeated head injuries are associated with an increased risk of long-term cognitive problems (attention, memory, personality). Action: assess functional impact; compensatory strategies; prevention of further injuries.
 Figure 14: Sleep and cognition — sleep difficulties and performance can be linked; do not draw out a neurodegenerative disease from this only conclusion.
-Figure 15: Multi-Domain Intervention — several risk factors can coexist. Tests study specific programs; their results do not prove a universal superiority.
+Fact sheet 15: Multidomain intervention — multiple risk factors may coexist. Trials study specific programmes; their results do not demonstrate universal superiority. Discussion: distinguish the tested intervention from individualized decision-making.
 
 Fictional cases 2 to 4:
 Fictional case 2: a person of 78 years does not signal difficulty while a close person describes a loss of signs and errors in daily activities. Analysis: collect observations in a respectful way; a short test result does not allow to distinguish the causes. A professional assessment of difficulty and safety is appropriate.
