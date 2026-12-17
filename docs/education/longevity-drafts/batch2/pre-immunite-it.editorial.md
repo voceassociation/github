@@ -155,7 +155,7 @@ Fatto 4: un articolo descrive un'associazione tra microbioma e infiammazione nei
 Diagramma 1: Complementarietà delle difese
 ```mermaid
 graph TD
-A[Segnale microbico o tessulare] --> B[Il riconoscimento inato]
+A[Segnale microbico o tissutale] --> B[Riconoscimento innato]
 B --> C[Risposta e Mediatori]
 B --> D[Presentazione antigenica]
 D --> E[Risposta adattativa]
@@ -169,7 +169,7 @@ graph LR
 A[invecchiamento eterogeno] --> B[Modifica delle funzioni immunitarie]
 A --> C[Infiammazione di fondo studiata]
 B --> D[Immunosenescenza]
-C --> E[Infiammazione]
+C --> E[Inflammaging]
 D --> F[Possibili interazioni]
 E --> F
 ```
@@ -269,7 +269,7 @@ QCM 7: Che cos'è l'immunosenescenza?
 A. I cambiamenti eterogeni del sistema immunitario con l'età
 B. Una sola concentrazione sanguigna
 C. L’assenza assoluta di difesa
-Una risposta uguale per tutti
+D. Una risposta uguale per tutti
 
 Risposta: A. Spiegazione: Diverse funzioni immunitarie si svolgono in modo variabile.
 
@@ -304,7 +304,7 @@ QCM 11: Quali fattori possono disturbare un’associazione osservativa?
 
 A. Una malattia concomitante
 B. Il titolo dell'articolo
-L’ordine alfabetico degli autori
+C. L’ordine alfabetico degli autori
 D. Il numero di figure
 
 Risposta: A. Spiegazione: Le caratteristiche dei partecipanti possono essere correlate all'esposizione e al risultato.
@@ -313,8 +313,8 @@ QCM 12: Quali sono i vantaggi metodologici della randomizzazione?
 
 A. Garantire ogni generalizzazione
 B. Elimina gli effetti indesiderati
-c) rendono inutili le misure
-L’obiettivo è quello di limitare le differenze sistematiche tra i gruppi
+C. rendono inutili le misure
+D. L’obiettivo è quello di limitare le differenze sistematiche tra i gruppi
 
 Risposta: D. Spiegazione: La randomizzazione mira a limitare le differenze sistematiche iniziali tra i gruppi, senza garantire la loro identità e senza escludere la valutazione del protocollo e dei limiti di monitoraggio.
 
@@ -366,7 +366,7 @@ Risposta: B. Spiegazione: Il passaggio ai benefici clinici umani richiede ulteri
 QCM 18: Quali informazioni sono importanti nella trasmissibilità?
 
 A. Solo il numero di pagine
-Il logo del laboratorio
+B. Il logo del laboratorio
 C. La popolazione e le condizioni dello studio
 D. Il colore dei grafici
 
@@ -376,8 +376,8 @@ QCM 19: Quale principio caratterizza un approccio centrato sulla persona?
 
 A. Esaminare capacità, esigenze e preferenze
 B. Ridurre il funzionamento a una dose
-Fare una decisione uguale per tutti
-Ignorare il contesto sociale
+C. Fare una decisione uguale per tutti
+D. Ignorare il contesto sociale
 
 Risposta: A. Spiegazione: Una considerazione globale evita di ridurre la persona a un risultato.
 
