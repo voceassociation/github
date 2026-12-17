@@ -1,0 +1,60 @@
+{
+  "status": "machine_translation_draft_requires_bilingual_review",
+  "model": "facebook/m2m100_418M",
+  "revision": "e90186c7b91d549fb3222bb6a1b9e9a6be711e50",
+  "source_sha256": "b4115101d3216fd67e46ea008c0d304c4f2d36dbcddcbba811fe8657ff530ad1",
+  "output_sha256": "ce9ccec5e4c1b13a27aa909ac4f1848f6a1547d39f6c8af414efed49900da9ef",
+  "source_chars": 36832,
+  "output_chars": 31814,
+  "items": 300,
+  "flags": [
+    {
+      "item": 77,
+      "line": 93,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 79,
+      "line": 95,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 80,
+      "line": 96,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 81,
+      "line": 97,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 86,
+      "line": 104,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 122,
+      "line": 151,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 132,
+      "line": 162,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 134,
+      "line": 165,
+      "reason": "unusual length ratio"
+    },
+    {
+      "item": 138,
+      "line": 169,
+      "reason": "protected value repair; review grammar and values"
+    }
+  ],
+  "clinical_validation": false,
+  "argos_pass": false,
+  "published": false
+}

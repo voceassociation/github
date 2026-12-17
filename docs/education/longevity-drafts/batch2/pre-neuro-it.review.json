@@ -1,0 +1,55 @@
+{
+  "status": "machine_translation_draft_requires_bilingual_review",
+  "model": "facebook/m2m100_418M",
+  "revision": "e90186c7b91d549fb3222bb6a1b9e9a6be711e50",
+  "source_sha256": "b4115101d3216fd67e46ea008c0d304c4f2d36dbcddcbba811fe8657ff530ad1",
+  "output_sha256": "b54a42b45a426cc5d81b6951da6c4193a524b1c71f122e43bd906ad5790147ea",
+  "source_chars": 36832,
+  "output_chars": 35452,
+  "items": 300,
+  "flags": [
+    {
+      "item": 77,
+      "line": 93,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 79,
+      "line": 95,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 80,
+      "line": 96,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 81,
+      "line": 97,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 132,
+      "line": 162,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 296,
+      "line": 355,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 297,
+      "line": 356,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 298,
+      "line": 357,
+      "reason": "unchanged segment; inspect language"
+    }
+  ],
+  "clinical_validation": false,
+  "argos_pass": false,
+  "published": false
+}

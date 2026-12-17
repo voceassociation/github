@@ -1,0 +1,85 @@
+{
+  "status": "machine_translation_draft_requires_bilingual_review",
+  "model": "facebook/m2m100_418M",
+  "revision": "e90186c7b91d549fb3222bb6a1b9e9a6be711e50",
+  "source_sha256": "465ad37421c8bb96cdfbe05606ea1acfe25808a8322d51084ce11ba5497d8126",
+  "output_sha256": "8c3fccfd745af2afa3f0fb12a078ea782edb96ef3b0d944625e22731ffe88c85",
+  "source_chars": 34816,
+  "output_chars": 32728,
+  "items": 235,
+  "flags": [
+    {
+      "item": 3,
+      "line": 7,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 4,
+      "line": 9,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 7,
+      "line": 15,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 11,
+      "line": 23,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 15,
+      "line": 31,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 20,
+      "line": 40,
+      "reason": "unchanged segment; inspect language"
+    },
+    {
+      "item": 26,
+      "line": 48,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 33,
+      "line": 62,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 36,
+      "line": 68,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 39,
+      "line": 74,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 43,
+      "line": 83,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 46,
+      "line": 89,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 50,
+      "line": 97,
+      "reason": "protected value repair; review grammar and values"
+    },
+    {
+      "item": 54,
+      "line": 105,
+      "reason": "protected value repair; review grammar and values"
+    }
+  ],
+  "clinical_validation": false,
+  "argos_pass": false,
+  "published": false
+}
