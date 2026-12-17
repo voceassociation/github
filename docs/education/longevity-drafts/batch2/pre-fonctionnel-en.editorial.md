@@ -1,28 +1,28 @@
-> Editorial work document. Out of catalogue. Independent scientific magazine and ARGOS before publication. GLM edition completed and corrected by ChatGPT.
+> Editorial working document. Outside the catalogue. Independent scientific review and ARGOS required before publication. GLM draft completed and corrected by ChatGPT.
 
 # Pre-functional VOCE – Muscle longevity and mobility
 
-## 1Conceptual framework: three dimensions to distinguish
+## 1. Conceptual framework: three dimensions to distinguish
 
 Three dimensions must be carefully distinguished in any pre-functional assessment: the muscle quantity (measable tissue volume), the muscle quality (architectural integrity, fat infiltration, contracility) and functional performance (capacity to mobilize this resource in concrete motor tasks). The force, often explored by prehension, occupies an intermediate position: it depends both on the quantity and quality, but does not confuse. A subject can present an appendicular mass in the usual values and a reduced force; reverse, a conservated force with an infiltrated muscle can lead to these inheritance dimensions.
 
-## 2Sarcopenia, fragility and cachexia: three distinct entities
+## 2. Sarcopenia, frailty and cachexia: three distinct entities
 
 Sarcopenia is defined as a muscle condition associated with a decrease in strength and changes in muscle quantity or quality; age is a factor, but secondary causes exist. Its evolution is variable, and it can arise from multiple mechanisms: protein imbalance, anabolic resistance, mitochondrial alterations, sedentary.
 
-Frailty is a distinct clinical syndrome, characterized by an increased vulnerability to minor stress and a decrease in physiological reserves. It is not synonymous with sarcopenia: a fragile subject often presents a sarcopenian component, but fraility also includes cognitive, psychological and social dimensions. Sarcopenia can exist without fragility, and fragility without proven sarcopenia.
+Frailty is a distinct clinical syndrome characterized by increased vulnerability to minor stressors and reduced physiological reserves. It is not synonymous with sarcopenia: a person with frailty often has a sarcopenic component, but frailty also encompasses cognitive, psychological and social dimensions. Sarcopenia may exist without frailty, and frailty without confirmed sarcopenia. Frequent overlap must not obscure this distinction.
 
 Cachexia is a syndrome associated with a underlying disease, with a loss of muscle and sometimes fat tissue; the trajectory and gravity are variable. A involuntary weight loss or unexplicable decrease of function justifies a medical assessment, rather than a attribution to only aging. Categories can coexist. Treating these three entities as interchangeable is a frequent mistake to tangible consequences.
 
-## 3Reference Nosological Framework
+## 3. Reference Nosological Framework
 
-The consensus EWGSOP2 (European Working Group on Sarcopenia in Older People, 2019, PMID 30312372) proposes an operational definition of sarcopenia based on muscle strength as the main parameter, a reduced amount or quality of muscle as the element of confirmation and physical performance as an indicator of severity.
+The EWGSOP2 consensus (European Working Group on Sarcopenia in Older People, 2019, PMID 30312372) proposes an operational definition of sarcopenia based on muscle strength as the primary parameter, reduced muscle quantity or quality as confirmation, and physical performance as an indicator of severity. This is a European framework for geriatric practice and clinical research, with particular emphasis on early detection.
 
-The SPRINTT (Sarcopenia and Physical fRAIlty IN older people: multi-component Treatment strategies, PMID 35545258) is a European controlled trial evaluating a multi-component intervention (adjusted physical activity, nutritional advice) in vulnerable elderly people living in the community. Its results, published separately, should not be fused with the definition EWGSOP2: the trial is aimed at the prevention of mobility limitation in an elderly population with physical fragility and sarcopenia, and not on our own.
+SPRINTT (Sarcopenia and Physical fRAIlty IN older people: multi-component Treatment strategies, PMID 35545258) is a European controlled trial evaluating a multicomponent intervention (adapted physical activity, nutritional counselling) in community-dwelling older adults with frailty. Its separately published results must not be conflated with the EWGSOP2 definition: the trial addresses prevention of mobility limitation in older people with physical frailty and sarcopenia, not the disease classification itself. The diagnostic framework and intervention evaluation remain distinct subjects.
 
 The AWGS 2025 consensus (Asian Working Group for Sarcopenia, PMID 41188603) updates Asian evaluation proposals. It extends its perimeter to the middle age and jointly retains a reduced muscle mass and strength, with physical performance used as a functional result. The indicators are specific to the populations and the methods studied. AWGS 2025 is not confused with EWGSOP2: the indicators values, the hierarchy of the tests and certain diagnostic priorities differ. Any direct transposition from one frame to another, without considering the populations concerned, is inappropriate.
 
-## 4Limitations of evaluation methods
+## 4. Limitations of evaluation methods
 
 ### DXA (biphotonic absorption)
 The DXA produces an estimate of the appendicular weak mass, which is not a direct measure of the contractile muscle. Its limits are however substantial: sensitivity to the state of hydration, inter-app and inter-software variability, reduced accessibility in routine in many contexts, exposure although low to radiation. This technique does not directly inform on intramuscular quality.
@@ -36,13 +36,13 @@ The measurement of the force of prehension is simple, fast and reproductible. It
 ### SPPB (Short Physical Performance Battery)
 The SPPB combines balance, walking speed and chair lifting. It explores functional performance rather than sarcopenia itself. Its performance varies with learning, pain, fear of falling, passing environment. A low SPPB indicates reduced performance in test conditions; its causes are not determined by score.
 
-## 5Implications for Pre-Functional Practice
+## 5. Implications for Pre-Functional Practice
 
 In a pre-functional perspective, the objective is not to make an individual diagnosis or to replace the specialized medical assessment. It is to identify warning signals justified a complementary orientation and exploration. The distinction between muscle dimensions, between syndromes and between nosological frameworks is essential: an elderly subject with a reduced strength, a limited SPPB and a preserved mass does not fall under the same approach as a patient with rapid weight loss in a context of chronic evolutionary disease. The confusion between these situations compromises the relevance of decisions.
 
 Muscle longevity is built on the entire life path. Regular physical activity, balanced nutrition and preservation of mobility constitute the background leviers whose modalities fall under general public health recommendations. Any individualized recommendation, any prescription of targeted intervention and any definition of action thresholds fall under a personalized clinical assessment, conducted by a health professional from existing reference frameworks and updated data.
 
-## 6From biological mechanism to function
+## 6. From biological mechanism to function
 
 A muscle fiber produces tension as a result of a nerve activation. The tension measured at the scale of an articulation depends on the recruitment of the motor units, the coordination, the mechanical properties of the tendon, the geometry of movement and the characteristics of the muscle. The strength is therefore not a simple reading of the amount of tissue. A person can maintain a stable body appearance while presenting a growing difficulty in performing a task. In turn, a change in body composition does not automatically mean a loss of participation in daily life.
 
@@ -50,7 +50,7 @@ Ageing is accompanied by heterogeneous changes in the nervous and muscular syste
 
 The power translates the speed with which a mechanical work is provided. It differs from the maximum force measured in a given protocol. The ability to perform a transfer or to respond to an obstacle also mobilizes coordination and postural control. As a result, a short pre-hension test, a body composition measurement and a motor test answer different questions. It is important to document the conditions of passing, joint or sensory limitations, the aid used and the objectives of the person.
 
-## 7Measures, variability and trajectory
+## 7. Measures, variability and trajectory
 
 A repeated measurement gives more context than an isolated result, provided that the protocol is sufficiently comparable. A apparent variation may correspond to a biological change, to a test learning, to a transitional pain, to fatigue or to an instrument change. Before attributing a change to aging or to an intervention, the reader must examine the method, accuracy and measurement circumstances. A punctual result is not enough to determine a trajectory.
 
@@ -60,7 +60,7 @@ A walking speed is a functional result linked to several systems. The value obta
 
 The body composition techniques produce estimates according to a specific method. The results of two devices or two methods should not be combined without demonstrating their comparability. A lean mass estimate does not directly reflect the produced strength, and an anatomical measurement does not describe itself the quality or effectiveness of the movement. One measurement may be useful for one dimension and not for another. The relevance depends on the chosen question, the population and the availability of validated methods.
 
-## 8Mobility, Falls and the Environment
+## 8. Mobility, Falls and the Environment
 
 Mobility is a ability to act in the world, and not just a property of muscle tissue. Maintaining balance during a task requires in particular the integration of sensory information, motor coordination and taking into account the localization boundaries. A person can easily walk in a consultation room but encounter difficulties in an insufficiently illuminated staircase. Individual and environmental factors interact; it is reducing to consider falls as an inevitable consequence of age or a direct indicator of sarcopenia.
 
@@ -68,17 +68,17 @@ The WHO presents falls as a public health problem whose consequences can affect 
 
 In a training perspective, one can study a fictional situation where a journey requires to cross a threshold, to carry a load and to cross a street. Each of these restrictions requires different capabilities. The result of a predension test informs a part of the table, while a balance measurement or environmental maintenance informs other parties. The goal is to understand why a complete observation depends on several sources, and not to produce a general ageing note.
 
-## 9Research Intervention and Functional Results: SPRINTT
+## 9. Research Intervention and Functional Results: SPRINTT
 
-The SPRINTT test is an example of a multi-component program evaluated in people aged 70 or older living in the community and presenting physical fragility with sarcopenia. The study program was based on structured physical activity, accompanied by support and nutritional advice. The comparator was an educational program on healthy aging. It was not a comparison of two devices, nor a test of an isolated supplement.
+SPRINTT is an example of a multicomponent programme evaluated in community-dwelling people aged 70 years or older with physical frailty and sarcopenia. The programme studied was based on structured physical activity accompanied by nutritional support and counselling. The comparator was an educational programme on healthy aging. It was neither a comparison of two devices nor a trial of an isolated supplement.
 
-The total population included 1 519 The main analysis was 1 205 The participants whose initial SPPB score was 3 to 7The event of mobility limitation defined in the protocol occurred at 283 Participants on 605 In the intervention group and at home 316 on 600 The report of the risk was 0,78With a confidence interval. 95 % of 0,67 to 0,92These numbers relate to the defined analysis subgroup, and not all the elderly or all the people with a motor limitation.
+The total population comprised 1 519 people. The primary analysis included 1 205 participants whose baseline SPPB score ranged from 3 to 7. The protocol-defined mobility limitation event occurred in 283 of 605 participants in the intervention group and 316 of 600 in the comparator group. The hazard ratio was 0,78, with a 95 % confidence interval from 0,67 to 0,92. These figures relate to the defined analysis subgroup, not to all older people or all people with mobility limitations.
 
 The instant risk ratio is not confused with the absolute difference in proportions. The test followed the participants on variable durations and analyzed the occurrence of an event over time. A reader should therefore distinguish the chosen statistical measurements, the definition of the criterion and the population studied. It is not possible to draw out an individual probability of profit from an age or a measure of force.
 
 Another category of participants, presenting initial SPPB results of 8 or 9, was examined as exploratory. The conclusions were not so established. A significant limit of generalization concerns the selection criteria and resources necessary to implement the program. A multi-component trial does not demonstrate that one of its elements produces the observed effect alone. The publication itself must be consulted for the details of the protocol and the unwanted events. Source: https://pubmed.ncbi.nlm.nih.gov/35545258/
 
-## 10Physical activity and nutritional support: non-receptive principles
+## 10. Physical activity and nutritional support: non-prescriptive principles
 
 Public health recommendations on physical activity distinguish objectives such as endurance, strength and balance, as well as the reduction of time spent in sedentary behaviors. They include considerations related to age and health limits. Their application to a person requires an adaptation to his functional capacity, to his history and to his context. The fact that a form of activity is studied in a population does not demonstrate its safety or relevance for each individual.
 
@@ -86,7 +86,7 @@ The nutritional supply, appetite, the ability to make races and prepare meals, a
 
 The difference between educational accompaniment and professional intervention is crucial. The first helps to understand the goals and terms. The other presupposes an assessment, an intervention choice, a monitoring and adaptations according to the response. A person with pain, instability, chronic condition or post-operative recovery may need specific advice. The content does not replace a recovery path.
 
-## 11Measurement, assistance and rehabilitation technologies
+## 11. Measurement, assistance and rehabilitation technologies
 
 Movement sensors and other digital devices record signals that must be transformed into behavior or performance estimates. An activity measurement may be useful to document a trend, but its accuracy depends on positioning, algorithm, context and validation population. A device can underestimate or overestimate certain movements, especially when the person uses technical aid. The comparison between devices requires to know the definitions used and validation methods.
 
@@ -94,7 +94,7 @@ Motorized support and exoskelets respond to specific cases of use, with security
 
 The processing of mobility data requires attention to confidentiality and consent. A continuous measure may reveal a person's lifestyle habits. In an educational or research framework, the objectives, the necessary information, the persons authorized to consult them and the limits must be explicit. People who do not have a digital device must be able to access the relevant information and pathways.
 
-## 12Critical reading and synthesis
+## 12. Critical reading and synthesis
 
 A functional longevity model examines the strengths and limitations without reducing the person to a note. Sarcopenia framework serves to structure certain clinical questions; research methods answer other questions. The two cannot be confused. The European and Asian classifications presented here use distinct logic; the reference methods and populations must accompany any comparison.
 
@@ -122,7 +122,7 @@ Figure 9: Evaluation of muscle quality. Distinguish anatomical, mechanical and n
 
 Figure 10: Longitudinal trajectory. examine the comparability of conditions, the accuracy and the presence of intermediate events. A variation can be linked to the protocol as much as to a biological change.
 
-Figure 11: Fragility. Identify the multidimensional character and vulnerability to stress factors. Do not assimilate a fragility to a sarcopenia or use the course as a diagnostic tool.
+Fact sheet 11: Frailty. Identify its multidimensional nature and vulnerability to stressors. Do not equate frailty with sarcopenia or use the course as a diagnostic tool.
 
 Figure 12: involuntary weight loss. Such observation deserves a clinical examination and should not be returned from the beginning to muscle aging.
 
@@ -238,14 +238,14 @@ Age and heart rate
 
 Answer: C. Explanation: The 2025 consensus combines these two dimensions and treats performance as a functional result.
 
-QCM 4: Is a fragility always synonymous with sarcopenia?
+Multiple-choice question 4: Is frailty always synonymous with sarcopenia?
 
 A. Yes to advanced ages
 B. Yes in the presence of a fall
 C. Yes with a reduced mass
 No, the concepts may coexist but differ.
 
-Answer: D. Explanation: Fragility is a more global vulnerability.
+Answer: D. Explanation: frailty involves a broader vulnerability.
 
 QCM 5: What is the sign of involuntary weight loss in a sick person?
 
