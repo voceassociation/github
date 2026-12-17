@@ -155,10 +155,10 @@ Fictional Case 4: an article describes an association between microbiome and inf
 Diagram 1: Complementarity of Defences
 ```mermaid
 graph TD
-A[Microbial or tissue signal] --> B[Innocent Recognition]
-B --> C[Reply and Mediators]
-B --> D[Antigenic Presentation]
-D --> E[Adaptive Answer]
+A[Microbial or tissue signal] --> B[Innate recognition]
+B --> C[Response and mediators]
+B --> D[Antigen presentation]
+D --> E[Adaptive response]
 E --> F[Specific memory]
 C --> G[Resolution or Persistence]
 ```
@@ -166,10 +166,10 @@ C --> G[Resolution or Persistence]
 Diagram 2: Two dimensions of immune aging
 ```mermaid
 graph LR
-A[Heterogenic aging] --> B[Changes in immune functions]
-A --> C[Inflammation of the study background]
-B --> D[Immunosensitivity]
-C --> E[The inflammation]
+A[Heterogeneous aging] --> B[Changes in immune functions]
+A --> C[Background inflammation under study]
+B --> D[Immunosenescence]
+C --> E[Inflammaging]
 D --> F[Possible interactions]
 E --> F
 ```
@@ -177,8 +177,8 @@ E --> F
 Diagram 3: Interpretation of a mark
 ```mermaid
 graph TD
-A[Laboratory Results] --> B[Method and Unity]
-A --> C[Temporary]
+A[Laboratory result] --> B[Method and unit]
+A --> C[Timing]
 A --> D[Clinical Context]
 B --> E[Professional Interpretation]
 C --> E
@@ -204,7 +204,7 @@ A[The Vaccine Question] --> B[National Recommendations]
 A --> C[Situation and history]
 B --> D[The professional discussion]
 C --> D
-D --> E[Adaptive decision]
+D --> E[Individualized decision]
 ```
 
 
@@ -214,17 +214,17 @@ QCM 1: What is an untouched skin barrier?
 
 A. A circulating antibodies
 B. An Innocent Defence
-A clonary memory
-A inflammatory diagnosis
+C. A clonary memory
+D. A inflammatory diagnosis
 
 Answer: B. Explanation: The barriers separate from external agents from internal tissues.
 
 QCM 2: What properties distinguish adaptative immunity?
 
-The vasodilation
-The CRP
+A. The vasodilation
+B. The CRP
 C. Antigenic recognition and specific memory
-The body temperature
+D. The body temperature
 
 Answer: C. Explanation: Clonal selection and specific memory are characteristics of the adaptive.
 
@@ -240,45 +240,45 @@ Answer: A. Explanation: Inner and adaptive memory mechanisms differ.
 QCM 4: What is the possible function of acute inflammation?
 
 A. Needless to keep life
-Diagnosis of immune age
-Replacement of other defences
-Participate in defense and repair
+B. Diagnosis of immune age
+C. Replacement of other defences
+D. Participate in defense and repair
 
 Answer: D. Explanation: The inflammatory response can support these functions, but also cause damage.
 
 QCM 5: What statement on the resolution is cautious?
 
-It is always immediate.
-It may be incomplete.
-It requires a supplement.
-It is measured by a single cytokine.
+A. It is always immediate.
+B. It may be incomplete.
+C. It requires a supplement.
+D. It is measured by a single cytokine.
 
 Answer: B. Explanation: Functional restoration and biological changes can be dissociated.
 
 QCM 6: What is inflammation?
 
-A disease diagnosed by CRP
-A method of self-medication
+A. A disease diagnosed by CRP
+B. A method of self-medication
 C. A research framework on inflammation associated with aging
-A acute infection
+D. A acute infection
 
 Answer: C. Explanation: It does not constitute an independent individual clinical diagnosis.
 
 QCM 7: What is immunosénescence?
 
 A. Heterogenic changes in the immune system with age
-A single blood concentration
-Absolute absence of defense
-The same answer for everyone
+B. A single blood concentration
+C. Absolute absence of defense
+D. The same answer for everyone
 
 Answer: A. Explanation: Several immune functions evolve variably.
 
 QCM 8: What can a high CRP identify, alone?
 
-The exact location of inflammation
-The precise cause
-The immune age
-A non-specific signal to be interpreted
+A. The exact location of inflammation
+B. The precise cause
+C. The immune age
+D. A non-specific signal to be interpreted
 
 Answer: D. Explanation: The CRP does not identify the cause or site of an inflammation alone.
 
@@ -286,8 +286,8 @@ QCM 9: What is the difference between CRP and hs-CRP?
 
 A. These are two non-related proteins
 B. The hs-CRP method measures low concentrations more fine
-The indications are always identical.
-Diagnosis of inflammation
+C. The indications are always identical.
+D. Diagnosis of inflammation
 
 Answer: B. Explanation: Methods measure the same protein with different analytical capabilities.
 
@@ -303,18 +303,18 @@ Answer: C. Explanation: A biological measurement must be replaced in a validated
 QCM 11: What factors can disturb an observational association?
 
 A. A concomitant disease
-The title of the article
-The Alphabetic Order of the Autors
-The number of figures
+B. The title of the article
+C. The Alphabetic Order of the Autors
+D. The number of figures
 
 Answer: A. Explanation: The characteristics of the participants may be linked to the exhibition and the result.
 
 QCM 12: What is the methodological advantage of randomization?
 
-It guarantees all generalization.
-Remove the adverse effects
-It makes the measures useless.
-The objective is to limit the systematic differences between groups.
+A. It guarantees all generalization.
+B. Remove the adverse effects
+C. It makes the measures useless.
+D. The objective is to limit the systematic differences between groups.
 
 Reply: D. Explanation: Randomisation aims to limit the initial systematic differences between groups, without guaranteeing their identity or dismissing to evaluate the protocol and the tracking limits.
 
@@ -323,16 +323,16 @@ QCM 13: Is a drop in a mark a clinical benefit?
 A. Always
 B. No, relevant results must be examined
 C. Only if the decrease is significant
-Only if the product is natural
+D. Only if the product is natural
 
 Answer: B. Explanation: A intermediate result and a clinical change are different criteria.
 
 QCM 14: Which source should I consult to compare European calendar?
 
 A. A advertising
-The score of CRP
+B. The score of CRP
 C. The ECDC and national authorities’ Vaccine Scheduler
-A isolated testimony
+D. A isolated testimony
 
 Answer: C. Explanation: The indications must be interpreted from the official recommendations.
 
@@ -341,51 +341,51 @@ QCM 15: Does training justify the cessation of a treatment?
 A. No, the decision is subject to the professional
 B. Yes as soon as an article is published
 C. Yes when the drug acts on immunity
-If a markers change
+D. If a markers change
 
 Answer: A. Explanation: Educational content is not a prescription.
 
 QCM 16: What limit is applied to a microbiome study?
 
 A. Every association proves a cause
-It is impossible to study it.
-All results apply to each person.
-Causality and clinical utility require additional evidence
+B. It is impossible to study it.
+C. All results apply to each person.
+D. Causality and clinical utility require additional evidence
 
 Answer: D. Explanation: A observed microbiological profile does not determine the effect of an intervention.
 
 QCM 17: What level of evidence describes a cellular experience?
 
 A. Final clinical validation
-A mechanical study
-A vaccine recommendation
-A personalized prescription
+B. A mechanical study
+C. A vaccine recommendation
+D. A personalized prescription
 
 Answer: B. Explanation: The transition to human clinical benefits requires additional data.
 
 QCM 18: What information is important in transferability?
 
-Only the number of pages
-The Laboratory Logo
-Population and conditions of the study
-The color of the graphics
+A. Only the number of pages
+B. The Laboratory Logo
+C. Population and conditions of the study
+D. The color of the graphics
 
 Answer: C. Explanation: Differences between groups and contexts limit generalization.
 
 QCM 19: What principle characterizes a person-centered approach?
 
 A. Examining capabilities, needs and preferences
-Reduce the function to a dose
-Make the same decision for all
-Ignoring the social context
+B. Reduce the function to a dose
+C. Make the same decision for all
+D. Ignoring the social context
 
 Answer: A. Explanation: A comprehensive accounting avoids reducing the person to a result.
 
 Q20: What is the role of this course?
 
-Prescribe a treatment
-Determine an immune age
-Recommend a supplement
-Development of critical understanding and reading
+A. Prescribe a treatment
+B. Determine an immune age
+C. Recommend a supplement
+D. Development of critical understanding and reading
 
 Answer: D. Explanation: It relates to education; clinical validation and care decisions remain distinct.
