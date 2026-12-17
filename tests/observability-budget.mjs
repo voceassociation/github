@@ -20,3 +20,15 @@ assert.equal(billingPolicy({...snapshot,taxMultiplier:0.9}).sample,0);
 assert.equal(billingPolicy({...snapshot,periodStart:now+1}).sample,0);
 assert.equal(billingPolicy(undefined).sample,0);
 console.log('Billing normalization tests passed');
+
+import {guardedTelemetry} from '../observability-budget.mjs';
+const emitted=[];
+const args={readBilling:async()=>({...snapshot,usdCents:100}),emit:async e=>emitted.push(e),kind:'mcp',status:'ok',random:()=>0,now};
+assert.equal((await guardedTelemetry({...args,readBilling:async()=>snapshot})).emitted,false);
+assert.equal((await guardedTelemetry({...args,readBilling:async()=>{throw Error('unavailable')}})).alert,'STALE');
+assert.equal((await guardedTelemetry({...args,kind:'private payload'})).emitted,false);
+assert.equal((await guardedTelemetry({...args,random:()=>0.9})).emitted,false);
+assert.equal((await guardedTelemetry({...args,emit:async()=>{throw Error('unavailable')}})).alert,'EMIT_ERROR');
+assert.equal((await guardedTelemetry(args)).emitted,true);
+assert.deepEqual(emitted,[{kind:'mcp',status:'ok'}]);
+console.log('Telemetry adapter integration tests passed (mock billing and sink)');
