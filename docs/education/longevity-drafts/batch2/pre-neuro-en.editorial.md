@@ -33,11 +33,11 @@ Brain health is inseparable from vascular health. The paradigm "what is good for
 Diagram 1 (Mermaid): Trajectors of cognitive aging and distinction of clinical stages.
 graph TD
     A[Cognitive Ageing] --> B(The normal ageing)
-    A --> C(Subjective Cognitive Decrease)
-    A --> D(Light Cognitive Disorder – TCL)
+    A --> C(Subjective cognitive decline)
+    A --> D(Mild cognitive impairment – TCL)
     A --> E(Dementia syndrome — a distinct clinical situation)
     B -->|Relative stability of functions| F[Conserved autonomy]
-    C -->|Objective deficit in the test| F
+    C -->|Subjective complaint without objective deficit on tests| F
     D -->|Objective Deficit, Conserved Autonomy| G[Variable trajectory]
     E -->|Functional impact to be assessed| H[Required comprehensive and adapted support]
     style B fill:#d4edda,stroke:#28a745,stroke-width:2px
@@ -46,7 +46,7 @@ graph TD
 Diagram 2 (Mermaid): The 14 variable risk factors of cognitive decline and dementia (Commission Synthesis Lancet 2024).
 graph LR
     A[Factors associated with risk] --> B[The Beginning of Life]
-    A --> C[The Environment of Life]
+    A --> C[Midlife]
     A --> D[Later in life]
     B --> B1[Low level of education]
     C --> C1[Loss of hearing]
@@ -181,123 +181,123 @@ Fictional Case 4: a person aged 70 has planning and memory difficulties, and his
 QCM 6: What principle should guide the choice of a short cognitive test?
 A. A score is enough to determine the disease.
 B. Choose a validated instrument suitable for the person and the conditions.
-Prefer the shortest instrument.
-Use the same threshold in all populations.
+C. Prefer the shortest instrument.
+D. Use the same threshold in all populations.
 Answer: B. Explanation: The choice takes into account the context, language and measurement limitations.
 
 QCM 7: What changes justify an urgent assessment?
 A. An occasional difficulty in finding a word.
-A new interest in an activity.
-A confusion occurred in a few hours.
-A score unchanged for several years.
+B. A new interest in an activity.
+C. A confusion occurred in a few hours.
+D. A score unchanged for several years.
 Answer: C. Explanation: A sharp change may signal a delirium or other urgent condition.
 
 QCM 8: How to interpret a cognitive biomarker?
 A. Isolating the figure from its context.
 B. Considering it as an element of a specialized assessment.
-As an automatic diagnosis.
-As an indication of self-medication.
+C. As an automatic diagnosis.
+D. As an indication of self-medication.
 Answer: B. Explanation: Performance depends on the test, population and context.
 
 QCM 9: What was the main criterion of FINGER?
-The composite cognitive score.
-The mortality.
-The brain volume.
-The incidence of dementia.
+A. The composite cognitive score.
+B. The mortality.
+C. The brain volume.
+D. The incidence of dementia.
 Answer: A. Explanation: The score measured cognitive performance; it was not an incidence measure.
 
 QCM 10: What obstacles can make a digital program unfair?
-The absence of age limit.
-The unfair access and digital skills.
-Use of a readable text.
-The existence of non-digital media.
+A. The absence of age limit.
+B. The unfair access and digital skills.
+C. Use of a readable text.
+D. The existence of non-digital media.
 Answer: B. Explanation: Equipment, access and skills influence participation.
 
 QCM 11: What do the AIVQ describe?
 A. Only food and toilet.
-A genetic test.
-Complex activities such as finance management.
-A measure of the hippocampus volume.
+B. A genetic test.
+C. Complex activities such as finance management.
+D. A measure of the hippocampus volume.
 Answer: C. Explanation: These tasks document daily autonomy; limitations can have several causes.
 
 QCM 12: What to do with a difference between the story of the person and that of his relatives?
 A. Choose the one of the close.
-Ignoring the person.
+B. Ignoring the person.
 C. Decrease a dementia.
-Explore the observations and their context with respect.
+D. Explore the observations and their context with respect.
 Answer: D. Explanation: None of the observations justify a conclusion alone.
 
 QCM 13: Why is acute confusion called quick assessment?
 A. It may signal an acute medical condition.
-It is always a normal ageing.
+B. It is always a normal ageing.
 C. It has a dementia.
-It is still without a physical cause.
+D. It is still without a physical cause.
 Answer: A. Explanation: Delirium may coexist with a chronic disorder and requires clinical investigation of the causes.
 
 QCM 14: What is the main limit of structural image?
 A. It always excludes dementia.
 B. She can inform the balance without establishing the diagnosis alone.
-It replaces the clinical history.
-It does not reveal any anomalies.
+C. It replaces the clinical history.
+D. It does not reveal any anomalies.
 Answer: B. Explanation: The result must be interpreted with the other clinical data.
 
 QCM 15: What is the principle of the ICOPE assessment?
-Reduce the person to his memory score.
+A. Reduce the person to his memory score.
 B. Evaluate the capabilities and needs in their context.
-Choose a single examination.
-Ignoring individual objectives.
+C. Choose a single examination.
+D. Ignoring individual objectives.
 Answer: B. Explanation: The approach articulates capabilities, environment and needs.
 
 QCM 16: Why avoid biomarker indiscriminate screening?
-Any biomarker is useless.
+A. Any biomarker is useless.
 B. The markers always prove a disease.
-The population, validity and consequences must be considered.
-The test is always beneficial.
+C. The population, validity and consequences must be considered.
+D. The test is always beneficial.
 Answer: C. Explanation: The performance varies according to the conditions and the profit-risk balance.
 
 QCM 17: A software improves the outcome on its own game.
-It prevents dementia.
+A. It prevents dementia.
 B. It guarantees a daily benefit.
-It replaces the professional assessment.
+C. It replaces the professional assessment.
 D. Transfer to other tasks and its duration must be tested.
 Answer: D. Explanation: Improvement on an accomplished task does not demonstrate a general effect.
 
 QCM 18: Is isolated slowing the distinction between aging and illness?
 A. No, the context and evolution are necessary.
-Yes, if the answers are correct.
+B. Yes, if the answers are correct.
 C. Yes, if the person is over 65 years old.
-Yes, with a single exercise.
+D. Yes, with a single exercise.
 Answer: A. Explanation: An isolated sign has several possible interpretations.
 
 QCM 19: How do we define the association between hearing and cognitive?
 A. Proof of individual causality.
-A population association with several possible mechanisms.
-A guarantee that a correction will prevent dementia.
-A relationship without a clinical interest.
+B. A population association with several possible mechanisms.
+C. A guarantee that a correction will prevent dementia.
+D. A relationship without a clinical interest.
 Answer: B. Explanation: Mechanisms and effects of interventions must be studied separately.
 
 QCM 20: Why distinguish intrinsic capacity and functional capacity?
-These are perfect synonyms.
-The functional capacity also depends on the environment.
-The intrinsic capacity is only memory.
-The environment never intervenes.
+A. These are perfect synonyms.
+B. The functional capacity also depends on the environment.
+C. The intrinsic capacity is only memory.
+D. The environment never intervenes.
 Answer: B. Explanation: The person-centered evaluation examines the capabilities, the environment and their interaction.
 
 Diagrams 3 to 5 (Part 2) :
 Diagram 3 (Decision Tree – Cognitive Change):
 graph TD
     A[Cognitive and behavioral changes] --> B{Beginning and Evolution}
-    B -->|Brutal hours/day, fluctuating| C[The Suspect Delirium]
-    B -->|Insidious months, stable| D[Chronic decline / dementia]
+    B -->|Sudden onset over hours/days, fluctuating| C[Suspect delirium]
+    B -->|Insidious onset over months/years, stable| D[Suspect chronic decline / dementia]
     C --> E[Urgent search for the triggering cause: infection, iatrogenia, pain, metabolic imbalance]
-    D --> F[Structured Cognitive, Functional and Risk Factors]
+    D --> F[Structured cognitive, functional and risk-factor assessment]
     C --> G[Delirium may occur on a pre-existing dementia field]
     style C fill:#fff3cd,stroke:#856404,stroke-width:2px
     style E fill:#f8d7da,stroke:#721c24,stroke-width:2px
 
 Diagram 4 (Risk Factors / Cognitive Decrease Interactions):
 graph LR
-    A[Changed risk factors] --> B(cardiovascular health)
+    A[Modifiable risk factors] --> B(Cardiovascular health)
     A --> C(mode of life)
     A --> D(Sensory Health)
     A --> E(Mental Health)
@@ -305,7 +305,7 @@ graph LR
     B --> B2[Diabetes]
     B --> B3[Dislipidemia]
     B --> B4[Obesity]
-    C --> C1[fooding]
+    C --> C1[Diet]
     C --> C2[Physical activity]
     C --> C3[Sleeping]
     C --> C4[Consumption of alcohol]
@@ -326,11 +326,11 @@ graph TD
     A --> G(Stress Management / Mental Health)
     B --> B1[Control of PA, glycemic, lipid]
     B --> B2[Clinical monitoring indicated]
-    C --> C1[The Mediterranean Type]
+    C --> C1[Mediterranean-style diet]
     D --> D1[Aerobic and Force Exercises]
     E --> E1[Continuous learning]
     E --> E2[Regular social interactions]
-    F --> F1[During and quality enough]
+    F --> F1[Adequate duration and quality]
     G --> G1[Relaxation Techniques]
     G --> G2[Psychological support if needed]
     style A fill:#d4edda,stroke:#28a745,stroke-width:2px
