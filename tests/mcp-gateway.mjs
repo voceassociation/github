@@ -19,6 +19,19 @@ for(const tool of tools){
  assert(schema.properties[key].description.length>15);
  assert(schema.examples.length>0);assert.equal(schema.examples[0][key],schema.properties[key].examples[0]);
 }
+
+// BOTERNITY discovery budget. Never share an ID, CORS origin or index read.
+for(const [id,origin,protocolVersion] of [[0,'https://chatgpt.com','2025-06-18'],['a"b\\c','https://claude.ai','2025-03-26'],['新','https://voce.life','future']]){
+ for(const method of ['initialize','tools/list']){
+  const response=await rpc(method,{protocolVersion},id,{origin});
+  assert.equal(response.headers.get('access-control-allow-origin'),origin);
+  const body=await response.text(), message=JSON.parse(body);
+  assert.equal(message.id,id);
+  if(method==='initialize')assert.equal(message.result.protocolVersion,protocolVersion==='future'?'2025-11-25':protocolVersion);
+  else {assert.deepEqual(message.result.tools,tools);assert(Buffer.byteLength(body)<=2048);}
+ }
+}
+assert.equal(reads,0);
 const plainHttp=await handlePublicMcp(new Request('http://127.0.0.1/mcp'),env);assert.equal(plainHttp.headers.has('strict-transport-security'),false);
 const preflight=await handlePublicMcp(new Request(url,{method:'OPTIONS',headers:{origin:'https://chatgpt.com'}}),env);assert.equal(preflight.status,204);assert.equal(preflight.headers.get('access-control-allow-origin'),'https://chatgpt.com');assert.match(preflight.headers.get('strict-transport-security'),/^max-age=31536000$/);
 const search=async q=>(await (await rpc('tools/call',{name:'search',arguments:{query:q}})).json()).result.structuredContent.results;
