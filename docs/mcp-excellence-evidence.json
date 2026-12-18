@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "policy": {
+    "additionalBudgetEUR": 0,
+    "productionGate": "ARGOS",
+    "unknownIsNotZero": true
+  },
+  "axes": [
+    {
+      "id": "VerifyMCP",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "Glama",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "OpenSSF",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "Interop",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "Performance",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "TrustCenter",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "ExternalAdoption",
+      "status": "UNVERIFIED",
+      "evidence": [],
+      "observedAt": null
+    },
+    {
+      "id": "BOTERNITY",
+      "status": "OBSERVED",
+      "observedAt": "2026-12-18",
+      "evidence": [
+        {
+          "url": "https://boternity.com/mcp-index/server?name=io.github.voceassociation%2Fvoce-research",
+          "checkedAt": "2026-12-17T03:24Z",
+          "quality": 100,
+          "security": 80,
+          "healthyChecks": 3,
+          "totalChecks": 3,
+          "medianMs": 165,
+          "tokens": 560,
+          "rank": 251,
+          "healthyServers": 40725
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "verifyMcp": 95,
+    "glamaTdqs": 5,
+    "openSSF": 9,
+    "p95Ms": 500,
+    "availabilityPercent": 99.9
+  },
+  "requirements": {
+    "interop": "Native client and version, initialize/list/read-only call, dated evidence; SDK tests separate",
+    "performance": "Region, sample count, time window, errors, p50/p95 and cost estimate",
+    "adoption": "Independent voluntary confirmation; no self-listings counted",
+    "release": "Exact SHA, CI evidence, independent ARGOS verdict",
+    "BOTERNITY": "Compare rank and population at each snapshot. Preserve quality 100 and full availability. Compare median latency before context tokens. Confirm changes only after a fresh external check. Review network-access flag separately."
+  }
+}

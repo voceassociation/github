@@ -12,9 +12,14 @@ const INSTRUCTIONS='Search public VOCE citation records and fetch one by its ID.
 const hitSchema={type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'}},required:['id','title','url'],additionalProperties:false};
 const annotation={readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false};
 export const TOOLS=[
- {name:'search',title:'Search VOCE public research',description:'Read-only search of public VOCE citations on health, governance, cognitive assurance, Post-SaaS, hybrid CPU/GPU/QPU compute, quantum and post-quantum security, scientific publications, media, intellectual capital, legal orientation and education. Returns up to eight IDs, titles and URLs. Keywords in EN, FR or IT and selected Hindi, Chinese and Arabic equivalents; no personal or patient information.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Public research keywords, 2–240 characters; e.g. agent identity. Do not include personal or sensitive information.',minLength:2,maxLength:MAX_QUERY,examples:['agent identity']}},required:['query'],additionalProperties:false,examples:[{query:'agent identity'}]},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
- {name:'fetch',title:'Read a VOCE citation record',description:'Read-only lookup of one public VOCE citation by the exact ID returned by search. Returns overview or bounded excerpt, citation, date if known and rights. No arbitrary URL, private records or full-text export.',inputSchema:{type:'object',properties:{id:{type:'string',description:'Exact public citation ID from search results, not a URL; for example topic:atlas.',minLength:1,maxLength:160,examples:['topic:atlas']}},required:['id'],additionalProperties:false,examples:[{id:'topic:atlas'}]},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
+ {name:'search',title:'Search VOCE public research',description:'Read-only VOCE search across health, education, AI governance, cognitive assurance, Post-SaaS, hybrid CPU/GPU/QPU, quantum and post-quantum security, science, media, intellectual capital and law. Up to 8 citation IDs, titles and URLs. EN/FR/IT and selected Hindi, Chinese and Arabic terms.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Public keywords only. Exclude personal, patient or sensitive data.',minLength:2,maxLength:MAX_QUERY,examples:['agent identity']}},required:['query'],additionalProperties:false,examples:[{query:'agent identity'}]},outputSchema:{type:'object',properties:{results:{type:'array',items:hitSchema,maxItems:LIMIT}},required:['results'],additionalProperties:false},annotations:annotation},
+ {name:'fetch',title:'Read a VOCE citation record',description:'Read-only local VOCE citation lookup by search ID. Returns overview or excerpt, citation, date if known and rights. No private records or full-text export.',inputSchema:{type:'object',properties:{id:{type:'string',description:'Exact ID from search. URLs are rejected.',minLength:1,maxLength:160,examples:['topic:atlas']}},required:['id'],additionalProperties:false,examples:[{id:'topic:atlas'}]},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
 ];
+// Only immutable protocol results are shared. IDs and headers remain request-specific.
+const toolListJSON=JSON.stringify({tools:TOOLS});
+const initJSON=new Map([...VERSIONS].map(protocolVersion=>[protocolVersion,JSON.stringify({
+ protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:INFO,instructions:INSTRUCTIONS
+})]));
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -96,13 +101,14 @@ export async function handlePublicMcp(request,env){
  if(!plain(m)||m.jsonrpc!=='2.0'||typeof m.method!=='string'||(own(m,'id')&&!(typeof m.id==='string'||typeof m.id==='number')))return fault(null,-32600,'Invalid JSON-RPC request',400,h);
  const id=m.id,p=m.params;
  if(!own(m,'id'))return m.method.startsWith('notifications/')?reply(null,202,h):fault(null,-32600,'Notification not supported',400,h);
+ const discovery=json=>new Response('{"jsonrpc":"2.0","id":'+JSON.stringify(id)+',"result":'+json+'}',{status:200,headers:h});
  const ok=x=>reply({jsonrpc:'2.0',id,result:x},200,h);
  if(m.method==='initialize'){
    if(!plain(p)||typeof p.protocolVersion!=='string')return fault(id,-32602,'Missing protocol version',200,h);
-   return ok({protocolVersion:VERSIONS.has(p.protocolVersion)?p.protocolVersion:LATEST,capabilities:{tools:{listChanged:false}},serverInfo:INFO,instructions:INSTRUCTIONS});
+   return discovery(initJSON.get(p.protocolVersion)??initJSON.get(LATEST));
  }
  if(m.method==='ping')return ok({});
- if(m.method==='tools/list')return ok({tools:TOOLS});
+ if(m.method==='tools/list')return discovery(toolListJSON);
  if(m.method==='tools/call'){
    if(!plain(p)||typeof p.name!=='string'||!plain(p.arguments))return fault(id,-32602,'Invalid tool arguments',200,h);
    const a=p.arguments;
