@@ -59,9 +59,19 @@
           "p50Ms": 32,
           "p95Ms": 266,
           "errors": 0
+        },
+        {
+          "region": "centralus",
+          "scope": "production baseline",
+          "run": 50313706950,
+          "job": 155198220790,
+          "n": 12,
+          "p50Ms": 46,
+          "p95Ms": 359,
+          "errors": 0
         }
       ],
-      "observedAt": "2026-12-18T14:02:54Z"
+      "observedAt": "2026-12-18T14:18:19Z"
     },
     {
       "id": "TrustCenter",
@@ -121,5 +131,23 @@
       "url": "https://boternity.com/mcp-index/server?name=io.github.voceassociation%2Fvoce-research",
       "scope": "published detail page; signature reported by provider not independently verified; journal also reports back online December 18, availability not established"
     }
+  },
+  "productionSecurity": {
+    "observedAt": "2026-12-18T14:18:19Z",
+    "job": 155198220790,
+    "run": 50313706950,
+    "hsts": "max-age=31536000",
+    "nosniff": true,
+    "cacheControl": "no-store",
+    "tools": [
+      "search",
+      "fetch"
+    ],
+    "readOnly": true,
+    "destructive": false,
+    "parameterDescriptions": true,
+    "parameterExamples": true,
+    "outputSchemas": true,
+    "scope": "observed headers and declared contracts only; not comprehensive security audit"
   }
 }
