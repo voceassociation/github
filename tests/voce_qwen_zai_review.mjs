@@ -16,7 +16,9 @@ test('only the GLM request carries authorization and receives the original draft
   const draft = await writeDraft(mission, async (url, options) => {
     assert.equal(url, 'http://127.0.0.1:8082/v1/chat/completions');
     assert.equal(options.headers.Authorization, undefined);
-    assert.equal(JSON.parse(options.body).messages[0].content, mission);
+    const body = JSON.parse(options.body);
+    assert.equal(body.messages.at(-1).content, mission);
+    assert.deepEqual(body.chat_template_kwargs, { enable_thinking: false });
     return answer(qwen, sample.draft.content);
   });
   const result = await reviewDraft(draft, env, async (url, options) => {
@@ -25,6 +27,7 @@ test('only the GLM request carries authorization and receives the original draft
     assert.equal(options.headers.Authorization, 'Bearer fixture-only');
     const body = JSON.parse(options.body);
     assert.equal(body.model, glm);
+    assert.deepEqual(body.thinking, { type: 'disabled' });
     assert.deepEqual(JSON.parse(body.messages[1].content), { mission, draft: sample.draft.content });
     return answer(glm, 'Check duplicate completion.');
   });
@@ -45,6 +48,6 @@ test('unverified routes, missing credentials and invalid drafts make zero reques
 
 test('rate limits, truncated responses and model substitution fail the review', async () => {
   await assert.rejects(reviewDraft(sample, env, async () => new Response(null, { status: 429 })), /HTTP 429/);
-  await assert.rejects(reviewDraft(sample, env, async () => answer(glm, 'partial', 'length')), /Incomplete/);
-  await assert.rejects(reviewDraft(sample, env, async () => answer('other', 'reply')), /unexpected/);
+  await assert.rejects(reviewDraft(sample, env, async () => answer(glm, 'partial', 'length')), /finish_reason=length/);
+  await assert.rejects(reviewDraft(sample, env, async () => answer('other', 'reply')), /Unexpected model/);
 });
