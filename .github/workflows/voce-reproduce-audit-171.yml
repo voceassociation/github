@@ -1,0 +1,44 @@
+name: VOCE deterministic reproduction 171
+on:
+  push:
+    branches: [voce-cross-agent-audit-171]
+    paths: ['.github/workflows/voce-reproduce-audit-171.yml']
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 83e4b30df27a184d6dc24f27260e20fdfb7359fe
+          persist-credentials: false
+      - name: Reproduce Qwen concurrent authentication hypothesis
+        run: node tests/mcp-excellence-auth.mjs
+      - name: Check bounded authentication admission under fresh bursts
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {randomBytes} from 'node:crypto';
+          import {makeServer} from './services/voce-platform/server.mjs';
+          for(let trial=0;trial<3;trial++){
+            const token=randomBytes(32).toString('hex');
+            const server=makeServer({token});
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            try{
+              const url='http://127.0.0.1:'+server.address().port+'/v1/compute';
+              const start=performance.now();
+              const statuses=await Promise.all(Array.from({length:64},async()=>{
+                const r=await fetch(url,{headers:{authorization:'Bearer '+'x'.repeat(token.length)}});
+                await r.text();return r.status;
+              }));
+              const elapsed=performance.now()-start;
+              const admitted=statuses.filter(s=>s===403).length;
+              assert.ok(statuses.every(s=>s===403||s===429));
+              assert.ok(statuses.includes(429));
+              assert.ok(admitted<=20+Math.floor(elapsed*0.005),'global budget exceeded');
+              console.log(JSON.stringify({trial,admitted,limited:64-admitted,elapsedMs:elapsed,verdict:'NO_BYPASS_OBSERVED'}));
+            }finally{await new Promise(r=>server.close(r));}
+          }
+          JS
