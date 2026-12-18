@@ -32,9 +32,30 @@
     },
     {
       "id": "Performance",
-      "status": "UNVERIFIED",
-      "evidence": [],
-      "observedAt": null
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "region": "AWS us-west-2",
+          "scope": "production baseline, not candidate or uptime",
+          "run": 50310558538,
+          "job": 155187447889,
+          "n": 12,
+          "p50Ms": 32,
+          "p95Ms": 248,
+          "errors": 0
+        },
+        {
+          "region": "AWS us-west-2",
+          "scope": "production baseline, not candidate or uptime",
+          "run": 50310889571,
+          "job": 155188554463,
+          "n": 12,
+          "p50Ms": 32,
+          "p95Ms": 266,
+          "errors": 0
+        }
+      ],
+      "observedAt": "2026-12-18T14:02:54Z"
     },
     {
       "id": "TrustCenter",
