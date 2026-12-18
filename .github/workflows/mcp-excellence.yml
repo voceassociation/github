@@ -5,6 +5,7 @@ on:
       - 'voce-search-vocabulary.mjs'
       - 'voce-public-mcp.mjs'
       - 'tests/mcp-excellence-vocabulary.mjs'
+      - 'tests/mcp-excellence-protocol.mjs'
       - '.github/workflows/mcp-excellence.yml'
   push:
     branches: ['voce/mcp-excellence-20261217']
@@ -19,3 +20,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check voce-public-mcp.mjs && node tests/mcp-excellence-vocabulary.mjs
+
+      - run: node tests/mcp-excellence-protocol.mjs
