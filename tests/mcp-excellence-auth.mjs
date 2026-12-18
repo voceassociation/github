@@ -23,11 +23,12 @@ try {
  const batch=await Promise.all(Array.from({length:16},async(_,i)=>{
   const response=await fetch(url,{headers:{authorization:'Bearer '+(i%2?token:'x'.repeat(token.length))}});
   const status=response.status;await response.text();
-  assert.equal(status,i%2?404:403);
+  assert.ok(status===429||status===(i%2?404:403));
   return status;
  }));
+ assert.ok(batch.includes(429),'authentication budget must reject excess requests');
  const cpu=process.cpuUsage(cpuStart);
- console.log(JSON.stringify({scope:'local bounded concurrent authentication; no provider calls',requests:batch.length,wallMs:performance.now()-wallStart,cpuMs:(cpu.user+cpu.system)/1000}));
+ console.log(JSON.stringify({scope:'local bounded concurrent authentication; no provider calls',requests:batch.length,rateLimited:batch.filter(x=>x===429).length,wallMs:performance.now()-wallStart,cpuMs:(cpu.user+cpu.system)/1000}));
  samples.sort((a,b)=>a-b);
  console.log(JSON.stringify({scope:'local HTTP authentication; no provider calls',n:samples.length,p50Ms:samples[5],p95Ms:samples[11],negativeCases:3}));
 } finally {await new Promise(resolve=>server.close(resolve));}
