@@ -26,9 +26,18 @@
     },
     {
       "id": "OpenSSF",
-      "status": "UNVERIFIED",
-      "evidence": [],
-      "observedAt": null
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "score": 3.8,
+          "run": 50331074235,
+          "job": 155258560930,
+          "commit": "d7a5be47cb9424c27e443e773205d1ead2e52e3c",
+          "scope": "default branch only",
+          "reportedVulnerabilities": 66
+        }
+      ],
+      "observedAt": "2026-12-18T15:52:37Z"
     },
     {
       "id": "Interop",
@@ -178,5 +187,16 @@
       "A": 2
     },
     "scope": "validating recursive resolvers; not full authoritative audit"
+  },
+  "pythonDependencyAudit": {
+    "status": "PASS",
+    "run": 50330719919,
+    "job": 155257336430,
+    "commit": "26e6e3b5b94c53a88b5c75ade6f8d1ba21bcc98e",
+    "packages": 73,
+    "findings": 0,
+    "previousFindings": 64,
+    "nltk": "3.10.4",
+    "scope": "resolved Python requirements only; not repository-wide or runtime compatibility"
   }
 }
