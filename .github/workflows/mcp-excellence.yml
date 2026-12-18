@@ -7,6 +7,7 @@ on:
       - 'tests/mcp-excellence-vocabulary.mjs'
       - 'tests/mcp-excellence-protocol.mjs'
       - 'tests/mcp-excellence-fuzz.mjs'
+      - 'tests/mcp-excellence-auth.mjs'
       - 'tests/mcp-excellence-latency.mjs'
       - 'tests/mcp-excellence-dnssec.mjs'
       - '.github/workflows/mcp-excellence.yml'
@@ -26,6 +27,7 @@ jobs:
 
       - run: node tests/mcp-excellence-protocol.mjs
       - run: node tests/mcp-excellence-fuzz.mjs
+      - run: node tests/mcp-excellence-auth.mjs
 
       - name: Public production baseline (read-only)
         env:
