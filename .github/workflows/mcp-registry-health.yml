@@ -68,3 +68,28 @@ jobs:
           assert(record.text.length>0);
           console.log('PASS public protocol, read-only tools, search and citation retrieval');
           NODE
+
+      - name: Track BOTERNITY top 40 independently of gateway health
+        if: always()
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          const name='io.github.voceassociation/voce-research';
+          const url='https://boternity.com/mcp-index/server.json?name='+encodeURIComponent(name);
+          const response=await fetch(url,{signal:AbortSignal.timeout(12000)});
+          if(!response.ok)throw Error('BOTERNITY HTTP '+response.status);
+          const d=await response.json();
+          const checked=Date.parse(d.checked_at);
+          if(d.name!==name||d.url!=='https://voce.life/mcp'||!Number.isFinite(checked)||
+             !Number.isInteger(d.rank)||d.rank<1||![d.score,d.availability_30d,d.latency_ms,d.tokens,d.checks_30d].every(Number.isFinite))
+            throw Error('Missing or invalid BOTERNITY observation');
+          const stale=Date.now()-checked>7*86400000;
+          const report='[BOTERNITY]('+url+') | checked '+new Date(checked).toISOString()+
+            ' | rank '+d.rank+' (target ≤40) | score '+d.score+' | median '+d.latency_ms+
+            ' ms | tokens '+d.tokens+' | 30d availability '+(100*d.availability_30d)+'% over '+d.checks_30d+' checks';
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,report+'\n');
+          if(stale)console.log('::warning::BOTERNITY check older than seven days');
+          if(d.rank>40||d.score<100||d.availability_30d<1||d.latency_ms>=80)
+            console.log('::notice::'+report);
+          NODE
