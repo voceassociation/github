@@ -32,6 +32,7 @@ jobs:
       - name: Public production baseline (read-only)
         env:
           MCP_ENDPOINT: https://voce.life/mcp
+          PROBE_PAIRS: '50'
           PROBE_REGION: GitHub-hosted runner (region unverified)
         run: node tests/mcp-excellence-latency.mjs
 
