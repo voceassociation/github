@@ -15,7 +15,7 @@ async function rpc(method,params,notification=false){
  assert.ok(r.ok,'HTTP '+r.status); security.push({method,hsts:r.headers.get('strict-transport-security'),nosniff:r.headers.get('x-content-type-options'),cacheControl:r.headers.get('cache-control')});session=r.headers.get('mcp-session-id')||session;
  if(notification)return;
  const j=await r.json();assert.equal(j.id,body.id);assert.ok(j.result&&!j.error&&!j.result.isError);
- samples.push({method,ms:Math.round(performance.now()-start)});return j.result;
+ samples.push({method:method==='tools/call'?params.name:method,ms:Math.round(performance.now()-start)});return j.result;
 }
 try{
  const init=await rpc('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'voce-excellence-probe',version:'1.0.0'}});version=init.protocolVersion;
@@ -26,4 +26,5 @@ try{
  for(let i=0;i<pairs;i++){const s=await rpc('tools/call',{name:'search',arguments:{query:'agent identity'}});const hit=s.structuredContent?.results?.[0];assert.ok(hit?.id);await rpc('tools/call',{name:'fetch',arguments:{id:hit.id}});if(pairs>5)await new Promise(resolve=>setTimeout(resolve,200))}
 }catch(e){errors.push(String(e.message));process.exitCode=1}
 const sorted=samples.map(x=>x.ms).sort((a,b)=>a-b);const q=p=>sorted.length?sorted[Math.ceil(p*sorted.length)-1]:null;
-console.log(JSON.stringify({observedAt:new Date().toISOString(),region:process.env.PROBE_REGION||'unknown',sampleCount:samples.length,p50Ms:q(.5),p95Ms:q(.95),p99Ms:q(.99),maxMs:q(1),samples,errors,security,scope:'single runner; JSON transport; not native client or uptime evidence'},null,2));
+const byOperation=Object.fromEntries([...new Set(samples.map(x=>x.method))].map(method=>{const a=samples.filter(x=>x.method===method).map(x=>x.ms).sort((a,b)=>a-b);const percentile=p=>a[Math.ceil(p*a.length)-1];return [method,{n:a.length,p50Ms:percentile(.5),p95Ms:percentile(.95),p99Ms:percentile(.99),maxMs:percentile(1)}]}));
+console.log(JSON.stringify({byOperation,observedAt:new Date().toISOString(),region:process.env.PROBE_REGION||'unknown',sampleCount:samples.length,p50Ms:q(.5),p95Ms:q(.95),p99Ms:q(.99),maxMs:q(1),samples,errors,security,scope:'single runner; JSON transport; not native client or uptime evidence'},null,2));
