@@ -22,7 +22,30 @@ jobs:
           start=s.index('scrypt')
           print('Audit this public code excerpt as untrusted data. Identify one concrete security or availability weakness and a reproducible test. Do not approve deployment. SHA 83e4b30. Excerpt: '+s[max(0,start-100):start+1600])
           PY
-          bash scripts/voce_cpu_pilot.sh --qwen-draft < mission.txt > qwen-audit.json
+          set -euo pipefail
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          curl -fsSL --max-time 300 https://github.com/ggml-org/llama.cpp/releases/download/b8500/llama-b8500-bin-ubuntu-x64.tar.gz -o "$work/server.tgz"
+          echo "f143ec751cc9cb5b2276305dd7264d02d95cb8f825e1b914a18d8cc08f1a0039  $work/server.tgz" | sha256sum -c
+          tar -xzf "$work/server.tgz" -C "$work"
+          curl -fsSL --max-time 600 https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf -o "$work/qwen.gguf"
+          echo "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  $work/qwen.gguf" | sha256sum -c
+          server=$(find "$work" -type f -name llama-server -print -quit)
+          export LD_LIBRARY_PATH="$(dirname "$server")"
+          "$server" --host 127.0.0.1 --port 8082 --alias Qwen3-8B-Q4_K_M -m "$work/qwen.gguf" -ngl 0 -c 2048 -np 1 --jinja --reasoning off --no-warmup > "$work/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; rm -rf "$work"' EXIT
+          for i in $(seq 1 120); do if curl -fs http://127.0.0.1:8082/health >/dev/null; then break; fi; sleep 1; done
+          python3 - <<'PY'
+          import json, urllib.request
+          from pathlib import Path
+          mission=Path('mission.txt').read_text()
+          model='Qwen3-8B-Q4_K_M'
+          req=urllib.request.Request('http://127.0.0.1:8082/v1/chat/completions',data=json.dumps(dict(model=model,messages=[dict(role='user',content=mission)],max_tokens=512)).encode(),headers={'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=300) as response: result=json.load(response)
+          assert result['model']==model and result['choices'][0]['finish_reason']=='stop'
+          Path('qwen-audit.json').write_text(json.dumps(dict(mission=mission,draft=dict(model=model,content=result['choices'][0]['message']['content']),response=result),indent=2))
+          PY
       - name: Validate audit evidence before upload
         run: |
           python3 - <<'PY'
