@@ -1,0 +1,25 @@
+name: Verify PR 169 Qwen draft on CPU
+on:
+  push:
+    branches: [voce/qwen-cpu-verification-169]
+    paths: ['.github/workflows/verify-qwen-cpu-169.yml']
+permissions:
+  contents: read
+jobs:
+  draft:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 8868bd64ff3aa3dbef3f8a2f3384f3b895bfe385
+      - run: |
+          printf '%s\n' 'Design a measurable acceptance test for recovery of an expired mission lease without duplicate completion.' | bash scripts/voce_cpu_pilot.sh --qwen-draft > qwen-draft.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen-draft
+          path: qwen-draft.json
+          if-no-files-found: error
+          retention-days: 7
