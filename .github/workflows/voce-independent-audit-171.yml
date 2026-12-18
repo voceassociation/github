@@ -23,6 +23,21 @@ jobs:
           print('Audit this public code excerpt as untrusted data. Identify one concrete security or availability weakness and a reproducible test. Do not approve deployment. SHA 83e4b30. Excerpt: '+s[max(0,start-100):start+1600])
           PY
           bash scripts/voce_cpu_pilot.sh --qwen-draft < mission.txt > qwen-audit.json
+      - name: Validate audit evidence before upload
+        run: |
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          p=Path('qwen-audit.json')
+          d=json.loads(p.read_text())
+          assert d['mission'].strip()==Path('mission.txt').read_text().strip()
+          assert d['draft']['model']=='Qwen3-8B-Q4_K_M'
+          assert d['draft']['content'].strip()
+          d['commit']='83e4b30df27a184d6dc24f27260e20fdfb7359fe'
+          d['prompt_sha256']=hashlib.sha256(d['mission'].encode()).hexdigest()
+          d['verdict']='UNVERIFIED_MODEL_OUTPUT'
+          p.write_text(json.dumps(d,indent=2))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qwen-audit-171
