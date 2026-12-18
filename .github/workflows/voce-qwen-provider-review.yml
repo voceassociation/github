@@ -1,16 +1,9 @@
-name: VOCE Qwen provider review
-on:
-  workflow_dispatch:
-    inputs:
-      provider:
-        type: choice
-        required: true
-        description: Review a public technical mission with this provider
-        options: [zai, kimi, minimax, hunyuan, siliconflow, ark, mimo]
+name: VOCE Qwen and Z.ai review
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  review:
+  draft:
     if: github.repository == 'voceassociation/github' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -18,37 +11,34 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - id: route
-        env:
-          PROVIDER: ${{ inputs.provider }}
+      - name: Generate public mission draft on CPU
         run: |
-          case "$PROVIDER" in
-            zai) prefix=ZAI ;;
-            kimi) prefix=MOONSHOT ;;
-            minimax) prefix=MINIMAX ;;
-            hunyuan) prefix=HUNYUAN ;;
-            siliconflow) prefix=SILICONFLOW ;;
-            ark) prefix=ARK ;;
-            mimo) prefix=MIMO ;;
-            *) exit 2 ;;
-          esac
-          echo "key=${prefix}_API_KEY" >> "$GITHUB_OUTPUT"
-          echo "model=${prefix}_FREE_MODEL" >> "$GITHUB_OUTPUT"
-      - name: Run Qwen and review the result
-        env:
-          VOCE_REVIEW_PROVIDER: ${{ inputs.provider }}
-          REVIEW_KEY: ${{ secrets[steps.route.outputs.key] }}
-          REVIEW_MODEL: ${{ vars[steps.route.outputs.model] }}
-          KEY_NAME: ${{ steps.route.outputs.key }}
-          MODEL_NAME: ${{ steps.route.outputs.model }}
-        run: |
-          set -eu
-          export "$KEY_NAME=$REVIEW_KEY" "$MODEL_NAME=$REVIEW_MODEL"
-          unset REVIEW_KEY REVIEW_MODEL
-          printf '%s\n' 'Design a measurable acceptance test for recovery of an expired mission lease without duplicate completion.' | bash scripts/voce_cpu_pilot.sh --zai-review > provider-review.json
-          node -e "const r = require('./provider-review.json'); if (!r.draft.content || !r.review.content) process.exit(1)"
+          printf '%s\n' 'Design a measurable acceptance test for recovery of an expired mission lease without duplicate completion.' | bash scripts/voce_cpu_pilot.sh --qwen-draft > qwen-draft.json
       - uses: actions/upload-artifact@v4
         with:
-          name: qwen-${{ inputs.provider }}-review
+          name: qwen-draft
+          path: qwen-draft.json
+          retention-days: 7
+          if-no-files-found: error
+  review:
+    needs: draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen-draft
+          path: evidence
+      - name: Review with GLM Flash
+        env:
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+        run: node scripts/voce_qwen_zai_review.mjs --review < evidence/qwen-draft.json > provider-review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen-zai-review
           path: provider-review.json
           retention-days: 7
+          if-no-files-found: error
