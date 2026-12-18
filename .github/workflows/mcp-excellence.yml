@@ -1,0 +1,21 @@
+name: MCP Excellence regression
+on:
+  pull_request:
+    paths:
+      - 'voce-search-vocabulary.mjs'
+      - 'voce-public-mcp.mjs'
+      - 'tests/mcp-excellence-vocabulary.mjs'
+      - '.github/workflows/mcp-excellence.yml'
+  push:
+    branches: ['voce/mcp-excellence-20261217']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check voce-public-mcp.mjs && node tests/mcp-excellence-vocabulary.mjs
