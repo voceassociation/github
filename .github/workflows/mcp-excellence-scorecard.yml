@@ -1,11 +1,12 @@
 name: MCP Excellence OpenSSF
 on:
-  push:
-    branches: ['voce/mcp-excellence-20261217']
+  pull_request:
+    branches: ['main']
 permissions:
   contents: read
 jobs:
   scorecard:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'voce/mcp-excellence-20261217'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
