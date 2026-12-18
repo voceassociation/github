@@ -38,6 +38,7 @@ function publicURL(s){
  return p==='health-agent'&&(u.hash==='#medical-technologies'||/^#medical-tech-[a-z-]+$/.test(u.hash));
  }catch{return false}
 }
+const preparedTitles=new WeakMap();
 let indexCache=null;
 async function getIndex(env){
  if(indexCache?.env===env.ASSETS&&indexCache.expires>Date.now())return indexCache.promise;
@@ -60,7 +61,8 @@ function searchRecords(records,query){
    let score=0,matched=0;
    for(const t of tokens){if(keys.includes(t)){matched++;score+=t.length>=4?3:1}}
    if(!matched||matched<Math.min(2,Math.ceil(tokens.length/2)))continue;
-   const title=normalize(x.title);
+   let title=preparedTitles.get(x);
+   if(title===undefined){title=normalize(x.title);preparedTitles.set(x,title);}
    for(const t of tokens){if(title.includes(t))score+=5}
    if(x.kind==='topic-overview')score+=4;
    scored.push({x,score});
