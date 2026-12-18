@@ -69,6 +69,16 @@
           "p50Ms": 46,
           "p95Ms": 359,
           "errors": 0
+        },
+        {
+          "region": "eastus2",
+          "scope": "production baseline",
+          "run": 50313900604,
+          "job": 155198895736,
+          "n": 12,
+          "p50Ms": 38,
+          "p95Ms": 299,
+          "errors": 0
         }
       ],
       "observedAt": "2026-12-18T14:18:19Z"
@@ -149,5 +159,24 @@
     "parameterExamples": true,
     "outputSchemas": true,
     "scope": "observed headers and declared contracts only; not comprehensive security audit"
+  },
+  "dnssec": {
+    "status": "PASS",
+    "observedAt": "2026-12-18T14:19:23Z",
+    "run": 50313900604,
+    "job": 155198895736,
+    "domain": "voce.life",
+    "providers": [
+      "Google",
+      "Cloudflare"
+    ],
+    "authenticatedChecks": 6,
+    "totalChecks": 6,
+    "recordCounts": {
+      "DS": 1,
+      "DNSKEY": 2,
+      "A": 2
+    },
+    "scope": "validating recursive resolvers; not full authoritative audit"
   }
 }
