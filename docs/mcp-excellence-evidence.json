@@ -88,6 +88,13 @@
           "p50Ms": 38,
           "p95Ms": 299,
           "errors": 0
+        },
+        {
+          "run": 50333888570,
+          "job": 155268427587,
+          "n": 12,
+          "p95Ms": 602,
+          "scope": "production baseline; target exceeded; region unverified"
         }
       ],
       "observedAt": "2026-12-18T14:18:19Z"
@@ -198,5 +205,13 @@
     "previousFindings": 64,
     "nltk": "3.10.4",
     "scope": "resolved Python requirements only; not repository-wide or runtime compatibility"
+  },
+  "fuzzRegression": {
+    "status": "PASS",
+    "run": 50333888570,
+    "job": 155268427587,
+    "commit": "ccdfe1e1e6497411658e6527b5abc551521e1a5a",
+    "cases": 39,
+    "scope": "deterministic offline malformed-input corpus; not coverage-guided fuzzing"
   }
 }
