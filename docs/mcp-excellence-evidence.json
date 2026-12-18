@@ -8,9 +8,15 @@
   "axes": [
     {
       "id": "VerifyMCP",
-      "status": "UNVERIFIED",
-      "evidence": [],
-      "observedAt": null
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "score": 72,
+          "url": "https://verifymcp.io/servers/voceassociation-voce-research/voce",
+          "scope": "dated external scan; not candidate evidence"
+        }
+      ],
+      "observedAt": "2026-12-15"
     },
     {
       "id": "Glama",
@@ -102,5 +108,18 @@
     "adoption": "Independent voluntary confirmation; no self-listings counted",
     "release": "Exact SHA, CI evidence, independent ARGOS verdict",
     "BOTERNITY": "Compare rank and population at each snapshot. Preserve quality 100 and full availability. Compare median latency before context tokens. Confirm changes only after a fresh external check. Review network-access flag separately."
+  },
+  "externalMeasurements": {
+    "boternity": {
+      "observedAt": "2026-12-17T03:24:00Z",
+      "qualityScore": 100,
+      "securityScore": 80,
+      "rank": 240,
+      "healthyServers": 40143,
+      "checks": 3,
+      "medianMs": 165,
+      "url": "https://boternity.com/mcp-index/server?name=io.github.voceassociation%2Fvoce-research",
+      "scope": "published detail page; signature reported by provider not independently verified; journal also reports back online December 18, availability not established"
+    }
   }
 }
