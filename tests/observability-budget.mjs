@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import {telemetryPolicy,safeEvent} from '../observability-budget.mjs';
+const now=10000000;
+for(const [spentCents,sample,alert] of [[0,.01,'OK'],[499,.01,'OK'],[500,.01,'WARNING'],[800,.001,'CRITICAL'],[1000,0,'STOP']]) assert.deepEqual(telemetryPolicy({spentCents,measuredAt:now,now}),{sample,alert});
+for(const spentCents of [NaN,-1,undefined,Infinity]) assert.equal(telemetryPolicy({spentCents,measuredAt:now,now}).sample,0);
+assert.equal(telemetryPolicy({spentCents:0,measuredAt:now-36*3600000-1,now}).sample,0);
+assert.equal(telemetryPolicy({spentCents:0,measuredAt:now+1,now}).sample,0);
+assert.deepEqual(safeEvent('mcp','ok'),{kind:'mcp',status:'ok'});
+assert.equal(safeEvent('patient data','ok'),null);
+assert.equal(safeEvent('mcp','secret'),null);
+console.log('Observability policy tests passed');
+
+import {billingPolicy} from '../observability-budget.mjs';
+const snapshot={usdCents:900,eurPerUsd:0.95,taxMultiplier:1.2,measuredAt:now,fxAt:now,periodStart:0,periodEnd:now+1000,now};
+assert.equal(billingPolicy(snapshot).alert,'STOP');
+assert.equal(billingPolicy({...snapshot,usdCents:500}).alert,'WARNING');
+assert.equal(billingPolicy({...snapshot,fxAt:now-86400001}).sample,0);
+assert.equal(billingPolicy({...snapshot,periodEnd:now}).sample,0);
+assert.equal(billingPolicy({...snapshot,taxMultiplier:0.9}).sample,0);
+assert.equal(billingPolicy({...snapshot,periodStart:now+1}).sample,0);
+assert.equal(billingPolicy(undefined).sample,0);
+console.log('Billing normalization tests passed');
+
+import {guardedTelemetry} from '../observability-budget.mjs';
+const emitted=[];
+const args={readBilling:async()=>({...snapshot,usdCents:100}),emit:async e=>emitted.push(e),kind:'mcp',status:'ok',random:()=>0,now};
+assert.equal((await guardedTelemetry({...args,readBilling:async()=>snapshot})).emitted,false);
+assert.equal((await guardedTelemetry({...args,readBilling:async()=>{throw Error('unavailable')}})).alert,'STALE');
+assert.equal((await guardedTelemetry({...args,kind:'private payload'})).emitted,false);
+assert.equal((await guardedTelemetry({...args,random:()=>0.9})).emitted,false);
+assert.equal((await guardedTelemetry({...args,emit:async()=>{throw Error('unavailable')}})).alert,'EMIT_ERROR');
+assert.equal((await guardedTelemetry(args)).emitted,true);
+assert.deepEqual(emitted,[{kind:'mcp',status:'ok'}]);
+console.log('Telemetry adapter integration tests passed (mock billing and sink)');
+
+import {dailyForecast} from '../observability-budget.mjs';
+assert.equal(telemetryPolicy({spentCents:100,measuredAt:now-86400000,now}).alert,'OK');
+assert.equal(billingPolicy(null).sample,0);
+assert.deepEqual(dailyForecast({spentCents:400,completedDays:10,daysInPeriod:30}),{spentCents:400,projectedCents:1200,forecastAlert:'STOP_FORECAST'});
+assert.equal(dailyForecast({spentCents:0,completedDays:0,daysInPeriod:30}),null);
+assert.equal(dailyForecast({spentCents:100,completedDays:31,daysInPeriod:30}),null);
+console.log('Daily FinOps forecast tests passed');
