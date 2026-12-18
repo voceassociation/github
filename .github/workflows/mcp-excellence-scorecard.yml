@@ -23,5 +23,5 @@ jobs:
         env:
           GITHUB_AUTH_TOKEN: ${{ github.token }}
         run: |
-          "$(go env GOPATH)/bin/scorecard" --repo=github.com/voceassociation/github --format=json > scorecard.json
-          jq '{date,repo,scorecard,score,checks:[.checks[]|{name,score,reason}]}' scorecard.json
+          "$(go env GOPATH)/bin/scorecard" --repo=github.com/voceassociation/github --show-details --format=json > scorecard.json
+          jq '{date,repo,scorecard,score,checks:[.checks[]|{name,score,reason,details}]}' scorecard.json
