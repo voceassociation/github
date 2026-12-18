@@ -1,4 +1,4 @@
-"""Audit VOCE lesson volume; legacy readers use 20,000 and new courses 75,000."""
+"""Audit VOCE lesson volume; 20,000 for professional Art, 60,000 otherwise. Longevity is separate."""
 from pathlib import Path
 from html.parser import HTMLParser
 import argparse, json, re, sys
@@ -32,7 +32,8 @@ class Counter(HTMLParser):
         return normalize(self.article),normalize(self.lesson)
 
 def audit(root):
-    records=json.loads((root/'data/voce-vclf-public.json').read_text())['courses']
+    registry=json.loads((root/'data/voce-vclf-public.json').read_text())
+    records=registry['courses'] + registry.get('additional_courses', [])
     rows=[]
     for c in records:
         path=root/(c['url'].split('https://voce.life/',1)[1]+'.html')
@@ -40,14 +41,15 @@ def audit(root):
             rows.append({'id':c['id'],'status':'missing_page'});continue
         parser=Counter();parser.feed(path.read_text())
         total,lesson=parser.counts()
-        minimum=int(c.get('minimum_pedagogical_characters',75000))
+        floor = 20000 if c.get('pillar') == 'ART' and c['id'].startswith('VOCE-ART-') else 60000
+        minimum = max(floor, int(c.get('minimum_pedagogical_characters', floor)))
         status=('below_minimum_even_with_extras' if total<minimum else
                 'unsegmented_requires_review' if not parser.marked else
                 'lesson_below_minimum' if lesson<minimum else 'volume_only_pass')
         rows.append({'id':c['id'],'url':c['url'],'article_characters_including_extras':total,
                      'marked_lesson_characters':lesson if parser.marked else None,
                      'minimum_lesson_characters':minimum,'status':status})
-    return {'policy':'legacy readers: 20000; new courses: 75000; per-course threshold stored in registry',
+    return {'policy':'VOCE: 20000 per Art edition, 60000 otherwise; free Longevity audited separately',
             'quality_validated':False,'courses':rows}
 
 if __name__=='__main__':
