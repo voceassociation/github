@@ -20,8 +20,8 @@ L'invecchiamento cognitivo non è sinonimo di patologia. Si tratta di un process
 
 Modulo 2: Bioi sensoriali e educativi nella valutazione cognitiva
 La valutazione cognitiva in pratica clinica è intrinsecamente vulnerabile ai mezzi di misurazione, che può portare a errori diagnostici (falsi positivi o falsi negativi).
-* Curiosità sensoriale: un deficit auditivo o visivo non corretto può danneggiare drasticamente i risultati dei test cognitivi. Ad esempio, un paziente malentendente può fallire in un test di ricordo verbal non per deficit di consolidamento menzico, ma per errore di codifica iniziale della voce o delle parole. La Commissione Lancet 2024 riprende la perdita dell'udito tra i fattori associati al rischio di demenza e aggiunge la perdita visiva non trattata. Un'associazione della popolazione non costituisce una previsione individuale.
-* Sviluppo educativo e culturale: Il livello di istruzione influisce notevolmente sui punteggi nei test di scansione brevi (ad esempio: MMSE, MoCA). Un individuo con un basso livello di istruzione può ottenere una punteggiata patologica nonostante il normale funzionamento cognitivo per il suo bagaglio culturale (falso positivo). Al contrario, un individuo altamente istruito può nascondere un reale declino grazie alla sua riserva cognitiva, ottenendo una punteggiata nella norma (effetto plafon), ritardi così la diagnosi (falso negativo). La selezione di un strumento e la sua interpretazione devono tenere conto della lingua, della scolarità e delle capacità sensoriali.
+* Bias sensoriali: un deficit auditivo o visivo non corretto può danneggiare drasticamente i risultati dei test cognitivi. Ad esempio, un paziente malentendente può fallire in un test di ricordo verbal non per deficit di consolidamento menzico, ma per errore di codifica iniziale della voce o delle parole. La Commissione Lancet 2024 riprende la perdita dell'udito tra i fattori associati al rischio di demenza e aggiunge la perdita visiva non trattata. Un'associazione della popolazione non costituisce una previsione individuale.
+* Sviluppo educativo e culturale: Il livello di istruzione influisce notevolmente sui punteggi nei test di scansione brevi (ad esempio: MMSE, MoCA). Un individuo con un basso livello di istruzione può ottenere una punteggiata patologica nonostante il normale funzionamento cognitivo per il suo bagaglio culturale (falso positivo). Al contrario, un individuo altamente istruito può nascondere un reale declino grazie alla sua riserva cognitiva, ottenendo una punteggiata nella norma (effetto soffitto), ritardi così la diagnosi (falso negativo). La selezione di un strumento e la sua interpretazione devono tenere conto della lingua, della scolarità e delle capacità sensoriali.
 
 Modulo 3: Cognizione e rischio vascolare
 La salute cerebrale è indissolubile dalla salute vascolare. Il paradigma "quello che è buono per il cuore è buono per il cervello" è solidamente sostenuto dai dati epidemiologici.
@@ -122,7 +122,7 @@ Risposta: B. Spiegazione: L’approccio ICOPE (Integrated Care for Older People)
 Modulo 4: Valutazione funzionale
 La valutazione funzionale è la pietra angolare della distinzione tra il disturbo cognitivo leggero (TCL) e la sindrome dementiale, secondo le raccomandazioni NICE NG97 e il quadro ICOPE 2025 dell’OMS.
 * Attività della vita quotidiana (AVQ o ADL): Valutano l'autonomia per i cure personali fondamentali (toilet, abbigliamento, alimentazione, continenza, trasferimenti). Una difficoltà nelle AVQ può avere cause cognitive, fisiche, sensoriali o ambientali; non definisce da sola uno stadio di demenza.
-* Attività strumentali della vita quotidiana (AIVQ o IADL): misurano la capacità di gestire compiti complessi necessari per una vita indipendente nella comunità (managamento delle finanze, assunzione di farmaci, uso del telefono, corse, preparazione dei pasti, trasporti). Un infortunio di AIVQ è spesso il primo segno funzionale di un declino cognitivo obiettivo, anche quando gli AVQ sono preservati.
+* Attività strumentali della vita quotidiana (AIVQ o IADL): misurano la capacità di gestire compiti complessi necessari per una vita indipendente nella comunità (managamento delle finanze, assunzione di farmaci, uso del telefono, corse, preparazione dei pasti, trasporti). Una compromissione delle AIVQ è spesso il primo segno funzionale di un declino cognitivo obiettivo, anche quando gli AVQ sono preservati.
 * Il ruolo dell'assistente: l'auto-valutazione da parte del paziente è spesso scoraggiata da una mancanza di consapevolezza dei disturbi (anosognosia) o, al contrario, da un'ansia eccessiva. Con accordo e nel rispetto della riservatezza, un'intervista con un vicino di fiducia può aiutare a confermare i cambiamenti funzionali nell'ambiente naturale del paziente.
 * Approche ICOPE 2025: l’OMS raccomanda di integrare la valutazione funzionale in una valutazione globale della “capacità intrinseca”, distinguendola e poi collegandola ai settori della mobilità, della nutrizione, della visione, dell’udito e dell’umore per elaborare un percorso di cura personalizzato.
 
@@ -220,7 +220,7 @@ C. Attività complesse come la gestione delle finanze.
 D. Una misurazione del volume ipocampico.
 Risposta: C. Spiegazione: Questi compiti documentano l’autonomia quotidiana; le limitazioni possono avere diverse cause.
 
-QCM 12: Cosa fare di una differenza tra la storia della persona e quella dei suoi vicini?
+QCM 12: Cosa fare di una differenza tra la storia della persona e quella dei suoi familiari?
 A. Scegliere sistematicamente quello del vicino.
 B. Ignorare la persona.
 C. Determinare una demenza.
