@@ -142,7 +142,7 @@ The distinction between delirium and dementia is a clinical emergency. Delirium 
 
 Module 7: Imaging and Biomarker: Proof Data
 Imaging and biomarkers have revolutionized research, but their use in first-intention clinical routine is strictly encadred.
-* Structural Imaging (HIV): Recommended to exclude treatable or structural causes (tumor, subdural hematoma, hydrocephaly at normal pressure) and to assess vascular load (leucaraeus, lacunar heart attack) or hippocampic atrophy. The choice between the IRM and scanner depends on the clinical question and individual restrictions; a single image is not enough to put or exclude a diagnosis.
+* Structural imaging (brain MRI): Recommended to exclude treatable or structural causes (tumour, subdural haematoma, normal-pressure hydrocephalus) and assess vascular burden (leukoaraiosis, lacunar infarcts) or hippocampal atrophy. The choice between MRI and CT depends on the clinical question and individual constraints; imaging alone is insufficient to establish or exclude a diagnosis.
 * Liquid Biomarker (LCR and Blood): Amyloid and tau marker can contribute to a specialized approach in defined contexts. Performance varies depending on the test, population and threshold. They are not tools for self-diagnosis or indiscriminate screening of people without symptoms.
 * Functional Imaging (TEP): The TEP for FDG (metabolism) or amyloid/tau tracer is reserved for complex diagnostic cases in a specialized center, not for routine evaluation.
 
