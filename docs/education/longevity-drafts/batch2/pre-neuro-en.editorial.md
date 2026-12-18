@@ -101,7 +101,7 @@ A. High blood pressure B. Untreated visual loss C. Smoking D. Social isolation
 Answer: B. Explanation: The Commission Lancet 2024 added untreated visual loss and high LDL cholesterol levels to the 12 previously identified factors, bringing the total to 14 variable risk factors.
 
 QCM 2: In the FINGER test (Ngandu et al.), what was the main judgment criterion and key result?
-A. Incidence of Alzheimer's disease, with a 30 % reduction.  B. Change in global cognitive performance (NTB Z score), with an annual between-group difference of 0,022 (95 % CI 0,002–0,042).  C. Reduction in all-cause mortality.  D. Improvement exclusively in episodic memory.
+A. Incidence of Alzheimer's disease, with a 30 % reduction.  B. Change in global cognitive performance (NTB Z score), with an annual between-group difference of 0.022 (95 % CI 0.002–0.042).  C. Reduction in all-cause mortality.  D. Improvement exclusively in episodic memory.
 Answer: B. Explanation: The test assessed a complex intervention over two years in a selected group. The reported difference concerns cognitive scores and not the proven prevention of dementia.
 
 Multiple-choice question 3: an 80-year-old, highly educated patient (doctorate) scores 27/30 on the MoCA. He reports increasing difficulties managing his finances. What is the most cautious interpretation?
@@ -148,7 +148,7 @@ Imaging and biomarkers have revolutionized research, but their use in first-inte
 
 Module 8: Multidisciplinary Testing and Proof Reading
 FINGER (Ngandu and collaborators, 2015) studied an intervention combining nutritional advice, physical activity, cognitive training and vascular factors monitoring in 1 260 participants aged 60 to 77 selected for an increased risk of cognitive decline. The comparator group received general health advice. The main criterion was the evolution of a battery of neuropsychological tests, not the incidence of dementia.
-Over two years, the annual between-group difference in the standardized composite score was 0,022 (95 % confidence interval: 0,002 to 0,042). This standardized measure and its uncertainty must be interpreted in the context of the recruited population and protocol. A statistically discernible effect on tests does not mean that each participant experiences improvement or that the intervention prevents dementia. Effects on daily life, durability after the intervention, transferability to other groups and the resources required are separate questions.
+Over two years, the annual between-group difference in the standardized composite score was 0.022 (95 % confidence interval: 0.002 to 0.042). This standardized measure and its uncertainty must be interpreted in the context of the recruited population and protocol. A statistically discernible effect on tests does not mean that each participant experiences improvement or that the intervention prevents dementia. Effects on daily life, durability after the intervention, transferability to other groups and the resources required are separate questions.
 A complex intervention does not allow all effect to be attributed to an isolated component. Multidomain tests must be examined according to the selection criteria, adherence, tracking losses, evaluation methods, adverse effects and the nature of the comparator. A research program does not constitute a universal prescription.
 Source: https://pubmed.ncbi.nlm.nih.gov/25771249/
 
