@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
-import {performance} from 'node:perf_hooks';
+import {setTimeout as delay} from 'node:timers/promises';
+import {performance,monitorEventLoopDelay} from 'node:perf_hooks';
 import {makeServer} from '../services/voce-platform/server.mjs';
 const token=randomBytes(32).toString('hex');
 const server=makeServer({token});
@@ -29,6 +30,26 @@ try {
  assert.ok(batch.includes(429),'authentication budget must reject excess requests');
  const cpu=process.cpuUsage(cpuStart);
  console.log(JSON.stringify({scope:'local bounded concurrent authentication; no provider calls',requests:batch.length,rateLimited:batch.filter(x=>x===429).length,wallMs:performance.now()-wallStart,cpuMs:(cpu.user+cpu.system)/1000}));
+ const histogram=monitorEventLoopDelay({resolution:10});
+ histogram.enable();
+ const sustainedStart=process.cpuUsage();
+ const counts={403:0,429:0};
+ try{
+  for(let round=0;round<20;round++){
+   await Promise.all(Array.from({length:8},async()=>{
+    const response=await fetch(url,{headers:{authorization:'Bearer '+'x'.repeat(token.length)}});
+    assert.ok(response.status===403||response.status===429);
+    counts[response.status]++;await response.text();
+   }));
+   await delay(100);
+  }
+ }finally{histogram.disable();}
+ assert.ok(counts[429]>0);
+ const sustainedCpu=process.cpuUsage(sustainedStart);
+ await delay(4500);
+ const recovered=await fetch(url,{headers:{authorization:'Bearer '+token}});
+ assert.equal(recovered.status,404);await recovered.text();
+ console.log(JSON.stringify({scope:'bounded local sustained invalid authentication and recovery',requests:160,counts,cpuMs:(sustainedCpu.user+sustainedCpu.system)/1000,eventLoopP99Ms:histogram.percentile(99)/1e6,recovery:'PASS'}));
  samples.sort((a,b)=>a-b);
  console.log(JSON.stringify({scope:'local HTTP authentication; no provider calls',n:samples.length,p50Ms:samples[5],p95Ms:samples[11],negativeCases:3}));
 } finally {await new Promise(resolve=>server.close(resolve));}
