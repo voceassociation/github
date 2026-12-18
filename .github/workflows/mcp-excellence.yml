@@ -6,6 +6,7 @@ on:
       - 'voce-public-mcp.mjs'
       - 'tests/mcp-excellence-vocabulary.mjs'
       - 'tests/mcp-excellence-protocol.mjs'
+      - 'tests/mcp-excellence-fuzz.mjs'
       - 'tests/mcp-excellence-latency.mjs'
       - 'tests/mcp-excellence-dnssec.mjs'
       - '.github/workflows/mcp-excellence.yml'
@@ -24,6 +25,7 @@ jobs:
       - run: node --check voce-public-mcp.mjs && node tests/mcp-excellence-vocabulary.mjs
 
       - run: node tests/mcp-excellence-protocol.mjs
+      - run: node tests/mcp-excellence-fuzz.mjs
 
       - name: Public production baseline (read-only)
         env:
