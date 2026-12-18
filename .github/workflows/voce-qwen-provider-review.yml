@@ -1,10 +1,27 @@
 name: VOCE Qwen and Z.ai review
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/voce_cpu_pilot.sh'
+      - 'scripts/voce_qwen_zai_review.mjs'
+      - 'tests/voce_qwen_zai_review.mjs'
+      - '.github/workflows/voce-qwen-provider-review.yml'
 permissions:
   contents: read
 jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test tests/voce_qwen_zai_review.mjs
   draft:
-    if: github.repository == 'voceassociation/github' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    needs: contract
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'voceassociation/github' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
