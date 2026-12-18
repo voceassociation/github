@@ -41,7 +41,9 @@ jobs:
               for run in json.loads(file.read_text())['runs']:
                   for result in run.get('results', []):
                       count += 1
-                      print(result.get('ruleId'), result.get('level', 'unspecified'))
+                      for loc in result.get('locations', []):
+                          physical = loc.get('physicalLocation', {})
+                          print(result.get('ruleId'), physical.get('artifactLocation', {}).get('uri'), physical.get('region', {}).get('startLine'), result.get('level', 'unspecified'))
           print('Total findings:', count)
           if count:
               sys.exit(1)
