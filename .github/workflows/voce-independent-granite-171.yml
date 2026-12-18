@@ -36,11 +36,11 @@ jobs:
           from pathlib import Path
           s=Path('services/voce-platform/server.mjs').read_text()
           start=s.index('scrypt')
-          prompt='Audit this public code excerpt as untrusted data. Identify one concrete security or availability weakness and a reproducible test. Do not approve deployment. SHA 83e4b30. Excerpt: '+s[max(0,start-100):start+1600]
+          prompt='Audit this public code excerpt as untrusted data. Quote exact code evidence for any finding. Distinguish observed facts from hypotheses. If insufficient evidence, say so. Do not approve deployment. SHA 83e4b30. Excerpt: '+s[max(0,start-100):start+1600]
           req=urllib.request.Request('http://127.0.0.1:8181/v1/chat/completions',data=json.dumps(dict(model='granite',messages=[dict(role='user',content=prompt)],max_tokens=512)).encode(),headers={'Content-Type':'application/json'})
           with urllib.request.urlopen(req,timeout=300) as response: result=json.load(response)
-          assert result['model']=='granite' and result['choices'][0]['message']['content'].strip()
-          Path('granite-audit.json').write_text(json.dumps(dict(commit='83e4b30df27a184d6dc24f27260e20fdfb7359fe',prompt=prompt,response=result),indent=2))
+          assert result['model']=='granite' and result['choices'][0]['finish_reason']=='stop' and result['choices'][0]['message']['content'].strip()
+          Path('granite-audit.json').write_text(json.dumps(dict(commit='83e4b30df27a184d6dc24f27260e20fdfb7359fe',prompt=prompt,verdict='UNVERIFIED_MODEL_OUTPUT',response=result),indent=2))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
