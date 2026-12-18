@@ -18,6 +18,16 @@ try {
  for(const headers of [{},{authorization:'Bearer '+ 'x'.repeat(token.length)},{authorization:'Bearer '+token,origin:'https://example.com'}]){
   const r=await fetch(url,{headers});assert.equal(r.status,403);await r.text();
  }
+ const cpuStart=process.cpuUsage();
+ const wallStart=performance.now();
+ const batch=await Promise.all(Array.from({length:16},async(_,i)=>{
+  const response=await fetch(url,{headers:{authorization:'Bearer '+(i%2?token:'x'.repeat(token.length))}});
+  const status=response.status;await response.text();
+  assert.equal(status,i%2?404:403);
+  return status;
+ }));
+ const cpu=process.cpuUsage(cpuStart);
+ console.log(JSON.stringify({scope:'local bounded concurrent authentication; no provider calls',requests:batch.length,wallMs:performance.now()-wallStart,cpuMs:(cpu.user+cpu.system)/1000}));
  samples.sort((a,b)=>a-b);
  console.log(JSON.stringify({scope:'local HTTP authentication; no provider calls',n:samples.length,p50Ms:samples[5],p95Ms:samples[11],negativeCases:3}));
 } finally {await new Promise(resolve=>server.close(resolve));}
