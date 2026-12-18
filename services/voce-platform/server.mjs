@@ -1,5 +1,5 @@
 import {createServer} from 'node:http';
-import {timingSafeEqual,createHash,scryptSync,randomBytes,randomUUID} from 'node:crypto';
+import {timingSafeEqual,createHash,scryptSync,scrypt,randomBytes,randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {evaluate} from '../../quantum-sdk/voce_quantum_eval.mjs';
 import {configuredWorkers,selectWorkers,makeAdapter} from '../../scripts/voce_network.mjs';
@@ -11,7 +11,8 @@ export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter}
  if(typeof token!=='string'||token.length<32)throw Error('Set a strong VOCE_API_TOKEN (32+ characters)');
  const salt=randomBytes(32);
  const expected=scryptSync('Bearer '+token,salt,32);
- const matches=value=>typeof value==='string'&&value.length===token.length+7&&timingSafeEqual(scryptSync(value,salt,32),expected);
+ const matches=value=>new Promise((resolve,reject)=>scrypt(value,salt,32,(error,key)=>error?reject(error):resolve(timingSafeEqual(key,expected))));
+ let authInFlight=0;
  let busy=false;
  // Global bounded authentication budget; loopback operator service only.
  let authCredits=20, authUpdated=performance.now();
@@ -19,8 +20,9 @@ export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter}
  return createServer(async(req,res)=>{
  const send=(status,body)=>{res.writeHead(status,{'content-type':'application/json','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(JSON.stringify(body))};
  if(req.headers.origin||typeof req.headers.authorization!=='string'||req.headers.authorization.length!==token.length+7)return send(403,{error:'forbidden'});
- if(!allowAuth())return send(429,{error:'authentication rate limited'});
- if(!matches(req.headers.authorization))return send(403,{error:'forbidden'});
+ if(authInFlight>=2||!allowAuth())return send(429,{error:'authentication rate limited'});
+ authInFlight++;
+ try{if(!await matches(req.headers.authorization))return send(403,{error:'forbidden'});}catch{return send(503,{error:'authentication unavailable'});}finally{authInFlight--;}
  if(req.method!=='POST'||!['/v1/compute','/v1/inference'].includes(req.url))return send(404,{error:'not found'});
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(415,{error:'JSON required'});
  if(busy)return send(429,{error:'one execution at a time'});
