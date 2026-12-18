@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {performance} from 'node:perf_hooks';
+const endpoint=process.env.MCP_ENDPOINT;
+assert.ok(endpoint,'Set MCP_ENDPOINT to the verified public endpoint');
+const u=new URL(endpoint);assert.equal(u.origin,'https://voce.life');assert.ok(!u.search&&!u.hash&&!u.username&&!u.password);
+let id=0,session,version='2025-11-25';
+const samples=[],errors=[];
+async function rpc(method,params,notification=false){
+ const start=performance.now();
+ const headers={'content-type':'application/json',accept:'application/json, text/event-stream','mcp-protocol-version':version};
+ if(session)headers['mcp-session-id']=session;
+ const body={jsonrpc:'2.0',method,params};if(!notification)body.id=++id;
+ const r=await fetch(u,{method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(10000)});
+ assert.ok(r.ok,'HTTP '+r.status);session=r.headers.get('mcp-session-id')||session;
+ if(notification)return;
+ const j=await r.json();assert.equal(j.id,body.id);assert.ok(j.result&&!j.error&&!j.result.isError);
+ samples.push({method,ms:Math.round(performance.now()-start)});return j.result;
+}
+try{
+ const init=await rpc('initialize',{protocolVersion:version,capabilities:{},clientInfo:{name:'voce-excellence-probe',version:'1.0.0'}});version=init.protocolVersion;
+ await rpc('notifications/initialized',{},true);
+ await rpc('tools/list',{});
+ for(let i=0;i<5;i++){const s=await rpc('tools/call',{name:'search',arguments:{query:'agent identity'}});const hit=s.structuredContent?.results?.[0];assert.ok(hit?.id);await rpc('tools/call',{name:'fetch',arguments:{id:hit.id}})}
+}catch(e){errors.push(String(e.message));process.exitCode=1}
+const sorted=samples.map(x=>x.ms).sort((a,b)=>a-b);const q=p=>sorted.length?sorted[Math.ceil(p*sorted.length)-1]:null;
+console.log(JSON.stringify({observedAt:new Date().toISOString(),region:process.env.PROBE_REGION||'unknown',sampleCount:samples.length,p50Ms:q(.5),p95Ms:q(.95),samples,errors,scope:'single runner; JSON transport; not native client or uptime evidence'},null,2));
