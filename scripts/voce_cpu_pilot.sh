@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ ${1:-} == --zai-review ]]; then
-  node scripts/voce_qwen_zai_review.mjs --check-config
+  echo 'Use --qwen-draft, then run the separate --review step.' >&2
+  exit 2
 fi
 work=$(mktemp -d)
 pids=()
@@ -31,7 +32,7 @@ start_server() {
   tail -30 "$work/server-$2.log" >&2
   return 1
 }
-if [[ ${1:-} != --zai-review ]]; then
+if [[ ${1:-} != --qwen-draft ]]; then
   fetch_verified "https://huggingface.co/unsloth/Ministral-3-8B-Instruct-2512-GGUF/resolve/b124e4cf94e9c6283d27610671cb1d61da756696/$m.gguf" "$m.gguf" 35a2631dda44a5715a5d47e6acc3c683ea9e81b6cbe3e4203d44a13cd131ccd0
   start_server "$m" 8081
 fi
@@ -41,8 +42,8 @@ if [[ ${1:-} == --check-copy ]]; then
 fi
 fetch_verified "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/$q.gguf" "$q.gguf" d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
 start_server "$q" 8082
-if [[ ${1:-} == --zai-review ]]; then
-  node scripts/voce_qwen_zai_review.mjs
+if [[ ${1:-} == --qwen-draft ]]; then
+  node scripts/voce_qwen_zai_review.mjs --draft
   exit
 fi
 if [[ ${1:-} == --profiles ]]; then
