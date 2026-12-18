@@ -22,3 +22,9 @@ jobs:
       - run: node --check voce-public-mcp.mjs && node tests/mcp-excellence-vocabulary.mjs
 
       - run: node tests/mcp-excellence-protocol.mjs
+
+      - name: Public production baseline (read-only)
+        env:
+          MCP_ENDPOINT: https://voce.life/mcp
+          PROBE_REGION: GitHub-hosted runner (region unverified)
+        run: node tests/mcp-excellence-latency.mjs
