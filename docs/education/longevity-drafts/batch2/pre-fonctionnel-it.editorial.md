@@ -31,7 +31,7 @@ La DXA produce una stima della massa magra appendicolare, che non è una misura 
 La BIA è più accessibile e meno costosa, ma i suoi risultati sono molto sensibili allo stato idrico, alla temperatura della pelle, alla recente alimentazione e alla presenza di edemi. Le sue equazioni di previsione derivano da popolazioni specifiche, e la loro trasmissione a soggetti anziani fragili rimane discussa. Le stime di BIA e DXA non sono automaticamente scambiabili.
 
 ### Dynamometria di pregiudizio
-La misurazione della forza di pregiudizio è semplice, veloce e riproduttibile. Tuttavia rimane dipendente dalla tecnica, dal lato misurato, dal dolore articolario, dalla motivazione e dall'apprendimento. Esplora un segmento (la mano) e extrapolare alla forza globale deve essere fatto con cautela. Valori bassi non stabiliscono da soli un diagnosi di sarcopenia.
+La misurazione della forza di prensione è semplice, veloce e riproduttibile. Tuttavia rimane dipendente dalla tecnica, dal lato misurato, dal dolore articolario, dalla motivazione e dall'apprendimento. Esplora un segmento (la mano) e extrapolare alla forza globale deve essere fatto con cautela. Valori bassi non stabiliscono da soli un diagnosi di sarcopenia.
 
 ### SPPB (Short Physical Performance Battery) – Batteria di prestazioni fisiche brevi
 Il SPPB combina equilibrio, velocità di cammino e sollevamento della sedia. Esplora le prestazioni funzionali piuttosto che la sarcopenia stessa. Le sue prestazioni variano con l'apprendimento, il dolore, la paura di cadere, l'ambiente di passaggio. Un SPPB basso segna una ridotta prestazione nelle condizioni di prova; le sue cause non sono determinate dal punteggio.
@@ -54,7 +54,7 @@ La potenza traduzisce la velocità con la quale viene fornito un lavoro meccanic
 
 Una misurazione ripetuta dà più contesto di un risultato isolato, a condizione che il protocollo sia abbastanza comparabile. Una variazione apparente può corrispondere a un cambiamento biologico, a un apprendimento del test, a un dolore transitorio, alla stanchezza o a un cambiamento dell'instrumento. Prima di attribuire un cambiamento all'invecchiamento o a un intervento, il lettore deve esaminare il metodo, la precisione e le circostanze di misura. Un risultato puntuale non è sufficiente per determinare una traiettoria.
 
-La forza di pregiudizio è particolarmente utile per illustrare la differenza tra il risultato e l'interpretazione. Un protocollo può specificare l'apparecchio, la posizione, il lato misurato, il numero di test e il modo di sintetizzare i risultati. Ma la capacità di una persona di manipolare l'apparecchio può essere limitata da un dolore alla mano, un disturbo neurologico, un difetto di comprensione o una lesione. Il risultato rimane un'osservazione da comprendere; non fornisce in se stesso un'etiologia. Lo stesso principio vale per un test di sollevamento della sedia, fortemente dipendente dall'altezza del sedile, dalle limitazioni articolari, dall'equilibrio e dalle condizioni di sicurezza.
+La forza di prensione è particolarmente utile per illustrare la differenza tra il risultato e l'interpretazione. Un protocollo può specificare l'apparecchio, la posizione, il lato misurato, il numero di test e il modo di sintetizzare i risultati. Ma la capacità di una persona di manipolare l'apparecchio può essere limitata da un dolore alla mano, un disturbo neurologico, un difetto di comprensione o una lesione. Il risultato rimane un'osservazione da comprendere; non fornisce in se stesso un'etiologia. Lo stesso principio vale per un test di sollevamento della sedia, fortemente dipendente dall'altezza del sedile, dalle limitazioni articolari, dall'equilibrio e dalle condizioni di sicurezza.
 
 Una velocità di cammino è un risultato funzionale legato a diversi sistemi. Il valore ottenuto dipende in particolare dalla lunghezza del percorso, dal ritmo richiesto, dall'aiuto per la cammino e dall'ambiente. La capacità di camminare in laboratorio non è identica alla possibilità di muoversi in un quartiere senza trotoio accessibile, di prendere un trasporto pubblico o di tornare a casa con corse. Il quadro ICOPE ricorda l'interesse di esaminare queste dimensioni nel percorso della persona.
 
@@ -102,7 +102,7 @@ Un programma comparativo deve essere analizzato secondo il suo criterio principa
 
 ## Fiche di interpretazione pedagogica
 
-Figura 1: Forza di pregiudizio. Identificare l'apparecchio, la posizione, la mano e le condizioni. Un dolore o un difetto di comprensione può modificare la misura. Nessun punteggio isolato consente di stabilire una causa.
+Figura 1: forza di prensione. Identificare l'apparecchio, la posizione, la mano e le condizioni. Un dolore o un difetto di comprensione può modificare la misura. Nessun punteggio isolato consente di stabilire una causa.
 
 Figura 2: Alzare la sedia. Distinguere il risultato del compito e attribuire a un meccanismo muscolare. L'altezza del sedile, il dolore, la tecnica e l'equilibrio interviene. La sicurezza è una condizione di valutazione professionale.
 
@@ -258,7 +258,7 @@ Risposta: A. Spiegazione: Ci sono molte cause possibili; il corso non consente d
 
 QCM 6: Quale dimensione misura direttamente la DXA nella pratica della composizione corporea?
 
-A. La forza di pregiudizio
+A. La forza di prensione
 B. Una stima della massa magra
 C. La velocità di cammino
 D. Il rischio individuale di caduta
