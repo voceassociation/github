@@ -22,7 +22,8 @@ try{
  await rpc('notifications/initialized',{},true);
  const list=await rpc('tools/list',{});
  console.log(JSON.stringify({toolContract:list.tools.map(t=>({name:t.name,annotations:t.annotations,parameters:Object.entries(t.inputSchema?.properties||{}).map(([name,p])=>({name,description:!!p.description,examples:!!p.examples?.length})),outputSchema:!!t.outputSchema}))}));
- for(let i=0;i<5;i++){const s=await rpc('tools/call',{name:'search',arguments:{query:'agent identity'}});const hit=s.structuredContent?.results?.[0];assert.ok(hit?.id);await rpc('tools/call',{name:'fetch',arguments:{id:hit.id}})}
+ const pairs=Number(process.env.PROBE_PAIRS||5);assert.ok(Number.isInteger(pairs)&&pairs>=5&&pairs<=50);
+ for(let i=0;i<pairs;i++){const s=await rpc('tools/call',{name:'search',arguments:{query:'agent identity'}});const hit=s.structuredContent?.results?.[0];assert.ok(hit?.id);await rpc('tools/call',{name:'fetch',arguments:{id:hit.id}});if(pairs>5)await new Promise(resolve=>setTimeout(resolve,200))}
 }catch(e){errors.push(String(e.message));process.exitCode=1}
 const sorted=samples.map(x=>x.ms).sort((a,b)=>a-b);const q=p=>sorted.length?sorted[Math.ceil(p*sorted.length)-1]:null;
-console.log(JSON.stringify({observedAt:new Date().toISOString(),region:process.env.PROBE_REGION||'unknown',sampleCount:samples.length,p50Ms:q(.5),p95Ms:q(.95),samples,errors,security,scope:'single runner; JSON transport; not native client or uptime evidence'},null,2));
+console.log(JSON.stringify({observedAt:new Date().toISOString(),region:process.env.PROBE_REGION||'unknown',sampleCount:samples.length,p50Ms:q(.5),p95Ms:q(.95),p99Ms:q(.99),maxMs:q(1),samples,errors,security,scope:'single runner; JSON transport; not native client or uptime evidence'},null,2));
