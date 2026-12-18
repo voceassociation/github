@@ -1,0 +1,22 @@
+name: MCP Excellence OpenSSF
+on:
+  push:
+    branches: ['voce/mcp-excellence-20261217']
+permissions:
+  contents: read
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: OpenSSF Scorecard
+        uses: docker://ghcr.io/ossf/scorecard-action@sha256:1e1481c65fc2407d3fd6ab18a23c741eb4d1c0d9359ebafc4b3ab13aa61d8627
+        env:
+          INPUT_RESULTS_FILE: scorecard.json
+          INPUT_RESULTS_FORMAT: json
+          INPUT_REPO_TOKEN: ${{ github.token }}
+          INPUT_PUBLISH_RESULTS: 'false'
+          INPUT_FILE_MODE: archive
+          INPUT_INTERNAL_DEFAULT_TOKEN: ${{ github.token }}
+      - name: Report
+        run: cat scorecard.json
