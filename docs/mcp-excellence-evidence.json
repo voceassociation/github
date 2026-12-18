@@ -257,5 +257,28 @@
     },
     "scope": "bounded loopback test on separate CI runners; fewer expensive authentications completed, not per-request efficiency or production cost savings",
     "remaining": "legitimate traffic fairness, sustained load, final SAST and ARGOS"
+  },
+  "asyncAuthentication": {
+    "status": "PASS",
+    "commit": "02733a0ae21d765492973de6f2ac02f3811a9f71",
+    "run": 50344153538,
+    "job": 155304253834,
+    "burst": {
+      "requests": 16,
+      "rateLimited": 14,
+      "cpuMs": 107.172,
+      "wallMs": 57.060179
+    },
+    "sustained": {
+      "requests": 160,
+      "rejected403": 20,
+      "limited429": 140,
+      "cpuMs": 862.037,
+      "eventLoopP99Ms": 11.173887,
+      "recovery": "PASS"
+    },
+    "sequentialAuthP95Ms": 371.969331,
+    "publicMcpBaselineP95Ms": 311,
+    "limitations": "Separate CI runners; reduced completed cryptographic work, not unit cost improvement. Mixed valid traffic also throttled; sequential latency regression requires repeat measurement. No production or DDoS certification. SAST pending."
   }
 }
