@@ -19,6 +19,7 @@ jobs:
           GONOSUMDB: ''
           GOPRIVATE: ''
         run: go install github.com/ossf/scorecard/v5@v5.7.0
+      # Repeat production baseline; candidate branch is not deployed.
       - name: Scan public default branch
         env:
           GITHUB_AUTH_TOKEN: ${{ github.token }}
