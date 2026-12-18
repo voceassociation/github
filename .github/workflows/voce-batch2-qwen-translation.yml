@@ -1,0 +1,95 @@
+name: VOCE batch 2 - specialized translation recovery
+on:
+  push:
+    branches: [education/batch2-qwen-translation-20261216]
+    paths: ['.github/workflows/voce-batch2-qwen-translation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-batch2-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/education/batch2-qwen-translation-20261216'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        course: [pre-neuro, pre-immunite, pre-fonctionnel]
+        language: [en, it]
+        exclude:
+          - course: pre-neuro
+            language: en
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU translation runtime
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.51.3 sentencepiece==0.2.0 pyflakes==3.4.0
+      - name: Translate full French master with M2M100
+        env:
+          COURSE: ${{ matrix.course }}
+          LANGUAGE: ${{ matrix.language }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          python -m py_compile scripts/translate-voce-batch2-m2m.py
+          python -m pyflakes scripts/translate-voce-batch2-m2m.py > /tmp/translation-lint.txt 2>&1 || true
+          cat /tmp/translation-lint.txt
+          if grep -q 'undefined name' /tmp/translation-lint.txt; then exit 1; fi
+          python scripts/translate-voce-batch2-m2m.py "$COURSE" "$LANGUAGE"
+          python docs/education/longevity-drafts/check_unicode.py --self-test translation-drafts
+      - name: Store translation draft and review flags
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-${{ matrix.course }}-${{ matrix.language }}-draft
+          path: translation-drafts/
+          if-no-files-found: warn
+          retention-days: 3
+  collect:
+    needs: translate
+    if: success() && github.ref == 'refs/heads/education/batch2-qwen-translation-20261216'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voce-*-draft
+          path: recovered
+          merge-multiple: true
+      - name: Recover already successful English neurological draft
+        uses: actions/download-artifact@v4
+        with:
+          name: voce-pre-neuro-en-draft
+          run-id: 49893826829
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Save all six drafts to the isolated working branch
+        run: |
+          set -euo pipefail
+          dest=docs/education/longevity-drafts/batch2
+          for course in pre-neuro pre-immunite pre-fonctionnel; do
+            for lang in en it; do
+              f="$course-$lang"
+              test -s "recovered/$f.editorial.md"
+              test -s "recovered/$f.review.json"
+              cp "recovered/$f.editorial.md" "$dest/"
+              cp "recovered/$f.review.json" "$dest/"
+            done
+          done
+          git config user.name "VOCE translation automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"/*-en.editorial.md "$dest"/*-it.editorial.md "$dest"/*-en.review.json "$dest"/*-it.review.json
+          git commit -m "education: save six machine translation drafts for bilingual and ARGOS review"
+          git push origin HEAD:refs/heads/education/batch2-qwen-translation-20261216
