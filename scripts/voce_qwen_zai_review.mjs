@@ -8,22 +8,29 @@ async function complete(url, model, messages, headers = {}, request = fetch) {
   const response = await request(url, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(300000),
     headers: { 'Content-Type': 'application/json', ...headers },
-    body: JSON.stringify({ model, messages, max_tokens: 512 })
+    body: JSON.stringify({
+      model, messages, max_tokens: 1024,
+      ...(model === qwen ? { chat_template_kwargs: { enable_thinking: false } } : { thinking: { type: 'disabled' } })
+    })
   });
   if (!response.ok) throw new Error(model + ' returned HTTP ' + response.status);
   const data = await response.json();
   const choice = data.choices?.[0];
   const content = choice?.message?.content;
-  if (typeof data.model !== 'string' || !data.model.trim() || data.model !== model || choice?.finish_reason !== 'stop' || typeof content !== 'string' || !content.trim()) {
-    throw new Error('Incomplete or unexpected response from ' + model);
+  if (data.model !== model) throw new Error('Unexpected model for ' + model);
+  if (choice?.finish_reason !== 'stop') {
+    const finish = ['length', 'content_filter', 'tool_calls'].includes(choice?.finish_reason) ? choice.finish_reason : 'unknown';
+    throw new Error('Incomplete response from ' + model + ' (finish_reason=' + finish + ')');
   }
+  if (typeof content !== 'string' || !content.trim()) throw new Error('Empty completion from ' + model);
   return { model: data.model, requestedModel: model, id: data.id, completedAt: new Date().toISOString(), content };
 }
 
 export async function writeDraft(mission, request = fetch) {
   if (!mission.trim() || mission.length > 2400) throw new Error('Invalid public mission');
   const draft = await complete('http://127.0.0.1:8082/v1/chat/completions', qwen,
-    [{ role: 'user', content: mission }], {}, request);
+    [{ role: 'system', content: 'Answer directly in at most 120 words. Give concrete, measurable criteria.' },
+      { role: 'user', content: mission }], {}, request);
   return { mission, draft };
 }
 
