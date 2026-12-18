@@ -86,7 +86,7 @@
   function load(){
     try{
       const x=JSON.parse(localStorage.getItem(KEY)||"{}");
-      if(x&&typeof x==="object"){saved=x.controls||{};maturity=x.maturity||"A2";updatedAt=x.updated_at||null;}
+      if(x&&typeof x==="object"){saved=x.controls||{};maturity=Object.hasOwn(LEVEL_ORDER,x.maturity)?x.maturity:"A2";updatedAt=x.updated_at||null;}
     }catch(e){}
   }
   function applyUrlContext(){
@@ -94,8 +94,8 @@
     const m=(params.get("maturity")||"").toUpperCase();
     const l=(params.get("lens")||"").toLowerCase();
     const d=(params.get("domain")||"").toLowerCase();
-    if(LEVEL_ORDER[m]!==undefined) maturity=m;
-    if(LENSES[l]) lens=l;
+    if(Object.hasOwn(LEVEL_ORDER,m)) maturity=m;
+    if(Object.hasOwn(LENSES,l)) lens=l;
     if(d==="all"||Object.prototype.hasOwnProperty.call(DOMAIN_LABELS,d)) domain=d;
   }
 
@@ -114,7 +114,7 @@
   function criticalityLabel(c){return T[c]||c;}
 
   function domainLabel(id){return DOMAIN_LABELS[id]||data.domains.find(x=>x.id===id)?.name||id;}
-  function controlUrl(id){return (lang==="en"?"":"/"+lang)+"/agent-conformance/controls/"+String(id).toLowerCase();}
+  function controlUrl(id){return (lang==="en"?"":"/"+lang)+"/agent-conformance/controls/"+encodeURIComponent(String(id).toLowerCase());}
   function lensUrl(){return (lang==="en"?"":"/"+lang)+"/agent-conformance/lens/"+lens+"/"+maturity.toLowerCase();}
   function evidenceDepth(active){
     const assessed=active.filter(c=>STATE_ORDER[stateOf(c.id)]>=0);
@@ -163,9 +163,9 @@
     const map=data.domains.map(d=>{
       const cs=active.filter(c=>c.domain===d.id),crit=cs.filter(isCriticalGap).length,met=cs.filter(meets).length;
       const pct=cs.length?Math.round(met/cs.length*100):0;
-      return '<button type="button" class="cf-orbit-node '+(crit?'has-gap':'')+'" data-domain-jump="'+d.id+'"><b>'+esc(domainLabel(d.id))+'</b><span>'+met+'/'+cs.length+'</span><i style="--p:'+pct+'%"></i></button>';
+      return '<button type="button" class="cf-orbit-node '+(crit?'has-gap':'')+'" data-domain-jump="'+esc(d.id)+'"><b>'+esc(domainLabel(d.id))+'</b><span>'+met+'/'+cs.length+'</span><i style="--p:'+pct+'%"></i></button>';
     }).join("");
-    const critical=lensGaps.length?lensGaps.slice(0,5).map(c=>'<a href="'+controlUrl(c.id)+'"><b>'+esc(c.id)+'</b><span>'+esc(c.title)+'</span><em>'+T.openControl+' →</em></a>').join(""):'<p>'+T.noLensGaps+'</p>';
+    const critical=lensGaps.length?lensGaps.slice(0,5).map(c=>'<a href="'+esc(controlUrl(c.id))+'"><b>'+esc(c.id)+'</b><span>'+esc(c.title)+'</span><em>'+T.openControl+' →</em></a>').join(""):'<p>'+T.noLensGaps+'</p>';
     const shareUrl=lensUrl();
     box.innerHTML='<div class="cf-cockpit-head"><div><span class="eyebrow">'+T.cockpit+'</span><h3>'+esc(MATURITY_LABELS[maturity])+' · '+esc(lensLabels[lens])+'</h3><p>'+T.cockpitDeck+'</p></div>'
       +'<div class="cf-lenses">'+Object.entries(lensLabels).map(([id,label])=>'<button type="button" data-lens="'+id+'" class="'+(lens===id?'is-active':'')+'">'+esc(label)+'</button>').join("")+'</div></div>'
@@ -173,7 +173,7 @@
       +'<article class="cf-signature"><span>'+T.evidenceSignature+'</span><strong>'+depth+'%</strong><div>'+signature+'</div></article>'
       +'<article class="cf-map"><span>'+T.domainMap+'</span><div>'+map+'</div></article>'
       +'<article class="cf-critical-path"><span>'+T.criticalPath+' · '+esc(lensLabels[lens])+'</span><div>'+critical+'</div></article></div>'
-      +'<div class="cf-sharebar"><span>'+T.lensFocus+': '+esc(lensLabels[lens])+'</span><button type="button" data-linkedin-share="'+shareUrl+'">'+T.linkedin+'</button><button type="button" data-copy-share="'+shareUrl+'">'+T.copyLink+'</button><button type="button" data-native-share="'+shareUrl+'">'+T.share+'</button></div>';
+      +'<div class="cf-sharebar"><span>'+T.lensFocus+': '+esc(lensLabels[lens])+'</span><button type="button" data-linkedin-share="'+esc(shareUrl)+'">'+T.linkedin+'</button><button type="button" data-copy-share="'+esc(shareUrl)+'">'+T.copyLink+'</button><button type="button" data-native-share="'+esc(shareUrl)+'">'+T.share+'</button></div>';
     box.querySelectorAll("[data-lens]").forEach(btn=>btn.addEventListener("click",()=>{lens=btn.dataset.lens;renderCockpit(active,gaps,targets);}));
     box.querySelectorAll("[data-domain-jump]").forEach(btn=>btn.addEventListener("click",()=>{domain=btn.dataset.domainJump;const d=root.querySelector("#cf-domain");if(d)d.value=domain;renderControls();summary();}));
     bindShare();
@@ -192,7 +192,7 @@
       const crit=cs.filter(isCriticalGap).length;
       const met=cs.filter(meets).length;
       const cls=crit?"has-gap":(cs.length&&met===cs.length?"is-ready":"");
-      return '<button type="button" class="cf-domain-chip '+cls+(domain===d.id?' is-active':'')+'" data-domain="'+d.id+'"><b>'+esc(domainLabel(d.id))+'</b><span>'+met+'/'+cs.length+(crit?' · '+crit+' '+T.criticalGaps.toLowerCase():'')+'</span></button>';
+      return '<button type="button" class="cf-domain-chip '+cls+(domain===d.id?' is-active':'')+'" data-domain="'+esc(d.id)+'"><b>'+esc(domainLabel(d.id))+'</b><span>'+met+'/'+cs.length+(crit?' · '+crit+' '+T.criticalGaps.toLowerCase():'')+'</span></button>';
     }).join("");
     domainBox.querySelectorAll("[data-domain]").forEach(btn=>btn.addEventListener("click",()=>{domain=btn.dataset.domain;renderControls();summary();}));
     renderCockpit(active,gaps,targets);
@@ -209,7 +209,7 @@
       const opts=["not_assessed","absent","declared","documented","tested","verified_in_operation"].map(s=>'<option value="'+s+'"'+(current===s?' selected':'')+'>'+esc(labelState(s))+'</option>').join("");
       return '<article class="cf-control '+(gap?'has-critical-gap ':'')+(na?'is-na':'')+'" data-control="'+esc(c.id)+'">'
         +'<div class="cf-control-head"><div><span class="cf-id">'+esc(c.id)+'</span><span class="cf-criticality cf-'+esc(c.criticality)+'">'+esc(criticalityLabel(c.criticality))+'</span></div><span class="cf-min">'+esc(c.min_maturity)+'+</span></div>'
-        +'<h3><a href="'+controlUrl(c.id)+'">'+esc(c.title)+'</a></h3><p class="cf-normative">'+T.normative+'</p><p class="cf-question">'+esc(c.question)+'</p>'
+        +'<h3><a href="'+esc(controlUrl(c.id))+'">'+esc(c.title)+'</a></h3><p class="cf-normative">'+T.normative+'</p><p class="cf-question">'+esc(c.question)+'</p>'
         +'<div class="cf-control-meta"><div><b>'+T.owner+'</b><span>'+esc(c.owner)+'</span></div><div><b>'+T.target+'</b><span>'+esc(labelState(c.target_state))+'</span></div></div>'
         +'<details class="cf-evidence"><summary>'+T.evidence+'</summary><ul>'+ev+'</ul></details>'
         +'<div class="cf-inputs"><label><span>'+T.evidence+'</span><select data-state="'+esc(c.id)+'">'+opts+'</select></label>'
