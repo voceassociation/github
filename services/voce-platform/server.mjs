@@ -1,11 +1,13 @@
 import {createServer} from 'node:http';
-import {timingSafeEqual,createHash,randomUUID} from 'node:crypto';
+import {timingSafeEqual,createHash,createHmac,randomBytes,randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {evaluate} from '../../quantum-sdk/voce_quantum_eval.mjs';
 import {configuredWorkers,selectWorkers,makeAdapter} from '../../scripts/voce_network.mjs';
 import {routeTask} from '../../scripts/voce_agent_router.mjs';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const matches=(a,b)=>typeof a==='string'&&timingSafeEqual(Buffer.from(sha(a),'hex'),Buffer.from(sha(b),'hex'));
+const comparisonKey=randomBytes(32);
+const tokenDigest=value=>createHmac('sha256',comparisonKey).update(value).digest();
+const matches=(a,b)=>typeof a==='string'&&timingSafeEqual(tokenDigest(a),tokenDigest(b));
 const MAX=24000;
 export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter}={}){
  if(typeof token!=='string'||token.length<32)throw Error('Set a strong VOCE_API_TOKEN (32+ characters)');
