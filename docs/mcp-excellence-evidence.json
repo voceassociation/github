@@ -240,5 +240,22 @@
     "p50Ms": 24.332833,
     "p95Ms": 92.584713,
     "scope": "isolated loopback HTTP; no provider calls; wall latency not CPU or load test"
+  },
+  "authRateLimit": {
+    "status": "PASS",
+    "commit": "22e946287ba693edf448f8617f5b09856d98010d",
+    "run": 50343474196,
+    "job": 155301857896,
+    "requests": 16,
+    "rateLimited": 5,
+    "cpuMs": 402.018,
+    "wallMs": 394.736345,
+    "baseline": {
+      "run": 50342983358,
+      "cpuMs": 634.538,
+      "wallMs": 627.040223
+    },
+    "scope": "bounded loopback test on separate CI runners; fewer expensive authentications completed, not per-request efficiency or production cost savings",
+    "remaining": "legitimate traffic fairness, sustained load, final SAST and ARGOS"
   }
 }
