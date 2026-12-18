@@ -25,7 +25,7 @@ The AWGS 2025 consensus (Asian Working Group for Sarcopenia, PMID 41188603) upda
 ## 4. Limitations of evaluation methods
 
 ### DXA (biphotonic absorption)
-The DXA produces an estimate of the appendicular weak mass, which is not a direct measure of the contractile muscle. Its limits are however substantial: sensitivity to the state of hydration, inter-app and inter-software variability, reduced accessibility in routine in many contexts, exposure although low to radiation. This technique does not directly inform on intramuscular quality.
+The DXA produces an estimate of the appendicular lean mass, which is not a direct measure of the contractile muscle. Its limits are however substantial: sensitivity to the state of hydration, inter-app and inter-software variability, reduced accessibility in routine in many contexts, exposure although low to radiation. This technique does not directly inform on intramuscular quality.
 
 ### Bioimpedansmetry (BIA) and Bioimpedansmetry
 The BIA is more accessible and cheaper, but its results are very sensitive to water condition, skin temperature, recent food intake and edema presence. Its prediction equations are derived from specific populations, and their transposition to fragile elderly subjects remains discussed. The estimates of BIA and DXA are not automatically exchangable.
@@ -52,7 +52,7 @@ The power translates the speed with which a mechanical work is provided. It diff
 
 ## 7. Measures, variability and trajectory
 
-A repeated measurement gives more context than an isolated result, provided that the protocol is sufficiently comparable. A apparent variation may correspond to a biological change, to a test learning, to a transitional pain, to fatigue or to an instrument change. Before attributing a change to aging or to an intervention, the reader must examine the method, accuracy and measurement circumstances. A punctual result is not enough to determine a trajectory.
+A repeated measurement gives more context than an isolated result, provided that the protocol is sufficiently comparable. A apparent variation may correspond to a biological change, to a test learning, to a transitional pain, to fatigue or to an instrument change. Before attributing a change to aging or to an intervention, the reader must examine the method, accuracy and measurement circumstances. A single measurement is not enough to determine a trajectory.
 
 Grip strength is particularly useful for illustrating the difference between a result and its interpretation. A protocol may specify the device, position, side measured, number of attempts and method for summarizing the results. However, a person's ability to operate the device may be limited by hand pain, a neurological disorder, lack of understanding or injury. The result remains an observation to interpret; it does not in itself establish an etiology. The same principle applies to a chair-rise test, which depends substantially on seat height, joint limitations, balance and safety conditions.
 
