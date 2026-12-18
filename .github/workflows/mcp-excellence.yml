@@ -39,5 +39,8 @@ jobs:
           PROBE_REGION: GitHub-hosted runner (region unverified)
         run: node tests/mcp-excellence-latency.mjs
 
+      - name: Fresh HTTPS transport profiling
+        run: node tests/mcp-excellence-transport.mjs
+
       - name: Public DNSSEC validation
         run: node tests/mcp-excellence-dnssec.mjs
