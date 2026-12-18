@@ -229,5 +229,16 @@
     },
     "scope": "CodeQL configured default queries; not proof of absence of vulnerabilities",
     "remaining": "Measure authentication CPU and verify branch protection before ARGOS release"
+  },
+  "authenticationRegression": {
+    "status": "PASS",
+    "commit": "680a8c07ee0d3cb654e7feb8aeb7533c1e00940a",
+    "run": 50342725501,
+    "job": 155299258012,
+    "positive": 12,
+    "negative": 3,
+    "p50Ms": 24.332833,
+    "p95Ms": 92.584713,
+    "scope": "isolated loopback HTTP; no provider calls; wall latency not CPU or load test"
   }
 }
