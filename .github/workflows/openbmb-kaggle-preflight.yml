@@ -95,12 +95,18 @@ jobs:
       - name: Validate audio evidence
         run: |
           python - <<'PY'
-          import pathlib,os,json,wave
-          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"voxcpm-evidence"
+          import pathlib,os,json,wave,hashlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"voxcpm-evidence"/"voxcpm-run"
           receipt=json.loads((p/"voce-receipt.json").read_text())
-          with wave.open(str(p/"voce-test.wav"),"rb") as w:
-              assert w.getnframes()>0 and w.getframerate()>0
-              print("Audio duration seconds:",w.getnframes()/w.getframerate())
+          assert receipt["schema"]=="voce.voxcpm.synthetic.v1" and receipt["device"]=="cuda"
+          assert receipt["model"]=="openbmb/VoxCPM1.5" and receipt["revision"]=="cdaae72f8ca2d51971c93f0a02430c4209016f6b"
+          assert {r["language"] for r in receipt["results"]}=={"en","zh"} and len(receipt["results"])==2
+          for result in receipt["results"]:
+              audio=p/(result["language"]+".wav")
+              assert hashlib.sha256(audio.read_bytes()).hexdigest()==result["wav_sha256"]
+              with wave.open(str(audio),"rb") as w:
+                  assert w.getnframes()==result["samples"] and w.getframerate()==44100 and w.getnchannels()==1
+                  print(result["language"],"audio duration seconds:",w.getnframes()/w.getframerate())
           print("Provider receipt:",json.dumps(receipt))
           PY
       - uses: actions/upload-artifact@v4

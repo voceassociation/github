@@ -1,0 +1,40 @@
+{
+  "schema": "voce.voxcpm.synthetic.v1",
+  "model": "openbmb/VoxCPM1.5",
+  "revision": "cdaae72f8ca2d51971c93f0a02430c4209016f6b",
+  "model_weights_sha256": "7e97ee2cd2ca891662f7da368921df08368a616410afe67461253e4dcd3823cc",
+  "runtime_config_sha256": "f7df5d321fea33d857f34e67592c8bbdd546242ca84cf7a60762795f30cbd95a",
+  "runtime_lock_sha256": "9a031593bbcaa331daa27441deb62fe6ac4229df511ef920e7172bbd3ca5071c",
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "gpu": null,
+  "torch": "2.8.0+cpu",
+  "torchaudio": "2.8.0+cpu",
+  "cuda": null,
+  "package": "1.5.0",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "seed": 42,
+  "results": [
+    {
+      "language": "en",
+      "input_sha256": "14ea3cb1b19313f4754a2e503a4fdad891db30e24080e5055115f6cc28354463",
+      "wav_sha256": "117995be54c675d1ef42b56f720ab394a352f72eec1029a49758ba1ab9a4234a",
+      "samples": 91728,
+      "sample_rate": 44100,
+      "duration_seconds": 2.08,
+      "rms": 0.11044040015413636,
+      "peak": 0.6107180714607239,
+      "elapsed_seconds": 8.137041789000023,
+      "real_time_factor": 3.912039321634626
+    }
+  ],
+  "elapsed_seconds": 23.564287642999943,
+  "scope": "local draft-only speech",
+  "data_class": "synthetic",
+  "synthetic_test": false,
+  "semantic_quality_verified": false,
+  "production_ready": false,
+  "publication_authorized": false,
+  "provider_calls": 0,
+  "argos_verdict": null
+}

@@ -1,0 +1,37 @@
+name: VOCE technology orchestration
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/**'
+      - 'scripts/voce_qwen_zai_review.mjs'
+      - 'scripts/voce_cpu_pilot.sh'
+      - 'scripts/voce_global_slots.mjs'
+      - 'scripts/voce_quantum*.mjs'
+      - 'voce-connect/catalog.json'
+      - '.github/workflows/technology-orchestration.yml'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node integrations/openbmb/supervision.test.mjs > compatibility-report.json
+          cat compatibility-report.json
+          node scripts/voce_global_slots.mjs self-test
+          python integrations/openbmb/orchestrator.py > qualification-plan.json
+          cat qualification-plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: technology-qualification-plan
+          path: |
+            qualification-plan.json
+            compatibility-report.json
+          retention-days: 7

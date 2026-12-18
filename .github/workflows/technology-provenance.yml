@@ -1,0 +1,73 @@
+name: Technology upstream provenance
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/technology-registry.json'
+      - '.github/workflows/technology-provenance.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.registry.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: registry
+        run: |
+          python - <<'PY'
+          import json,os
+          r=json.load(open("integrations/openbmb/technology-registry.json"))["technologies"]
+          assert len(r)==12 and len({x["name"] for x in r})==12
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("matrix="+json.dumps({"include":[{"name":x["name"],"upstream":x["upstream"],"revision":x["revision"],"license":x["license"]} for x in r]},separators=(",",":")),file=f)
+          PY
+  provenance:
+    needs: discover
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify upstream repository and license metadata
+        env:
+          UPSTREAM: ${{ matrix.upstream }}
+          REVISION: ${{ matrix.revision }}
+          EXPECTED_LICENSE: ${{ matrix.license }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,re,base64,hashlib
+          repo=os.environ["UPSTREAM"]
+          assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repo)
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"VOCE-provenance"}
+          def get(path):
+              return json.load(urllib.request.urlopen(urllib.request.Request("https://api.github.com/repos/"+repo+path,headers=headers),timeout=20))
+          r=get("")
+          assert not r["private"] and not r["archived"]
+          revision=os.environ["REVISION"]
+          assert re.fullmatch(r"[0-9a-f]{40}",revision)
+          c=get("/commits/"+revision)
+          assert c["sha"]==revision
+          print(json.dumps({"repository":r["full_name"],"revision":c["sha"],"license":(r.get("license") or {}).get("spdx_id"),"production":False}))
+          expected=os.environ["EXPECTED_LICENSE"]
+          if repo in ("Tencent/WeKnora","opendatalab/MinerU"):
+              path="LICENSE" if repo=="Tencent/WeKnora" else "LICENSE.md"
+              data=get("/contents/"+path+"?ref="+revision)
+              raw=base64.b64decode(data["content"])
+              license_text=raw.decode("utf-8")
+              if repo=="Tencent/WeKnora":
+                  assert expected=="MIT AND Apache-2.0"
+                  assert "licensed under the MIT except" in license_text and "Apache-2.0" in license_text
+              else:
+                  assert expected=="LicenseRef-MinerU"
+                  assert "additional terms" in license_text and "100 million" in license_text and "USD 20 million" in license_text and "Attribution Obligation" in license_text
+              print("Pinned composite license evidence SHA256:",hashlib.sha256(raw).hexdigest())
+              print("Source license identified; model and production compliance still require review")
+          else:
+              assert (r.get("license") or {}).get("spdx_id")==expected,"License metadata mismatch; review required"
+          PY
