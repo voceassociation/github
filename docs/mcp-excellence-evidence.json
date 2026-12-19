@@ -8,12 +8,12 @@
   "axes": [
     {
       "id": "VerifyMCP",
-      "status": "PARTIAL",
+      "status": "UNVERIFIED",
       "evidence": [
         {
           "score": 72,
           "url": "https://verifymcp.io/servers/voceassociation-voce-research/voce",
-          "scope": "dated external scan; not candidate evidence"
+          "scope": "Historical reported scan; not independently verified"
         }
       ],
       "observedAt": "2026-12-15"
@@ -113,7 +113,7 @@
     },
     {
       "id": "BOTERNITY",
-      "status": "OBSERVED",
+      "status": "UNVERIFIED",
       "observedAt": "2026-12-18",
       "evidence": [
         {
@@ -126,7 +126,8 @@
           "medianMs": 165,
           "tokens": 560,
           "rank": 251,
-          "healthyServers": 40725
+          "healthyServers": 40725,
+          "scope": "Historical reported snapshot; conflicting rank/population with externalMeasurements; not independently verified"
         }
       ]
     }
@@ -136,7 +137,10 @@
     "glamaTdqs": 5,
     "openSSF": 9,
     "p95Ms": 500,
-    "availabilityPercent": 99.9
+    "availabilityPercent": 99.95,
+    "regionalP95Ms": 200,
+    "internationalP95Ms": 300,
+    "internationalP99Ms": 500
   },
   "requirements": {
     "interop": "Native client and version, initialize/list/read-only call, dated evidence; SDK tests separate",
@@ -155,7 +159,7 @@
       "checks": 3,
       "medianMs": 165,
       "url": "https://boternity.com/mcp-index/server?name=io.github.voceassociation%2Fvoce-research",
-      "scope": "published detail page; signature reported by provider not independently verified; journal also reports back online December 18, availability not established"
+      "scope": "published detail page; signature reported by provider not independently verified; journal also reports back online December 18, availability not established; conflicting historical rank/population; not independently verified"
     }
   },
   "productionSecurity": {
@@ -279,6 +283,26 @@
     },
     "sequentialAuthP95Ms": 371.969331,
     "publicMcpBaselineP95Ms": 311,
-    "limitations": "Separate CI runners; reduced completed cryptographic work, not unit cost improvement. Mixed valid traffic also throttled; sequential latency regression requires repeat measurement. No production or DDoS certification. SAST pending."
+    "limitations": "Separate CI runners; reduced completed cryptographic work, not unit cost improvement. Mixed valid traffic also throttled; sequential latency regression requires repeat measurement. No production or DDoS certification. SAST pending. Historical snapshot; subsequent SAST run 50347995540 passed; fairness remains unverified."
+  },
+  "releaseReview": {
+    "pr": 171,
+    "reviewedCandidate": "83e4b30df27a184d6dc24f27260e20fdfb7359fe",
+    "status": "PENDING",
+    "pullRequestChecks": {
+      "successful": 35,
+      "skipped": 8,
+      "failed": 0,
+      "scope": "historical candidate; skipped jobs conditional, not executed"
+    },
+    "regressionRun": 50357913309,
+    "stressRun": 50367401187,
+    "stressScope": "targeted loopback test, not faithful reproduction of model findings; artifact contents and recalculated digests not verified",
+    "modelRuns": [
+      50366245522,
+      50366254478
+    ],
+    "modelScope": "inference and structural evidence validation only; not independent approval",
+    "remaining": "Review new SHA, independent reviewer, branch protection, ARGOS signature; no production authorization"
   }
 }
