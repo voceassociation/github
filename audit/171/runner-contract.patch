@@ -1,0 +1,77 @@
+--- a/integrations/federation/argos-release-gate.mjs
++++ b/integrations/federation/argos-release-gate.mjs
+@@ -25,8 +25,26 @@
+  return readReleaseVerdict({ledgerBase:env.ARGOS_LEDGER_BASE,publicKey:env.ARGOS_PUBLIC_KEY,expected,fetcher,now});
+ }
+ 
+-export async function releaseGate(env,fetcher=fetch,now=Date.now()){
++
++// A protected runner must check current revocations AND consume the nonce
++// in one durable transaction, shared by every release worker. No local fallback.
++async function consumeVerified(v, expected, consume) {
++ assert.equal(typeof consume,"function","Protected nonce store unavailable");
++ const request = Object.freeze({
++   keyFingerprint:ARGOS_KEY_FINGERPRINT, nonce:v.nonce,
++   repository:v.repository, pr:v.pr, scope:v.scope, headSha:v.headSha, baseSha:v.baseSha,
++   ledgerCommit:expected.ledgerCommit, issuedAt:v.issuedAt, expiresAt:v.expiresAt
++ });
++ assert.equal(await consume(request),true,"Release rejected by protected runner");
++ return v;
++}
++export async function releaseGate(env,fetcher=fetch,now=Date.now(),consume){
+  assert(typeof env.ARGOS_PUBLIC_KEY==="string"&&env.ARGOS_PUBLIC_KEY.trim(),"Missing protected configuration: ARGOS_PUBLIC_KEY");
+  assertArgosKey(env.ARGOS_PUBLIC_KEY);
+- return verifyReleaseContext(env,fetcher,now);
++ const expected=JSON.parse(env.ARGOS_EXPECTED_CONTEXT);
++ assert.match(expected.ledgerCommit??"",/^[a-f0-9]{40}$/,"Protected ledger pin required");
++ const url=new URL(env.ARGOS_LEDGER_BASE);
++ assert.equal(url.pathname.split("/")[3],expected.ledgerCommit,"Wrong ledger commit");
++ const verdict=await verifyReleaseContext(env,fetcher,now);
++ return consumeVerified(verdict,expected,consume);
+ }
+--- a/integrations/federation/argos-release-gate.test.mjs
++++ b/integrations/federation/argos-release-gate.test.mjs
+@@ -5,7 +5,7 @@
+ const now=Date.parse("2026-12-14T12:00:00Z");
+ function fixture(){
+  const {privateKey,publicKey}=generateKeyPairSync("ed25519");
+- const expected={repository:"voceassociation/github",pr:152,headSha:"a".repeat(40),baseSha:"b".repeat(40),ci:[{runId:"1",conclusion:"success",artifactSha256:"c".repeat(64)},{runId:"2",conclusion:"success",artifactSha256:"d".repeat(64)}],revocationChecked:true,revokedNonces:[]};
++ const expected={repository:"voceassociation/github",pr:152,headSha:"a".repeat(40),baseSha:"b".repeat(40),ci:[{runId:"1",conclusion:"success",artifactSha256:"c".repeat(64)},{runId:"2",conclusion:"success",artifactSha256:"d".repeat(64)}],ledgerCommit:"f".repeat(40),revocationChecked:true,revokedNonces:[]};
+  const v={...expected,schema:"voce-argos-release-v1",verdict:"PASS",scope:"durable-rotation-release",anomalies:[],evidence:["https://github.com/example/test"],nonce:"e".repeat(32),issuedAt:new Date(now-1000).toISOString(),expiresAt:new Date(now+1000).toISOString()};
+  const payload=JSON.stringify(v);
+  const envelope={payload,signature:sign(null,Buffer.from(payload),privateKey).toString("base64url")};
+@@ -41,3 +41,34 @@
+  await assert.rejects(releaseGate(env,async()=>assert.fail("No fetch"),now),/Unexpected ARGOS key fingerprint/);
+  await assert.rejects(releaseGate({...env,ARGOS_PUBLIC_KEY:pem},async()=>({status:404}),now),/Verdict unavailable/);
+ });
++
++test("reject missing ledger pin or mismatched ledger commit",async()=>{
++ const {env,expected}=fixture();
++ const pem="-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAu+Wcha8oTzx4cfllCDdmgin86mWUMF5xcgbgRjNC7Bg=\n-----END PUBLIC KEY-----\n";
++ for(const ledgerCommit of [undefined,"1".repeat(40)]){
++   const settings={...env,ARGOS_PUBLIC_KEY:pem,ARGOS_EXPECTED_CONTEXT:JSON.stringify({...expected,ledgerCommit})};
++   await assert.rejects(releaseGate(settings,async()=>assert.fail("No fetch"),now),/ledger/i);
++ }
++});
++
++// Instrument an isolated local copy only. Production exports remain unchanged.
++test("post-verification step refuses missing, failing and non-atomic acknowledgements",async t=>{
++ const fs=await import("node:fs/promises");
++ const url=new URL("./fixture-"+Date.now()+".mjs",import.meta.url);
++ await fs.writeFile(url,await fs.readFile(new URL("./argos-release-gate.mjs",import.meta.url),"utf8")+"\nexport {consumeVerified};",{flag:"wx"});
++ t.after(()=>fs.unlink(url));
++ const {consumeVerified}=await import(url.href);
++ const {envelope,expected}=fixture();
++ const v=JSON.parse(envelope.payload);
++ for(const store of [undefined,async()=>false,async()=>undefined,async()=>"true",async()=>{throw Error("unavailable")}])
++   await assert.rejects(consumeVerified(v,expected,store));
++ const used=new Set();
++ const consume=async req=>{
++   assert.equal(req.ledgerCommit,expected.ledgerCommit);
++   if(used.has(req.nonce))return false;
++   used.add(req.nonce);
++   return true;
++ };
++ const results=await Promise.allSettled(Array.from({length:16},()=>consumeVerified(v,expected,consume)));
++ assert.equal(results.filter(r=>r.status==="fulfilled").length,1);
++});
