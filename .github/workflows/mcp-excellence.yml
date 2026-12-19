@@ -1,0 +1,46 @@
+name: MCP Excellence regression
+on:
+  pull_request:
+    paths:
+      - 'voce-search-vocabulary.mjs'
+      - 'voce-public-mcp.mjs'
+      - 'tests/mcp-excellence-vocabulary.mjs'
+      - 'tests/mcp-excellence-protocol.mjs'
+      - 'tests/mcp-excellence-fuzz.mjs'
+      - 'tests/mcp-excellence-auth.mjs'
+      - 'tests/mcp-excellence-local-discovery.mjs'
+      - 'tests/mcp-excellence-latency.mjs'
+      - 'tests/mcp-excellence-dnssec.mjs'
+      - '.github/workflows/mcp-excellence.yml'
+  push:
+    branches: ['voce/mcp-excellence-20261217']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: node --check voce-public-mcp.mjs && node tests/mcp-excellence-vocabulary.mjs
+
+      - run: node tests/mcp-excellence-protocol.mjs
+      - run: node tests/mcp-excellence-fuzz.mjs
+      - run: node tests/mcp-excellence-auth.mjs
+      - run: node tests/mcp-excellence-local-discovery.mjs
+
+      - name: Public production baseline (read-only)
+        env:
+          MCP_ENDPOINT: https://voce.life/mcp
+          PROBE_PAIRS: '50'
+          PROBE_HANDSHAKES: '20'
+          PROBE_REGION: GitHub-hosted runner (region unverified)
+        run: node tests/mcp-excellence-latency.mjs
+
+      - name: Fresh HTTPS transport profiling
+        run: node tests/mcp-excellence-transport.mjs
+
+      - name: Public DNSSEC validation
+        run: node tests/mcp-excellence-dnssec.mjs

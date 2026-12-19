@@ -9,7 +9,7 @@ on:
     types: [completed]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: voce-linkedin-secondary-source
@@ -17,11 +17,13 @@ concurrency:
 
 jobs:
   verify-source:
+    permissions:
+      contents: write
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: true
       - name: Validate new LinkedIn originals and build queue
@@ -37,7 +39,7 @@ jobs:
           fi
           git commit -m "Update verified LinkedIn secondary syndication queue"
           git push
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: voce-linkedin-secondary-source
           path: data/syndication/linkedin-verified-queue.json

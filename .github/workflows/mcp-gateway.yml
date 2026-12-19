@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
-      contents: write
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: python3 scripts/build-mcp-public-index.py
@@ -28,6 +28,27 @@ jobs:
       - run: node tests/mcp-dnssec-probe.mjs --self-test
       - run: npm install --ignore-scripts --no-save --no-package-lock @modelcontextprotocol/sdk@1
       - run: node tests/mcp-sdk.mjs
+      - name: Verify live MCP after Cloudflare deployment
+        if: github.event_name == 'push'
+        run: |
+          for i in $(seq 1 16); do
+            if node tests/mcp-public-probe.mjs && VOCE_MCP_LIVE=1 timeout 30s node tests/mcp-sdk.mjs; then exit 0; fi
+            node tests/mcp-public-probe.mjs https://voce.life/api/mcp || true
+            sleep 10
+          done
+          exit 1
+  save-index:
+    needs: verify
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/voce-mcp-gateway'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: python3 scripts/build-mcp-public-index.py
       - name: Save generated index to VOCE feature branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/voce-mcp-gateway'
         run: |
@@ -38,15 +59,6 @@ jobs:
             git commit -m "Generate public VOCE citation index"
             git push origin HEAD:refs/heads/feature/voce-mcp-gateway
           fi
-      - name: Verify live MCP after Cloudflare deployment
-        if: github.event_name == 'push'
-        run: |
-          for i in $(seq 1 16); do
-            if node tests/mcp-public-probe.mjs && VOCE_MCP_LIVE=1 timeout 30s node tests/mcp-sdk.mjs; then exit 0; fi
-            node tests/mcp-public-probe.mjs https://voce.life/api/mcp || true
-            sleep 10
-          done
-          exit 1
   dnssec:
     name: Public DNSSEC assurance
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -55,10 +67,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: node tests/mcp-dnssec-probe.mjs --self-test
@@ -72,10 +84,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: node tests/mcp-public-probe.mjs
