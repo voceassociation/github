@@ -19,6 +19,7 @@ node --test integrations/federation/*.test.mjs
 git apply --check "$here/runner-contract.patch"
 git apply "$here/runner-contract.patch"
 node --test integrations/federation/*.test.mjs
+node --test "$here/consumer.test.mjs"
 python3 "$here/../../tests/argos_fixture_171.py"
 if ! git -C "$ledger" cat-file -e "$authority:verdicts/171/$candidate.json" 2>/dev/null; then
   echo "BLOCKED: no verdict for 171 in this ledger snapshot" >&2
