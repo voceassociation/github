@@ -46,4 +46,10 @@ jobs:
             for(let i=1;i<series.length;i++){if(i>=40){const alarm=e>=70;const actual=series[i]>=70;if(alarm&&actual)tp++;if(alarm&&!actual)fp++;if(!alarm&&actual)fn++;if(actual)positives++;if(series[i]>=70&&series[i]-e>=30)detected++}e=.3*series[i]+.7*e}
             console.log(JSON.stringify({scope:'local injected incidents',name,tp,fp,fn,positives,concurrentResidualDetections:detected,warning:'residual detection is not advance prediction'}));
           }
+          // Evaluate incident-level detection, including normal and noisy controls.
+          for(const [name,series] of Object.entries({normal:Array.from({length:120},(_,i)=>25+4*Math.sin(i)),noisy:Array.from({length:120},(_,i)=>45+20*Math.sin(i)),burst:Array.from({length:120},(_,i)=>i%13===0?110:25),step:Array.from({length:120},(_,i)=>i<65?25:95)})){
+            let e=series[0],tp=0,fp=0,fn=0,tn=0;
+            for(let i=1;i<series.length;i++){if(i>=40){const actual=series[i]>=70;const alert=series[i]>=70; if(alert&&actual)tp++;else if(alert)fp++;else if(actual)fn++;else tn++}e=.3*series[i]+.7*e}
+            console.log(JSON.stringify({scope:'threshold detector plumbing only; labels defined by same threshold, not independent anomaly validation',name,tp,fp,fn,tn}));
+          }
           JS
