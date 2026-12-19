@@ -1,0 +1,37 @@
+name: VOCE MCP performance benchmark
+on:
+  push:
+    branches: [voce-cross-agent-audit-171]
+    paths: ['.github/workflows/voce-mcp-performance-benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e7e426d95a87dc7ec407cba937c4480af18c07d4
+          persist-credentials: false
+      - name: Compare exact lookup and predictive latency baseline
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {performance} from 'node:perf_hooks';
+          const rows=Array.from({length:15000},(_,i)=>({id:'record:'+i}));
+          rows.push({id:'record:1'});
+          const start=performance.now(), index=new Map();
+          for(const r of rows)if(!index.has(r.id))index.set(r.id,r);
+          const buildMs=performance.now()-start;
+          const ids=Array.from({length:5000},(_,i)=>i%10===0?'missing':'record:'+((i*7919)%15000));
+          for(const id of ids)assert.equal(rows.find(r=>r.id===id),index.get(id));
+          function measure(fn){for(const id of ids.slice(0,500))fn(id);const t=performance.now();for(const id of ids)fn(id);return performance.now()-t}
+          const trials=Array.from({length:7},()=>({linearMs:measure(id=>rows.find(r=>r.id===id)),mapMs:measure(id=>index.get(id))}));
+          console.log(JSON.stringify({scope:'synthetic lookup microbenchmark, not production latency',records:rows.length,queries:ids.length,buildMs,trials,equivalence:'PASS'}));
+          // Causal one-step forecasting on synthetic latency, not clinical prediction.
+          const series=Array.from({length:120},(_,i)=>30+i*.15+(i>=80?25:0)+Math.sin(i)*3);
+          let ema=series[0],prev=series[0],errEma=0,errLast=0,n=0;
+          for(let i=1;i<series.length;i++){if(i>=60){errEma+=Math.abs(series[i]-ema);errLast+=Math.abs(series[i]-prev);n++}ema=.3*series[i]+.7*ema;prev=series[i]}
+          console.log(JSON.stringify({scope:'synthetic causal forecast holdout',n,emaMAE:errEma/n,lastValueMAE:errLast/n,productionValidated:false}));
+          JS
