@@ -1,7 +1,7 @@
 name: VOCE predictive live latency pilot
 on:
   push:
-    branches: [voce-cross-agent-audit-171]
+    branches: [voce-cross-agent-audit-171, voce/mcp-excellence-20261217]
     paths: ['.github/workflows/voce-predictive-live-probe.yml']
 permissions:
   contents: read
@@ -28,6 +28,23 @@ jobs:
             if(i>=40){last+=Math.abs(samples[i]-samples[i-1]);trend+=Math.abs(samples[i]-Math.max(0,samples[i-1]+Math.max(-5,Math.min(5,samples[i-1]-samples[i-2]))));ema+=Math.abs(samples[i]-e)}
             e=.3*samples[i]+.7*e;
           }
+          // Prefix invariance: forecasts at t must be independent of observations at and after t.
+          function trace(xs){
+            const losses=[0,0,0];let smooth=.3*xs[1]+.7*xs[0];const out=[];
+            for(let i=2;i<xs.length;i++){
+              const forecasts=[xs[i-1],Math.max(0,xs[i-1]+Math.max(-5,Math.min(5,xs[i-1]-xs[i-2]))),smooth];
+              const selected=losses.indexOf(Math.min(...losses));
+              out.push({selected,forecast:forecasts[selected]});
+              for(let k=0;k<3;k++)losses[k]=.9*losses[k]+Math.abs(xs[i]-forecasts[k]);
+              smooth=.3*xs[i]+.7*smooth;
+            }return out;
+          }
+          const original=trace(samples);
+          for(let t=2;t<samples.length;t++){
+            const altered=samples.map((v,i)=>i>=t?v+1000+i:v);
+            assert.deepEqual(trace(altered).slice(0,t-1),original.slice(0,t-1));
+          }
+          console.log('PASS prefix invariance on 78 cutoffs (reference implementation)');
           // Prequential selection: choose using only previously observed errors.
           const losses=[0,0,0];let smooth=.3*samples[1]+.7*samples[0],adaptiveLoss=0,baselineLoss=0,n=0;
           const choices=[0,0,0];let tp=0,fp=0,fn=0;let emaLoss=0;
