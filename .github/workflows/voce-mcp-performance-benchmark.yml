@@ -39,4 +39,10 @@ jobs:
           let adaptive=0,persistence=0,alerts=0,falseAlerts=0;
           for(let i=60;i<series.length;i++){const f=predict(series[i-1],series[i-2]);adaptive+=Math.abs(series[i]-f);persistence+=Math.abs(series[i]-series[i-1]);if(f>=60){alerts++;if(series[i]<60)falseAlerts++}}
           console.log(JSON.stringify({scope:'synthetic exploratory holdout, not independent validation',n:60,adaptiveMAE:adaptive/60,persistenceMAE:persistence/60,alerts,falseAlerts}));
+          const scenarios={stable:i=>40+Math.sin(i)*2,ramp:i=>30+i*.4,step:i=>i<80?35:85,spike:i=>i%17===0?100:35,oscillation:i=>50+20*Math.sin(i/3)};
+          for(const [name,fn] of Object.entries(scenarios)){
+            const a=Array.from({length:120},(_,i)=>fn(i));let p=0,t=0,tp=0,fp=0,fnCount=0;
+            for(let i=60;i<a.length;i++){const f=predict(a[i-1],a[i-2]);p+=Math.abs(a[i]-a[i-1]);t+=Math.abs(a[i]-f);if(f>=60&&a[i]>=60)tp++;if(f>=60&&a[i]<60)fp++;if(f<60&&a[i]>=60)fnCount++}
+            console.log(JSON.stringify({scope:'synthetic stress scenario',name,persistenceMAE:p/60,adaptiveMAE:t/60,tp,fp,fn:fnCount}));
+          }
           JS
