@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e7e426d95a87dc7ec407cba937c4480af18c07d4
+          ref: f94621e0cd2028d070ae3f08d2c10479c3813039
           persist-credentials: false
       - name: Compare exact lookup and predictive latency baseline
         run: |
@@ -45,4 +45,15 @@ jobs:
             for(let i=60;i<a.length;i++){const f=predict(a[i-1],a[i-2]);p+=Math.abs(a[i]-a[i-1]);t+=Math.abs(a[i]-f);if(f>=60&&a[i]>=60)tp++;if(f>=60&&a[i]<60)fp++;if(f<60&&a[i]>=60)fnCount++}
             console.log(JSON.stringify({scope:'synthetic stress scenario',name,persistenceMAE:p/60,adaptiveMAE:t/60,tp,fp,fn:fnCount}));
           }
+          const {handlePublicMcp}=await import('./voce-public-mcp.mjs');
+          const record=(id,title)=>({id,title,url:'https://voce.life/atlas',text:'Public test',keywords:'atlas',kind:'topic-overview'});
+          let corpus=[record('topic:test','First'),record('topic:test','Second')];
+          const env={ASSETS:{fetch:async()=>Response.json({schema:1,records:corpus})}};
+          const fetchId=async(id,e)=>{const response=await handlePublicMcp(new Request('https://voce.life/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'fetch',arguments:{id}}})}),e);assert.equal(response.status,200);return (await response.json()).result};
+          assert.equal((await fetchId('topic:test',env)).structuredContent.title,'First');
+          assert.equal((await fetchId('topic:missing',env)).isError,true);
+          corpus=[record('topic:test','Updated')];
+          const env2={ASSETS:{fetch:async()=>Response.json({schema:1,records:corpus})}};
+          assert.equal((await fetchId('topic:test',env2)).structuredContent.title,'Updated');
+          console.log(JSON.stringify({scope:'integrated MCP handler',firstMatch:'PASS',missing:'PASS',newSnapshot:'PASS'}));
           JS
