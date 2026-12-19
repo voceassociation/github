@@ -26,3 +26,11 @@ IBM Granite 3.3 2B [job](https://github.com/voceassociation/github/actions/runs/
 ## Unresolved
 
 The independent custodian must provision the appropriate release policy and protected current revocation state for this application. A protected runner must independently verify release artifacts and atomically check revocations and record nonce consumption at promotion. Require the trusted check for main, restrict bypass and direct production deployment, and verify rollback. Re-evaluate any changed head/base and require a fresh scoped signed verdict. No production action or post-release measurements.
+
+## Follow-up, 2026-12-19 18:22 UTC — BLOCKED
+
+Unchanged PR head, base and ledger snapshot. Review 6425406128 covers the PR head only. No signature for 171. No required checks reported on application main. Audit branch changes are separate and not approved for promotion.
+
+[Hosted negative replay](https://github.com/voceassociation/github/actions/runs/50522901198/job/155891997695) on 62a9ff0ac2998cd2aa2d3cf72c620a3154aeb673 passed, ending with the expected denial. In addition to the original suites the proposed adapter in consumer.mjs was tested with the patched PR 152 gate and a temporary test pin. Missing database, missing trust, inactive key, stale state and revoked nonce were denied. One of 16 same-nonce attempts succeeded and the next connection rejected replay. This is a single-store test, not evidence of a protected runner, current authoritative revocations or cross-region consistency.
+
+[Deployment review](https://github.com/voceassociation/github/actions/runs/50522799251) against bed95c08d23cc5549e6fabdb8fb23bb70ed802a1: Qwen and Kimi matched all seven literal checks. IBM Granite missed workflow_dispatch so its job failed. All three found no explicit releaseGate, Ed25519, revocation or consumeNonce in the federation deployment job. No inference about other services from this excerpt. Deployment review remains red. No production release.
