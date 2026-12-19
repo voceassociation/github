@@ -40,4 +40,10 @@ jobs:
           }
           console.log(JSON.stringify({scope:'causal multimodel live pilot',n,adaptiveMAE:adaptiveLoss/n,persistenceMAE:baselineLoss/n,choices,tp,fp,fn,emaMAE:emaLoss/n,alertValidation:tp+fn===0?'INSUFFICIENT_POSITIVE_EVENTS':'OBSERVED',thresholdMs:70}));
           console.log(JSON.stringify({scope:'single runner live public tools/list pilot; no SLA or ranking claim',samples,holdout:40,mae:{persistence:last/40,trend:trend/40,ema:ema/40}}));
+          // Local injected incidents only; never induce failures on production.
+          for(const [name,series] of Object.entries({ramp:Array.from({length:100},(_,i)=>20+i*.8),burst:Array.from({length:100},(_,i)=>i%11===0?120:20),step:Array.from({length:100},(_,i)=>i<65?20:100)})){
+            let e=series[0],tp=0,fp=0,fn=0,detected=0,positives=0;
+            for(let i=1;i<series.length;i++){if(i>=40){const alarm=e>=70;const actual=series[i]>=70;if(alarm&&actual)tp++;if(alarm&&!actual)fp++;if(!alarm&&actual)fn++;if(actual)positives++;if(series[i]>=70&&series[i]-e>=30)detected++}e=.3*series[i]+.7*e}
+            console.log(JSON.stringify({scope:'local injected incidents',name,tp,fp,fn,positives,concurrentResidualDetections:detected,warning:'residual detection is not advance prediction'}));
+          }
           JS
