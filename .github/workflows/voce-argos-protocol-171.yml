@@ -8,6 +8,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
+    # Bound batch size for Kimi on public CPU runners.
     strategy:
       fail-fast: false
       matrix:
@@ -48,7 +49,7 @@ jobs:
           echo "$MODEL $digest"
           server=$(find "$work" -type f -name llama-server -print -quit)
           export LD_LIBRARY_PATH="$(dirname "$server")"
-          "$server" --host 127.0.0.1 --port 8181 --alias "$MODEL" -m "$work/granite.gguf" -ngl 0 -c 2048 -np 1 --no-warmup --jinja --reasoning off > "$work/server.log" 2>&1 &
+          "$server" --host 127.0.0.1 --port 8181 --alias "$MODEL" -m "$work/granite.gguf" -ngl 0 -c 2048 -np 1 --fit off -b 128 -ub 128 --no-warmup --jinja --reasoning off > "$work/server.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; rm -rf "$work"' EXIT
           for i in $(seq 1 120); do if ! kill -0 "$pid"; then tail -20 "$work/server.log"; exit 1; fi; if curl -fs http://127.0.0.1:8181/health >/dev/null; then break; fi; sleep 1; done
