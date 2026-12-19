@@ -1,0 +1,55 @@
+name: VOCE predictive live latency pilot
+on:
+  push:
+    branches: [voce-cross-agent-audit-171]
+    paths: ['.github/workflows/voce-predictive-live-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Bounded public MCP probes and causal forecast comparison
+        run: |
+          node --input-type=module <<'JS'
+          import {performance} from 'node:perf_hooks';
+          import assert from 'node:assert/strict';
+          const samples=[];
+          for(let i=0;i<80;i++){
+            const t=performance.now();
+            const r=await fetch('https://voce.life/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:i,method:'tools/list'}),signal:AbortSignal.timeout(5000),redirect:'error'});
+            assert.equal(r.status,200);const b=await r.json();assert.equal(b.id,i);assert.ok(Array.isArray(b.result.tools));
+            samples.push(performance.now()-t);
+            await new Promise(r=>setTimeout(r,1000));
+          }
+          let last=0,trend=0,ema=0;let e=samples[0];
+          for(let i=1;i<samples.length;i++){
+            if(i>=40){last+=Math.abs(samples[i]-samples[i-1]);trend+=Math.abs(samples[i]-Math.max(0,samples[i-1]+Math.max(-5,Math.min(5,samples[i-1]-samples[i-2]))));ema+=Math.abs(samples[i]-e)}
+            e=.3*samples[i]+.7*e;
+          }
+          // Prequential selection: choose using only previously observed errors.
+          const losses=[0,0,0];let smooth=.3*samples[1]+.7*samples[0],adaptiveLoss=0,baselineLoss=0,n=0;
+          const choices=[0,0,0];let tp=0,fp=0,fn=0;let emaLoss=0;
+          for(let i=2;i<samples.length;i++){
+            const forecasts=[samples[i-1],Math.max(0,samples[i-1]+Math.max(-5,Math.min(5,samples[i-1]-samples[i-2]))),smooth];
+            const selected=losses.indexOf(Math.min(...losses));
+            if(i>=40){const f=forecasts[selected];adaptiveLoss+=Math.abs(samples[i]-f);baselineLoss+=Math.abs(samples[i]-forecasts[0]);choices[selected]++;emaLoss+=Math.abs(samples[i]-forecasts[2]);n++;if(f>=70&&samples[i]>=70)tp++;if(f>=70&&samples[i]<70)fp++;if(f<70&&samples[i]>=70)fn++}
+            for(let k=0;k<3;k++)losses[k]=.9*losses[k]+Math.abs(samples[i]-forecasts[k]);
+            smooth=.3*samples[i]+.7*smooth;
+          }
+          console.log(JSON.stringify({scope:'causal multimodel live pilot',n,adaptiveMAE:adaptiveLoss/n,persistenceMAE:baselineLoss/n,choices,tp,fp,fn,emaMAE:emaLoss/n,alertValidation:tp+fn===0?'INSUFFICIENT_POSITIVE_EVENTS':'OBSERVED',thresholdMs:70}));
+          console.log(JSON.stringify({scope:'single runner live public tools/list pilot; no SLA or ranking claim',samples,holdout:40,mae:{persistence:last/40,trend:trend/40,ema:ema/40}}));
+          // Local injected incidents only; never induce failures on production.
+          for(const [name,series] of Object.entries({ramp:Array.from({length:100},(_,i)=>20+i*.8),burst:Array.from({length:100},(_,i)=>i%11===0?120:20),step:Array.from({length:100},(_,i)=>i<65?20:100)})){
+            let e=series[0],tp=0,fp=0,fn=0,detected=0,positives=0;
+            for(let i=1;i<series.length;i++){if(i>=40){const alarm=e>=70;const actual=series[i]>=70;if(alarm&&actual)tp++;if(alarm&&!actual)fp++;if(!alarm&&actual)fn++;if(actual)positives++;if(series[i]>=70&&series[i]-e>=30)detected++}e=.3*series[i]+.7*e}
+            console.log(JSON.stringify({scope:'local injected incidents',name,tp,fp,fn,positives,concurrentResidualDetections:detected,warning:'residual detection is not advance prediction'}));
+          }
+          // Evaluate incident-level detection, including normal and noisy controls.
+          for(const [name,series] of Object.entries({normal:Array.from({length:120},(_,i)=>25+4*Math.sin(i)),noisy:Array.from({length:120},(_,i)=>45+20*Math.sin(i)),burst:Array.from({length:120},(_,i)=>i%13===0?110:25),step:Array.from({length:120},(_,i)=>i<65?25:95)})){
+            let e=series[0],tp=0,fp=0,fn=0,tn=0;
+            for(let i=1;i<series.length;i++){if(i>=40){const actual=series[i]>=70;const alert=series[i]>=70; if(alert&&actual)tp++;else if(alert)fp++;else if(actual)fn++;else tn++}e=.3*series[i]+.7*e}
+            console.log(JSON.stringify({scope:'threshold detector plumbing only; labels defined by same threshold, not independent anomaly validation',name,tp,fp,fn,tn}));
+          }
+          JS
