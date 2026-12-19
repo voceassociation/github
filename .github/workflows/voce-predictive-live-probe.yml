@@ -29,15 +29,15 @@ jobs:
             e=.3*samples[i]+.7*e;
           }
           // Prequential selection: choose using only previously observed errors.
-          const losses=[0,0,0];let smooth=samples[0],adaptiveLoss=0,baselineLoss=0,n=0;
-          const choices=[0,0,0];let tp=0,fp=0,fn=0;
+          const losses=[0,0,0];let smooth=.3*samples[1]+.7*samples[0],adaptiveLoss=0,baselineLoss=0,n=0;
+          const choices=[0,0,0];let tp=0,fp=0,fn=0;let emaLoss=0;
           for(let i=2;i<samples.length;i++){
             const forecasts=[samples[i-1],Math.max(0,samples[i-1]+Math.max(-5,Math.min(5,samples[i-1]-samples[i-2]))),smooth];
             const selected=losses.indexOf(Math.min(...losses));
-            if(i>=40){const f=forecasts[selected];adaptiveLoss+=Math.abs(samples[i]-f);baselineLoss+=Math.abs(samples[i]-forecasts[0]);choices[selected]++;n++;if(f>=70&&samples[i]>=70)tp++;if(f>=70&&samples[i]<70)fp++;if(f<70&&samples[i]>=70)fn++}
+            if(i>=40){const f=forecasts[selected];adaptiveLoss+=Math.abs(samples[i]-f);baselineLoss+=Math.abs(samples[i]-forecasts[0]);choices[selected]++;emaLoss+=Math.abs(samples[i]-forecasts[2]);n++;if(f>=70&&samples[i]>=70)tp++;if(f>=70&&samples[i]<70)fp++;if(f<70&&samples[i]>=70)fn++}
             for(let k=0;k<3;k++)losses[k]=.9*losses[k]+Math.abs(samples[i]-forecasts[k]);
             smooth=.3*samples[i]+.7*smooth;
           }
-          console.log(JSON.stringify({scope:'causal multimodel live pilot',n,adaptiveMAE:adaptiveLoss/n,persistenceMAE:baselineLoss/n,choices,tp,fp,fn,thresholdMs:70}));
+          console.log(JSON.stringify({scope:'causal multimodel live pilot',n,adaptiveMAE:adaptiveLoss/n,persistenceMAE:baselineLoss/n,choices,tp,fp,fn,emaMAE:emaLoss/n,alertValidation:tp+fn===0?'INSUFFICIENT_POSITIVE_EVENTS':'OBSERVED',thresholdMs:70}));
           console.log(JSON.stringify({scope:'single runner live public tools/list pilot; no SLA or ranking claim',samples,holdout:40,mae:{persistence:last/40,trend:trend/40,ema:ema/40}}));
           JS
