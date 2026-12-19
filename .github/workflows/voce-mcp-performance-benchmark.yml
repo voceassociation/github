@@ -34,4 +34,9 @@ jobs:
           let ema=series[0],prev=series[0],errEma=0,errLast=0,n=0;
           for(let i=1;i<series.length;i++){if(i>=60){errEma+=Math.abs(series[i]-ema);errLast+=Math.abs(series[i]-prev);n++}ema=.3*series[i]+.7*ema;prev=series[i]}
           console.log(JSON.stringify({scope:'synthetic causal forecast holdout',n,emaMAE:errEma/n,lastValueMAE:errLast/n,productionValidated:false}));
+          // Evaluate a bounded adaptive forecast against persistence on untouched holdout.
+          const predict=(a,b)=>a+Math.max(-5,Math.min(5,a-b));
+          let adaptive=0,persistence=0,alerts=0,falseAlerts=0;
+          for(let i=60;i<series.length;i++){const f=predict(series[i-1],series[i-2]);adaptive+=Math.abs(series[i]-f);persistence+=Math.abs(series[i]-series[i-1]);if(f>=60){alerts++;if(series[i]<60)falseAlerts++}}
+          console.log(JSON.stringify({scope:'synthetic exploratory holdout, not independent validation',n:60,adaptiveMAE:adaptive/60,persistenceMAE:persistence/60,alerts,falseAlerts}));
           JS
