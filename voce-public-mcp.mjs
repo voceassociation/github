@@ -39,6 +39,12 @@ function publicURL(s){
  }catch{return false}
 }
 const preparedTitles=new WeakMap();
+const preparedIds=new WeakMap();
+function findRecord(records,id){
+ let index=preparedIds.get(records);
+ if(!index){index=new Map();for(const r of records)if(!index.has(r.id))index.set(r.id,r);preparedIds.set(records,index);}
+ return index.get(id);
+}
 let indexCache=null;
 async function getIndex(env){
  if(indexCache?.env===env.ASSETS&&indexCache.expires>Date.now())return indexCache.promise;
@@ -120,7 +126,7 @@ export async function handlePublicMcp(request,env){
    try{
      const records=await getIndex(env);
      if(p.name==='search')return ok(result({results:searchRecords(records,a.query)}));
-     const x=records.find(r=>r.id===a.id);
+     const x=findRecord(records,a.id);
      if(!x)return ok(toolError('Public citation record not found. Run search again.'));
      return ok(result({id:x.id,title:x.title,url:x.url,text:x.text,metadata:{publisher:'VOCE Association',type:x.kind,language:x.lang||'und',date:x.date||null,rights:RIGHTS,scope:x.kind==='archive-citation'?'Bounded excerpt; read the canonical article for context.':'Editorial overview; consult the canonical page and underlying sources.',citation:'VOCE Association, '+x.title+(x.date?', '+x.date:'')+', '+x.url}}));
    }catch{return ok(toolError('Public research index temporarily unavailable.'))}
