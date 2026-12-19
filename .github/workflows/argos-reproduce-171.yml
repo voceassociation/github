@@ -1,0 +1,38 @@
+name: ARGOS 171 isolated evidence replay
+on:
+  push:
+    branches: [voce-cross-agent-audit-171]
+    paths: ['.github/workflows/argos-reproduce-171.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Fetch pinned public objects without credentials
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/source"
+          git init "$RUNNER_TEMP/ledger"
+          for sha in bed95c08d23cc5549e6fabdb8fb23bb70ed802a1 65582ca3362ac35c84868002ffa06828fec53a16; do
+            git -C "$RUNNER_TEMP/source" fetch --depth=1 https://github.com/voceassociation/github.git "$sha"
+          done
+          git -C "$RUNNER_TEMP/ledger" fetch --depth=1 https://github.com/Romaineuillet/voce-argos-ledger.git de5ea7e0ce7a794be95f266d84826648c3c03a93
+          python3 -c 'import cryptography; print(cryptography.__version__)'
+      - name: Reproduce negative cases and require an explicit denial for this snapshot
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/tests.log"
+          if bash audit/171/reproduce.sh "$RUNNER_TEMP/source" "$RUNNER_TEMP/ledger" >"$log" 2>&1; then
+            echo "Unexpected exit"; exit 1
+          fi
+          cat "$log"
+          grep -Fx 'BLOCKED: no verdict for 171 in this ledger snapshot' "$log"
+          echo "Negative test succeeded. NO DEPLOYMENT AUTHORIZATION." >> "$GITHUB_STEP_SUMMARY"
