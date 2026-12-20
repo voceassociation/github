@@ -1,0 +1,38 @@
+name: ARGOS isolated verifier CI
+on:
+  pull_request:
+    paths:
+      - 'scripts/argos-verify-release.mjs'
+      - 'tests/argos-verify-release.test.mjs'
+      - '.github/workflows/argos-verify-release-ci.yml'
+      - '.github/workflows/argos-protected-production-release.yml'
+      - 'docs/ARGOS-PROTECTED-RELEASE.md'
+permissions:
+  contents: read
+jobs:
+  argos-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run isolated cryptographic and authorization tests
+        run: node --test tests/argos-verify-release.test.mjs
+      - name: Ensure operation jobs are mutually exclusive and gated
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const w=fs.readFileSync('.github/workflows/argos-protected-production-release.yml','utf8');
+          for (const operation of ['deploy','rollback']) {
+            if (!w.includes(`inputs.operation == '${operation}'`)) throw Error(`missing exclusive ${operation} condition`);
+          }
+          if (!w.includes("needs.authorize-deploy.outputs.authorized == 'true'")) throw Error('deploy missing authorization output gate');
+          if (!w.includes("needs.authorize-rollback.outputs.authorized == 'true'")) throw Error('rollback missing authorization output gate');
+          if (!w.includes('id-token: write')) throw Error('expected deployment identity permission absent');
+          if (!w.includes('ARGOS HOLD')) throw Error('fail-closed messaging missing');
+          console.log('workflow routing assertions passed');
+          NODE
