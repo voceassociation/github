@@ -4,6 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
+import {Miniflare, Response as MFResponse} from 'miniflare';
 const root=path.resolve(process.argv[2]);
 const source=await fs.readFile(path.join(root,'art-vault-private-download-entry.js'),'utf8');
 const exact=(s,a,b)=>{assert.equal(s.split(a).length,2,'unexpected entry structure');return s.replace(a,b)};
@@ -55,13 +56,29 @@ for(const route of ['/api/v1/compute','/api/v1/intelligence','/api/v1/open-bench
 for(const route of ['/','/agents','/compute','/intelligence','/health-agent','/applied/post-saas','/announcement-check','/en/legis/help'])cases.push({route,method:'GET'});
 const auth=u=>'Basic '+Buffer.from(u.username+':'+u.password).toString('base64');
 for(const route of ['/art/vault','/art/vault/credentials.txt','/ART/VAULT/credentials.txt','/art%2Fvault/credentials.txt'])for(const authorization of [undefined,'Basic invalid',auth(users[1]),auth(users[0])]) cases.push({route,method:'GET',headers:authorization?{authorization}:{}});
-for(const test of cases){
- const outputs=[];
- for(const worker of [full,lazyWorker]){const events=[],wait=[];const response=await worker.fetch(new Request('https://voce.life'+test.route,{method:test.method,headers:test.headers,body:test.body}),environment(events),{waitUntil:p=>wait.push(p)});const body=await response.text();await Promise.all(wait);outputs.push({status:response.status,headers:[...response.headers],body,events});}
- try{assert.deepEqual(outputs[0],outputs[1])}catch{throw Error('Response or binding regression: '+test.method+' '+test.route)}
- if(test.route==='/art/vault/credentials.txt'&&!test.headers?.authorization) assert.equal(outputs[1].status,401);
- if(test.route.startsWith('/api/v1/')&&test.method==='GET')assert.equal(outputs[1].status,200);
-}
-console.log('PASS '+cases.length+' differential HTTP cases with actual source/assets; no external network');
+const instances=[];
+try {
+ for(const mode of ['full','lazy']){
+  const events=[];
+  const mock=environment(events);
+  const mf=new Miniflare({modules:true,scriptPath:builds[mode].entry,modulesRoot:path.dirname(builds[mode].entry),compatibilityDate:'2026-09-29',bindings:{ART_VAULT_USERS:JSON.stringify(users)},r2Buckets:['VOCE_CORPUS'],serviceBindings:{ASSETS:async r=>{const x=await mock.ASSETS.fetch(r);return new MFResponse(x.body?await x.arrayBuffer():null,{status:x.status,headers:[...x.headers]})}},outboundService:()=>{throw Error('External network denied')}});
+  instances.push({mf,events,mode});
+  const bucket=await mf.getR2Bucket('VOCE_CORPUS');await bucket.put('art-vault-control/accounts/users.enc.json',JSON.stringify(envelope));
+ }
+ for(const test of cases){
+  const outputs=[];
+  for(const {mf,events} of instances){events.length=0;const response=await mf.dispatchFetch('https://voce.life'+test.route,{method:test.method,headers:test.headers,body:test.body});const body=await response.text();outputs.push({status:response.status,headers:[...response.headers].filter(([k])=>!['date','transfer-encoding'].includes(k)),body,events:[...events]});}
+  try{assert.deepEqual(outputs[0],outputs[1])}catch{throw Error('Response or binding regression: '+test.method+' '+test.route+' statuses '+outputs.map(o=>o.status).join('/'))}
+  if(outputs[1].status>=500)throw Error('Unexpected runtime error: '+test.method+' '+test.route+' status '+outputs[1].status);
+  if(test.route==='/art/vault/credentials.txt'&&!test.headers?.authorization) assert.equal(outputs[1].status,401);
+  if(test.route.startsWith('/api/v1/')&&test.method==='GET')assert.equal(outputs[1].status,200);
+ }
+ console.log('PASS '+cases.length+' differential HTTP cases in local workerd with actual source/assets; no external network');
+ const samples={full:[],lazy:[]};
+ for(let i=0;i<110;i++)for(const {mf,mode} of (i%2?instances:[...instances].reverse())){
+  const t=performance.now();const r=await mf.dispatchFetch('https://voce.life/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:i,method:'tools/list'})});assert.equal(r.status,200);assert.equal((await r.json()).id,i);if(i>=10)samples[mode].push(performance.now()-t);
+ }
+ for(const [mode,values] of Object.entries(samples)){values.sort((a,b)=>a-b);console.log(JSON.stringify({mode,scope:'local workerd dispatch; warm; no external network',n:values.length,p50Ms:values[49],p95Ms:values[94]}));}
+} finally {await Promise.all(instances.map(x=>x.mf.dispose()));}
 for(const worker of [full,lazyWorker]){const pending=[];const env={ASSETS:{fetch:async()=>{throw Error('synthetic scheduled sentinel')}}};await worker.scheduled({},env,{waitUntil:p=>{p.catch(()=>{});pending.push(p)}});assert.equal(pending.length,1);await assert.rejects(pending[0],/synthetic scheduled sentinel/);}
 console.log('PASS scheduled handler forwards to original corpus synchronizer (no writes)');
