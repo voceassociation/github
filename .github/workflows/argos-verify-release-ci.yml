@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/argos-verify-release.mjs'
       - 'tests/argos-verify-release.test.mjs'
+      - 'scripts/argos-independent-bridge.mjs'
+      - 'tests/argos-independent-bridge.test.mjs'
       - '.github/workflows/argos-verify-release-ci.yml'
       - '.github/workflows/argos-protected-production-release.yml'
       - 'docs/ARGOS-PROTECTED-RELEASE.md'
@@ -23,6 +25,19 @@ jobs:
           node-version: '22'
       - name: Run isolated cryptographic and authorization tests
         run: node --test tests/argos-verify-release.test.mjs
+      - name: Checkout exact independent authority revision (public source, no credentials)
+        uses: actions/checkout@v4
+        with:
+          repository: Romaineuillet/voce-argos-ledger
+          ref: 0b4c7763affabcba0013e44121abe4a751d40386
+          path: .argos-independent-source
+          persist-credentials: false
+      - name: Test actual independent verifier interoperability with ephemeral keys
+        env:
+          ARGOS_INDEPENDENT_SOURCE: ${{ github.workspace }}/.argos-independent-source
+        run: |
+          test "$(git -C .argos-independent-source rev-parse HEAD)" = 0b4c7763affabcba0013e44121abe4a751d40386
+          node --test tests/argos-independent-bridge.test.mjs
       - name: Ensure operation jobs are mutually exclusive and HOLD is unconditional
         run: |
           node --input-type=module <<'NODE'
