@@ -25,13 +25,13 @@ jobs:
       - run: npm ci --prefix research/mcp-startup --ignore-scripts --no-audit --no-fund
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '4c4a34834384c5b3d739861182b8d673baeb830f'
+          ref: 'f8312cdded0a5a4fdfc684983cd8d3e126a2e834'
           path: candidate
           persist-credentials: false
       - name: Compile exact candidate and prepare frozen version payload
         working-directory: candidate
         env:
-          HEAD_SHA: 4c4a34834384c5b3d739861182b8d673baeb830f
+          HEAD_SHA: f8312cdded0a5a4fdfc684983cd8d3e126a2e834
           BASE_SHA: 54c34d3b4c67319f74d7debe0a6dca85f615fb94
         run: |
           set -euo pipefail
@@ -91,7 +91,7 @@ jobs:
       - name: Freeze exact reviewed bytes (public repository, one-day retention)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: argos-worker-payload-4c4a34834384c5b3d739861182b8d673baeb830f
+          name: argos-worker-payload-f8312cdded0a5a4fdfc684983cd8d3e126a2e834
           path: |
             ${{ runner.temp }}/argos-worker-payload.tar.gz
             ${{ runner.temp }}/argos-worker-payload.sha256
