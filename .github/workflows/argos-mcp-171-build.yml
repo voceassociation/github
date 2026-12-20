@@ -12,7 +12,7 @@ jobs:
     env:
       CI: 'true'
       WRANGLER_SEND_METRICS: 'false'
-      HEAD_SHA: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+      HEAD_SHA: '4c4a34834384c5b3d739861182b8d673baeb830f'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,7 +23,7 @@ jobs:
       - run: npm ci --prefix research/mcp-startup --ignore-scripts --no-audit --no-fund
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          ref: '4c4a34834384c5b3d739861182b8d673baeb830f'
           path: candidate
           persist-credentials: false
       - name: Build exact candidate twice without credentials or deployment
@@ -51,6 +51,38 @@ jobs:
           cat "$out/SHA256SUMS"
           printf '{"headSha":"%s","status":"HOLD","type":"WRANGLER_DRY_RUN_BUNDLE_ONLY_NOT_AUTHORIZED_DEPLOYMENT","wrangler":"4.176.0"}\n' "$HEAD_SHA" > "$out/evidence.json"
           echo 'PASS reproducible local Worker bundle, no remote publication; static asset upload and signed authorization not demonstrated.'
+      - name: Freeze review manifest including every static asset byte digest
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/mcp171-dry-run"
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,subprocess,sys
+          out=pathlib.Path(sys.argv[1])
+          def git(*args): return subprocess.check_output(['git',*args])
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          def filehash(p): return digest(p.read_bytes())
+          ignore=pathlib.Path('.assetsignore')
+          rules=ignore.read_text().splitlines()
+          assert all(r and not any(c in r for c in '!*/?[]\\# ') for r in rules), 'Unsupported ignore pattern: stop for review'
+          entries=[]
+          metadata={}
+          for name in sorted(git('ls-files','-z').decode().split('\0')[:-1]):
+              p=pathlib.Path(name)
+              assert p.is_file() and not p.is_symlink(), 'Non-regular tracked path: stop for review'
+              if name in ('.assetsignore','_headers','_redirects','wrangler.jsonc'):
+                  metadata[name]=filehash(p)
+              if name in ('.assetsignore','_headers','_redirects') or any(part in rules for part in p.parts):
+                  continue
+              size=p.stat().st_size
+              assert size <= 25*1024*1024, 'Asset too large'
+              entries.append({'path':'/'+name,'size':size,'sha256':filehash(p)})
+          manifest={'schema':'voce-argos-review-manifest-v1','repository':'voceassociation/github','pr':171,'headSha':git('rev-parse','HEAD').decode().strip(),'baseSha':'54c34d3b4c67319f74d7debe0a6dca85f615fb94','treeSha':git('rev-parse','HEAD^{tree}').decode().strip(),'target':'github','scope':'mcp-excellence-predictive-intelligence','status':'HOLD','authorization':False,'wrangler':'4.176.0','assets':entries,'metadata':metadata,'bundle':{p.name:filehash(p) for p in sorted(out.iterdir()) if p.suffix in ('.js','.map')},'limitation':'Tracked clean checkout asset inventory with SHA256; not Cloudflare upload-session manifest, not a signed deployable payload.'}
+          assert manifest['headSha']=='4c4a34834384c5b3d739861182b8d673baeb830f' and entries and manifest['bundle']
+          data=json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()+b'\n'
+          (out/'release-review-manifest.json').write_bytes(data)
+          print(json.dumps({'assets':len(entries),'assetBytes':sum(a['size'] for a in entries),'manifestSha256':digest(data),'headSha':manifest['headSha'],'baseSha':manifest['baseSha'],'bundle':manifest['bundle'],'status':'HOLD'}))
+          PY
       - name: Store dry-run Worker bundle for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
