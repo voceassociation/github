@@ -1,0 +1,57 @@
+name: ARGOS MCP 171 deployment build dry run (HOLD)
+on:
+  push:
+    branches: ['voce/mcp-research-ai-20261220']
+    paths: ['.github/workflows/argos-mcp-171-build.yml']
+permissions:
+  contents: read
+jobs:
+  build-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      CI: 'true'
+      WRANGLER_SEND_METRICS: 'false'
+      HEAD_SHA: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.24.0'
+      - run: npm ci --prefix research/mcp-startup --ignore-scripts --no-audit --no-fund
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          path: candidate
+          persist-credentials: false
+      - name: Build exact candidate twice without credentials or deployment
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test -z "${CLOUDFLARE_API_TOKEN:-}${CLOUDFLARE_API_KEY:-}"
+          w="$GITHUB_WORKSPACE/research/mcp-startup/node_modules/.bin/wrangler"
+          out="$RUNNER_TEMP/mcp171-dry-run"
+          test "$("$w" --version | tail -n1)" != ""
+          "$w" deploy --dry-run --outdir "$out" --config wrangler.jsonc
+          find "$out" -type f -printf '%P\n' | LC_ALL=C sort
+          (cd "$out" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/mcp171-first.sha256"
+          rm -rf "$out"
+          "$w" deploy --dry-run --outdir "$out" --config wrangler.jsonc
+          (cd "$out" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/mcp171-second.sha256"
+          diff -u "$RUNNER_TEMP/mcp171-first.sha256" "$RUNNER_TEMP/mcp171-second.sha256"
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git diff --exit-code
+          cp "$RUNNER_TEMP/mcp171-second.sha256" "$out/SHA256SUMS"
+          cat "$out/SHA256SUMS"
+          printf '{"headSha":"%s","status":"HOLD","type":"WRANGLER_DRY_RUN_BUNDLE_ONLY_NOT_AUTHORIZED_DEPLOYMENT","wrangler":"4.176.0"}\n' "$HEAD_SHA" > "$out/evidence.json"
+          echo 'PASS reproducible local Worker bundle, no remote publication; static asset upload and signed authorization not demonstrated.'
+      - name: Store dry-run Worker bundle for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mcp171-worker-dry-run-hold
+          path: ${{ runner.temp }}/mcp171-dry-run/
+          if-no-files-found: error
+          retention-days: 1
