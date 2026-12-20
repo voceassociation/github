@@ -12,7 +12,7 @@ jobs:
     env:
       CI: 'true'
       WRANGLER_SEND_METRICS: 'false'
-      HEAD_SHA: '4c4a34834384c5b3d739861182b8d673baeb830f'
+      HEAD_SHA: 'f8312cdded0a5a4fdfc684983cd8d3e126a2e834'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,7 +23,7 @@ jobs:
       - run: npm ci --prefix research/mcp-startup --ignore-scripts --no-audit --no-fund
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '4c4a34834384c5b3d739861182b8d673baeb830f'
+          ref: 'f8312cdded0a5a4fdfc684983cd8d3e126a2e834'
           path: candidate
           persist-credentials: false
       - name: Build exact candidate twice without credentials or deployment
@@ -78,7 +78,7 @@ jobs:
               assert size <= 25*1024*1024, 'Asset too large'
               entries.append({'path':'/'+name,'size':size,'sha256':filehash(p)})
           manifest={'schema':'voce-argos-review-manifest-v1','repository':'voceassociation/github','pr':171,'headSha':git('rev-parse','HEAD').decode().strip(),'baseSha':'54c34d3b4c67319f74d7debe0a6dca85f615fb94','treeSha':git('rev-parse','HEAD^{tree}').decode().strip(),'target':'github','scope':'mcp-excellence-predictive-intelligence','status':'HOLD','authorization':False,'wrangler':'4.176.0','assets':entries,'metadata':metadata,'bundle':{p.name:filehash(p) for p in sorted(out.iterdir()) if p.suffix in ('.js','.map')},'limitation':'Tracked clean checkout asset inventory with SHA256; not Cloudflare upload-session manifest, not a signed deployable payload.'}
-          assert manifest['headSha']=='4c4a34834384c5b3d739861182b8d673baeb830f' and entries and manifest['bundle']
+          assert manifest['headSha']=='f8312cdded0a5a4fdfc684983cd8d3e126a2e834' and entries and manifest['bundle']
           data=json.dumps(manifest,sort_keys=True,separators=(',',':')).encode()+b'\n'
           (out/'release-review-manifest.json').write_bytes(data)
           print(json.dumps({'assets':len(entries),'assetBytes':sum(a['size'] for a in entries),'manifestSha256':digest(data),'headSha':manifest['headSha'],'baseSha':manifest['baseSha'],'bundle':manifest['bundle'],'status':'HOLD'}))
