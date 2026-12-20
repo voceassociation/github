@@ -28,14 +28,14 @@ def run():
             return datetime.fromtimestamp(t,timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         ci=[dict(runId=i,conclusion='success',artifactSha256=str(i)*64) for i in [1,2]]
         ci[0]['artifactSha256']=hashlib.sha256(artifact.read_bytes()).hexdigest()
-        req=dict(pr=171,headSha='a'*40,baseSha='b'*40,target='github',artifactSha256=ci[0]['artifactSha256'])
-        rel=dict(**req,repository='voceassociation/github',scope='fixture-only',ci=ci)
+        req=dict(pr=152,headSha='a'*40,baseSha='b'*40,target='voce-agent-federation',artifactSha256=ci[0]['artifactSha256'])
+        rel=dict(**req,repository='voceassociation/github',scope='durable-rotation-release',ci=ci)
         c=dict(publisherSha256=hashlib.sha256(publisher.read_bytes()).hexdigest(),active=True,epoch=1,fingerprint=pin,checked=now,validUntil=now+240,ledgerCommit='c'*40,
                revokedKeys=[],revokedNonces=[],release=rel)
         verdict={k:v for k,v in rel.items() if k not in ('target','artifactSha256')}
-        verdict.update(schema='voce-argos-release-v1',verdict='PASS',anomalies=[],evidence=['https://github.com/voceassociation/github/pull/171'],
+        verdict.update(schema='voce-argos-release-v1',verdict='PASS',anomalies=[],evidence=['https://github.com/voceassociation/github/pull/152'],
                        issuedAt=stamp(now-2),expiresAt=stamp(now+120),nonce='d'*32)
-        path=root/'ledger'/c['ledgerCommit']/'verdicts'/'171'/('a'*40+'.json')
+        path=root/'ledger'/c['ledgerCommit']/'verdicts'/'152'/('a'*40+'.json')
         path.parent.mkdir(parents=True)
         def sign(**changes):
             msg=json.dumps({**verdict,**changes})
@@ -73,13 +73,17 @@ def run():
             sign()
             path.write_text(path.read_text().replace('PASS','FAIL'))
             assert call()=='denied'
-            for diff in [dict(scope='durable-rotation-release'),dict(pr=152),dict(expiresAt=stamp(now-1)),
+            for diff in [dict(scope='fixture-only'),dict(pr=171),dict(expiresAt=stamp(now-1)),
                          dict(issuedAt=stamp(now+20)),dict(expiresAt=stamp(now+86401)),dict(anomalies=['hold']),
                          dict(ci=ci[:1]),dict(verdict='REVOKED'),dict(baseSha='e'*40),dict(headSha='e'*40)]:
                 sign(**diff)
                 assert call()=='denied',diff
             sign()
             assert call(target='voce-compute-trial')=='denied'
+            assert call(pr=171)=='denied'
+            sign(ci=[{**ci[0],'scope':'invalid-scope'},ci[1]])
+            assert call()=='denied'
+            sign()
             assert call(artifactSha256='9'*64)=='denied'
             assert call('verify')=='verified'
             trust(epoch=2,revokedKeys=[pin])
@@ -117,6 +121,25 @@ def run():
             (root/'state.sqlite').unlink()
             assert call()=='denied'
             print('PASS persistent CLI reopen' if not proc else 'PASS isolated Ed25519 service, missing/wrong evidence, revocation, rollback, 1/16 consumed, SIGKILL and restart, replay and missing database denied')
+            # A fully matching, correctly signed PR171 fixture must still be rejected
+            # by the legacy single-signature service (no reliance on missing files).
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('legacy_fixture',service)
+            legacy=importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(legacy)
+            badrel={**rel,'pr':171,'scope':'mcp-excellence-predictive-intelligence','target':'github'}
+            badverdict={**verdict,'pr':171,'scope':badrel['scope']}
+            badmsg=json.dumps(badverdict)
+            badpath=path.parent.parent/'171'/path.name
+            badpath.parent.mkdir()
+            badpath.write_text(json.dumps(dict(payload=badmsg,signature=base64.urlsafe_b64encode(key.sign(badmsg.encode())).decode().rstrip('='))))
+            badreq={**req,'pr':171,'target':'github','operation':'verify'}
+            try:
+                legacy.check(root,badreq,{**c,'release':badrel})
+            except ValueError:
+                print('PASS legacy single-signature PR171 denied despite matching valid fixture')
+            else:
+                raise AssertionError('Legacy service must not authorize MCP PR171')
         finally:
             if proc:
                 proc.kill()
