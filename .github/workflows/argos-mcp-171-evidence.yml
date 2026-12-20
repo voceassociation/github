@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      HEAD_SHA: '4c4a34834384c5b3d739861182b8d673baeb830f'
+      HEAD_SHA: 'f8312cdded0a5a4fdfc684983cd8d3e126a2e834'
       BASE_SHA: '54c34d3b4c67319f74d7debe0a6dca85f615fb94'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '4c4a34834384c5b3d739861182b8d673baeb830f'
+          ref: 'f8312cdded0a5a4fdfc684983cd8d3e126a2e834'
           persist-credentials: false
           path: candidate
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
