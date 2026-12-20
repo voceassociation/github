@@ -10,6 +10,7 @@ export function verifyRelease({ receipt, artifact, expectedSha, expectedOperatio
   const p = receipt.payload;
   if (p.schema !== "argos-release-verdict/v1" || p.verdict !== "PASS") return fail("verdict_not_pass");
   if (!["DEPLOY", "ROLLBACK"].includes(p.operation) || p.operation !== expectedOperation) return fail("operation_mismatch");
+  if (typeof p.receipt_id !== "string" || !/^[A-Za-z0-9_-]{16,128}$/.test(p.receipt_id)) return fail("receipt_id_invalid");
   if (p.issuer !== expectedIssuer) return fail("issuer_mismatch");
   if (p.subject_sha !== expectedSha) return fail("commit_sha_mismatch");
   if (!/^[a-f0-9]{64}$/.test(p.artifact_sha256 || "")) return fail("artifact_digest_missing");
