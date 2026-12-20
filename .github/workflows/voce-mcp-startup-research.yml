@@ -1,0 +1,56 @@
+name: VOCE MCP local cold-start architecture research
+on:
+  push:
+    branches: ['voce/mcp-research-ai-20261220']
+    paths: ['.github/workflows/voce-mcp-startup-research.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.24.0'
+      - run: npm ci --prefix research/mcp-startup --ignore-scripts --no-audit --no-fund
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          path: candidate
+          persist-credentials: false
+      - name: Prepare equivalent local-only configurations and small static asset fixture
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          mkdir -p .startup-assets
+          printf '<html>startup fixture only</html>' > .startup-assets/index.html
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const full=JSON.parse(fs.readFileSync('wrangler.jsonc','utf8'));
+          full.name='voce-startup-full-local';
+          full.workers_dev=false;full.preview_urls=false;
+          delete full.triggers;delete full.previews;delete full.routes;
+          full.assets={...full.assets,directory:'.startup-assets'};
+          fs.writeFileSync('startup-full.json',JSON.stringify(full));
+          const lean={name:'voce-startup-mcp-local',main:'startup-mcp.mjs',compatibility_date:full.compatibility_date,workers_dev:false,preview_urls:false,assets:full.assets};
+          fs.writeFileSync('startup-lean.json',JSON.stringify(lean));
+          fs.writeFileSync('startup-mcp.mjs',"import {handlePublicMcp} from './voce-public-mcp.mjs'; export default {fetch(request,env){return handlePublicMcp(request,{ASSETS:env.ASSETS});}};\\n".replace('\\n','\n'));
+          JS
+      - name: Profile three alternating starts per architecture, no deployment
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          w="$GITHUB_WORKSPACE/research/mcp-startup/node_modules/.bin/wrangler"
+          "$w" --version
+          for mode in full lean lean full full lean; do
+            echo "PROFILE_MODE=$mode"
+            "$w" check startup --config "startup-$mode.json"
+          done
