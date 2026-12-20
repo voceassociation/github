@@ -10,17 +10,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      HEAD_SHA: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
-      BASE_SHA: 'd7a5be47cb9424c27e443e773205d1ead2e52e3c'
+      HEAD_SHA: '4c4a34834384c5b3d739861182b8d673baeb830f'
+      BASE_SHA: '54c34d3b4c67319f74d7debe0a6dca85f615fb94'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          ref: '4c4a34834384c5b3d739861182b8d673baeb830f'
           persist-credentials: false
           path: candidate
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'd7a5be47cb9424c27e443e773205d1ead2e52e3c'
+          ref: '54c34d3b4c67319f74d7debe0a6dca85f615fb94'
           persist-credentials: false
           path: base
       - name: Freeze exact source and tree-to-tree review diff, no deployment
