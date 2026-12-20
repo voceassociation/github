@@ -1,0 +1,55 @@
+name: VOCE MCP transport phase research
+on:
+  push:
+    branches: ['voce/mcp-research-ai-20261220']
+    paths: ['.github/workflows/voce-mcp-transport-research.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Compare real fresh and persistent HTTPS connections without deployment
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, tempfile, json, pathlib, statistics
+          url='https://voce.life/mcp'
+          payload=json.dumps(dict(jsonrpc='2.0',id=1,method='initialize',params=dict(protocolVersion='2025-11-25',capabilities={},clientInfo=dict(name='VOCE transport research',version='1'))))
+          version=subprocess.check_output(['curl','--version'],text=True)
+          print(version)
+          assert 'HTTP2' in version, 'HTTP/2 unavailable on this runner'
+          groups={}
+          with tempfile.TemporaryDirectory() as d:
+              for protocol in ('http1.1','http2'):
+                  for mode in ('fresh','reuse'):
+                      records=[]
+                      def request(count):
+                          args=['curl','--silent','--show-error','--fail','--connect-timeout','5','--max-time','8','--'+protocol,'--request','POST','--header','Content-Type: application/json','--header','Accept: application/json','--data-binary',payload,'--write-out','%{json}\\n']
+                          paths=[]
+                          for i in range(count):
+                              p=str(pathlib.Path(d)/f'{protocol}-{mode}-{len(records)}-{i}.json')
+                              paths.append(p);args+=['--output',p,url]
+                          raw=subprocess.check_output(args,text=True,timeout=90)
+                          timings=[json.loads(line) for line in raw.splitlines()]
+                          assert len(timings)==count
+                          for path,t in zip(paths,timings):
+                              body=json.loads(pathlib.Path(path).read_text())
+                              assert t['http_code']==200 and body['id']==1 and 'serverInfo' in body['result']
+                              assert t['http_version']==('2' if protocol=='http2' else '1.1')
+                              rec=dict(protocol=t['http_version'],connects=t['num_connects'],dns_ms=1000*t['time_namelookup'],tcp_ms=1000*(t['time_connect']-t['time_namelookup']),tls_ms=1000*(t['time_appconnect']-t['time_connect']),ttfb_ms=1000*t['time_starttransfer'],after_tls_ms=1000*(t['time_starttransfer']-t['time_appconnect']),total_ms=1000*t['time_total'])
+                              if t['num_connects']==0:
+                                  # Connection timings are not meaningful for a reused connection.
+                                  rec.update(dns_ms=None,tcp_ms=None,tls_ms=None,after_tls_ms=None)
+                              records.append(rec)
+                      if mode=='fresh':
+                          for i in range(8):request(1)
+                      else:
+                          request(8)
+                      if mode=='fresh':assert all(x['connects']>=1 for x in records)
+                      else:assert any(x['connects']==0 for x in records), 'No reused connection observed'
+                      values=[x['total_ms'] for x in records if mode=='fresh' or x['connects']==0]
+                      groups[f'{protocol}-{mode}']=dict(n=len(values),median_ms=statistics.median(values),max_ms=max(values),raw=records)
+          print(json.dumps(dict(scope='Public MCP initialize, single runner; no production change; after_tls includes network plus service, not pure CPU',groups=groups)))
+          PY
