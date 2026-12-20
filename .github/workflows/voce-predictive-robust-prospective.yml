@@ -9,22 +9,29 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        session: [a, b, c]
     steps:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.24.0'
       - name: Prospectively test locked protocol on 80 public read-only probes
+        env:
+          SESSION: ${{ matrix.session }}
         run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {performance} from 'node:perf_hooks';
-          const samples=[];
+          const samples=[],edges={};
           for(let i=0;i<80;i++){
             const t=performance.now();
             const r=await fetch('https://voce.life/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:i,method:'tools/list'}),signal:AbortSignal.timeout(5000),redirect:'error'});
             assert.equal(r.status,200);
             const body=await r.json();assert.equal(body.id,i);assert.ok(Array.isArray(body.result.tools));
             samples.push(performance.now()-t);
+            const edge=r.headers.get('cf-ray')?.split('-').at(-1)||'unknown';edges[edge]=(edges[edge]||0)+1;
             if(i<79)await new Promise(r=>setTimeout(r,1000));
           }
           const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
@@ -41,7 +48,7 @@ jobs:
           const mae=(k,start,end)=>Array.from({length:end-start},(_,i)=>Math.abs(samples[start+i]-f[start+i][k])).reduce((a,b)=>a+b,0)/(end-start);
           const train={median5:mae('median5',10,40),median9:mae('median9',10,40)};
           const selected=train.median5<=train.median9?'median5':'median9';
-          const out={selected,train,holdout:{n:40,selectedMAE:mae(selected,40,80),emaMAE:mae('ema',40,80),persistenceMAE:mae('persistence',40,80)},prefixInvariance:'PASS',samples,scope:'prospective single-runner read-only public MCP latency; model selection frozen from training only; no incident/SLA/deployment claim'};
+          const out={session:process.env.SESSION,edges,selected,train,holdout:{n:40,selectedMAE:mae(selected,40,80),emaMAE:mae('ema',40,80),persistenceMAE:mae('persistence',40,80)},prefixInvariance:'PASS',samples,scope:'prospective single-runner read-only public MCP latency; model selection frozen from training only; no incident/SLA/deployment claim'};
           out.relativeImprovement=1-out.holdout.selectedMAE/out.holdout.emaMAE;
           out.verdict=out.relativeImprovement>0?'HYPOTHESIS_SUPPORTED_THIS_RUN':'HYPOTHESIS_NOT_SUPPORTED_THIS_RUN';
           console.log(JSON.stringify(out));
