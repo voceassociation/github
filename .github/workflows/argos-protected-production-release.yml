@@ -67,7 +67,7 @@ jobs:
           printf '%s' "$RECEIPT" > "$RUNNER_TEMP/argos-receipt.json"
           mapfile -t files < <(find . -type f -not -path './.git/*' | sort)
           test "${#files[@]}" -eq 1 || { echo 'Expected one release archive'; exit 1; }
-          node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" "${files[0]}" "$EXPECTED_SHA"
+          node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" "${files[0]}" "$EXPECTED_SHA" DEPLOY
           echo 'authorized=true' >> "$GITHUB_OUTPUT"
       - name: Release regression tests
         run: node --test tests/argos-verify-release.test.mjs tests/public-pages.test.mjs
