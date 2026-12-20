@@ -10,6 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.24.0'
       - name: Bounded public MCP probes and causal forecast comparison
         run: |
           node --input-type=module <<'JS'
@@ -55,7 +58,7 @@ jobs:
             for(let k=0;k<3;k++)losses[k]=.9*losses[k]+Math.abs(samples[i]-forecasts[k]);
             smooth=.3*samples[i]+.7*smooth;
           }
-          console.log(JSON.stringify({scope:'causal multimodel live pilot',n,adaptiveMAE:adaptiveLoss/n,persistenceMAE:baselineLoss/n,choices,tp,fp,fn,emaMAE:emaLoss/n,alertValidation:tp+fn===0?'INSUFFICIENT_POSITIVE_EVENTS':'OBSERVED',thresholdMs:70}));
+          console.log(JSON.stringify({scope:'causal multimodel live pilot',n,adaptiveMAE:adaptiveLoss/n,persistenceMAE:baselineLoss/n,choices,tp,fp,fn,emaMAE:emaLoss/n,bestBaselineMAE:Math.min(baselineLoss,emaLoss,trend)/n,adaptiveBeatsBestBaseline:adaptiveLoss<Math.min(baselineLoss,emaLoss,trend),alertValidation:tp+fn===0?'INSUFFICIENT_POSITIVE_EVENTS':'OBSERVED',thresholdMs:70}));
           console.log(JSON.stringify({scope:'single runner live public tools/list pilot; no SLA or ranking claim',samples,holdout:40,mae:{persistence:last/40,trend:trend/40,ema:ema/40}}));
           // Local injected incidents only; never induce failures on production.
           for(const [name,series] of Object.entries({ramp:Array.from({length:100},(_,i)=>20+i*.8),burst:Array.from({length:100},(_,i)=>i%11===0?120:20),step:Array.from({length:100},(_,i)=>i<65?20:100)})){
