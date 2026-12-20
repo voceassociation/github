@@ -1,0 +1,115 @@
+name: ARGOS Protected Production Release
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_run_id:
+        description: Successful workflow run ID that produced the candidate artifact
+        required: true
+        type: string
+      artifact_name:
+        description: Exact artifact name from that run
+        required: true
+        type: string
+      receipt_json:
+        description: Signed ARGOS receipt JSON (payload and detached Ed25519 signature)
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+  id-token: write
+concurrency:
+  group: voce-main-worker-production
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      subject_sha: ${{ steps.verify.outputs.subject_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.artifact_run_id }}
+          github-token: ${{ github.token }}
+      - name: Write candidate receipt
+        env:
+          RECEIPT: ${{ inputs.receipt_json }}
+        run: |
+          set -euo pipefail
+          test -n "${RECEIPT}"
+          printf '%s' "${RECEIPT}" > "$RUNNER_TEMP/argos-receipt.json"
+      - name: Verify ARGOS signature, identity, SHA and artifact digest
+        id: verify
+        env:
+          ARGOS_PUBLIC_KEY_PEM: ${{ vars.ARGOS_PUBLIC_KEY_PEM }}
+          ARGOS_EXPECTED_ISSUER: ${{ vars.ARGOS_EXPECTED_ISSUER }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test -n "${ARGOS_PUBLIC_KEY_PEM}" || { echo 'ARGOS public key not configured; fail closed'; exit 1; }
+          test -n "${ARGOS_EXPECTED_ISSUER}" || { echo 'Independent issuer not configured; fail closed'; exit 1; }
+          mapfile -t files < <(find . -type f -not -path './.git/*' | sort)
+          test "${#files[@]}" -eq 1 || { echo 'Artifact must contain exactly one release archive'; exit 1; }
+          result=$(node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" "${files[0]}" "$EXPECTED_SHA")
+          echo "$result"
+          echo "subject_sha=$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
+      - name: Candidate static and regression checks
+        run: |
+          set -euo pipefail
+          node --test tests/argos-verify-release.test.mjs
+          node --test tests/public-pages.test.mjs
+  deploy:
+    needs: validate
+    environment: argos-production
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && needs.validate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refuse until authorized Cloudflare credentials exist
+        env:
+          CF_TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          CF_ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          test "$CF_TOKEN_PRESENT" = true && test "$CF_ACCOUNT_PRESENT" = true || { echo 'Cloudflare release credentials absent; fail closed'; exit 1; }
+      - name: Validate Worker configuration and dry-run package
+        run: |
+          set -euo pipefail
+          node -e 'const c=require("./wrangler.jsonc"); if(c.name!=="github") throw Error("Unexpected worker");'
+          npx --yes wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/argos-worker-build"
+      - name: Deploy exact authorized main SHA to Worker github
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config wrangler.jsonc
+      - name: Verify public quantum page and badge
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error https://voce.life/quantum | grep -F 'https://launchkiwi.com/badge-light.svg'
+  rollback:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    environment: argos-production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Roll back to the preceding Worker version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 rollback
