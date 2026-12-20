@@ -1,0 +1,40 @@
+{
+  "version": "0.1",
+  "status": "protocol_only",
+  "candidate_families": [
+    "Qwen",
+    "DeepSeek",
+    "GLM",
+    "Mistral"
+  ],
+  "metrics": [
+    "factual_support",
+    "citation_validity",
+    "tool_completion",
+    "uncertainty",
+    "multilingual_quality",
+    "permission_safety",
+    "latency_ms",
+    "peak_memory_bytes",
+    "actual_cost"
+  ],
+  "required_run_fields": [
+    "exact_model_revision",
+    "configuration",
+    "task_id",
+    "prompt_version",
+    "retrieval_snapshot",
+    "tool_permissions",
+    "execution_date",
+    "status",
+    "evidence",
+    "review_status"
+  ],
+  "run_statuses": [
+    "completed",
+    "failed",
+    "unavailable"
+  ],
+  "results": [],
+  "release_gate": "independent_review_required"
+}

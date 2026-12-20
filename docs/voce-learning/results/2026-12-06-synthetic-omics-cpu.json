@@ -1,0 +1,25 @@
+{
+  "run_date": "2026-12-06",
+  "environment": "assistant local CPU runtime; not Kaggle or ModelScope",
+  "review_status": "technical_fixture_only_not_independently_reviewed",
+  "seed": 42,
+  "fixture": "artificial matrix only",
+  "clinical_validated": false,
+  "torch": "2.10.0+cpu",
+  "cpu_seconds": 0.004632991999869773,
+  "cpu_finite": true,
+  "gpu_status": "unavailable",
+  "matrix_shape": [
+    512,
+    256
+  ],
+  "values": 131072,
+  "cpu_threads": 2,
+  "covariance_symmetry_max_error": 0,
+  "minimum_eigenvalue": 0.08762797713279724,
+  "maximum_eigenvalue": 2.86171817779541,
+  "trace_agreement_abs_error": 0.000030517578125,
+  "assertions": "pass",
+  "timing_limit": "one measurement, not a performance benchmark",
+  "reproduce": "python scripts/voce_omics_cpu_fixture.py"
+}
