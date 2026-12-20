@@ -1,0 +1,31 @@
+name: VOCE MCP lazy graph differential research
+on:
+  push:
+    branches: ['voce/mcp-research-ai-20261220']
+    paths: ['.github/workflows/voce-mcp-lazy-graph.yml','research/mcp-startup/lazy-entry-experiment.mjs']
+permissions:
+  contents: read
+jobs:
+  local-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      CI: 'true'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.24.0'
+      - run: npm ci --prefix research/mcp-startup --ignore-scripts --no-audit --no-fund
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          path: candidate
+          persist-credentials: false
+      - name: Compare native dynamic module graph and VOCE routes locally
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          node research/mcp-startup/lazy-entry-experiment.mjs candidate
