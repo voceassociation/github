@@ -33,6 +33,6 @@ jobs:
           if (!w.includes("needs.authorize-deploy.outputs.authorized == 'true'")) throw Error('deploy missing authorization output gate');
           if (!w.includes("needs.authorize-rollback.outputs.authorized == 'true'")) throw Error('rollback missing authorization output gate');
           if (!w.includes('id-token: write')) throw Error('expected deployment identity permission absent');
-          if (!w.includes('ARGOS HOLD')) throw Error('fail-closed messaging missing');
+          if (!w.includes('Missing release authorization input/configuration; HOLD') || !w.includes('Rollback authorization incomplete; HOLD')) throw Error('fail-closed authorization checks missing');
           console.log('workflow routing assertions passed');
           NODE
