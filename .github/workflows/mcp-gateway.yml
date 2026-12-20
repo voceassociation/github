@@ -3,16 +3,16 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-topics.json','data/mcp-public-index.json','scripts/build-mcp-public-index.py','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
+    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-topics.json','data/mcp-public-index.json','scripts/build-mcp-public-index.py','tests/mcp-*.mjs','tests/package.json','tests/package-lock.json','.github/workflows/mcp-gateway.yml']
   push:
     branches: [main]
-    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json','server.json','tests/mcp-*.mjs','.github/workflows/mcp-gateway.yml']
+    paths: ['voce-public-mcp.mjs','worker.js','art-vault-private-download-entry.js','data/mcp-public-index.json','data/mcp-topics.json','server.json','tests/mcp-*.mjs','tests/package.json','tests/package-lock.json','.github/workflows/mcp-gateway.yml']
 permissions:
   contents: read
 jobs:
   verify:
     if: github.event_name != 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
       contents: read
@@ -22,11 +22,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '22'
+          node-version: '22.24.0'
       - run: python3 scripts/build-mcp-public-index.py
       - run: node tests/mcp-gateway.mjs
       - run: node tests/mcp-dnssec-probe.mjs --self-test
-      - run: npm install --ignore-scripts --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - run: npm ci --prefix tests --ignore-scripts --no-audit --no-fund
       - run: node tests/mcp-sdk.mjs
       - name: Verify live MCP after Cloudflare deployment
         if: github.event_name == 'push'
@@ -40,7 +40,7 @@ jobs:
   save-index:
     needs: verify
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/voce-mcp-gateway'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
@@ -62,7 +62,7 @@ jobs:
   dnssec:
     name: Public DNSSEC assurance
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
       contents: read
@@ -72,14 +72,14 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '22'
+          node-version: '22.24.0'
       - run: node tests/mcp-dnssec-probe.mjs --self-test
       - name: Check authenticated DNS responses from two public resolvers
         run: node tests/mcp-dnssec-probe.mjs
   manual-live:
     name: Manual public MCP assurance
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -89,8 +89,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '22'
+          node-version: '22.24.0'
       - run: node tests/mcp-public-probe.mjs
-      - run: npm install --ignore-scripts --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - run: npm ci --prefix tests --ignore-scripts --no-audit --no-fund
       - name: Actual public SDK client
         run: VOCE_MCP_LIVE=1 timeout 30s node tests/mcp-sdk.mjs
