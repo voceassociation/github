@@ -1,0 +1,96 @@
+name: ARGOS frozen publisher payload (isolated)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/voce-publisher-payload-ci.yml'
+permissions:
+  contents: read
+jobs:
+  freeze-worker:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_API_TOKEN: ''
+      CLOUDFLARE_API_KEY: ''
+      CF_API_TOKEN: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing pinned Wrangler outside source
+        run: npm install --prefix "$RUNNER_TEMP/argos-toolchain" --no-save --no-package-lock --no-audit --no-fund wrangler@4.145.0
+      - name: Compile exact candidate and prepare frozen version payload
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          export WRANGLER="$RUNNER_TEMP/argos-toolchain/node_modules/.bin/wrangler"
+          export STAGE="$RUNNER_TEMP/argos-frozen"
+          mkdir -p "$STAGE/assets" "$STAGE/bundle"
+          git archive --format=tar "$HEAD_SHA" | tar -xf - -C "$STAGE/assets"
+          test -z "$(find "$STAGE/assets" -type l -print -quit)"
+          cd "$STAGE/assets"
+          "$WRANGLER" deploy --dry-run --config wrangler.jsonc --outdir "$STAGE/bundle"
+          test -s "$STAGE/bundle/art-vault-private-download-entry.js"
+          cd "$STAGE"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const c=JSON.parse(fs.readFileSync('assets/wrangler.jsonc','utf8'));
+          assert.equal(c.name,'github');
+          assert.equal(c.main,'art-vault-private-download-entry.js');
+          assert.equal(c.assets.directory,'.');
+          const { $schema, triggers, previews, ...upload } = c;
+          upload.main='bundle/art-vault-private-download-entry.js';
+          upload.assets={...c.assets,directory:'assets'};
+          upload.no_bundle=true;
+          upload.d1_databases=c.d1_databases.map(d=>({...d,migrations_dir:'assets/'+d.migrations_dir}));
+          fs.writeFileSync('publisher.json',JSON.stringify(upload,null,2)+'\n');
+          fs.writeFileSync('release.json',JSON.stringify({
+            schema:'voce-argos-publisher-payload/v1', headSha:process.env.HEAD_SHA,
+            baseSha:process.env.BASE_SHA, target:c.name, toolchain:'wrangler@4.145.0',
+            sourceConfig:'assets/wrangler.jsonc', versionConfig:'publisher.json',
+            entry:upload.main, settingsPolicy:'preserve-existing-routes-and-crons',
+            productionAuthorization:false
+          },null,2)+'\n');
+          NODE
+          "$WRANGLER" versions upload --dry-run --no-bundle --config publisher.json --outdir "$RUNNER_TEMP/argos-rehearsed"
+          cmp bundle/art-vault-private-download-entry.js "$RUNNER_TEMP/argos-rehearsed/art-vault-private-download-entry.js"
+          rm -rf "$STAGE/.wrangler" "$STAGE/assets/.wrangler"
+          find assets bundle -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum publisher.json release.json >> SHA256SUMS
+          sha256sum --quiet -c SHA256SUMS
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - assets bundle publisher.json release.json SHA256SUMS | gzip -n -9 > "$RUNNER_TEMP/argos-worker-payload.tar.gz"
+          cd "$RUNNER_TEMP"
+          sha256sum argos-worker-payload.tar.gz > argos-worker-payload.sha256
+          sha256sum -c argos-worker-payload.sha256
+          mkdir argos-roundtrip
+          tar -xzf argos-worker-payload.tar.gz -C argos-roundtrip
+          (cd argos-roundtrip && sha256sum --quiet -c SHA256SUMS)
+          printf '\ncorruption-test\n' >> argos-roundtrip/bundle/art-vault-private-download-entry.js
+          if (cd argos-roundtrip && sha256sum --quiet -c SHA256SUMS); then
+            echo 'ERROR: corrupted payload accepted' >&2
+            exit 1
+          fi
+          printf 'CANDIDATE_HEAD=%s\nCANDIDATE_BASE=%s\nTARGET=github\n' "$HEAD_SHA" "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat argos-worker-payload.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Compiled candidate, no-bundle rehearsal, round-trip and corruption rejection. Not an approval or deployment.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Freeze exact reviewed bytes (public repository, one-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: argos-worker-payload-${{ github.event.pull_request.head.sha }}
+          path: |
+            ${{ runner.temp }}/argos-worker-payload.tar.gz
+            ${{ runner.temp }}/argos-worker-payload.sha256
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
