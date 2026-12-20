@@ -61,7 +61,7 @@ try {
  for(const mode of ['full','lazy']){
   const events=[];
   const mock=environment(events);
-  const mf=new Miniflare({modules:true,scriptPath:builds[mode].entry,modulesRoot:path.dirname(builds[mode].entry),compatibilityDate:'2026-09-29',bindings:{ART_VAULT_USERS:JSON.stringify(users)},r2Buckets:['VOCE_CORPUS'],serviceBindings:{ASSETS:async r=>{const x=await mock.ASSETS.fetch(r);return new MFResponse(x.body?await x.arrayBuffer():null,{status:x.status,headers:[...x.headers]})}},outboundService:()=>{throw Error('External network denied')}});
+  const mf=new Miniflare({workers:[{name:mode,modules:true,scriptPath:builds[mode].entry,modulesRoot:path.dirname(builds[mode].entry),compatibilityDate:'2026-09-29',bindings:{ART_VAULT_USERS:JSON.stringify(users)},r2Buckets:['VOCE_CORPUS'],serviceBindings:{ASSETS:async r=>{const x=await mock.ASSETS.fetch(r);return new MFResponse(x.body?await x.arrayBuffer():null,{status:x.status,headers:[...x.headers]})}},outboundService:()=>{throw Error('External network denied')}}]});
   instances.push({mf,events,mode});
   const bucket=await mf.getR2Bucket('VOCE_CORPUS');await bucket.put('art-vault-control/accounts/users.enc.json',JSON.stringify(envelope));
  }
