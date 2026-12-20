@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/voce-publisher-payload-ci.yml'
+      - 'scripts/argos-staged-publisher*.mjs'
+      - 'scripts/argos-independent-bridge.mjs'
 permissions:
   contents: read
 jobs:
@@ -24,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test staged publisher control flow (local fixtures only)
+        run: node --test scripts/argos-staged-publisher.test.mjs
       - name: Install existing pinned Wrangler outside source
         run: npm install --prefix "$RUNNER_TEMP/argos-toolchain" --no-save --no-package-lock --no-audit --no-fund wrangler@4.145.0
       - name: Compile exact candidate and prepare frozen version payload
