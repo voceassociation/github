@@ -28,7 +28,7 @@ function fixture(overrides={},trustOverrides={}){
 }
 function runtime(path=":memory:"){
  let db=new DatabaseSync(path);
- const sql={exec(q,...args){return {toArray:()=>db.prepare(q).all(...args)}}};
+ const sql={exec(q,...args){const rows=db.prepare(q).all(...args);return {toArray:()=>rows}}};
  const storage={sql,transactionSync(fn){db.exec("BEGIN IMMEDIATE");try{const v=fn();db.exec("COMMIT");return v}catch(e){db.exec("ROLLBACK");throw e}}};
  schema(sql);
  return {consume:input=>authorize(storage,input,pub(a),pub(b)),close:()=>db.close()};
@@ -64,7 +64,7 @@ test("revoked, expired trust or advisory queue response never authorizes effect"
 });
 test("lost consume response and persistent replay after sqlite close/reopen",async()=>{
  const dir=mkdtempSync(tmpdir()+"/argos-bridge-"),path=dir+"/state",r=fixture();let ledger=runtime(path);
- try{assert.equal((await run(r,ledger,{consume:async input=>{assert.equal(await ledger.consume(input),true);throw Error("lost response")}})).effects,0);
+ try{let consumed=false;assert.equal((await run(r,ledger,{consume:async input=>{consumed=await ledger.consume(input);throw Error("lost response")}})).effects,0);assert.equal(consumed,true);
  ledger.close();ledger=runtime(path);assert.equal((await run(r,ledger)).effects,0);
  }finally{ledger.close();rmSync(dir,{recursive:true,force:true})}
 });
