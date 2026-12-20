@@ -52,5 +52,7 @@ jobs:
           "$w" --version
           for mode in full lean lean full full lean; do
             echo "PROFILE_MODE=$mode"
-            "$w" check startup --config "startup-$mode.json"
+            cp "startup-$mode.json" wrangler.jsonc
+            node -e 'console.log("ENTRY="+JSON.parse(require("node:fs").readFileSync("wrangler.jsonc","utf8")).main)'
+            "$w" check startup
           done
