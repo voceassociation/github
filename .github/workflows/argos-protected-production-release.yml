@@ -2,17 +2,26 @@ name: ARGOS Protected Production Release
 on:
   workflow_dispatch:
     inputs:
-      artifact_run_id:
-        description: Successful workflow run ID that produced the candidate artifact
+      operation:
+        description: Explicitly select one operation
         required: true
+        type: choice
+        options: [deploy, rollback]
+      artifact_run_id:
+        description: Trusted successful artifact workflow run ID (deploy only)
+        required: false
         type: string
       artifact_name:
-        description: Exact artifact name from that run
-        required: true
+        description: Exact artifact name (deploy only)
+        required: false
         type: string
       receipt_json:
-        description: Signed ARGOS receipt JSON (payload and detached Ed25519 signature)
+        description: Independent signed authorization receipt for selected operation
         required: true
+        type: string
+      rollback_version_id:
+        description: Exact prior Worker version ID (rollback only)
+        required: false
         type: string
 permissions:
   actions: read
@@ -22,54 +31,51 @@ concurrency:
   group: voce-main-worker-production
   cancel-in-progress: false
 jobs:
-  validate:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+  authorize-deploy:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.operation == 'deploy'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     outputs:
-      subject_sha: ${{ steps.verify.outputs.subject_sha }}
+      authorized: ${{ steps.verify.outputs.authorized }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Fail closed when authority is not configured
+        env:
+          PUBLIC_KEY: ${{ vars.ARGOS_PUBLIC_KEY_PEM }}
+          ISSUER: ${{ vars.ARGOS_EXPECTED_ISSUER }}
+          RUN_ID: ${{ inputs.artifact_run_id }}
+          ARTIFACT: ${{ inputs.artifact_name }}
+          RECEIPT: ${{ inputs.receipt_json }}
+        run: |
+          set -euo pipefail
+          test -n "$PUBLIC_KEY" && test -n "$ISSUER" && test -n "$RUN_ID" && test -n "$ARTIFACT" && test -n "$RECEIPT" || { echo 'Missing release authorization input/configuration; HOLD'; exit 1; }
       - uses: actions/download-artifact@v4
         with:
           name: ${{ inputs.artifact_name }}
           run-id: ${{ inputs.artifact_run_id }}
           github-token: ${{ github.token }}
-      - name: Write candidate receipt
-        env:
-          RECEIPT: ${{ inputs.receipt_json }}
-        run: |
-          set -euo pipefail
-          test -n "${RECEIPT}"
-          printf '%s' "${RECEIPT}" > "$RUNNER_TEMP/argos-receipt.json"
-      - name: Verify ARGOS signature, identity, SHA and artifact digest
+      - name: Verify signed ARGOS PASS for exact SHA and artifact
         id: verify
         env:
           ARGOS_PUBLIC_KEY_PEM: ${{ vars.ARGOS_PUBLIC_KEY_PEM }}
           ARGOS_EXPECTED_ISSUER: ${{ vars.ARGOS_EXPECTED_ISSUER }}
+          RECEIPT: ${{ inputs.receipt_json }}
           EXPECTED_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          test -n "${ARGOS_PUBLIC_KEY_PEM}" || { echo 'ARGOS public key not configured; fail closed'; exit 1; }
-          test -n "${ARGOS_EXPECTED_ISSUER}" || { echo 'Independent issuer not configured; fail closed'; exit 1; }
+          printf '%s' "$RECEIPT" > "$RUNNER_TEMP/argos-receipt.json"
           mapfile -t files < <(find . -type f -not -path './.git/*' | sort)
-          test "${#files[@]}" -eq 1 || { echo 'Artifact must contain exactly one release archive'; exit 1; }
-          result=$(node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" "${files[0]}" "$EXPECTED_SHA")
-          echo "$result"
-          echo "subject_sha=$EXPECTED_SHA" >> "$GITHUB_OUTPUT"
-      - name: Candidate static and regression checks
-        run: |
-          set -euo pipefail
-          node --test tests/argos-verify-release.test.mjs
-          node --test tests/public-pages.test.mjs
+          test "${#files[@]}" -eq 1 || { echo 'Expected one release archive'; exit 1; }
+          node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" "${files[0]}" "$EXPECTED_SHA"
+          echo 'authorized=true' >> "$GITHUB_OUTPUT"
+      - name: Release regression tests
+        run: node --test tests/argos-verify-release.test.mjs tests/public-pages.test.mjs
   deploy:
-    needs: validate
+    needs: authorize-deploy
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.operation == 'deploy' && needs.authorize-deploy.result == 'success' && needs.authorize-deploy.outputs.authorized == 'true'
     environment: argos-production
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && needs.validate.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,28 +83,52 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Refuse until authorized Cloudflare credentials exist
+      - name: Require scoped Cloudflare credentials
         env:
-          CF_TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-          CF_ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-        run: |
-          test "$CF_TOKEN_PRESENT" = true && test "$CF_ACCOUNT_PRESENT" = true || { echo 'Cloudflare release credentials absent; fail closed'; exit 1; }
-      - name: Validate Worker configuration and dry-run package
-        run: |
-          set -euo pipefail
-          node -e 'const c=require("./wrangler.jsonc"); if(c.name!=="github") throw Error("Unexpected worker");'
-          npx --yes wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/argos-worker-build"
-      - name: Deploy exact authorized main SHA to Worker github
+          TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: test "$TOKEN_PRESENT" = true && test "$ACCOUNT_PRESENT" = true || { echo 'Cloudflare credentials absent; HOLD'; exit 1; }
+      - name: Dry run exact Worker configuration
+        run: npx --yes wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/argos-worker-build" --config wrangler.jsonc
+      - name: Deploy Worker github
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy --config wrangler.jsonc
-      - name: Verify public quantum page and badge
+      - name: Verify public page and badge
+        run: curl --fail --silent --show-error https://voce.life/quantum | grep -F 'https://launchkiwi.com/badge-light.svg'
+  authorize-rollback:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.operation == 'rollback'
+    runs-on: ubuntu-latest
+    outputs:
+      authorized: ${{ steps.verify.outputs.authorized }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require explicit rollback target and authority configuration
+        env:
+          PUBLIC_KEY: ${{ vars.ARGOS_PUBLIC_KEY_PEM }}
+          ISSUER: ${{ vars.ARGOS_EXPECTED_ISSUER }}
+          TARGET: ${{ inputs.rollback_version_id }}
+          RECEIPT: ${{ inputs.receipt_json }}
+        run: test -n "$PUBLIC_KEY" && test -n "$ISSUER" && test -n "$TARGET" && test -n "$RECEIPT" || { echo 'Rollback authorization incomplete; HOLD'; exit 1; }
+      - name: Verify signed rollback receipt
+        id: verify
+        env:
+          ARGOS_PUBLIC_KEY_PEM: ${{ vars.ARGOS_PUBLIC_KEY_PEM }}
+          ARGOS_EXPECTED_ISSUER: ${{ vars.ARGOS_EXPECTED_ISSUER }}
+          RECEIPT: ${{ inputs.receipt_json }}
+          EXPECTED_SHA: ${{ github.sha }}
+          TARGET: ${{ inputs.rollback_version_id }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error https://voce.life/quantum | grep -F 'https://launchkiwi.com/badge-light.svg'
+          printf '%s' "$RECEIPT" > "$RUNNER_TEMP/argos-receipt.json"
+          node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" /dev/null "$EXPECTED_SHA" rollback "$TARGET"
+          echo 'authorized=true' >> "$GITHUB_OUTPUT"
   rollback:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: authorize-rollback
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.operation == 'rollback' && needs.authorize-rollback.result == 'success' && needs.authorize-rollback.outputs.authorized == 'true'
     environment: argos-production
     runs-on: ubuntu-latest
     steps:
@@ -108,8 +138,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Roll back to the preceding Worker version
+      - name: Roll back only to the independently authorized version
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 rollback
+          TARGET: ${{ inputs.rollback_version_id }}
+        run: npx --yes wrangler@4 rollback "$TARGET"
