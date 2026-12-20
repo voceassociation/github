@@ -45,27 +45,12 @@ jobs:
         run: |
           printf 'Cloudflare deployment token present: %s\nAccount ID present: %s\nVerified account cost gate: %s\n' "$CF_TOKEN_PRESENT" "$CF_ACCOUNT_PRESENT" "$COST_GATE"
   deploy:
-    needs: package
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy && vars.VOCE_FEDERATION_COST_GATE == 'verified'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 1
+    permissions: {}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Publish only isolated federation Worker
-        working-directory: integrations/federation
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_SEND_METRICS: 'false'
+      - name: ARGOS HOLD - reject direct publication
         run: |
-          set -euo pipefail
-          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Cloudflare deploy authorization unavailable"; exit 1; }
-          npm install --no-audit --no-fund
-          npx --no-install wrangler deploy
-          npx --no-install wrangler deployments list
-          echo 'Deployment only: OIDC-authenticated route only, no inference, alarms or scheduled calls; live authenticated receipt test remains necessary.'
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
+          exit 1
