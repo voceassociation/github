@@ -62,6 +62,7 @@ const toolError=message=>({isError:true,content:[{type:'text',text:message}]});
 function searchRecords(records,query){
  const tokens=words(indexedQuery(query));if(!tokens.length)return [];
  const scored=[];
+ const compare=(a,b)=>b.score-a.score||String(b.x.date||'').localeCompare(String(a.x.date||''))||a.x.id.localeCompare(b.x.id);
  for(const x of records){
    const keys=x.keywords;
    let score=0,matched=0;
@@ -71,13 +72,17 @@ function searchRecords(records,query){
    if(title===undefined){title=normalize(x.title);preparedTitles.set(x,title);}
    for(const t of tokens){if(title.includes(t))score+=5}
    if(x.kind==='topic-overview')score+=4;
-   scored.push({x,score});
+   const candidate={x,score};
+   // Maintain only the best unique citation URLs, preserving stable tie ordering.
+   if(scored.length===LIMIT&&compare(candidate,scored[LIMIT-1])>=0)continue;
+   const duplicate=scored.findIndex(item=>item.x.url===x.url);
+   if(duplicate!==-1){if(compare(candidate,scored[duplicate])>=0)continue;scored.splice(duplicate,1);}
+   let position=scored.length;
+   while(position>0&&compare(candidate,scored[position-1])<0)position--;
+   scored.splice(position,0,candidate);
+   if(scored.length>LIMIT)scored.pop();
  }
- scored.sort((a,b)=>b.score-a.score||String(b.x.date||'').localeCompare(String(a.x.date||''))||a.x.id.localeCompare(b.x.id));
- // Avoid repeated citation URLs for different localized overviews with the same destination.
- const urls=new Set(),out=[];
- for(const {x} of scored){if(urls.has(x.url))continue;urls.add(x.url);out.push({id:x.id,title:x.title,url:x.url});if(out.length>=LIMIT)break}
- return out
+ return scored.map(({x})=>({id:x.id,title:x.title,url:x.url}));
 }
 function headers(origin,secure){
  const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','x-voce-mcp-version':'1.0.1','vary':'Origin'};
@@ -133,3 +138,4 @@ export async function handlePublicMcp(request,env){
  }
  return fault(id,-32601,'Method not supported',200,h)
 }
+
