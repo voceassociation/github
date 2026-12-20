@@ -9,7 +9,7 @@ on:
     types: [completed]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: voce-linkedin-secondary-source
@@ -23,20 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - name: Validate new LinkedIn originals and build queue
         run: python3 scripts/build-linkedin-syndication-queue.py
-      - name: Commit queue only if verification output changed
-        run: |
-          git config user.name "VOCE Social Source Bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data/syndication/linkedin-verified-queue.json
-          if git diff --cached --quiet; then
-            echo 'No change in verified source queue.'
-            exit 0
-          fi
-          git commit -m "Update verified LinkedIn secondary syndication queue"
-          git push
       - uses: actions/upload-artifact@v4
         with:
           name: voce-linkedin-secondary-source
