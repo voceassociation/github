@@ -1,0 +1,41 @@
+name: VOCE rotation selector
+on:
+  pull_request:
+    paths:
+      - 'integrations/federation/rotation-*'
+      - 'integrations/federation/argos-verdict*'
+      - 'integrations/federation/argos-ledger*'
+      - 'integrations/federation/argos-release*'
+      - '.github/workflows/voce-federation-live.yml'
+      - 'data/voce-global-agent-network.json'
+      - '.github/workflows/voce-rotation-selector.yml'
+permissions:
+  contents: read
+jobs:
+  rotation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tests and preserve release evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p rotation-evidence
+          printf 'tested_sha=%s\nhead_sha=%s\nbase_sha=%s\nrun_id=%s\nrun_attempt=%s\n' "$GITHUB_SHA" "${{ github.event.pull_request.head.sha }}" "${{ github.event.pull_request.base.sha }}" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > rotation-evidence/context.txt
+          node --version >> rotation-evidence/context.txt
+          node --test integrations/federation/rotation-selector.test.mjs integrations/federation/rotation-proof-reader.test.mjs integrations/federation/rotation-preflight.test.mjs integrations/federation/rotation-checkpoint.test.mjs integrations/federation/argos-verdict.test.mjs integrations/federation/argos-ledger-reader.test.mjs integrations/federation/rotation-retry-policy.test.mjs integrations/federation/rotation-reservation.test.mjs integrations/federation/argos-release-gate.test.mjs | tee rotation-evidence/tests.tap
+          (cd rotation-evidence && sha256sum context.txt tests.tap > SHA256SUMS)
+      - name: Upload rotation release evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voce-rotation-release-evidence
+          path: rotation-evidence/
+          if-no-files-found: error
+          retention-days: 30

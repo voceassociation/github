@@ -24,7 +24,32 @@ assert.equal(health?.auth,"github-oidc","Live route or authentication not verifi
 assert.equal(health.configured,800);
 assert.equal((await fetch(base+"/health",{redirect:"error",signal:AbortSignal.timeout(10000)})).status,401);
 assert.equal((await request("/not-a-voce-slot")).status,404);
+// Optional read-only shadow preflight; never dispatch from this report.
+if(process.env.VOCE_ROTATION_SHADOW==="1" || process.env.VOCE_ROTATION_PLAN_ONLY==="1"){
+ const {rotationPreflight,reservedRotationPlan}=await import("./rotation-preflight.mjs");
+ const registry=JSON.parse(await readFile("data/voce-global-agent-network.json","utf8"));
+
+ const checkpointResponse=await request("/rotation-checkpoint");
+ assert.equal(checkpointResponse.status,200,"Rotation coordinator unavailable");
+ const checkpoint=await checkpointResponse.json();
+ assert(Number.isSafeInteger(checkpoint.revision)&&Array.isArray(checkpoint.proofs));
+ const plan=process.env.VOCE_ROTATION_PLAN_ONLY==="1" ? await reservedRotationPlan(request,registry,process.env.GITHUB_RUN_ID) : await rotationPreflight(request,registry,checkpoint.proofs);
+ if(process.env.VOCE_ROTATION_PLAN_ONLY!=="1")plan.checkpointRevision=checkpoint.revision;
+ await writeFile("voce-rotation-shadow.json",JSON.stringify(plan,null,2)+"\n");
+ console.log(JSON.stringify({rotationShadow:plan}));
+ if(process.env.VOCE_ROTATION_PLAN_ONLY==="1")process.exit(0);
+}
 const rows=JSON.parse(await readFile("voce-federation-receipts.json","utf8"));
+if(process.env.VOCE_ROTATION_COMMIT==="1"){
+ const plan=JSON.parse(await readFile("voce-rotation-shadow.json","utf8"));
+ assert.equal(plan.dispatchAuthorized,true,"Rotation dispatch not authorized");
+ const {authorizedBatch}=await import("./rotation-reservation.mjs");
+ const response=await request("/rotation-checkpoint");assert.equal(response.status,200);
+ const current=await response.json();
+ assert.deepEqual(current.reservation,plan.reservation,"Reservation changed");
+ assert.deepEqual(authorizedBatch(current,process.env.GITHUB_RUN_ID,Date.now()),plan.slots);
+ assert.deepEqual(rows.map(r=>r.slotId).sort(),[...plan.slots].sort(),"Receipt slots differ from rotation plan");
+}
 const proofs=[];
 const crossRun=[];
 for(const raw of rows){
@@ -70,7 +95,16 @@ const runtimeControl=runtimeStage(proofs.map(p=>({profileId:p.slotId,authenticat
 assert.equal(runtimeControl.distinct,proofs.length);
 const report={runtimeControl,runtimeControlScope:"bounded-control-smoke-not-autonomous-inference",leaseProofs,deployment:base,auth:"github-oidc",configured:800,missions:proofs,verifiedPersistentReceipts:proofs.length,crossRunDurableState:crossRun,autonomousWorkerPersistence:"not-tested",unauthorizedRejected:true,unknownSlotRejected:true,externalAgents:0,paidModelCalls:0,physicalQpu:0};
 await writeFile("voce-federation-production-proof.json",JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify(report));assert.equal(proofs.length,3);
+console.log(JSON.stringify(report));assert(proofs.length>=1&&proofs.length<=3);
+if(process.env.VOCE_ROTATION_COMMIT==="1"){
+ const update=await request("/rotation-checkpoint",{method:"POST"});
+ assert.equal(update.status,200,"Rotation checkpoint update failed");
+ const saved=await update.json();
+ assert(rows.every(r=>saved.proofs.some(p=>p.slotId===r.slotId&&p.runId===process.env.GITHUB_RUN_ID)),"Checkpoint missing current run proof");
+ const read=await request("/rotation-checkpoint");assert.equal(read.status,200);
+ assert.deepEqual(await read.json(),saved);
+ await writeFile("voce-rotation-checkpoint.json",JSON.stringify(saved,null,2)+"\n");
+}
 
 const media=JSON.parse(await readFile("voce-media-missions.json","utf8"));
 assert.equal(media.scope,"planned-only");
