@@ -72,24 +72,12 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   stage:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.stage_release == true
-    needs: preflight
+    if: github.event_name == 'workflow_dispatch' && inputs.stage_release == true
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write
-    defaults:
-      run:
-        working-directory: quantum-sdk
+    timeout-minutes: 1
+    permissions: {}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-      - run: npm install --global npm@11.21.0
-      - run: npm test
-      - name: Prepare isolated OIDC validation version
-        run: npm version 0.1.1-oidc.0 --no-git-tag-version
-      - run: npm stage publish --access public --tag oidc-validation
+      - name: ARGOS HOLD - reject direct publication
+        run: |
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
+          exit 1
