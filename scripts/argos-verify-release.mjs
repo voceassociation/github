@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 export function canonicalPayload(payload) { return Buffer.from(JSON.stringify(payload)); }
 
-export function verifyRelease({ receipt, artifact, expectedSha, expectedOperation, expectedTargetVersion = null, publicKeyPem, expectedIssuer, now = Date.now() }) {
+export function verifyRelease({ receipt, artifact, expectedSha, expectedOperation, expectedTargetVersion = null, artifactDigest = null, publicKeyPem, expectedIssuer, now = Date.now() }) {
   const fail = (reason) => ({ ok: false, reason });
   if (!receipt || typeof receipt !== "object" || !receipt.payload || typeof receipt.signature !== "string") return fail("receipt_missing_or_malformed");
   if (!publicKeyPem || !expectedIssuer) return fail("independent_authority_not_configured");
@@ -23,7 +23,7 @@ export function verifyRelease({ receipt, artifact, expectedSha, expectedOperatio
   try { signature = Buffer.from(receipt.signature, "base64"); } catch { return fail("signature_encoding_invalid"); }
   try { if (!verify(null, canonicalPayload(p), publicKeyPem, signature)) return fail("signature_invalid"); }
   catch { return fail("signature_invalid"); }
-  const digest = createHash("sha256").update(artifact).digest("hex");
+  const digest = artifactDigest ?? createHash("sha256").update(artifact).digest("hex");
   if (digest !== p.artifact_sha256) return fail("artifact_digest_mismatch");
   return { ok: true, operation:p.operation, issuer:p.issuer, subject_sha:p.subject_sha, artifact_sha256:digest, target_version_id:p.target_version_id };
 }
