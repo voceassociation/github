@@ -1,7 +1,7 @@
 # ARGOS cross-account integration contract (HOLD)
  
 Candidate dependencies, frozen for this review:
-- Independent authority: Romaineuillet/voce-argos-ledger PR #3, head 0323fc4b000be54f27233a9ca6ef530bb7614156; queue-transport.mjs and queue-test.mjs, CI 50642329374 and 50642325010.
+- Independent authority: Romaineuillet/voce-argos-ledger PR #3, head 0b4c7763affabcba0013e44121abe4a751d40386; queue-transport.mjs and queue-test.mjs, historical CI 50642329374 and 50642325010 (not proof for the updated head).
 - VOCE candidate #171: head 0f89de22c1e2cabbd96b746ee9c23d89d542aeee, reported PR base d7a5be47cb9424c27e443e773205d1ead2e52e3c. Compare again with actual main tip before accepting; any SHA change invalidates approval.
 - PR #173 is the draft protected-release client; PR #174 is the draft direct-publication HOLD. No approval is implied by any green CI.
 
@@ -13,7 +13,7 @@ The published transport accepts a signed verify-only request and returns an inde
 Free plan: 10,000 queue operations/day/account; one successful request + reply under 64 KB is approximately six operations. Cap authenticated accepted requests at 100/day (about 600 ordinary operations), 48,000 encoded bytes, expiry 120 seconds, one-message pull, bounded 10-second request timeout. Retries, duplicates, invalid traffic and existing queues also consume quota; measure actual shared usage and refuse activation if the account is not Free or capacity is uncertain. Keep free plan; no paid plans, subscriptions or routes. Official docs: https://developers.cloudflare.com/queues/platform/pricing/ and https://developers.cloudflare.com/queues/configuration/pull-consumers/.
 
 ## Mandatory changes before activation
-- #173 currently has a different single-signature receipt schema, rebuilds rather than deploying exact checked artifact bytes, and has no durable independent consume-once call. The previous rollback verifier hashes /dev/null; that does not attest a Cloudflare version. These are blockers, not approved release behavior. The explicit HOLD steps stop both authorization jobs before credentials.
+- #173 now tests a local-only single-signature receipt and real durable consume-once call through the protected pipeline. Unsafe dormant rebuild and /dev/null rollback commands are removed. The independent dual-signature consume bridge and actual immutable production artifact/version handling remain blockers. Both production dispatch paths stop unconditionally before credentials.
 - Use the independent two-signature policy contract for PR #171, with both head and base SHA and exact target/artifact in the signed payload and trust snapshot; never map the advisory queue receipt to PASS.
 - Separate deploy and rollback. Rollback requires a separately approved policy, immutable prior version evidence and independent consume-once authorization. Preserve the namespace; never roll back its SQLite state.
 - Deploy precisely the verified artifact, with the publisher outside candidate-controlled workflows and with exclusive credentials; no rebuild/repack/unpinned install after verification. Verify actual head/base and merge commit mapping independently. A main SHA is not automatically a PR head SHA.

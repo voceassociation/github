@@ -13,6 +13,7 @@ export class ArgosReleaseLedger extends DurableObject {
   }
   async consume(request) {
     if (!this.env.ARGOS_PUBLIC_KEY_PEM || !this.env.ARGOS_EXPECTED_ISSUER || !this.env.ARGOS_EXPECTED_ENVIRONMENT) return {ok:false,reason:"authority_not_configured"};
+    if(this.env.ARGOS_EXPECTED_ENVIRONMENT!=="local-test")return {ok:false,reason:"argos_hold_production"};
     const {receipt,artifactDigest,subjectSha,environment,action,targetVersionId=null}=request||{};
     if (!["DEPLOY","ROLLBACK"].includes(action) || environment!==this.env.ARGOS_EXPECTED_ENVIRONMENT || !/^[a-f0-9]{40}$/.test(subjectSha||"") || !/^[a-f0-9]{64}$/.test(artifactDigest||"")) return {ok:false,reason:"request_invalid"};
     const p=receipt?.payload;

@@ -23,23 +23,21 @@ jobs:
           node-version: '22'
       - name: Run isolated cryptographic and authorization tests
         run: node --test tests/argos-verify-release.test.mjs
-      - name: Ensure operation jobs are mutually exclusive and gated
+      - name: Ensure operation jobs are mutually exclusive and HOLD is unconditional
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const w=fs.readFileSync('.github/workflows/argos-protected-production-release.yml','utf8');
           for (const operation of ['deploy','rollback']) {
-            if (!w.includes(`inputs.operation == '${operation}'`)) throw Error(`missing exclusive ${operation} condition`);
-          }
-          if (!w.includes("needs.authorize-deploy.outputs.authorized == 'true'")) throw Error('deploy missing authorization output gate');
-          if (!w.includes("needs.authorize-rollback.outputs.authorized == 'true'")) throw Error('rollback missing authorization output gate');
-          if (w.includes('id-token: write')) throw Error('deployment identity must be absent during HOLD');
-          for (const operation of ['deploy','rollback']) {
+            if (!w.includes(`inputs.operation == '${operation}'`)) throw Error('missing exclusive operation');
             const start=w.indexOf('  authorize-'+operation+':');
             const first=w.indexOf('    steps:',start);
             const guard=w.slice(first,first+360);
-            if (!guard.startsWith('    steps:\n      - name: ARGOS HOLD until independent consumer') || !guard.includes('exit 1')) throw Error('HOLD guard missing before '+operation);
+            if (!guard.startsWith('    steps:\n      - name: ARGOS HOLD until independent consumer') || !guard.includes('exit 1')) throw Error('HOLD missing');
           }
-          if (!w.includes('Missing release authorization input/configuration; HOLD') || !w.includes('Rollback authorization incomplete; HOLD')) throw Error('fail-closed authorization checks missing');
-          console.log('workflow routing assertions passed');
+          for(const forbidden of ['id-token: write','secrets:','secrets.','wrangler','environment: argos-production','contents: write','actions: write','authorized=true']){
+            if(w.includes(forbidden))throw Error('unsafe production capability: '+forbidden);
+          }
+          if(!w.includes("uses: ./.github/workflows/argos-ledger-runtime-ci.yml"))throw Error('pipeline runtime tests missing');
+          console.log('workflow routing and HOLD assertions passed');
           NODE

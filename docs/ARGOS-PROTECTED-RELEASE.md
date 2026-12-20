@@ -1,28 +1,21 @@
-# ARGOS Protected Production Release
+# ARGOS Protected Production Release (HOLD)
 
-This workflow is draft infrastructure. It does not authorize a release until the independent identity, public key, issuer, protected GitHub environment, and narrowly scoped Cloudflare credentials are configured and independently tested. ARGOS HOLD remains in force meanwhile.
+The protected workflow now exercises the exact candidate pipeline gate on PR events through the existing Wrangler/Miniflare SQLite runtime. Manual DEPLOY and ROLLBACK dispatch on main are mutually exclusive and unconditionally fail before checkout, environments, secrets or OIDC. No credential or Cloudflare publication command is present in that workflow. The existing Cloudflare HOLD is untouched.
 
-## Receipt contract
+## Tested path
 
-The workflow expects a JSON object:
-`{"payload":{...},"signature":"BASE64_ED25519_SIGNATURE"}`.
-The detached signature covers the UTF-8 bytes of `JSON.stringify(payload)`. Payload fields are: schema `argos-release-verdict/v1`, verdict `PASS`, issuer, exact 40-character subject_sha, artifact_sha256 (lowercase SHA-256), issued_at, and expires_at. Any missing, invalid, expired, wrong-issuer, wrong-SHA, modified artifact, or invalid-signature receipt is rejected.
+`scripts/argos-protected-pipeline.mjs` hashes the actual artifact bytes, checks the action, target, SHA, environment, signature and expiry, then consumes via ArgosReleaseLedger. Only a matching consumed record permits the selected publisher callback, with the same bytes. Missing responses and uncertain outcomes fail closed; no automatic retry. A receipt stays consumed even if publishing fails. Reconcile against actual provider deployment/version and application health; a new independent authorization is required for any new operation. The test publisher records invocations only; it never calls Cloudflare.
 
-## Activation prerequisites
+The v1 receipt (single test signature) and SQLite consumer are explicitly limited to local-test, including when a key is configured. They are NOT the independent production authorization protocol. Do not enable them for production or expose a public endpoint. Tests use ephemeral keys and the existing pinned federation Wrangler toolchain, local-only state, and no secrets or OIDC. The protected workflow invokes the reusable runtime workflow; both phases use separate Node processes and a full Wrangler restart against the same SQLite disk. No persistence across real GitHub runners is asserted.
 
-1. Identify and document the independent GitHub account and the actual independent registry repository; do not infer a repository name.
-2. Have that identity own the signing key and publish a receipt for the exact main SHA and exact candidate artifact digest. Keep the private key outside this repository and all GitHub Actions logs.
-3. Configure repository variable `ARGOS_PUBLIC_KEY_PEM` with the verifier public key and `ARGOS_EXPECTED_ISSUER` with the independently confirmed issuer identifier.
-4. Configure GitHub environment `argos-production` with required independent reviewer(s), deployment branch restriction to `main`, and wait timer if desired. The independent identity must not be able to alter the candidate workflow or bypass branch rules.
-5. Configure a Cloudflare API token restricted to Worker Scripts Edit for the one account and Worker needed, plus `CLOUDFLARE_ACCOUNT_ID`. No token belongs in source.
-6. Confirm that the workflow run producing the artifact is trusted and that its artifact is a single archive. Add a separate release packaging workflow before enabling this pipeline.
-7. Exercise the verifier negative and positive tests, review OIDC claims and Cloudflare token scope, test a non-production Worker, smoke test, and rollback. Preserve the existing HOLD until independent review approves this PR and those prerequisites are proved.
-8. Only then run the workflow manually for the exact candidate. Keep the environment approval step; verify worker version, public page, CSP response headers, badge rendering, MCP, Compute, Quantum, PQC and federation health.
+## Activation checklist (not an authorization)
 
-## Rollback
+1. Keep HOLD. Freeze final PR #173 head and main base, independently verify CI evidence, branch rules and diff. Independent reviewer must approve exact code, not issue a release verdict for the test fixture.
+2. Coordinate with Romaineuillet/voce-argos-ledger #3 (current observed head 0b4c7763affabcba0013e44121abe4a751d40386). Its policy currently restricts production to PRs 152 and 171 and does not authorize rollback or #173. Independent authority must approve an exact release-specific protocol including both SHA refs, actual merge SHA, target Worker github, action, environment, immutable artifact/version digest, nonce, expiry, revocation and distinct offline/attestor signatures. The advisory verify-only queue reply is never a release authorization. Do not mint or map test receipts to PASS.
+3. Place the exclusive publisher and authoritative ledger under independent custody, not this candidate workflow. Integrate the real consume operation and validate the dual-signature contract in isolated runtime; the local gate intentionally does not implement that production bridge. No general Worker edit or authority token in GitHub. Demonstrate the publisher cannot edit the authority or ledger, and the release author cannot obtain the publication credential. Configure protected reviewer and main-only release environment, disallow self-review and admin bypass where supported; inventory alternate direct API/UI tokens, Builds and webhooks (#174) and close paths before activation. Verify exact permissions and reviewer eligibility in both accounts.
+4. Establish trusted immutable artifact provenance and packaging; publisher computes SHA-256 from the actual bytes and never rebuilds them after approval. For rollback, attest stored immutable prior version and digest (not /dev/null). Independently test a nonproduction release and rollback, concurrent submissions, failure/reconciliation, and all negative cases.
+5. Confirm both accounts' Workers Free plan and remaining Workers/SQLite/queue quotas from billing/usage read-only views (current connection cannot read Billing). No paid product or upgrade. Refuse activation if any quota or scope is uncertain; reserve headroom for existing traffic, enforce the bounded request budget in the queue contract.
+6. Independently review the resulting production bridge and actual final SHA, then obtain genuine signed release authorization. Only after independent approval and verified exclusive publishing may a separately reviewed activation change replace HOLD. The current draft cannot publish with any input.
+7. After explicit release approval, record immutable verdict, artifact digest, ledger receipt, Cloudflare deployment and version ID. Verify CSP, Quantum/LaunchKiwi, MCP, Compute, PQC and federation public health. If a failure is observed, reconcile and require a separate valid ROLLBACK authorization; never reset the ledger.
 
-The `rollback` job invokes Wrangler rollback against the previous Worker version and requires the same protected `argos-production` environment. Confirm the target version and public smoke check after rollback. Do not use rollback to bypass a rejected receipt.
-
-## Current limits
-
-This PR does not define an independent issuer, public key, registry location, or reviewer. It does not alter Cloudflare dashboard configuration, GitHub branch protections, or ARGOS HOLD. No production deployment occurs from this draft.
+No deployment, merge, quota change or production credential provisioning is performed by this PR.
