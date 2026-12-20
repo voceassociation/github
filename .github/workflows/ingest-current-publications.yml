@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: voce-current-publication-ingest
@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          persist-credentials: false
 
       - name: Reconcile verified source packets
         run: python3 backfill/reconcile.py
@@ -144,71 +145,18 @@ jobs:
           print({"corpus_items": corpus["item_count"], "canonical_routes": len(canonical_routes), "redirects": len(routes["items"])-len(canonical_routes), "solution_records": len(solutions["solutions"]), "solution_evidence": len(solutions["evidence"]), "agent_reference_layers": len(agent_ref["layers"]), "agent_conformance_controls": len(conformance["controls"]), "argos_triggers": len(argos["triggers"]), "cognitive_controls": len(cognitive["controls"])})
           PY
 
-      - name: Commit generated corpus state
+      - name: Stage generated corpus state for independent publication review
         run: |
-          if git diff --quiet; then
-            echo "No corpus changes."
-            exit 0
-          fi
-          git config user.name "VOCE Corpus Automation"
-          git config user.email "actions@users.noreply.github.com"
+          set -euo pipefail
           git add archive.html archive data backfill/checkpoint.json backfill/conflicts.json backfill/facebook-conflicts.json backfill/publications.json feed.xml llms.txt sitemap.xml
-          git commit -m "Publish verified current VOCE original texts"
-          git push
-
-      - name: Submit published article URLs to IndexNow
-        env:
-          INDEXNOW_KEY: 9e4c71d85a2f4b6cb3098f21d7a56e40
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import pathlib
-          import urllib.request
-          import urllib.error
-
-          root = pathlib.Path(".")
-          routes = json.loads((root / "data/article-routes.json").read_text())
-          batch_path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "voce-backfill-days.json"
-          days = set(json.loads(batch_path.read_text(encoding="utf-8")))
-          urls = sorted({
-              "https://voce.life" + route["path"]
-              for route in routes["items"]
-              if route.get("date") in days and not route.get("redirect_to")
-          })
-          urls.extend(
-              f"https://voce.life/archive/{day}"
-              for day in sorted(days)
-              if (root / "data/history" / f"{day}.json").exists()
-          )
-          if not urls:
-              print("No current article URLs to submit.")
-              raise SystemExit(0)
-          key = os.environ["INDEXNOW_KEY"]
-          key_location = f"https://voce.life/{key}.txt"
-          with urllib.request.urlopen(key_location, timeout=30) as response:
-              live_key = response.read().decode("utf-8").strip()
-              if response.status != 200 or live_key != key:
-                  raise RuntimeError("IndexNow ownership key does not match the published key file")
-          print(f"Verified IndexNow ownership key: {key_location}")
-          payload = {
-              "host": "voce.life",
-              "key": key,
-              "keyLocation": key_location,
-              "urlList": sorted(set(urls)),
-          }
-          request = urllib.request.Request(
-              "https://www.bing.com/indexnow",
-              data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json; charset=utf-8"},
-              method="POST",
-          )
-          try:
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  print(f"IndexNow status: {response.status}")
-                  print(f"Submitted URL count: {len(payload['urlList'])}")
-          except urllib.error.HTTPError as exc:
-              print(f"IndexNow HTTP error: {exc.code}")
-              print(exc.read().decode("utf-8", errors="replace"))
-              raise
-          PY
+          mkdir -p "$RUNNER_TEMP/argos-corpus"
+          git diff --cached --binary > "$RUNNER_TEMP/argos-corpus/corpus.patch"
+          git rev-parse HEAD > "$RUNNER_TEMP/argos-corpus/base-sha.txt"
+          sha256sum "$RUNNER_TEMP/argos-corpus/corpus.patch"
+          echo "ARGOS HOLD: no public corpus push or IndexNow submission."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voce-corpus-review-candidate
+          path: ${{ runner.temp }}/argos-corpus/
+          retention-days: 7
+          if-no-files-found: error
