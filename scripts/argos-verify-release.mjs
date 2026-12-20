@@ -28,6 +28,18 @@ export function verifyRelease({ receipt, artifact, expectedSha, expectedOperatio
   return { ok: true, operation:p.operation, issuer:p.issuer, subject_sha:p.subject_sha, artifact_sha256:digest, target_version_id:p.target_version_id };
 }
 
+export function verifyReceiptSet(items, consumed = new Set()) {
+  const seen = new Set(consumed);
+  for (const item of items) {
+    const id = item?.receipt?.payload?.receipt_id;
+    if (typeof id !== "string" || seen.has(id)) return { ok:false, reason:"receipt_replay" };
+    const result = verifyRelease(item);
+    if (!result.ok) return result;
+    seen.add(id);
+  }
+  return { ok:true, consumed:[...seen] };
+}
+
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
   const [receiptPath, artifactPath, expectedSha, expectedOperation, expectedTargetVersion = ""] = process.argv.slice(2);
   if (!receiptPath || !artifactPath || !expectedSha || !expectedOperation) { console.error("usage: node scripts/argos-verify-release.mjs RECEIPT ARTIFACT EXPECTED_SHA DEPLOY|ROLLBACK [TARGET_VERSION]"); process.exit(2); }
