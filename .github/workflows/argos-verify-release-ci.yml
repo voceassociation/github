@@ -29,14 +29,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Romaineuillet/voce-argos-ledger
-          ref: 0b4c7763affabcba0013e44121abe4a751d40386
+          ref: 6594c0655c593ae094af72be2556e9ee7ae57c63
           path: .argos-independent-source
           persist-credentials: false
       - name: Test actual independent verifier interoperability with ephemeral keys
         env:
           ARGOS_INDEPENDENT_SOURCE: ${{ github.workspace }}/.argos-independent-source
         run: |
-          test "$(git -C .argos-independent-source rev-parse HEAD)" = 0b4c7763affabcba0013e44121abe4a751d40386
+          test "$(git -C .argos-independent-source rev-parse HEAD)" = 6594c0655c593ae094af72be2556e9ee7ae57c63
           node --test tests/argos-independent-bridge.test.mjs
       - name: Ensure operation jobs are mutually exclusive and HOLD is unconditional
         run: |

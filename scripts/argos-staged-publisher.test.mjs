@@ -9,10 +9,10 @@ const deploymentId='33333333-3333-3333-3333-333333333333';
 function fixture(){
  const artifact=Buffer.from('isolated-test-payload');
  const binding={pr:173,headSha:'a'.repeat(40),baseSha:'b'.repeat(40),mergeSha:'c'.repeat(40),target:'github',
-  action:'DEPLOY',environment:'local-test',targetVersionId:null,artifact:digest(artifact)};
+  action:'DEPLOY',environment:'production',targetVersionId:null,artifact:digest(artifact)};
  // Structural fixtures ONLY, never accepted by a real signature verifier.
  const payload=JSON.stringify({...binding,verdict:'PASS',nonce:'d'.repeat(32),expiresAt:new Date(Date.now()+60000).toISOString()});
- const release={...binding,verdict:{payload},trust:{payload:JSON.stringify({...binding,releaseDigest:digest(payload),until:Date.now()+60000})}};
+ const release={...binding,environment:'local-test',verdict:{payload},trust:{payload:JSON.stringify({...binding,releaseDigest:digest(payload),until:Date.now()+60000})}};
  let active=baseline;const calls=[];
  const provider={activeVersion:async()=>active,uploadVersion:async x=>{calls.push('upload');return {versionId:next,digest:x.digest,target:x.target}},
   activateVersion:async x=>{calls.push('activate');active=x.versionId;return {deploymentId,versionId:active}}};

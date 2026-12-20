@@ -17,13 +17,13 @@ const a=generateKeyPairSync("ed25519"),b=generateKeyPairSync("ed25519");
 const pub=k=>k.publicKey.export({type:"spki",format:"der"}).toString("base64");
 const seal=(k,obj)=>{const payload=JSON.stringify(obj);return {payload,signature:sign(null,Buffer.from(payload),k.privateKey).toString("base64url")}};
 const artifact=Buffer.from("isolated interoperability artifact");
-const base={pr:171,headSha:"0f89de22c1e2cabbd96b746ee9c23d89d542aeee",baseSha:"d7a5be47cb9424c27e443e773205d1ead2e52e3c",mergeSha:"c".repeat(40),target:"github",artifact:hash(artifact),action:"DEPLOY",environment:"local-test",targetVersionId:null};
+const base={pr:171,headSha:"f8312cdded0a5a4fdfc684983cd8d3e126a2e834",baseSha:"54c34d3b4c67319f74d7debe0a6dca85f615fb94",mergeSha:"c".repeat(40),target:"github",artifact:hash(artifact),action:"DEPLOY",environment:"local-test",targetVersionId:null};
 function fixture(overrides={},trustOverrides={}){
   const ctx={...base,...overrides}, now=Date.now();
   const ci=[{runId:1,conclusion:"success",artifactSha256:ctx.artifact},{runId:2,conclusion:"success",artifactSha256:"e".repeat(64)}];
-  const p={...ctx,schema:"voce-argos-release-v1",repository:"voceassociation/github",verdict:"PASS",anomalies:[],scope:"mcp-excellence-predictive-intelligence",nonce:randomBytes(16).toString("hex"),ci,evidence:["https://github.com/voceassociation/github/pull/171"],issuedAt:new Date(now-1000).toISOString(),expiresAt:new Date(now+60000).toISOString()};
+  const p={...ctx,environment:"production",schema:"voce-argos-release-v1",repository:"voceassociation/github",verdict:"PASS",anomalies:[],scope:"mcp-excellence-predictive-intelligence",nonce:randomBytes(16).toString("hex"),ci,evidence:["https://github.com/voceassociation/github/pull/171"],issuedAt:new Date(now-1000).toISOString(),expiresAt:new Date(now+60000).toISOString()};
   const verdict=seal(a,p);
-  const trust=seal(b,{...ctx,schema:"argos-trust-v1",scope:p.scope,ci,fingerprint:hash(Buffer.from(pub(a),"base64")),ledger:"d".repeat(40),releaseDigest:hash(verdict.payload),checked:now,until:now+60000,enabled:true,epoch:1,revokedNonces:[],...trustOverrides});
+  const trust=seal(b,{...ctx,environment:"production",schema:"argos-trust-v1",scope:p.scope,ci,fingerprint:hash(Buffer.from(pub(a),"base64")),ledger:"d".repeat(40),releaseDigest:hash(verdict.payload),checked:now,until:now+60000,enabled:true,epoch:1,revokedNonces:[],...trustOverrides});
   return {...ctx,verdict,trust};
 }
 function runtime(path=":memory:"){
