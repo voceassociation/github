@@ -124,7 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$RECEIPT" > "$RUNNER_TEMP/argos-receipt.json"
-          node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" /dev/null "$EXPECTED_SHA" rollback "$TARGET"
+          node scripts/argos-verify-release.mjs "$RUNNER_TEMP/argos-receipt.json" /dev/null "$EXPECTED_SHA" ROLLBACK "$TARGET"
           echo 'authorized=true' >> "$GITHUB_OUTPUT"
   rollback:
     needs: authorize-rollback
