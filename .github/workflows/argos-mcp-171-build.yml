@@ -37,13 +37,16 @@ jobs:
           test "$("$w" --version | tail -n1)" != ""
           "$w" deploy --dry-run --outdir "$out" --config wrangler.jsonc
           find "$out" -type f -printf '%P\n' | LC_ALL=C sort
-          (cd "$out" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/mcp171-first.sha256"
+          (cd "$out" && find . -type f ! -name README.md -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/mcp171-first.sha256"
           rm -rf "$out"
           "$w" deploy --dry-run --outdir "$out" --config wrangler.jsonc
-          (cd "$out" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/mcp171-second.sha256"
+          (cd "$out" && find . -type f ! -name README.md -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/mcp171-second.sha256"
           diff -u "$RUNNER_TEMP/mcp171-first.sha256" "$RUNNER_TEMP/mcp171-second.sha256"
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
           git diff --exit-code
+          test -f "$out/art-vault-private-download-entry.js"
+          test -f "$out/art-vault-private-download-entry.js.map"
+          rm -f "$out/README.md" # Wrangler-generated informational file is non-reproducible; not deployment code
           cp "$RUNNER_TEMP/mcp171-second.sha256" "$out/SHA256SUMS"
           cat "$out/SHA256SUMS"
           printf '{"headSha":"%s","status":"HOLD","type":"WRANGLER_DRY_RUN_BUNDLE_ONLY_NOT_AUTHORIZED_DEPLOYMENT","wrangler":"4.176.0"}\n' "$HEAD_SHA" > "$out/evidence.json"
