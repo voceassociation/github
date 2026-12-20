@@ -64,8 +64,10 @@ def check(root, request, c):
     require(expected["repository"]==REPO and type(expected["pr"]) is int and expected["pr"]>0)
     require(expected["target"] in TARGETS)
     require(type(expected["scope"]) is str and re.fullmatch("[a-z0-9-]{3,100}",expected["scope"]))
-    if expected["scope"]=="durable-rotation-release":
-        require(expected["pr"]==152 and expected["target"]=="voce-agent-federation")
+    # This legacy single-signature service cannot authorize MCP PR 171.
+    # That release requires the independent dual-signature authority and publisher.
+    require(expected["scope"]=="durable-rotation-release" and expected["pr"]==152
+            and expected["target"]=="voce-agent-federation")
     require(set(request)=={"operation","pr","headSha","baseSha","target","artifactSha256"})
     require(request["operation"] in ("verify","consume") and type(request["pr"]) is int)
     for name in request.keys()-{"operation"}:
