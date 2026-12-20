@@ -56,3 +56,5 @@ jobs:
               for legacy in ['1.0','1.1']:
                   t,_=call(base+'/',legacy);print(json.dumps({'legacy':legacy,'observed':t,'note':'client TLS policy may independently refuse legacy'}))
           PY
+
+# Post-change regression: zone minimum TLS 1.2; identical smoke-test protocol.
