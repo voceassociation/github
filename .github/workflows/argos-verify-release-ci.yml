@@ -7,6 +7,7 @@ on:
       - '.github/workflows/argos-verify-release-ci.yml'
       - '.github/workflows/argos-protected-production-release.yml'
       - 'docs/ARGOS-PROTECTED-RELEASE.md'
+      - 'docs/ARGOS-QUEUE-INTEGRATION.md'
 permissions:
   contents: read
 jobs:
@@ -32,7 +33,13 @@ jobs:
           }
           if (!w.includes("needs.authorize-deploy.outputs.authorized == 'true'")) throw Error('deploy missing authorization output gate');
           if (!w.includes("needs.authorize-rollback.outputs.authorized == 'true'")) throw Error('rollback missing authorization output gate');
-          if (!w.includes('id-token: write')) throw Error('expected deployment identity permission absent');
+          if (w.includes('id-token: write')) throw Error('deployment identity must be absent during HOLD');
+          for (const operation of ['deploy','rollback']) {
+            const start=w.indexOf('  authorize-'+operation+':');
+            const first=w.indexOf('    steps:',start);
+            const guard=w.slice(first,first+360);
+            if (!guard.startsWith('    steps:\n      - name: ARGOS HOLD until independent consumer') || !guard.includes('exit 1')) throw Error('HOLD guard missing before '+operation);
+          }
           if (!w.includes('Missing release authorization input/configuration; HOLD') || !w.includes('Rollback authorization incomplete; HOLD')) throw Error('fail-closed authorization checks missing');
           console.log('workflow routing assertions passed');
           NODE
