@@ -1,0 +1,50 @@
+name: ARGOS evidence freeze for MCP PR 171 (HOLD)
+on:
+  push:
+    branches: ['voce/mcp-research-ai-20261220']
+    paths: ['.github/workflows/argos-mcp-171-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HEAD_SHA: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+      BASE_SHA: 'd7a5be47cb9424c27e443e773205d1ead2e52e3c'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '45e667a8786bf78f3dc92eefaabf911e7e3aa765'
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'd7a5be47cb9424c27e443e773205d1ead2e52e3c'
+          persist-credentials: false
+          path: base
+      - name: Freeze exact source and tree-to-tree review diff, no deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$HEAD_SHA"
+          test "$(git -C base rev-parse HEAD)" = "$BASE_SHA"
+          mkdir -p review-evidence
+          git -C candidate -c core.autocrlf=false archive --format=tar "$HEAD_SHA" | gzip -n > review-evidence/mcp171-source.tar.gz
+          git -C candidate -c core.autocrlf=false archive --format=tar "$HEAD_SHA" | gzip -n > "$RUNNER_TEMP/mcp171-check.tar.gz"
+          cmp review-evidence/mcp171-source.tar.gz "$RUNNER_TEMP/mcp171-check.tar.gz"
+          git -C candidate fetch --no-tags --depth=1 ../base "$BASE_SHA"
+          git -C candidate diff --no-ext-diff --no-textconv --binary --full-index "$BASE_SHA" "$HEAD_SHA" > review-evidence/mcp171-diff.patch
+          tree="$(git -C candidate rev-parse "$HEAD_SHA^{tree}")"
+          src="$(sha256sum review-evidence/mcp171-source.tar.gz | cut -d' ' -f1)"
+          diff="$(sha256sum review-evidence/mcp171-diff.patch | cut -d' ' -f1)"
+          printf '{"repository":"voceassociation/github","pr":171,"headSha":"%s","baseSha":"%s","treeSha":"%s","scope":"mcp-excellence-predictive-intelligence","sourceArchiveSha256":"%s","treeDiffSha256":"%s","status":"HOLD","authorization":false,"artifactType":"SOURCE_REVIEW_ONLY_NOT_DEPLOYABLE"}\n' "$HEAD_SHA" "$BASE_SHA" "$tree" "$src" "$diff" > review-evidence/evidence.json
+          cat review-evidence/evidence.json
+          echo 'PASS reproducible source archive; this is unsigned technical evidence only.'
+      - name: Store review artifacts with one-day retention
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: argos-mcp171-source-review-hold
+          path: review-evidence/
+          if-no-files-found: error
+          retention-days: 1
