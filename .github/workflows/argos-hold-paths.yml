@@ -40,7 +40,7 @@ jobs:
               assert part.count('      - name:') == 1, name
               assert 'uses:' not in part and 'secrets.' not in part, name
               # Require exact static denial script; never execute candidate-supplied shell.
-              assert part.endswith('        run: |\n          echo "::error::ARGOS independent protected publisher required; direct publication disabled."\n          exit 1\n'), name
+              assert part.rstrip('\n').endswith('        run: |\n          echo "::error::ARGOS independent protected publisher required; direct publication disabled."\n          exit 1'), name
               assert subprocess.run(['bash','-c','exit 1'], check=False).returncode == 1
               print('PASS HOLD denial only:', name, job)
           PY
