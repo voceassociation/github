@@ -56,14 +56,18 @@ for(const route of ['/api/v1/compute','/api/v1/intelligence','/api/v1/open-bench
 for(const route of ['/','/agents','/compute','/intelligence','/health-agent','/applied/post-saas','/announcement-check','/en/legis/help'])cases.push({route,method:'GET'});
 const auth=u=>'Basic '+Buffer.from(u.username+':'+u.password).toString('base64');
 for(const route of ['/art/vault','/art/vault/credentials.txt','/ART/VAULT/credentials.txt','/art%2Fvault/credentials.txt'])for(const authorization of [undefined,'Basic invalid',auth(users[1]),auth(users[0])]) cases.push({route,method:'GET',headers:authorization?{authorization}:{}});
-const instances=[];
-try {
- for(const mode of ['full','lazy']){
+function createRuntime(mode){
   const events=[];
   const mock=environment(events);
   const manifestPaths=[builds[mode].entry,...Object.keys(builds[mode].outputs).map(f=>path.join(root,f)).filter(f=>f!==builds[mode].entry)];
   const modules=manifestPaths.map(file=>({type:'ESModule',path:file}));
   const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:mode,modules,modulesRoot:path.dirname(builds[mode].entry),compatibilityDate:'2026-09-29',bindings:{ART_VAULT_USERS:JSON.stringify(users)},r2Buckets:['VOCE_CORPUS'],serviceBindings:{ASSETS:async r=>{const x=await mock.ASSETS.fetch(r);return new MFResponse(x.body?await x.arrayBuffer():null,{status:x.status,headers:[...x.headers]})}},outboundService:()=>{throw Error('External network denied')}}]}));
+  return {mf,events,mode};
+}
+const instances=[];
+try {
+ for(const mode of ['full','lazy']){
+  const {mf,events}=createRuntime(mode);
   instances.push({mf,events,mode});
   const bucket=await mf.getR2Bucket('VOCE_CORPUS');await bucket.put('art-vault-control/accounts/users.enc.json',JSON.stringify(envelope));
  }
@@ -82,6 +86,43 @@ try {
  }
  for(const [mode,values] of Object.entries(samples)){values.sort((a,b)=>a-b);console.log(JSON.stringify({mode,scope:'local workerd dispatch; warm; no external network',n:values.length,p50Ms:values[49],p95Ms:values[94]}));}
 } finally {await Promise.all(instances.map(x=>x.mf.dispose()));}
+// Fresh process per sample: no warmed isolate, no seeded R2 and no network.
+// Mixed AB/BA sequence controls drift from the shared CI runner; always verify RPC.
+const coldMetrics={full:[],lazy:[]};
+const H={'content-type':'application/json',accept:'application/json, text/event-stream'};
+const median=a=>{const x=[...a].sort((a,b)=>a-b),n=x.length;return n%2?x[(n-1)/2]:(x[n/2-1]+x[n/2])/2};
+const percentile=(a,q)=>[...a].sort((a,b)=>a-b)[Math.ceil(a.length*q)-1];
+const n=24;
+for(let i=0;i<n;i++){
+ for(const mode of (i%2?['lazy','full']:['full','lazy'])){
+  const t0=performance.now();
+  const {mf}=createRuntime(mode);
+  try{
+   const rpc=async (method,id,params={})=>{
+    const b={jsonrpc:'2.0',method,params};if(id!==undefined)b.id=id;
+    const r=await mf.dispatchFetch('https://voce.life/mcp',{method:'POST',headers:H,body:JSON.stringify(b)});
+    if(id===undefined){assert.equal(r.status,202);await r.text();return;}
+    assert.equal(r.status,200);const j=await r.json();assert.equal(j.id,id);
+    if(method==='unknown')assert.equal(j.error.code,-32601);else assert(j.result);
+    if(method==='initialize')assert.equal(j.result.protocolVersion,'2025-11-25');
+    if(method==='tools/list')assert.deepEqual(j.result.tools.map(t=>t.name),['search','fetch']);
+   };
+   await rpc('initialize',i,{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'cold-profile',version:'1'}});
+   const coldInit=performance.now()-t0;
+   await rpc('notifications/initialized',undefined);await rpc('tools/list',i);await rpc('ping',i);await rpc('unknown',i);
+   const discovery=performance.now()-t0;
+   const t1=performance.now();
+   const page=await mf.dispatchFetch('https://voce.life/agents');assert.equal(page.status,200);await page.arrayBuffer();
+   const firstAgents=performance.now()-t1;
+   coldMetrics[mode].push({coldInit,discovery,firstAgents});
+  }finally{await mf.dispose()}
+ }
+}
+for(const key of ['coldInit','discovery','firstAgents']){
+ const a=coldMetrics.full.map(x=>x[key]),b=coldMetrics.lazy.map(x=>x[key]),d=a.map((x,i)=>x-b[i]);
+ console.log(JSON.stringify({scope:'local fresh workerd process plus simulator and loopback; not Cloudflare edge',metric:key,n,fullP50Ms:median(a),lazyP50Ms:median(b),fullP95Ms:percentile(a,.95),lazyP95Ms:percentile(b,.95),pairedMedianGainMs:median(d),lazyWins:d.filter(v=>v>0).length}));
+}
+console.log('PASS '+(n*2)+' isolated cold sequences, including first non-MCP agents page');
 globalThis.fetch=guard;
 for(const worker of [full,lazyWorker]){const pending=[];const env={ASSETS:{fetch:async()=>{throw Error('synthetic scheduled sentinel')}}};await worker.scheduled({},env,{waitUntil:p=>{p.catch(()=>{});pending.push(p)}});assert.equal(pending.length,1);await assert.rejects(pending[0],/synthetic scheduled sentinel/);}
 console.log('PASS scheduled handler forwards to original corpus synchronizer (no writes)');
