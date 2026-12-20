@@ -4,7 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gzipSync} from 'node:zlib';
 import {build} from 'esbuild';
-import {Miniflare, Response as MFResponse} from 'miniflare';
+import {Miniflare, convertV4MiniflareOptions, Response as MFResponse} from 'miniflare';
 const root=path.resolve(process.argv[2]);
 const source=await fs.readFile(path.join(root,'art-vault-private-download-entry.js'),'utf8');
 const exact=(s,a,b)=>{assert.equal(s.split(a).length,2,'unexpected entry structure');return s.replace(a,b)};
@@ -30,7 +30,7 @@ assert(builds.lazy.raw<builds.full.raw*.5,'bundle split did not reduce eager byt
 assert(Object.values(builds.lazy.outputs).some(o=>o.imports.some(i=>i.kind==='dynamic-import')),'no native dynamic import');
 const [full,lazyWorker]=await Promise.all(Object.values(builds).map(async x=>(await import(pathToFileURL(x.entry))).default));
 assert.deepEqual(Object.keys(full).sort(),Object.keys(lazyWorker).sort(),'handler set changed');
-const guard=()=>{throw Error('Unexpected external network')};globalThis.fetch=guard;
+const guard=()=>{throw Error('Unexpected external network')};
 const read=async p=>{try{return await fs.readFile(path.join(root,p))}catch(e){if(e.code==='ENOENT'||e.code==='EISDIR')return null;throw e}};
 const users=[{username:'voce-admin',password:'synthetic-test-only-owner-123456789',dossiers:['demo']},{username:'artist-test',password:'synthetic-test-only-artist-123456789',dossiers:['demo']}];
 const encoder=new TextEncoder(), context='VOCE/ARTE/ACCOUNTS/v1';
@@ -61,7 +61,7 @@ try {
  for(const mode of ['full','lazy']){
   const events=[];
   const mock=environment(events);
-  const mf=new Miniflare({workers:[{name:mode,modules:true,scriptPath:builds[mode].entry,modulesRoot:path.dirname(builds[mode].entry),compatibilityDate:'2026-09-29',bindings:{ART_VAULT_USERS:JSON.stringify(users)},r2Buckets:['VOCE_CORPUS'],serviceBindings:{ASSETS:async r=>{const x=await mock.ASSETS.fetch(r);return new MFResponse(x.body?await x.arrayBuffer():null,{status:x.status,headers:[...x.headers]})}},outboundService:()=>{throw Error('External network denied')}}]});
+  const mf=new Miniflare(convertV4MiniflareOptions({workers:[{name:mode,modules:true,scriptPath:builds[mode].entry,modulesRoot:path.dirname(builds[mode].entry),compatibilityDate:'2026-09-29',bindings:{ART_VAULT_USERS:JSON.stringify(users)},r2Buckets:['VOCE_CORPUS'],serviceBindings:{ASSETS:async r=>{const x=await mock.ASSETS.fetch(r);return new MFResponse(x.body?await x.arrayBuffer():null,{status:x.status,headers:[...x.headers]})}},outboundService:()=>{throw Error('External network denied')}}]}));
   instances.push({mf,events,mode});
   const bucket=await mf.getR2Bucket('VOCE_CORPUS');await bucket.put('art-vault-control/accounts/users.enc.json',JSON.stringify(envelope));
  }
@@ -80,5 +80,6 @@ try {
  }
  for(const [mode,values] of Object.entries(samples)){values.sort((a,b)=>a-b);console.log(JSON.stringify({mode,scope:'local workerd dispatch; warm; no external network',n:values.length,p50Ms:values[49],p95Ms:values[94]}));}
 } finally {await Promise.all(instances.map(x=>x.mf.dispose()));}
+globalThis.fetch=guard;
 for(const worker of [full,lazyWorker]){const pending=[];const env={ASSETS:{fetch:async()=>{throw Error('synthetic scheduled sentinel')}}};await worker.scheduled({},env,{waitUntil:p=>{p.catch(()=>{});pending.push(p)}});assert.equal(pending.length,1);await assert.rejects(pending[0],/synthetic scheduled sentinel/);}
 console.log('PASS scheduled handler forwards to original corpus synchronizer (no writes)');
