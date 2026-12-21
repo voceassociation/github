@@ -7,6 +7,7 @@ import {tmpdir} from "node:os";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {executeIndependentCandidate} from "../scripts/argos-independent-bridge.mjs";
+import {rehearseStagedPublisher} from "../scripts/argos-staged-publisher.mjs";
 const dir=process.env.ARGOS_INDEPENDENT_SOURCE;
 if(!dir)throw Error("missing pinned independent checkout");
 const {authorize,PIN}=await import(pathToFileURL(resolve(dir,"verify.mjs")));
@@ -67,4 +68,61 @@ test("lost consume response and persistent replay after sqlite close/reopen",asy
  try{let consumed=false;assert.equal((await run(r,ledger,{consume:async input=>{consumed=await ledger.consume(input);throw Error("lost response")}})).effects,0);assert.equal(consumed,true);
  ledger.close();ledger=runtime(path);assert.equal((await run(r,ledger)).effects,0);
  }finally{ledger.close();rmSync(dir,{recursive:true,force:true})}
+});
+
+// Staged publisher integration through the exact independent SQLite verifier.
+// No success stub at the consume boundary and no production credentials.
+const baseline="11111111-1111-1111-1111-111111111111";
+const staged="22222222-2222-2222-2222-222222222222";
+const deployment="33333333-3333-3333-3333-333333333333";
+function stageFixture(release,ledger){
+ let active=baseline;
+ const attempts=[];
+ const provider={
+  activeVersion:async()=>active,
+  uploadVersion:async x=>{assert.deepEqual(x.bytes,artifact);assert.equal(x.digest,hash(artifact));attempts.push("upload");return {versionId:staged,digest:x.digest,target:x.target}},
+  activateVersion:async x=>{assert.equal(x.versionId,staged);assert.equal(x.expectedActiveVersionId,baseline);attempts.push("activate");active=x.versionId;return {versionId:active,deploymentId:deployment}}
+ };
+ return {release,artifact,provider,consume:ledger.consume,expectedActiveVersionId:baseline,attempts};
+}
+test("staged publisher integrates actual independent SQLite consume: 16 concurrent submissions, one upload and activation",async()=>{
+ const ledger=runtime(),f=stageFixture(fixture(),ledger);
+ try{const out=await Promise.all(Array.from({length:16},()=>rehearseStagedPublisher(f)));assert.equal(out.filter(o=>o.ok).length,1);assert.deepEqual(f.attempts,["upload","activate"]);assert.equal(out.find(o=>o.ok).receipt.versionId,staged);}finally{ledger.close()}
+});
+test("staged publisher rejects either invalid signature, unknown scope, expired or disabled trust and advisory receipts",async()=>{
+ const candidate=fixture();
+ for(const release of [
+  {...candidate,verdict:{...candidate.verdict,signature:"A".repeat(86)}},
+  {...candidate,trust:{...candidate.trust,signature:"A".repeat(86)}},
+  fixture({pr:173}),fixture({}, {enabled:false}),fixture({}, {until:Date.now()-1})
+ ]){
+  const ledger=runtime(),f=stageFixture(release,ledger);try{assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+ }
+ const ledger=runtime(),f=stageFixture(fixture(),ledger);
+ try{f.consume=async()=>({decision:"verified"});assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+});
+test("staged publisher lost consumption response persists across SQLite reopen; no provider side effects",async()=>{
+ const folder=mkdtempSync(tmpdir()+"/argos-staged-consume-"),path=folder+"/state",release=fixture();let ledger=runtime(path);
+ try{const f=stageFixture(release,ledger),consume=f.consume;
+ f.consume=async input=>{assert.equal(await consume(input),true);throw Error("lost response")};
+ assert.equal((await rehearseStagedPublisher(f)).reason,"consume_unknown_reconcile");assert.deepEqual(f.attempts,[]);
+ ledger.close();ledger=runtime(path);const retry=stageFixture(release,ledger);
+ assert.equal((await rehearseStagedPublisher(retry)).ok,false);assert.deepEqual(retry.attempts,[]);
+ }finally{ledger.close();rmSync(folder,{recursive:true,force:true})}
+});
+test("staged publisher does not retry ambiguous activation after genuine independent consumption",async()=>{
+ const ledger=runtime(),f=stageFixture(fixture(),ledger);
+ try{f.provider.activateVersion=async()=>{f.attempts.push("activate");throw Error("lost response")};
+ assert.equal((await rehearseStagedPublisher(f)).reason,"publisher_unknown_reconcile");assert.deepEqual(f.attempts,["upload","activate"]);
+ assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(f.attempts,["upload","activate"]);}finally{ledger.close()}
+});
+test("staged publisher rejects tampered artifact, incorrect version receipt and changed baseline",async()=>{
+ for(const change of ["artifact","receipt","baseline"]){
+  const ledger=runtime(),f=stageFixture(fixture(),ledger);try{
+   if(change==="artifact")f.artifact=Buffer.from("tampered");
+   if(change==="receipt")f.provider.uploadVersion=async()=>({versionId:staged,digest:"0".repeat(64),target:"github"});
+   if(change==="baseline")f.provider.activeVersion=async()=>staged;
+   assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(f.attempts,[]);
+  }finally{ledger.close()}
+ }
 });
