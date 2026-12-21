@@ -12,7 +12,8 @@
     "./evaluate": "./voce_quantum_eval.mjs"
   },
   "scripts": {
-    "test": "node --test sdk.test.mjs"
+    "test": "node --test sdk.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage sdk.test.mjs"
   },
   "description": "Experimental local QAOA MaxCut research and teaching toolkit; no hardware or clinical validation.",
   "repository": {
