@@ -27,7 +27,7 @@ async def main():
     try:
         tools=await client.list_tools()
         fn=next(t for t in tools if t.name.endswith("voce_quantum_reference"))
-        for slot,query in [("china--evidence-collector","Qwen"),("south-asia--documentation-engineer","sarvamai"),("north-america--content-quality-editor","SmolLM2")]:
+        for slot,query in [("gcc-mena--evidence-collector","Qwen"),("east-asia--documentation-engineer","sarvamai"),("africa-north-west--content-quality-editor","SmolLM2")]:
             models=json.loads(str(discovery(query=query)))
             raw=await fn(provider="local-cpu",vertices=3,edges=[[0,1],[1,2],[0,2]],data_class="synthetic")
             q=json.loads(next(b.text for b in raw.content if hasattr(b,"text")))
