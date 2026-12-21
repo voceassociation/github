@@ -64,16 +64,16 @@ export async function processConsumeTransport({envelope,requestKey,receiptKey,cl
 
 // Real queue-adapter interface (compatible with independent queueClient).
 // The transport owner supplies the authenticated client only after scope review.
-// Exactly one push; pull polling is bounded by the signed request expiry. Never
+// Exactly one push; pull polling is bounded by the signed request expiry and count. Never
 // ack an unverified/unrelated receipt or retry an ambiguous push/ack.
-export function makeQueueExchange(client,{pollMs=1000}={}){
- if(!client||!['pushRequest','pullReceipt','ackReceipt'].every(k=>typeof client[k]==='function')||!Number.isSafeInteger(pollMs)||pollMs<100||pollMs>5000)throw Error('invalid queue interface');
+export function makeQueueExchange(client,{pollMs=1000,maxPolls=20}={}){
+ if(!client||!['pushRequest','pullReceipt','ackReceipt'].every(k=>typeof client[k]==='function')||!Number.isSafeInteger(pollMs)||pollMs<100||pollMs>5000||!Number.isSafeInteger(maxPolls)||maxPolls<1||maxPolls>20)throw Error('invalid queue interface');
  return async (envelope,{expires,verify})=>{
   must(typeof verify==='function'&&Number.isSafeInteger(expires)&&Date.now()<expires);
   must(await client.pushRequest(envelope)===true);
-  while(Date.now()<expires){
+  for(let polls=0;polls<maxPolls&&Date.now()<expires;polls++){
    const message=await client.pullReceipt();
-   if(message===null){await new Promise(resolve=>setTimeout(resolve,Math.min(pollMs,Math.max(0,expires-Date.now()))));continue}
+   if(message===null){if(polls+1<maxPolls)await new Promise(resolve=>setTimeout(resolve,Math.min(pollMs,Math.max(0,expires-Date.now()))));continue}
    must(exact(message,'lease,envelope')&&typeof message.lease==='string'&&Date.now()<expires);
    await verify(message.envelope); // authenticate and correlate before acknowledging
    must(await client.ackReceipt(message.lease)===true);

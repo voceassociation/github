@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {generateKeyPairSync,sign,createHash,randomBytes} from "node:crypto";
-import {mkdtempSync,rmSync} from "node:fs";
+import {mkdtempSync,rmSync,readFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -12,7 +12,7 @@ const dir=process.env.ARGOS_INDEPENDENT_SOURCE;
 if(!dir)throw Error("missing pinned independent checkout");
 const {authorize,PIN}=await import(pathToFileURL(resolve(dir,"verify.mjs")));
 const {schema}=await import(pathToFileURL(resolve(dir,"store.mjs")));
-const {transportSchema,processConsumeV2}=await import(pathToFileURL(resolve(dir,"queue-transport.mjs")));
+const {transportSchema,processConsumeV2,queueClient}=await import(pathToFileURL(resolve(dir,"queue-transport.mjs")));
 const hash=x=>createHash("sha256").update(x).digest("hex");
 assert.equal(hash(Buffer.from(PIN,"base64")),"819deea2db70ddf58efa9e15b07b746299f2b1916c7c906dd4be6583800b783c");
 const a=generateKeyPairSync("ed25519"),b=generateKeyPairSync("ed25519");
@@ -206,4 +206,53 @@ test("exact independent v2 transport claim survives SQLite restart, same envelop
   assert.equal((await processConsumeV2({...params,envelope:seal(requester,same)})).decision,"denied");
   assert.equal(ledger.storage.sql.exec("SELECT count(*) AS n FROM queue_seen").toArray()[0].n,2);
  }finally{ledger.close();rmSync(folder,{recursive:true,force:true})}
+});
+
+// Exercise the exact independently pinned HTTP client, including its wire
+// decoder. Injected fetch handles every call locally; no account access.
+const accountPin=readFileSync(resolve(dir,"queue-transport.mjs"),"utf8").match(/must\(account==='([a-f0-9]{32})'/)?.[1];
+assert.ok(accountPin,"independent client must pin its account");
+function httpFixture(ledger,mode="ok"){
+ const f=stageFixture(fixture(),ledger),t=transportFixture(ledger),calls=[];
+ const req="1".repeat(32),res="2".repeat(32),token="test-only-not-a-credential",prefix="https://api.cloudflare.com/client/v4/accounts/"+accountPin+"/queues/";
+ let reply;
+ const response=result=>Response.json({success:true,errors:[],result});
+ const client=queueClient({account:accountPin,requestQueue:req,responseQueue:res,token,fetcher:async(url,options)=>{
+  assert.equal(options.method,"POST");assert.equal(options.redirect,"error");
+  assert.equal(options.headers.authorization,"Bearer "+token);
+  const body=JSON.parse(options.body);
+  if(url===prefix+req+"/messages"){
+   calls.push("push");assert.equal(body.content_type,"json");
+   reply=await t.cfg.exchange(body.body);
+   if(mode==="lost-push")throw Error("ambiguous submission");
+   if(mode==="http-denied")return new Response(null,{status:403});
+   return response({});
+  }
+  if(url===prefix+res+"/messages/pull"){
+   calls.push("pull");assert.equal(body.batch_size,1);
+   if(mode==="empty")return response({messages:[]});
+   const envelope=mode==="forged"?{...reply,signature:"A".repeat(86)}:reply;
+   const encoded=mode==="malformed"?"!":Buffer.from(JSON.stringify(envelope)).toString("base64");
+   return response({messages:[{lease_id:"test-lease",metadata:{"CF-Content-Type":"json"},body:encoded}]});
+  }
+  if(url===prefix+res+"/messages/ack"){
+   calls.push("ack");assert.deepEqual(body,{acks:[{lease_id:"test-lease"}],retries:[]});
+   return response({ackCount:mode==="bad-ack"?0:1,retryCount:0});
+  }
+  throw Error("unexpected request");
+ }});
+ f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(client,{pollMs:100,maxPolls:2})});
+ return {f,calls};
+}
+test("actual pinned HTTP queue client: base64 wire receipt, SQLite consumption and one staged effect",async()=>{
+ const ledger=runtime();try{const {f,calls}=httpFixture(ledger);assert.equal((await rehearseStagedPublisher(f)).ok,true);assert.deepEqual(calls,["push","pull","ack"]);assert.deepEqual(f.attempts,["upload","activate"])}finally{ledger.close()}
+});
+for(const [mode,expected] of Object.entries({"lost-push":["push"],"http-denied":["push"],"forged":["push","pull"],"malformed":["push","pull"],"bad-ack":["push","pull","ack"],"empty":["push","pull","pull"]})){
+ test("actual pinned HTTP transport denies "+mode+" without retry or effect",async()=>{
+  const ledger=runtime();try{const {f,calls}=httpFixture(ledger,mode);assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(calls,expected);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+ });
+}
+test("queue exchange rejects unbounded polling configuration",()=>{
+ const client={pushRequest:async()=>true,pullReceipt:async()=>null,ackReceipt:async()=>true};
+ for(const maxPolls of [0,21,1.5,Infinity])assert.throws(()=>makeQueueExchange(client,{maxPolls}),/invalid queue interface/);
 });
