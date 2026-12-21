@@ -11,6 +11,17 @@ permissions:
 jobs:
   freeze-worker:
     if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    name: Freeze PR ${{ matrix.release_pr }} exact review payload
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - release_pr: 173
+            head: ${{ github.event.pull_request.head.sha }}
+            base: ${{ github.event.pull_request.base.sha }}
+          - release_pr: 171
+            head: 'f8312cdded0a5a4fdfc684983cd8d3e126a2e834'
+            base: '54c34d3b4c67319f74d7debe0a6dca85f615fb94'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -21,19 +32,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ matrix.head }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Test staged publisher control flow (local fixtures only)
+        if: matrix.release_pr == 173
         run: node --test scripts/argos-staged-publisher.test.mjs
       - name: Install existing pinned Wrangler outside source
         run: npm install --prefix "$RUNNER_TEMP/argos-toolchain" --no-save --no-package-lock --no-audit --no-fund wrangler@4.145.0
       - name: Compile exact candidate and prepare frozen version payload
         env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ matrix.head }}
+          BASE_SHA: ${{ matrix.base }}
+          RELEASE_PR: ${{ matrix.release_pr }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"
@@ -61,10 +74,11 @@ jobs:
           fs.writeFileSync('publisher.json',JSON.stringify(upload,null,2)+'\n');
           fs.writeFileSync('release.json',JSON.stringify({
             schema:'voce-argos-publisher-payload/v1', headSha:process.env.HEAD_SHA,
-            baseSha:process.env.BASE_SHA, target:c.name, toolchain:'wrangler@4.145.0',
+            baseSha:process.env.BASE_SHA, releasePr:Number(process.env.RELEASE_PR),
+            mergeSha:null, target:c.name, toolchain:'wrangler@4.145.0',
             sourceConfig:'assets/wrangler.jsonc', versionConfig:'publisher.json',
             entry:upload.main, settingsPolicy:'preserve-existing-routes-and-crons',
-            productionAuthorization:false
+            productionAuthorization:false, reviewOnly:true
           },null,2)+'\n');
           NODE
           "$WRANGLER" versions upload --dry-run --no-bundle --config publisher.json --outdir "$RUNNER_TEMP/argos-rehearsed"
@@ -85,13 +99,13 @@ jobs:
             echo 'ERROR: corrupted payload accepted' >&2
             exit 1
           fi
-          printf 'CANDIDATE_HEAD=%s\nCANDIDATE_BASE=%s\nTARGET=github\n' "$HEAD_SHA" "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf 'RELEASE_PR=%s\nCANDIDATE_HEAD=%s\nCANDIDATE_BASE=%s\nTARGET=github\nMERGE_SHA=UNESTABLISHED\n' "$RELEASE_PR" "$HEAD_SHA" "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
           cat argos-worker-payload.sha256 | tee -a "$GITHUB_STEP_SUMMARY"
-          echo 'Compiled candidate, no-bundle rehearsal, round-trip and corruption rejection. Not an approval or deployment.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Compiled exact PR HEAD candidate; no-bundle rehearsal, round-trip and corruption rejection. Not a merged release, approval or deployment.' >> "$GITHUB_STEP_SUMMARY"
       - name: Freeze exact reviewed bytes (public repository, one-day retention)
         uses: actions/upload-artifact@v4
         with:
-          name: argos-worker-payload-${{ github.event.pull_request.head.sha }}
+          name: argos-worker-payload-pr${{ matrix.release_pr }}-${{ matrix.head }}
           path: |
             ${{ runner.temp }}/argos-worker-payload.tar.gz
             ${{ runner.temp }}/argos-worker-payload.sha256
