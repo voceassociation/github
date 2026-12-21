@@ -126,3 +126,65 @@ test("staged publisher rejects tampered artifact, incorrect version receipt and 
   }finally{ledger.close()}
  }
 });
+
+// Transport-v2 commissioning. Four distinct ephemeral identities; the pinned
+// authority validates the two release signatures and SQLite consumes the nonce.
+import {createConsumeTransport,processConsumeTransport,makeQueueExchange} from "../scripts/argos-consume-transport.mjs";
+const requester=generateKeyPairSync("ed25519"),responder=generateKeyPairSync("ed25519");
+function transportFixture(ledger,mutate=x=>x){
+ const seen=new Set();let last=null,calls=0;
+ const cfg={requestKey:pub(requester),receiptKey:pub(responder),signRequest:async p=>seal(requester,p),exchange:async envelope=>{
+   calls++;
+   const response=await processConsumeTransport({envelope,requestKey:pub(requester),receiptKey:pub(responder),claim:async r=>{if(seen.has(r.id))return false;seen.add(r.id);return true},check:ledger.consume,signReceipt:async p=>seal(responder,p)});
+   last=response;return mutate(response);
+ }};
+ return {consume:createConsumeTransport(cfg),cfg,getLast:()=>last,calls:()=>calls};
+}
+test("signed consume transport v2 reaches actual pinned authority, 16 concurrent calls activate exactly once",async()=>{
+ const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);
+ try{f.consume=t.consume;const results=await Promise.all(Array.from({length:16},()=>rehearseStagedPublisher(f)));
+ assert.equal(results.filter(x=>x.ok).length,1);assert.deepEqual(f.attempts,["upload","activate"]);assert.equal(t.calls(),16);
+ }finally{ledger.close()}
+});
+test("verified-only receipt, forged signature and wrong request correlation do not activate",async()=>{
+ for(const mutate of [
+  e=>seal(responder,{...JSON.parse(e.payload),decision:"verified"}),
+  e=>({...e,signature:"A".repeat(86)}),
+  e=>seal(responder,{...JSON.parse(e.payload),id:"f".repeat(64)}),
+  e=>seal(responder,{...JSON.parse(e.payload),requestDigest:"f".repeat(64)})
+ ]){
+  const ledger=runtime(),f=stageFixture(fixture(),ledger);
+  try{f.consume=transportFixture(ledger,mutate).consume;assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+ }
+});
+test("lost signed receipt after actual consumption blocks activation and persists across restart",async()=>{
+ const folder=mkdtempSync(tmpdir()+"/argos-transport-"),path=folder+"/state",r=fixture();let ledger=runtime(path);
+ try{const f=stageFixture(r,ledger);f.consume=transportFixture(ledger,()=>{throw Error("network interrupted")}).consume;
+ assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.deepEqual(f.attempts,[]);
+ ledger.close();ledger=runtime(path);const retry=stageFixture(r,ledger);retry.consume=transportFixture(ledger).consume;
+ assert.equal((await rehearseStagedPublisher(retry)).ok,false);assert.deepEqual(retry.attempts,[]);
+ }finally{ledger.close();rmSync(folder,{recursive:true,force:true})}
+});
+test("replayed valid receipt from a different request cannot grant a second activation",async()=>{
+ const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);
+ try{f.consume=t.consume;assert.equal((await rehearseStagedPublisher(f)).ok,true);
+ const next=stageFixture(fixture(),ledger);next.consume=createConsumeTransport({...t.cfg,exchange:async()=>t.getLast()});
+ assert.equal((await rehearseStagedPublisher(next)).ok,false);assert.deepEqual(next.attempts,[]);
+ }finally{ledger.close()}
+});
+test("transport broker rejects unsigned request before authority effect",async()=>{
+ let called=0;
+ await assert.rejects(processConsumeTransport({envelope:{payload:"{}",signature:"A".repeat(86)},requestKey:pub(requester),receiptKey:pub(responder),claim:async()=>true,check:async()=>{called++;return true},signReceipt:async p=>seal(responder,p)}));
+ assert.equal(called,0);
+});
+
+test("queue adapter sends once and acknowledges only independently authenticated correlated receipt",async()=>{
+ const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);let reply, pushes=0,acks=0;
+ const q={pushRequest:async e=>{pushes++;reply=await t.cfg.exchange(e);return true},pullReceipt:async()=>({lease:"lease",envelope:reply}),ackReceipt:async l=>{assert.equal(l,"lease");acks++;return true}};
+ try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q)});assert.equal((await rehearseStagedPublisher(f)).ok,true);assert.equal(pushes,1);assert.equal(acks,1)}finally{ledger.close()}
+});
+test("queue adapter does not acknowledge forged receipt or repeat submission",async()=>{
+ const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);let reply,pushes=0,acks=0;
+ const q={pushRequest:async e=>{pushes++;reply=await t.cfg.exchange(e);return true},pullReceipt:async()=>({lease:"lease",envelope:{...reply,signature:"A".repeat(86)}}),ackReceipt:async()=>{acks++;return true}};
+ try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q)});assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.equal(pushes,1);assert.equal(acks,0);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+});
