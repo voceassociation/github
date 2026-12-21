@@ -12,6 +12,7 @@ const dir=process.env.ARGOS_INDEPENDENT_SOURCE;
 if(!dir)throw Error("missing pinned independent checkout");
 const {authorize,PIN}=await import(pathToFileURL(resolve(dir,"verify.mjs")));
 const {schema}=await import(pathToFileURL(resolve(dir,"store.mjs")));
+const {transportSchema,processConsumeV2}=await import(pathToFileURL(resolve(dir,"queue-transport.mjs")));
 const hash=x=>createHash("sha256").update(x).digest("hex");
 assert.equal(hash(Buffer.from(PIN,"base64")),"819deea2db70ddf58efa9e15b07b746299f2b1916c7c906dd4be6583800b783c");
 const a=generateKeyPairSync("ed25519"),b=generateKeyPairSync("ed25519");
@@ -31,8 +32,8 @@ function runtime(path=":memory:"){
  let db=new DatabaseSync(path);
  const sql={exec(q,...args){const rows=db.prepare(q).all(...args);return {toArray:()=>rows}}};
  const storage={sql,transactionSync(fn){db.exec("BEGIN IMMEDIATE");try{const v=fn();db.exec("COMMIT");return v}catch(e){db.exec("ROLLBACK");throw e}}};
- schema(sql);
- return {consume:input=>authorize(storage,input,pub(a),pub(b)),close:()=>db.close()};
+ schema(sql);transportSchema(sql);
+ return {storage,consume:input=>authorize(storage,input,pub(a),pub(b)),close:()=>db.close()};
 }
 async function run(r,ledger,extra={}){
  let effects=0;
@@ -132,10 +133,13 @@ test("staged publisher rejects tampered artifact, incorrect version receipt and 
 import {createConsumeTransport,processConsumeTransport,makeQueueExchange} from "../scripts/argos-consume-transport.mjs";
 const requester=generateKeyPairSync("ed25519"),responder=generateKeyPairSync("ed25519");
 function transportFixture(ledger,mutate=x=>x){
- const seen=new Set();let last=null,calls=0;
+ let last=null,calls=0;
  const cfg={requestKey:pub(requester),receiptKey:pub(responder),signRequest:async p=>seal(requester,p),exchange:async envelope=>{
    calls++;
-   const response=await processConsumeTransport({envelope,requestKey:pub(requester),receiptKey:pub(responder),claim:async r=>{if(seen.has(r.id))return false;seen.add(r.id);return true},check:ledger.consume,signReceipt:async p=>seal(responder,p)});
+   const payload=await processConsumeV2({envelope,requestKey:pub(requester),pin:pub(a),attestor:pub(b),storage:ledger.storage,check:ledger.consume});
+   // The real independent adapter returns an unsigned payload. Only an isolated
+   // test receipt key seals it here; never deploy this signing harness.
+   const response=payload===null?null:seal(responder,payload);
    last=response;return mutate(response);
  }};
  return {consume:createConsumeTransport(cfg),cfg,getLast:()=>last,calls:()=>calls};
@@ -187,4 +191,19 @@ test("queue adapter does not acknowledge forged receipt or repeat submission",as
  const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);let reply,pushes=0,acks=0;
  const q={pushRequest:async e=>{pushes++;reply=await t.cfg.exchange(e);return true},pullReceipt:async()=>({lease:"lease",envelope:{...reply,signature:"A".repeat(86)}}),ackReceipt:async()=>{acks++;return true}};
  try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q)});assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.equal(pushes,1);assert.equal(acks,0);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+});
+
+test("exact independent v2 transport claim survives SQLite restart, same envelope and rewrapped nonce denied",async()=>{
+ const folder=mkdtempSync(tmpdir()+"argos-transport-claim-"),path=folder+"/state";let ledger=runtime(path),envelope;
+ try{
+  const f=stageFixture(fixture(),ledger),t=transportFixture(ledger);
+  f.consume=createConsumeTransport({...t.cfg,exchange:async e=>{envelope=e;return t.cfg.exchange(e)}});
+  assert.equal((await rehearseStagedPublisher(f)).ok,true);assert.ok(envelope);
+  ledger.close();ledger=runtime(path);
+  const params={envelope,requestKey:pub(requester),pin:pub(a),attestor:pub(b),storage:ledger.storage,check:ledger.consume};
+  assert.equal(await processConsumeV2(params),null);
+  const same=JSON.parse(envelope.payload);same.id=randomBytes(32).toString("hex");
+  assert.equal((await processConsumeV2({...params,envelope:seal(requester,same)})).decision,"denied");
+  assert.equal(ledger.storage.sql.exec("SELECT count(*) AS n FROM queue_seen").toArray()[0].n,2);
+ }finally{ledger.close();rmSync(folder,{recursive:true,force:true})}
 });
