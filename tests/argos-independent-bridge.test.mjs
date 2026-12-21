@@ -194,7 +194,7 @@ test("queue adapter does not acknowledge forged receipt or repeat submission",as
 });
 
 test("exact independent v2 transport claim survives SQLite restart, same envelope and rewrapped nonce denied",async()=>{
- const folder=mkdtempSync(tmpdir()+"argos-transport-claim-"),path=folder+"/state";let ledger=runtime(path),envelope;
+ const folder=mkdtempSync(tmpdir()+"/argos-transport-claim-"),path=folder+"/state";let ledger=runtime(path),envelope;
  try{
   const f=stageFixture(fixture(),ledger),t=transportFixture(ledger);
   f.consume=createConsumeTransport({...t.cfg,exchange:async e=>{envelope=e;return t.cfg.exchange(e)}});
