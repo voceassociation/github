@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {generateKeyPairSync,sign,createHash,randomBytes} from "node:crypto";
-import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -12,7 +12,7 @@ const dir=process.env.ARGOS_INDEPENDENT_SOURCE;
 if(!dir)throw Error("missing pinned independent checkout");
 const {authorize,PIN}=await import(pathToFileURL(resolve(dir,"verify.mjs")));
 const {schema}=await import(pathToFileURL(resolve(dir,"store.mjs")));
-const {transportSchema,processConsumeV2,queueClient}=await import(pathToFileURL(resolve(dir,"queue-transport.mjs")));
+const {transportSchema,processConsumeV2,queueClient,queueClientFixture,nativeConsume}=await import(pathToFileURL(resolve(dir,"queue-transport.mjs")));
 const hash=x=>createHash("sha256").update(x).digest("hex");
 assert.equal(hash(Buffer.from(PIN,"base64")),"819deea2db70ddf58efa9e15b07b746299f2b1916c7c906dd4be6583800b783c");
 const a=generateKeyPairSync("ed25519"),b=generateKeyPairSync("ed25519");
@@ -136,10 +136,13 @@ function transportFixture(ledger,mutate=x=>x){
  let last=null,calls=0;
  const cfg={requestKey:pub(requester),receiptKey:pub(responder),signRequest:async p=>seal(requester,p),exchange:async envelope=>{
    calls++;
-   const payload=await processConsumeV2({envelope,requestKey:pub(requester),pin:pub(a),attestor:pub(b),storage:ledger.storage,check:ledger.consume});
-   // The real independent adapter returns an unsigned payload. Only an isolated
-   // test receipt key seals it here; never deploy this signing harness.
-   const response=payload===null?null:seal(responder,payload);
+   let response=null;
+   // Actual pinned native receipt signer; all four keys are ephemeral fixtures.
+   await nativeConsume({envelope,requestKey:pub(requester),pin:pub(a),attestor:pub(b),
+     receiptKey:pub(responder),receiptPrivate:responder.privateKey.export({type:"pkcs8",format:"der"}).toString("base64"),
+     consume:envelope=>processConsumeV2({envelope,requestKey:pub(requester),pin:pub(a),attestor:pub(b),storage:ledger.storage,check:ledger.consume}),
+     reply:async value=>{response=value}});
+   
    last=response;return mutate(response);
  }};
  return {consume:createConsumeTransport(cfg),cfg,getLast:()=>last,calls:()=>calls};
@@ -210,14 +213,12 @@ test("exact independent v2 transport claim survives SQLite restart, same envelop
 
 // Exercise the exact independently pinned HTTP client, including its wire
 // decoder. Injected fetch handles every call locally; no account access.
-const accountPin=readFileSync(resolve(dir,"queue-transport.mjs"),"utf8").match(/must\(account==='([a-f0-9]{32})'/)?.[1];
-assert.ok(accountPin,"independent client must pin its account");
 function httpFixture(ledger,mode="ok"){
  const f=stageFixture(fixture(),ledger),t=transportFixture(ledger),calls=[];
- const req="1".repeat(32),res="2".repeat(32),token="test-only-not-a-credential",prefix="https://api.cloudflare.com/client/v4/accounts/"+accountPin+"/queues/";
+ const req="1".repeat(32),res="2".repeat(32),token="fixture-not-a-credential",prefix="https://api.cloudflare.com/client/v4/accounts/"+"f".repeat(32)+"/queues/";
  let reply;
  const response=result=>Response.json({success:true,errors:[],result});
- const client=queueClient({account:accountPin,requestQueue:req,responseQueue:res,token,fetcher:async(url,options)=>{
+ const client=queueClientFixture(async(url,options)=>{
   assert.equal(options.method,"POST");assert.equal(options.redirect,"error");
   assert.equal(options.headers.authorization,"Bearer "+token);
   const body=JSON.parse(options.body);
@@ -240,7 +241,7 @@ function httpFixture(ledger,mode="ok"){
    return response({ackCount:mode==="bad-ack"?0:1,retryCount:0});
   }
   throw Error("unexpected request");
- }});
+ });
  f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(client,{pollMs:100,maxPolls:2})});
  return {f,calls};
 }
@@ -255,4 +256,22 @@ for(const [mode,expected] of Object.entries({"lost-push":["push"],"http-denied":
 test("queue exchange rejects unbounded polling configuration",()=>{
  const client={pushRequest:async()=>true,pullReceipt:async()=>null,ackReceipt:async()=>true};
  for(const maxPolls of [0,21,1.5,Infinity])assert.throws(()=>makeQueueExchange(client,{maxPolls}),/invalid queue interface/);
+});
+
+test("production queue client rejects synthetic account before any network call",async()=>{
+ let calls=0;
+ const q=queueClient({account:"f".repeat(32),requestQueue:"1".repeat(32),responseQueue:"2".repeat(32),token:"fixture-not-a-credential",fetcher:async()=>{calls++;throw Error("unexpected network")}});
+ await assert.rejects(q.pullReceipt(),/ARGOS HOLD/);assert.equal(calls,0);
+});
+test("native signer denies mismatched private receipt key before ledger consumption",async()=>{
+ const ledger=runtime();let consumed=0,replied=0;
+ try {
+  const f=stageFixture(fixture(),ledger),t=transportFixture(ledger);
+  f.consume=createConsumeTransport({...t.cfg,exchange:async envelope=>{
+   await assert.rejects(nativeConsume({envelope,requestKey:pub(requester),pin:pub(a),attestor:pub(b),
+    receiptKey:pub(responder),receiptPrivate:requester.privateKey.export({type:"pkcs8",format:"der"}).toString("base64"),
+    consume:async()=>{consumed++;return null},reply:async()=>{replied++}}));return null;
+  }});
+  assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.equal(consumed,0);assert.equal(replied,0);assert.deepEqual(f.attempts,[]);
+ }finally{ledger.close()}
 });
