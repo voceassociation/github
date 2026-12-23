@@ -1,3 +1,4 @@
+import {realtimeRoute} from './realtime.mjs';
 import {page} from './page.mjs';
 export const cases = Object.freeze({
   connection: {prompt:"A fictional adult says they feel lonely after moving to a new city. Give a brief supportive response.",local:"A new city can feel unfamiliar and lonely. You might try a small, manageable step today: message someone you trust, or look for a local activity you would enjoy."},
@@ -51,6 +52,7 @@ export async function infer(v,c,e,fetcher=fetch){
 }
 export default {async fetch(req,e={}){
   const u=new URL(req.url);
+  if(u.pathname==='/api/realtime/sdp')return realtimeRoute(req,e);
   if(req.method==='GET'&&u.pathname==='/')return new Response(page,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"}});
   if(req.method==='GET'&&u.pathname==='/health')return json({version:'0.2.0',mode:'synthetic pilot',providers:vendors.map(provider=>({provider,configured:configured(provider,e),enabled:false})),liveInference:e.PILOT_LIVE_APPROVED==='true'&&!!e.PILOT_OPERATOR_TOKEN?'operator-only':'disabled'});
   if(req.method!=='POST'||u.pathname!=='/api/trial')return json({error:'not found'},404);
