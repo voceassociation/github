@@ -30,7 +30,10 @@
     "LICENSE",
     "NOTICE",
     "CODE_OF_CONDUCT.md",
-    "SUPPORT.md"
+    "SUPPORT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"

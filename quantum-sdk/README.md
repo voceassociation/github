@@ -36,7 +36,7 @@ node voce_quantum_gateway.mjs local-cpu example.json
 
 The reference evaluator uses an ideal CPU state-vector simulator for 2–8 vertices and compares the result with an exhaustive classical optimum. The gateway exports a portable circuit and can describe candidate providers; it does not submit to hardware. No clinical validation, hardware execution or quantum advantage is claimed by this SDK.
 
-The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The input is a small public or synthetic unweighted graph, not a patient record. See the validation rules in the source.
+The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The input is a small public or synthetic unweighted graph, not a patient record. Both reference implementations accept 2–8 vertices and 1–28 unique undirected edges, with integer endpoints in the vertex range and no self-loops. JavaScript accepts only own graph fields `dataClass`, `vertices`, and `edges`; CLI input must be a regular JSON file of at most 8192 bytes. The Python adapter accepts lists or tuples of endpoint pairs and finite integer or floating-point angles (including the derived RX angle); invalid inputs raise ValueError. This bounds the local simulation only, not arbitrary caller code or physical hardware.
 
 ## Scope and licence
 
@@ -46,4 +46,5 @@ Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quant
 
 ## Community
 
-[Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
+[Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
+

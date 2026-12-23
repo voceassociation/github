@@ -3,10 +3,37 @@
 // Bounded, zero-cost quantum-computing evaluation for public or synthetic graphs.
 // This is an ideal state-vector simulation on the local CPU, never a hardware run.
 import {pathToFileURL} from 'node:url';
-import {readFile, stat} from 'node:fs/promises';
+import {open} from 'node:fs/promises';
+import {constants} from 'node:fs';
+
+const MAX_JOB_BYTES = 8192;
+
+// Open first, inspect that exact descriptor, reject special files and bound
+// reads even if a regular file grows after stat. No remote input or network.
+export async function readGraphFile(path) {
+  const handle = await open(path, constants.O_RDONLY | (constants.O_NONBLOCK ?? 0));
+  try {
+    const info = await handle.stat();
+    if (!info.isFile()) throw Error('Task must be a regular file');
+    if (info.size > MAX_JOB_BYTES) throw Error('Task file exceeds max 8192 bytes');
+    const buffer = Buffer.alloc(MAX_JOB_BYTES + 1);
+    let total = 0;
+    while (total < buffer.length) {
+      const {bytesRead} = await handle.read(buffer, total, buffer.length - total, null);
+      if (bytesRead === 0) break;
+      total += bytesRead;
+    }
+    if (total > MAX_JOB_BYTES) throw Error('Task file exceeds max 8192 bytes');
+    return JSON.parse(buffer.subarray(0, total).toString('utf8'));
+  } finally {
+    await handle.close();
+  }
+}
 
 function validated(job) {
-  if (!job || !['public', 'synthetic'].includes(job.dataClass) ||
+  if (!job || typeof job !== 'object' || Array.isArray(job) ||
+      !['dataClass','vertices','edges'].every(k => Object.hasOwn(job,k)) ||
+      !['public', 'synthetic'].includes(job.dataClass) ||
       Object.keys(job).some(k => !['dataClass','vertices','edges'].includes(k)) ||
       !Number.isInteger(job.vertices) || job.vertices < 2 || job.vertices > 8 ||
       !Array.isArray(job.edges) || job.edges.length < 1 || job.edges.length > 28)
@@ -73,10 +100,10 @@ export function evaluate(job) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    if (process.argv.length !== 3) throw Error('Usage: node scripts/voce_quantum_eval.mjs TASK.json');
-    if ((await stat(process.argv[2])).size > 8192) throw Error('Task file exceeds 8192 bytes');
-    console.log(JSON.stringify(evaluate(JSON.parse(await readFile(process.argv[2], 'utf8'))), null, 2));
+    if (process.argv.length !== 3) throw Error('Usage: node voce_quantum_eval.mjs TASK.json');
+    console.log(JSON.stringify(evaluate(await readGraphFile(process.argv[2])), null, 2));
   } catch (error) {
     console.error(String(error.message)); process.exitCode=1;
   }
 }
+

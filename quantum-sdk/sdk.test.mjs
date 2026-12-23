@@ -167,3 +167,48 @@ test('CLI fails closed: missing args, missing file, unknown provider, invalid JS
     assert.match(big.stderr, /max 8192 bytes/);
   } finally { await rm(dir, {recursive: true, force: true}); }
 });
+
+
+test('graph boundary rejects inherited, unknown and malformed input', () => {
+  const inherited = Object.create(edge);
+  for (const job of [null, [], inherited, {...edge, extra: true},
+    {...edge, vertices: 9}, {...edge, vertices: 2.5},
+    {...edge, edges: []}, {...edge, edges: Array(29).fill([0,1])},
+    {...edge, edges: [[0,0]]}, {...edge, edges: [[0,NaN]]},
+    {...edge, edges: [[0,1,2]]}]) {
+    assert.throws(() => evaluate(job));
+  }
+  const complete = Array.from({length: 8}, (_, a) =>
+    Array.from({length: 8-a-1}, (_, i) => [a,a+i+1])).flat();
+  assert.equal(evaluate({dataClass:'synthetic',vertices:8,edges:complete}).classical.optimum,16);
+  assert.throws(() => routeQuantum('unknown', null), /Unknown provider/);
+});
+
+test('both CLIs reject special files and enforce exact argument counts', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'voce-io-'));
+  const task = join(dir, 'task.json');
+  const evalCli = join(dirname(gatewayCli), 'voce_quantum_eval.mjs');
+  const invoke = (script, args) => spawnSync(process.execPath, [script,...args], {encoding:'utf8',timeout:3000});
+  await writeFile(task, JSON.stringify(edge));
+  try {
+    for (const [script, args] of [[evalCli, []], [gatewayCli, ['local-cpu']]]) {
+      assert.equal(invoke(script,[...args,task]).status,0);
+      assert.match(invoke(script,[...args,task,'extra']).stderr,/Usage:/);
+      const directory = invoke(script,[...args,dir]);
+      assert.equal(directory.status,1);
+      assert.match(directory.stderr,/regular file/);
+    }
+    if (process.platform !== 'win32') {
+      const fifo = join(dir,'fifo');
+      const mk = spawnSync('mkfifo',[fifo],{encoding:'utf8'});
+      assert.equal(mk.status,0);
+      for (const [script,args] of [[evalCli,[]],[gatewayCli,['local-cpu']]]) {
+        const res = invoke(script,[...args,fifo]);
+        assert.equal(res.status,1);
+        assert.match(res.stderr,/regular file/);
+      }
+    }
+    await writeFile(task, JSON.stringify(edge).padEnd(8193,' '));
+    assert.match(invoke(evalCli,[task]).stderr,/max 8192 bytes/);
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});

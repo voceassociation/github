@@ -20,7 +20,9 @@ From the repository root, change to quantum-sdk. Node.js 20+ is required for Jav
 For the experimental Python integration, use an isolated virtual environment and the pinned dependencies:
 
     python -m pip install -r requirements-qiskit.txt
-    python -m unittest -v test_voce_qiskit test_multibackend
+    python -m unittest -v test_graph_validation test_voce_qiskit
+
+The multibackend matrix requires installation of the corresponding adapter and an explicit VOCE_PROVIDER (e.g. pennylane); see MULTIBACKEND.md. The dependency-free validation tests run without Qiskit.
 
 Only local/synthetic examples are authorized by default. Do not run physical hardware or incur charges. Record the exact dependency versions and failed cases; local results do not establish GPU, QPU, clinical or production validation.
 
@@ -31,3 +33,4 @@ Report ordinary defects through the issue tracker; for potentially sensitive vul
 Before a release, require review of dependency inventory and vulnerability scan, static code analysis, secret checks, tests, release notes with known vulnerability fixes, artifact integrity and provenance; record actual results and reconcile them to the exact release SHA. No claim is made that all these checks are already installed or passing. Existing ARGOS and publishing approvals cannot be bypassed.
 
 OpenSSF evidence record: https://www.bestpractices.dev/en/projects/18476/passing . Only criteria supported by publicly verifiable evidence should be marked met. Follow the living-lab execution and evidence rules in [VOCE-LIVING-LAB.md](../docs/VOCE-LIVING-LAB.md).
+
