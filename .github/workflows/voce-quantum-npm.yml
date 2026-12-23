@@ -20,10 +20,20 @@ jobs:
       run:
         working-directory: quantum-sdk
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify evaluated commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
+          package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
       - run: npm test
       - run: npm pack --dry-run --json
@@ -62,10 +72,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/voce-npm"
           npm pack --pack-destination "$RUNNER_TEMP/voce-npm"
+          sha256sum "$RUNNER_TEMP/voce-npm/"*.tgz
           npm install --prefix "$RUNNER_TEMP/voce-npm-smoke" --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/voce-npm/"*.tgz
           cd "$RUNNER_TEMP/voce-npm-smoke"
           node --input-type=module -e "import {routeQuantum} from 'voce-quantum-sdk'; const r=routeQuantum('local-cpu',{dataClass:'synthetic',vertices:2,edges:[[0,1]]}); if(r.status!=='local-reference-completed'||r.providerCalls!==0) process.exit(1)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: voce-quantum-sdk-npm-reviewed
           path: ${{ runner.temp }}/voce-npm/*.tgz
