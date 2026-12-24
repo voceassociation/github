@@ -1,0 +1,81 @@
+name: ARGOS isolated complete source build (review only)
+on:
+  push:
+    branches: ['argos/offline-wire-build-20261224']
+permissions:
+  contents: read
+jobs:
+  offline-wire-review:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/argos/offline-wire-build-20261224'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_API_TOKEN: ''
+      CLOUDFLARE_API_KEY: ''
+      CLOUDFLARE_EMAIL: ''
+      CLOUDFLARE_ACCOUNT_ID: ''
+      CF_API_TOKEN: ''
+      CF_API_KEY: ''
+      SOURCE_SHA: 4614c3009d74016ad475810c26ef098fd4270116
+      SOURCE_TREE: 6ff1ec937ac886b9ba51e640e9651c578b6ca6cd
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4614c3009d74016ad475810c26ef098fd4270116
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Establish exact source identity and resolve review-only transitive lock
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C source rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          git -C source ls-tree -r -z HEAD > "$RUNNER_TEMP/source-tree.z"
+          mkdir "$RUNNER_TEMP/toolchain-seed"
+          printf '%s\n' '{"name":"argos-build-toolchain","private":true,"version":"1.0.0","dependencies":{"wrangler":"4.145.0","ignore":"5.3.1","mime":"4.0.7"}}' > "$RUNNER_TEMP/toolchain-seed/package.json"
+          cd "$RUNNER_TEMP/toolchain-seed"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          test -s package-lock.json
+          printf 'node=%s\nnpm=%s\n' "$(node --version)" "$(npm --version)" > "$RUNNER_TEMP/toolchain-versions.txt"
+          sha256sum package-lock.json
+      - name: Two independent offline dry-runs and complete byte comparison
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            build="$RUNNER_TEMP/build-$n"
+            mkdir -p "$build/source" "$build/toolchain" "$build/bundle"
+            git -C source archive --format=tar "$SOURCE_SHA" | tar -xf - -C "$build/source"
+            test -z "$(find "$build/source" -type l -print -quit)"
+            (cd "$build/source" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$build/source-before.sha256"
+            cp "$RUNNER_TEMP/toolchain-seed/"{package.json,package-lock.json} "$build/toolchain/"
+            (cd "$build/toolchain" && npm ci --no-audit --no-fund --cache "$build/npm-cache")
+            test "$(node -p "require('$build/toolchain/node_modules/wrangler/package.json').version")" = "4.145.0"
+            (cd "$build/source" && "$build/toolchain/node_modules/.bin/wrangler" deploy --dry-run --no-autoconfig --config wrangler.jsonc --outdir "$build/bundle" --outfile "$build/provider.multipart")
+            rm -rf "$build/source/.wrangler"
+            (cd "$build/source" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "$build/source-after.sha256"
+            cmp "$build/source-before.sha256" "$build/source-after.sha256"
+            node "$GITHUB_WORKSPACE/inspect.mjs" "$build/source" "$build/provider.multipart" "$build/components.json" "$build/toolchain" "$SOURCE_SHA" "$SOURCE_TREE"
+          done
+          cmp "$RUNNER_TEMP/build-1/components.json" "$RUNNER_TEMP/build-2/components.json"
+          cmp "$RUNNER_TEMP/build-1/components.json.manifest.json" "$RUNNER_TEMP/build-2/components.json.manifest.json"
+          mkdir "$RUNNER_TEMP/review-evidence"
+          cp "$RUNNER_TEMP/toolchain-seed/"{package.json,package-lock.json} "$RUNNER_TEMP/review-evidence/"
+          cp "$RUNNER_TEMP/toolchain-versions.txt" "$RUNNER_TEMP/source-tree.z" "$RUNNER_TEMP/review-evidence/"
+          cp "$RUNNER_TEMP/build-1/components.json.manifest.json" "$RUNNER_TEMP/review-evidence/manifest.json"
+          gzip -n -9 -c "$RUNNER_TEMP/build-1/components.json" > "$RUNNER_TEMP/review-evidence/components-review-only.json.gz"
+          (cd "$RUNNER_TEMP/review-evidence" && sha256sum * > SHA256SUMS)
+          echo "Review components identical twice. NOT production wire v2, NOT release authorization." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload review-only evidence (public source, one day)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: argos-offline-components-4614c300-review-only
+          path: ${{ runner.temp }}/review-evidence/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
