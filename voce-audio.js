@@ -47,7 +47,7 @@
     }
   };
 
-  const pageKey = path === "/" ? "home" : ({"/archive":"academy","/research":"research","/governance":"governance","/technoference":"technoference","/sovereignty":"sovereignty","/light-workforce":"workforce","/applied":"applied","/publications":"publications","/art":"art"})[path];
+  const pageKey = path === "/" ? "home" : ({"/archive":"academy","/research":"research","/governance":"governance","/technoference":"technoference","/sovereignty":"sovereignty","/light-workforce":"workforce","/applied":"applied","/publications":"publications","/art":"art"})[path] || (isArt ? "art" : undefined);
 
   function currentLang() {
     const active = document.querySelector(".lang [data-lang].active");
@@ -119,6 +119,7 @@
   async function activate(lang) {
     renderCopy(lang);
     const src = masterSource(lang);
+    if (!/^\/assets\/audio\/voce-(?:signature|brief-(?:academy|research|governance|technoference|sovereignty|workforce|applied|publications|art))-(?:en|fr|it)\.wav$/.test(src)) return;
     if (src === activeSource && shell.classList.contains("is-ready")) return;
 
     if (!audio.paused) audio.pause();
