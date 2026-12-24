@@ -70,7 +70,7 @@ jobs:
       - run: python -m pip install -r scripts/voce-segmentation-requirements.txt
       - name: Compare VOCE and the pinned Ministral reference on the same copy
         run: bash scripts/voce_cpu_pilot.sh --check-copy
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && hashFiles('copy-benchmark.jsonl') != ''
         with:
           name: regional-copy-benchmark
