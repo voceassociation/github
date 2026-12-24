@@ -13,7 +13,7 @@ python -m unittest -v test_voce_qiskit
 python -c 'from voce_qiskit import evaluate; print(evaluate(3, [(0,1),(1,2)], .3, .7))'
 ```
 
-The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
+The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. The MaxCut SDK has not been validated on physical hardware; no cloud submission is performed in its CI. Separately, a VOCE Bell-circuit connectivity test ran on IBM hardware on 11 December 2026 (ibm_marrakesh, 1024 shots; [workflow run](https://github.com/voceassociation/github/actions/runs/48887128714)). This historical test does not validate the SDK, current IBM access, remaining quota, or commercial readiness. No clinical use, GPU execution or quantum advantage is demonstrated.
 
 ## Install the published JavaScript SDK
 
