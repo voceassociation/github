@@ -1,44 +1,43 @@
-name: VOCE IBM Quantum read-only access
+name: VOCE IBM Quantum isolated preflight
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/voce-ibm-quantum-access.yml']
 permissions: {}
 jobs:
   discover:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/codex/ibm-maxcut-free-preflight-20261224'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     environment: quantum-access
     steps:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'qiskit-ibm-runtime==0.40.1'
-      - name: Discover real IBM processors
+      - run: python -m pip install 'qiskit-ibm-runtime==0.43.1'
+      - name: Inspect the Open Plan and usage without submitting a job
         env:
           IBM_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
           IBM_CRN: ${{ secrets.IBM_QUANTUM_CRN }}
         run: |
           python - <<'PY'
-          import json
-          import logging
-          import os
-          import sys
+          import json, logging, os, sys
           from qiskit_ibm_runtime import QiskitRuntimeService
           logging.disable(logging.CRITICAL)
-          key = os.environ["IBM_KEY"].strip()
-          crn = os.environ["IBM_CRN"].strip()
-          if not key:
-              sys.exit("IBM_QUANTUM_API_KEY unavailable")
-          options = {"instance": crn} if crn else {"region": "us-east", "plans_preference": ["open"]}
           try:
-              service = QiskitRuntimeService(channel="ibm_quantum_platform", token=key, **options)
-              processors = service.backends(simulator=False)
-              if not processors:
-                  sys.exit("No hardware backends returned")
-              print(json.dumps(sorted(b.name for b in processors)))
+              key = os.environ["IBM_KEY"].strip()
+              expected = os.environ["IBM_CRN"].strip()
+              if not key:
+                  sys.exit("IBM key unavailable")
+              discovery = QiskitRuntimeService(channel="ibm_quantum_platform", token=key, region="us-east", plans_preference=["open"])
+              matches = [i["crn"] for i in discovery.instances() if i.get("plan") == "open" and ":us-east:" in i["crn"] and (not expected or expected == i["crn"])]
+              if len(matches) != 1:
+                  sys.exit("No uniquely identified Open Plan instance")
+              service = QiskitRuntimeService(channel="ibm_quantum_platform", token=key, instance=matches[0])
+              print("OPEN_PLAN_VERIFIED")
+              print("BACKENDS", json.dumps(sorted(b.name for b in service.backends(simulator=False))))
+              usage = service.usage()
+              allowed = ("usage", "remaining", "limit", "allocation", "period")
+              safe = {str(k): v for k, v in usage.items() if any(x in str(k).lower() for x in allowed) and isinstance(v, (str, int, float, bool, type(None)))}
+              print("USAGE", json.dumps(safe, default=str))
           except Exception as exc:
-              sys.exit("IBM discovery failed: " + type(exc).__name__)
+              sys.exit("IBM preflight failed: " + type(exc).__name__)
           PY
