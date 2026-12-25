@@ -7,9 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       stage_release:
-        description: 'Stage reviewed release using npm OIDC; requires npm maintainer approval before public release'
+        description: 'Stage the independently reviewed package using npm OIDC; maintainer approval is mandatory'
         type: boolean
         default: false
+      reviewed_main_sha:
+        description: 'Exact main commit authorized for staging (40 hex characters)'
+        type: string
+        default: ''
+      reviewed_tarball_sha256:
+        description: 'SHA-256 of the independently reviewed npm tarball (64 hex characters)'
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -66,8 +74,10 @@ jobs:
             if (!(m.maintainers||[]).some(x=>x.name==='voceassociation')) throw Error('VOCE npm maintainer identity not confirmed');
           } else throw Error('Registry status inconclusive: '+r.status);
           JS
-      - name: Check pinned npm CLI availability
-        run: npm view npm@11.21.0 version --registry=https://registry.npmjs.org/
+      - name: Use pinned npm CLI for reproducible package
+        run: |
+          npm install --global npm@11.21.0
+          test "$(npm --version)" = 11.21.0
       - name: Build installable tarball
         run: |
           mkdir -p "$RUNNER_TEMP/voce-npm"
@@ -94,13 +104,44 @@ jobs:
       run:
         working-directory: quantum-sdk
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify release commit and required artifact identity
+        env:
+          REVIEWED_SHA: ${{ inputs.reviewed_main_sha }}
+          REVIEWED_DIGEST: ${{ inputs.reviewed_tarball_sha256 }}
+        run: |
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REVIEWED_DIGEST" =~ ^[0-9a-f]{64}$ ]]
+          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
+          package-manager-cache: false
           registry-url: 'https://registry.npmjs.org'
-      - run: npm install --global npm@11.21.0
-      - run: npm test
-      - name: Prepare isolated OIDC validation version
-        run: npm version 0.1.1-oidc.0 --no-git-tag-version
-      - run: npm stage publish --access public --tag oidc-validation
+      - run: |
+          npm install --global npm@11.21.0
+          test "$(npm --version)" = 11.21.0
+      - name: Verify reviewed release package and registry availability
+        env:
+          REVIEWED_DIGEST: ${{ inputs.reviewed_tarball_sha256 }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const p = JSON.parse(readFileSync('package.json','utf8'));
+          assert.equal(p.name, 'voce-quantum-sdk');
+          assert.equal(p.version, '0.1.1');
+          const r = await fetch('https://registry.npmjs.org/voce-quantum-sdk', {signal: AbortSignal.timeout(20000)});
+          assert.ok(r.ok, 'Registry identity not verified');
+          const m = await r.json();
+          assert.ok((m.maintainers||[]).some(x=>x.name==='voceassociation'), 'Unexpected registry maintainer');
+          assert.ok(!m.versions?.[p.version], 'Version already exists; do not overwrite');
+          JS
+          mkdir -p "$RUNNER_TEMP/voce-release"
+          npm pack --pack-destination "$RUNNER_TEMP/voce-release"
+          printf '%s  %s\n' "$REVIEWED_DIGEST" "$RUNNER_TEMP/voce-release/voce-quantum-sdk-0.1.1.tgz" | sha256sum -c -
+      - name: Stage only — npm maintainer approval required
+        run: npm stage publish "$RUNNER_TEMP/voce-release/voce-quantum-sdk-0.1.1.tgz" --access public --tag latest
