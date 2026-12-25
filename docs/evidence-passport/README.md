@@ -1,37 +1,76 @@
 # VOCE Evidence Passport
 
-**Snapshot: 25 December 2026 — review candidate**
+## Intelligence beyond a single stack. Evidence behind every claim.
 
-VOCE Association | [voce.life](https://voce.life/) | Public research and software evidence
+**Hybrid computing · Agentic intelligence · Research-grade transparency**
 
-This passport links verifiable evidence to the precise asset and version. It is documentation, not an independent certification, ranking, membership, attestation or production release. **ARGOS HOLD** remains in effect.
+VOCE brings together research intelligence, hybrid compute discovery, open software and traceable evidence. Designed for enterprises, universities and research institutions seeking to evaluate emerging technologies without committing prematurely to a single model or provider.
 
-## Read the evidence
+[Explore VOCE](https://voce.life/) · [Explore computing](https://voce.life/compute) · [Discuss a research or integration pilot](mailto:contact@voce.life?subject=VOCE%20Evidence%20Passport%20-%20Pilot)
 
-| Asset | Status | Evidence |
-|---|---|---|
-| Quantum SDK v0.1.0 | Public released package | [npm](https://www.npmjs.com/package/voce-quantum-sdk) |
-| Quantum SDK hardening candidate | Open draft PR; 4 exact-head workflow runs completed successfully | [PR #178](https://github.com/voceassociation/github/pull/178), [SDK CI](https://github.com/voceassociation/github/actions/runs/51454162213) |
-| CPU/GPU/QPU | Local CPU and simulator/reference evidence exists on the candidate; comparable external performance results are not established | [Multibackend](https://github.com/voceassociation/github/actions/runs/51454162056), [Qiskit](https://github.com/voceassociation/github/actions/runs/51454162053) |
-| Public Research MCP | Previous publication documented; live registry recheck pending | [Distribution dossier](../mcp-distribution.md) |
+---
 
-The SDK candidate is commit `d6405d768c23ad5160eefe5ed61f88016760de7c`. PR #178 reports 12/12 JS tests and 100% source-line / 97.01% source-branch / 100% source-function coverage. These are not provider performance scores. The exact-commit workflow status was independently retrieved through GitHub, but test counts are from PR evidence. Physical hardware execution and release attestation are not claimed. Candidate package preflight passed; OIDC staging skipped. Artifact 17714421309 expires 2026-12-30T22:33:07Z. Archive checksum is exposed in JSON; preserve scope and original citations.
+### A more intelligent way to access, evaluate and integrate technology
 
-## External discovery
+| VOCE capability | Value for your organisation |
+| :--- | :--- |
+| **[VOCE Compute](https://voce.life/compute)** | Compare CPU, GPU and QPU options, understand available execution routes and make better-informed infrastructure choices. |
+| **[VOCE Intelligence API](https://voce.life/compute#intelligence-api)** | Explore research intelligence, citation-ready knowledge and operator-controlled AI workflows through a documented interface. |
+| **[VOCE Open Benchmark](https://voce.life/compute#open-benchmark)** | Examine raw observations and source receipts, bringing greater transparency to technology evaluation. |
+| **[VOCE Quantum SDK](https://www.npmjs.com/package/voce-quantum-sdk)** | Start exploring quantum optimisation with an accessible, Apache-2.0 local QAOA/MaxCut research toolkit. |
+| **[VOCE Public Research / MCP](https://voce.life/mcp-connect)** | Discover a standards-based approach to multilingual public research and citation retrieval for connected AI workflows. |
+| **[ARGOS](https://voce.life/argos)** | A governance approach that connects technical evaluation, evidence provenance and independent release review. |
 
-- [Research Software Directory](https://research-software.dev/): registration request sent. Confirm hosted instance, organization registration and released SDK record.
-- [WorkflowHub](https://workflowhub.eu/): registration request sent. Service holiday downtime through 2027-01-04T12:00:00Z; submit only an authorized executable research workflow and actual RO-Crate after reopening.
-- [Metriq / Unitary Foundation](https://metriq.info/): contributor enquiry sent. Confirm current metriq-gym contribution requirements; real hardware evidence and zero-cost authorization required before external result.
-- [MLCommons / MLPerf](https://mlcommons.org/get-involved/): eligibility enquiry sent. Confirm no-fee membership and benchmark submission eligibility; no agreements signed; do not label affiliate status as submission eligibility.
-- [Software Heritage](https://www.softwareheritage.org/): identifier enquiry sent. Check existing npm archive; scope to published SDK only, never bulk archive mixed-rights repository.
-- [OpenRank / OpenDigger](https://open-digger.cn/en/docs/user-docs/intro): maintainer enquiry submitted ([issue #1841](https://github.com/X-lab2017/open-digger/issues/1841)). Three public endpoint checks returned `NoSuchKey`; data absent at checked paths, not a zero rank.
-- [LF AI & Data Landscape](https://github.com/lfai/lfai-landscape/blob/main/README.md): eligibility unverified. Verify project is scoped open source, qualifying category, logo and normal 300-star threshold; do not inflate stars or claim membership.
+The Compute, Intelligence API and Open Benchmark services have documented research-pilot interfaces; local inference and compute execution require configured operator environments. [Developer documentation](https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/services/voce-platform/README.md). Remote QPU jobs are separately authorised; discuss requirements and delivery scope with VOCE.
 
-## Machine-readable files
+### Evidence you can inspect
 
-- [evidence-passport.json](evidence-passport.json): dated claims, status, scope, evidence identifiers, immutable candidate SHA, external discovery and ranking policy.
-- [ro-crate-metadata.json](ro-crate-metadata.json): descriptive RO-Crate metadata for this evidence collection, **not a scientific workflow submission or validation**.
-- [codemeta.json](codemeta.json): metadata of the existing scoped public SDK; not of the entire mixed-rights repository.
-- [CITATION.cff](CITATION.cff): suggested software citation metadata, not a DOI.
+**3 physical QPU backends · 4 successful SDK candidate CI workflows · 12/12 JavaScript tests · 100% source-line coverage**
 
-Any downstream external publication must preserve qualifiers and verify current links. Never publish personal/clinical data, private artifacts, keys or the full mixed-rights corpus. For actual benchmark records, include benchmark protocol, workload/version, hardware or simulator, provider, raw measurement units, costs, configuration, execution date, comparative cohort, reproducible sources, and validation. Do not invent a numerical score or rank. Do not change main, production, release gates, billing or license scope through this passport.
+Three historical hardware observations from 11 December 2026 illustrate how VOCE documents execution results across different quantum ecosystems. Each observation used a two-qubit Bell-style circuit with 1,024 shots.
+
+| Quantum hardware | Observed even-parity fraction | Source |
+| :--- | ---: | :--- |
+| IQM · Garnet | 96.29% | [Execution receipt](https://github.com/voceassociation/github/actions/runs/48888194130) |
+| IBM Quantum · ibm_marrakesh | 75.98% | [Execution receipt](https://github.com/voceassociation/github/actions/runs/48887128714) |
+| Quafu · Shenglian | 74.32% | [Execution receipt](https://github.com/voceassociation/github/actions/runs/48860362243) |
+
+[Inspect raw counts and methodology](https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/data/voce-open-benchmark-v1.json). These observations represent the fraction of measured outcomes 00 or 11, not state fidelity, quantum advantage or an overall provider ranking. Different execution conditions and single samples apply. The historical hardware experiments are distinct from the SDK candidate's local tests; ARGOS review of the benchmark is pending.
+
+The next SDK candidate demonstrates engineering progress: [12/12 JavaScript tests, 100% source-line coverage, 97.01% branch coverage and 100% function coverage](https://github.com/voceassociation/github/pull/178), reported at the exact candidate revision. Four successful CI workflows were checked on 25 December 2026. Explore the [released SDK v0.1.0](https://www.npmjs.com/package/voce-quantum-sdk) separately from the [candidate evidence](https://github.com/voceassociation/github/pull/178).
+
+### Work with VOCE
+
+**Enterprises:** Explore a scoped technology evaluation or research integration around compute selection, model interoperability and traceable intelligence workflows.
+
+**Universities and research centres:** Explore reproducible computational experiments, open software, citation-ready research and methodological collaboration.
+
+**Technology partners and investors:** Examine the software ecosystem, provider interoperability work and transparent technical evidence to inform partnership and due diligence discussions.
+
+Every proposed engagement begins with a defined research or integration objective, the appropriate environment, measurable acceptance criteria, and a scoped proposal.
+
+**[Start a conversation with VOCE](mailto:contact@voce.life?subject=VOCE%20Evidence%20Passport%20-%20Partnership)**  
+[voce.life](https://voce.life/) · [Developer ecosystem](https://github.com/voceassociation) · **contact@voce.life**
+
+---
+
+### International discovery
+
+VOCE has initiated research-software, reproducibility and benchmark discovery enquiries with Research Software Directory, WorkflowHub, Metriq / Unitary Foundation, MLCommons and Software Heritage. A [maintainer enquiry has been opened with OpenDigger](https://github.com/X-lab2017/open-digger/issues/1841) to establish the availability of authentic OpenRank metrics. These are discovery and contribution pathways, with acceptance and external ranking to be confirmed. [Detailed records and next actions](evidence-passport.json).
+
+### Evidence and governance
+
+Snapshot: **25 December 2026.** This communication is a review candidate; independent ARGOS validation and final release authorisation are tracked separately.
+
+| Evidence layer | Direct source |
+| :--- | :--- |
+| Existing SDK package | [npm v0.1.0](https://www.npmjs.com/package/voce-quantum-sdk) |
+| Candidate engineering tests | [SDK CI](https://github.com/voceassociation/github/actions/runs/51454162213) · [Qiskit reference](https://github.com/voceassociation/github/actions/runs/51454162053) · [Multibackend local reference](https://github.com/voceassociation/github/actions/runs/51454162056) · [Package preflight](https://github.com/voceassociation/github/actions/runs/51454162206) |
+| Historical hardware research | [Raw counts, conditions and receipts](https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/data/voce-open-benchmark-v1.json) |
+| MCP publication | [Distribution dossier](../mcp-distribution.md) (historical publication, live registry recheck pending) |
+| Evidence provenance | [Structured evidence passport](evidence-passport.json) · [RO-Crate metadata](ro-crate-metadata.json) · [CodeMeta](codemeta.json) · [Software citation](CITATION.cff) |
+
+The candidate commit is `d6405d768c23ad5160eefe5ed61f88016760de7c`. Coverage figures describe candidate source tests, not provider performance. The package preflight succeeded; OIDC stage was skipped. The candidate artifact's archive digest and expiry (30 December 2026, 22:33 UTC) are available in the structured evidence. Local CUDA-Q CPU and simulator/reference tests are distinct from GPU benchmarks and physical QPU measurements. Comparable external CPU/GPU/QPU performance rankings and independent release approval remain to be established; ARGOS HOLD applies to commissioning. The descriptive RO-Crate is metadata for this evidence collection, not a scientific workflow submission. No endorsement or affiliation is implied by provider references or discovery enquiries.
+
+**VOCE — No one left unheard.**  
+VOCE Association · [voce.life](https://voce.life/)
