@@ -252,5 +252,100 @@
     "owner": "VOCE Global Affairs / technical operations",
     "verification": "Recheck source URLs and exact commit before updating. Expired evidence must be marked expired, not silently replaced. ARGOS independently reviews any publication and release",
     "scope": "No production deployment or additional spend."
+  },
+  "positioning": {
+    "headline": "Intelligence beyond a single stack. Evidence behind every claim.",
+    "valueProposition": "VOCE brings research intelligence, hybrid compute discovery, open software and traceable evidence into a vendor-aware ecosystem for research teams, enterprises and institutional partners.",
+    "engagement": "Scoped research and integration pilots by enquiry",
+    "contact": "contact@voce.life",
+    "commercialOfferings": [
+      {
+        "id": "compute",
+        "name": "VOCE Compute",
+        "commercialPurpose": "Compare CPU, GPU and QPU options with documented execution evidence before selecting research infrastructure.",
+        "stage": "research_pilot",
+        "source": "https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/services/voce-platform/README.md",
+        "url": "https://voce.life/compute"
+      },
+      {
+        "id": "intelligence-api",
+        "name": "VOCE Intelligence API",
+        "commercialPurpose": "Connect public research, citations and operator-controlled model workflows through a documented interface.",
+        "stage": "research_pilot",
+        "source": "https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/services/voce-platform/README.md",
+        "url": "https://voce.life/compute#intelligence-api"
+      },
+      {
+        "id": "open-benchmark",
+        "name": "VOCE Open Benchmark",
+        "commercialPurpose": "Inspect measured observations and execution receipts to guide research evaluation and due diligence.",
+        "stage": "historical_evidence_and_pilot",
+        "source": "https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/data/voce-open-benchmark-v1.json",
+        "url": "https://voce.life/compute#open-benchmark"
+      }
+    ]
+  },
+  "historicalQuantumObservations": {
+    "date": "2026-12-11",
+    "source": "https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/data/voce-open-benchmark-v1.json",
+    "method": "Observed fraction of 00 or 11 from one two-qubit Bell-style circuit per hardware backend; descending sample rate. Not state fidelity, not a quantum advantage or overall provider ranking. Different calibration, compilation and sampling times; no matched repeats or phase-sensitive tests. Cost and end-to-end latency not verified.",
+    "auditStatus": "awaiting-independent-ARGOS-review",
+    "scope": "Historical standalone hardware observations; not the SDK candidate's hardware validation.",
+    "hardware": [
+      {
+        "provider": "IQM",
+        "device": "Garnet",
+        "counts": {
+          "10": 16,
+          "11": 468,
+          "00": 518,
+          "01": 22
+        },
+        "evidence": "https://github.com/voceassociation/github/actions/runs/48888194130",
+        "observedAt": "2026-12-11T22:22:03Z",
+        "shots": 1024,
+        "evenParityRate": 0.962890625,
+        "costUSD": null,
+        "elapsedMs": null,
+        "workflowJobsChecked": "success",
+        "verifiedAt": "2026-12-25"
+      },
+      {
+        "provider": "IBM Quantum",
+        "device": "ibm_marrakesh",
+        "counts": {
+          "10": 175,
+          "11": 417,
+          "00": 361,
+          "01": 71
+        },
+        "evidence": "https://github.com/voceassociation/github/actions/runs/48887128714",
+        "observedAt": "2026-12-11T22:15:24Z",
+        "shots": 1024,
+        "evenParityRate": 0.759765625,
+        "costUSD": null,
+        "elapsedMs": null,
+        "workflowJobsChecked": "success",
+        "verifiedAt": "2026-12-25"
+      },
+      {
+        "provider": "Quafu",
+        "device": "Shenglian",
+        "counts": {
+          "10": 122,
+          "11": 374,
+          "00": 387,
+          "01": 141
+        },
+        "evidence": "https://github.com/voceassociation/github/actions/runs/48860362243",
+        "observedAt": "2026-12-11T19:39:01Z",
+        "shots": 1024,
+        "evenParityRate": 0.7431640625,
+        "costUSD": null,
+        "elapsedMs": null,
+        "workflowJobsChecked": "success",
+        "verifiedAt": "2026-12-25"
+      }
+    ]
   }
 }
