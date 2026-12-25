@@ -14,8 +14,8 @@
     {
       "@id": "./",
       "@type": "Dataset",
-      "name": "VOCE Evidence Passport — review candidate",
-      "description": "Evidence and discovery records scoped to VOCE public research and software; no workflow or benchmark certification.",
+      "name": "VOCE Evidence Passport — intelligence, hybrid computing and verifiable evidence",
+      "description": "Review candidate describing VOCE research-pilot capabilities, published software, historical quantum hardware observations, scoped candidate CI evidence and international discovery pathways. Not an independent benchmark certification or a runnable research workflow.",
       "datePublished": "2026-12-25",
       "license": {
         "@id": "#rights"
