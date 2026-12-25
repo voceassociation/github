@@ -1,6 +1,12 @@
 name: VOCE Qwen and Z.ai review
 on:
   workflow_dispatch:
+    inputs:
+      mission:
+        description: 'Approved public review mission (no secrets or personal data)'
+        required: false
+        default: 'Design a measurable acceptance test for recovery of an expired mission lease without duplicate completion.'
+        type: string
   pull_request:
     branches: [main]
     paths:
@@ -29,8 +35,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Generate public mission draft on CPU
+        env:
+          PUBLIC_MISSION: ${{ inputs.mission }}
         run: |
-          printf '%s\n' 'Design a measurable acceptance test for recovery of an expired mission lease without duplicate completion.' | bash scripts/voce_cpu_pilot.sh --qwen-draft > qwen-draft.json
+          printf '%s\n' "$PUBLIC_MISSION" | bash scripts/voce_cpu_pilot.sh --qwen-draft > qwen-draft.json
       - uses: actions/upload-artifact@v4
         with:
           name: qwen-draft
