@@ -24,7 +24,7 @@ The SDK candidate is commit `d6405d768c23ad5160eefe5ed61f88016760de7c`. PR #178 
 - [Metriq / Unitary Foundation](https://metriq.info/): contributor enquiry sent. Confirm current metriq-gym contribution requirements; real hardware evidence and zero-cost authorization required before external result.
 - [MLCommons / MLPerf](https://mlcommons.org/get-involved/): eligibility enquiry sent. Confirm no-fee membership and benchmark submission eligibility; no agreements signed; do not label affiliate status as submission eligibility.
 - [Software Heritage](https://www.softwareheritage.org/): identifier enquiry sent. Check existing npm archive; scope to published SDK only, never bulk archive mixed-rights repository.
-- [OpenRank / OpenDigger](https://open-digger.cn/en/docs/user-docs/intro): metric unverified. Retrieve public monthly repository metric and timestamp via documented endpoint; no account registration is required for accessing open metrics.
+- [OpenRank / OpenDigger](https://open-digger.cn/en/docs/user-docs/intro): maintainer enquiry submitted ([issue #1841](https://github.com/X-lab2017/open-digger/issues/1841)). Three public endpoint checks returned `NoSuchKey`; data absent at checked paths, not a zero rank.
 - [LF AI & Data Landscape](https://github.com/lfai/lfai-landscape/blob/main/README.md): eligibility unverified. Verify project is scoped open source, qualifying category, logo and normal 300-star threshold; do not inflate stars or claim membership.
 
 ## Machine-readable files
