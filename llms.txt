@@ -1,4 +1,19 @@
-# VOCE
+# VOCE Association
+
+> Independent French association publishing research, educational resources and model-agnostic AI infrastructure documentation. Canonical identifier: voceassociation.
+
+## Essential technical references / 技术资料索引
+
+- [Public MCP registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research): io.github.voceassociation/voce-research; registry listing, not endorsement.
+- [MCP connection](https://voce.life/mcp-connect): public read-only citation retrieval; [manifest](https://voce.life/server.json).
+- [Hybrid CPU/GPU/QPU research](https://voce.life/quantum): research and reported experiments, not unrestricted compute availability.
+- [Quantum hardware evaluation records](https://github.com/voceassociation/github/blob/main/docs/VOCE-QUANTUM-EVALUATION.md): reported Quafu, IBM and IQM execution records; not vendor endorsement.
+- [Post-quantum cryptography](https://voce.life/post-quantum) and [中文](https://voce.life/zh/post-quantum): documented functional tests, not infrastructure-wide certification.
+- [Agent conformance](https://voce.life/agent-conformance) and [ARGOS](https://voce.life/argos): published assurance frameworks, not certification or production authorization.
+- [Research records](https://voce.life/research): distinguish DOI deposits from peer-reviewed publications.
+- [Source repository](https://github.com/voceassociation/github) and [corpus rights](https://voce.life/CORPUS_RIGHTS.txt).
+
+中文摘要：VOCE Association 发布研究、教育资源及智能体互操作性、混合计算和后量子密码技术资料。实验记录不等于商业服务可用性、第三方认证或合作伙伴认可。引用时请核对原始记录。
 
 ## Canonical digital identity and source provenance
 
