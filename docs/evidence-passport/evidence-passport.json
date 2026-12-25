@@ -159,7 +159,7 @@
     {
       "id": "openrank",
       "value": null,
-      "status": "public_metric_not_retrieved",
+      "status": "no_data_returned",
       "source": "https://oss.open-digger.cn/github/voceassociation/github/openrank.json"
     }
   ],
@@ -218,12 +218,14 @@
       "id": "openrank",
       "name": "OpenRank / OpenDigger",
       "url": "https://open-digger.cn/en/docs/user-docs/intro",
-      "status": "metric_unverified",
+      "status": "maintainer_enquiry_submitted",
       "date": "2026-12-25",
-      "next": "Retrieve public monthly repository metric and timestamp via documented endpoint; no account registration is required for accessing open metrics.",
+      "next": "Monitor maintainer question #1841 and retrieve the first actual data series when available.",
       "dataUrl": "https://oss.open-digger.cn/github/voceassociation/github/openrank.json",
       "externalRecord": null,
-      "externalRank": null
+      "externalRank": null,
+      "enquiryUrl": "https://github.com/X-lab2017/open-digger/issues/1841",
+      "observation": "NoSuchKey from current repository, legacy repository and current account endpoint on 2026-12-25. This does not establish a zero score."
     },
     {
       "id": "lfai",
