@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "snapshotDate": "2026-12-25",
+  "publicationStatus": "draft_pending_independent_review",
+  "issuer": {
+    "name": "VOCE Association",
+    "url": "https://voce.life/",
+    "github": "https://github.com/voceassociation"
+  },
+  "scope": "Public technical and research-discovery evidence only. No clinical, production, physical quantum, or third-party endorsement claims.",
+  "releaseGate": {
+    "authority": "ARGOS",
+    "decision": "HOLD",
+    "independentlySigned": false,
+    "productionAuthorization": false,
+    "source": "https://github.com/voceassociation/github/pull/178",
+    "note": "PR #178 explicitly preserves HOLD. No independent approval claimed."
+  },
+  "assets": [
+    {
+      "id": "sdk-published",
+      "name": "VOCE Quantum SDK",
+      "kind": "SoftwareApplication",
+      "status": "public_package",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "url": "https://www.npmjs.com/package/voce-quantum-sdk",
+      "source": "https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/quantum-sdk/package.json",
+      "publicIndex": "https://npm.io/package/voce-quantum-sdk",
+      "purpose": "Experimental local QAOA MaxCut research and teaching toolkit; no hardware or clinical validation."
+    },
+    {
+      "id": "sdk-candidate",
+      "name": "VOCE Quantum SDK hardening candidate",
+      "kind": "SoftwareSourceCode",
+      "status": "draft_not_released",
+      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "url": "https://github.com/voceassociation/github/pull/178",
+      "source": "https://github.com/voceassociation/github/tree/d6405d768c23ad5160eefe5ed61f88016760de7c/quantum-sdk"
+    },
+    {
+      "id": "mcp",
+      "name": "VOCE Public Research MCP",
+      "kind": "WebAPI",
+      "status": "publication_previously_documented_live_recheck_pending",
+      "url": "https://voce.life/mcp",
+      "source": "https://github.com/voceassociation/github/blob/main/docs/mcp-distribution.md",
+      "publicationRun": "https://github.com/voceassociation/github/actions/runs/47568084630"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ci-51454162213",
+      "asset": "sdk-candidate",
+      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "type": "github_actions",
+      "result": "success",
+      "dateChecked": "2026-12-25",
+      "url": "https://github.com/voceassociation/github/actions/runs/51454162213",
+      "scope": "SDK tests and security checks"
+    },
+    {
+      "id": "ci-51454162053",
+      "asset": "sdk-candidate",
+      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "type": "github_actions",
+      "result": "success",
+      "dateChecked": "2026-12-25",
+      "url": "https://github.com/voceassociation/github/actions/runs/51454162053",
+      "scope": "Qiskit reference tests; fake backend only"
+    },
+    {
+      "id": "ci-51454162056",
+      "asset": "sdk-candidate",
+      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "type": "github_actions",
+      "result": "success",
+      "dateChecked": "2026-12-25",
+      "url": "https://github.com/voceassociation/github/actions/runs/51454162056",
+      "scope": "Multibackend local reference checks (PennyLane, Braket, CUDA-Q CPU, pyQPanda)"
+    },
+    {
+      "id": "ci-51454162206",
+      "asset": "sdk-candidate",
+      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "type": "github_actions",
+      "result": "success",
+      "dateChecked": "2026-12-25",
+      "url": "https://github.com/voceassociation/github/actions/runs/51454162206",
+      "scope": "npm package preflight; OIDC stage skipped"
+    },
+    {
+      "id": "artifact-17714421309",
+      "asset": "sdk-candidate",
+      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "type": "github_actions_artifact",
+      "status": "unexpired_at_check",
+      "dateChecked": "2026-12-25",
+      "expiresAt": "2026-12-30T22:33:07Z",
+      "url": "https://github.com/voceassociation/github/actions/runs/51454162206/artifacts/17714421309",
+      "archiveDigest": "sha256:9a76a6bc2de3234d8ba8638e21fedca6cc78a672420e6e0917949efdedd31ed4",
+      "tarballDigestReportedInPR": "sha256:63580e705275d28d938ff786a5d9c8536a7a84e6c79813492215f671ec0a4886",
+      "note": "Archive digest returned by GitHub metadata; tarball digest reported in PR, bytes not independently re-hashed. Not a signed release."
+    }
+  ],
+  "metrics": [
+    {
+      "id": "sdk-js-tests",
+      "asset": "sdk-candidate",
+      "value": 12,
+      "denominator": 12,
+      "unit": "tests passed",
+      "source": "https://github.com/voceassociation/github/pull/178",
+      "evidenceId": "ci-51454162213",
+      "qualifier": "Reported in PR; exact-SHA workflow success checked."
+    },
+    {
+      "id": "sdk-line-coverage",
+      "asset": "sdk-candidate",
+      "value": 100,
+      "unit": "percent",
+      "source": "https://github.com/voceassociation/github/pull/178",
+      "evidenceId": "ci-51454162213",
+      "qualifier": "Source-only coverage, reported in PR."
+    },
+    {
+      "id": "sdk-branch-coverage",
+      "asset": "sdk-candidate",
+      "value": 97.01,
+      "unit": "percent",
+      "source": "https://github.com/voceassociation/github/pull/178",
+      "evidenceId": "ci-51454162213",
+      "qualifier": "Source-only coverage, reported in PR."
+    },
+    {
+      "id": "sdk-function-coverage",
+      "asset": "sdk-candidate",
+      "value": 100,
+      "unit": "percent",
+      "source": "https://github.com/voceassociation/github/pull/178",
+      "evidenceId": "ci-51454162213",
+      "qualifier": "Source-only coverage, reported in PR."
+    },
+    {
+      "id": "cpu-performance",
+      "value": null,
+      "status": "no_comparable_external_benchmark_verified"
+    },
+    {
+      "id": "gpu-performance",
+      "value": null,
+      "status": "no_comparable_external_benchmark_verified"
+    },
+    {
+      "id": "qpu-performance",
+      "value": null,
+      "status": "no_comparable_external_hardware_result_verified"
+    },
+    {
+      "id": "openrank",
+      "value": null,
+      "status": "public_metric_not_retrieved",
+      "source": "https://oss.open-digger.cn/github/voceassociation/github/openrank.json"
+    }
+  ],
+  "discovery": [
+    {
+      "id": "rsd",
+      "name": "Research Software Directory",
+      "url": "https://research-software.dev/",
+      "status": "registration_request_sent",
+      "date": "2026-12-25",
+      "next": "Confirm hosted instance, organization registration and released SDK record.",
+      "externalRecord": null,
+      "externalRank": null
+    },
+    {
+      "id": "workflowhub",
+      "name": "WorkflowHub",
+      "url": "https://workflowhub.eu/",
+      "status": "registration_request_sent",
+      "date": "2026-12-25",
+      "next": "Service holiday downtime through 2027-01-04T12:00:00Z; submit only an authorized executable research workflow and actual RO-Crate after reopening.",
+      "externalRecord": null,
+      "externalRank": null
+    },
+    {
+      "id": "metriq",
+      "name": "Metriq / Unitary Foundation",
+      "url": "https://metriq.info/",
+      "status": "contributor_enquiry_sent",
+      "date": "2026-12-25",
+      "next": "Confirm current metriq-gym contribution requirements; real hardware evidence and zero-cost authorization required before external result.",
+      "externalRecord": null,
+      "externalRank": null
+    },
+    {
+      "id": "mlcommons",
+      "name": "MLCommons / MLPerf",
+      "url": "https://mlcommons.org/get-involved/",
+      "status": "eligibility_enquiry_sent",
+      "date": "2026-12-25",
+      "next": "Confirm no-fee membership and benchmark submission eligibility; no agreements signed; do not label affiliate status as submission eligibility.",
+      "externalRecord": null,
+      "externalRank": null
+    },
+    {
+      "id": "swh",
+      "name": "Software Heritage",
+      "url": "https://www.softwareheritage.org/",
+      "status": "identifier_enquiry_sent",
+      "date": "2026-12-25",
+      "next": "Check existing npm archive; scope to published SDK only, never bulk archive mixed-rights repository.",
+      "externalRecord": null,
+      "externalRank": null
+    },
+    {
+      "id": "openrank",
+      "name": "OpenRank / OpenDigger",
+      "url": "https://open-digger.cn/en/docs/user-docs/intro",
+      "status": "metric_unverified",
+      "date": "2026-12-25",
+      "next": "Retrieve public monthly repository metric and timestamp via documented endpoint; no account registration is required for accessing open metrics.",
+      "dataUrl": "https://oss.open-digger.cn/github/voceassociation/github/openrank.json",
+      "externalRecord": null,
+      "externalRank": null
+    },
+    {
+      "id": "lfai",
+      "name": "LF AI & Data Landscape",
+      "url": "https://github.com/lfai/lfai-landscape/blob/main/README.md",
+      "status": "eligibility_unverified",
+      "date": "2026-12-25",
+      "next": "Verify project is scoped open source, qualifying category, logo and normal 300-star threshold; do not inflate stars or claim membership.",
+      "externalRecord": null,
+      "externalRank": null
+    }
+  ],
+  "rankingPolicy": {
+    "target": "Top 40 only where an independent eligible ranking exists; no universal company ranking asserted.",
+    "rules": [
+      "Do not equate test coverage, security badge, membership or listings with benchmark rank.",
+      "Record platform, version, dataset, cohort, hardware class, costs, test date, metric, rank, denominator, source URL and reproduction instructions for each future result.",
+      "Never substitute simulator or fake-backend result for physical QPU, nor CUDA-Q CPU checks for GPU execution.",
+      "Unverified and missing results are null, not zero.",
+      "Record individual assets separately from organization identity. No paid or artificial engagement."
+    ]
+  },
+  "updatePolicy": {
+    "owner": "VOCE Global Affairs / technical operations",
+    "verification": "Recheck source URLs and exact commit before updating. Expired evidence must be marked expired, not silently replaced. ARGOS independently reviews any publication and release",
+    "scope": "No production deployment or additional spend."
+  }
+}
