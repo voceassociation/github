@@ -46,7 +46,18 @@ export function buildReport(network,distribution,linkedin,probes,now=new Date())
   const key=createHash("sha256").update([cohort.id,service.id,service.passport.gitBlobSha].join("|")).digest("hex");
   candidates.push({key,region:cohort.id,service:service.id,canonicalUrl:service.guide,resourceUrl:service.url,language:cohort.languages[0],state:"draft-review-only",require:["check prior published receipts for key and channel","verify audience relevance and source rights","verify authorisation and language quality","record actual publication URL or precise blocker"]});
  }
- return {schema:"voce.pulse.v1",generatedAt:now.toISOString(),scope:"one monitoring vantage point; no regional uptime or live agent fleet inferred",targets:{configurations:800,countries:157},counts:{configured:slots.length,liveRuntimeVerified:null,externalPublicationsVerified:null,adoptionVerified:null},health:probes,slots,distribution:{date,candidates,publicationEnabled:false,linkedinSourceGate:linkedin.state??"unknown",linkedinVerifiedSourceCount:Array.isArray(linkedin.posts)?linkedin.posts.length:null},policy:{additionalPaidServices:false,automaticOutbound:false,duplicateKeyScope:"region/service/source revision; persistent receipt check required before publication",socialWorkflow:"existing authorised VOCE syndication only"}};
+ // Deterministic mission envelopes for the existing authorised coordinator.
+ // These are not dispatch receipts; no runtime identity or release authority is inferred.
+ const day=Math.floor(now.getTime()/86400000);
+ const start=((day*3)%slots.length+slots.length)%slots.length;
+ const missions=Array.from({length:3},(_,i)=>{
+  const slot=slots[(start+i)%slots.length];
+  const candidate=candidates.find(c=>c.region===slot.region);
+  const missionId=createHash("sha256").update(JSON.stringify(["voce.pulse.mission.v1",date,slot.id])).digest("hex");
+  return {missionId,slotId:slot.id,region:slot.region,state:"awaiting-authorised-coordinator",candidateKey:candidate?.key??null,expiresAt:new Date((day+1)*86400000).toISOString(),requiredEvidence:["authenticated runtime identity","authorised scope","directive digest","mission-bound receipt","validated output digest"],dispatchEnabled:false};
+ });
+ const controlPlane={schema:"voce.pulse.control-plane.v1",mode:"review-only",missions,dispatchEnabled:false,verifiedExecutions:null,releaseAuthority:"ARGOS",blockers:["authenticated runtime receipts unavailable","persistent transactional claim store not verified"],nextAction:"reconcile authorised runtime and persistent receipts before dispatch"};
+ return {controlPlane,schema:"voce.pulse.v1",generatedAt:now.toISOString(),scope:"one monitoring vantage point; no regional uptime or live agent fleet inferred",targets:{configurations:800,countries:157},counts:{configured:slots.length,liveRuntimeVerified:null,externalPublicationsVerified:null,adoptionVerified:null},health:probes,slots,distribution:{date,candidates,publicationEnabled:false,linkedinSourceGate:linkedin.state??"unknown",linkedinVerifiedSourceCount:Array.isArray(linkedin.posts)?linkedin.posts.length:null},policy:{additionalPaidServices:false,automaticOutbound:false,duplicateKeyScope:"region/service/source revision; persistent receipt check required before publication",socialWorkflow:"existing authorised VOCE syndication only"}};
 }
 async function main(){
  const network=await read("data/voce-global-agent-network.json");
@@ -56,6 +67,10 @@ async function main(){
   const good=endpoints.map(e=>({id:e.id,status:"verified-response"}));
   const date=new Date("2026-12-08T12:00:00Z");
   const a=buildReport(network,distribution,linkedin,good,date);
+  assert.equal(a.controlPlane.missions.length,3);
+  assert.equal(new Set(a.controlPlane.missions.map(m=>m.slotId)).size,3);
+  assert(a.controlPlane.missions.every(m=>!m.dispatchEnabled));
+  assert.deepEqual(a.controlPlane.missions,buildReport(network,distribution,linkedin,good,new Date("2026-12-08T13:00:00Z")).controlPlane.missions);
   assert.equal(a.counts.configured,800);assert.equal(a.counts.liveRuntimeVerified,null);
   assert.equal(a.distribution.candidates.length,3);
   assert.equal(a.distribution.publicationEnabled,false);
@@ -70,7 +85,7 @@ async function main(){
  }
  const report=buildReport(network,distribution,linkedin,await probe());
  await writeFile("voce-pulse-report.json",JSON.stringify(report,null,2)+"\n");
- console.log(JSON.stringify({generatedAt:report.generatedAt,counts:report.counts,health:report.health,candidates:report.distribution.candidates.length,linkedinSourceGate:report.distribution.linkedinSourceGate},null,2));
+ console.log(JSON.stringify({generatedAt:report.generatedAt,counts:report.counts,controlPlane:report.controlPlane,health:report.health,candidates:report.distribution.candidates.length,linkedinSourceGate:report.distribution.linkedinSourceGate},null,2));
  if(report.health.some(p=>p.status!=="verified-response"))process.exitCode=1;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();
