@@ -1,0 +1,74 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "VOCE Evidence Passport — review candidate",
+      "description": "Evidence and discovery records scoped to VOCE public research and software; no workflow or benchmark certification.",
+      "datePublished": "2026-12-25",
+      "license": {
+        "@id": "#rights"
+      },
+      "publisher": {
+        "@id": "#voce"
+      },
+      "hasPart": [
+        {
+          "@id": "README.md"
+        },
+        {
+          "@id": "evidence-passport.json"
+        },
+        {
+          "@id": "codemeta.json"
+        },
+        {
+          "@id": "CITATION.cff"
+        }
+      ]
+    },
+    {
+      "@id": "#rights",
+      "@type": "CreativeWork",
+      "name": "Rights and scope",
+      "description": "Reference metadata only; no new license grant. Existing repository and scoped SDK rights remain unchanged."
+    },
+    {
+      "@id": "#voce",
+      "@type": "Organization",
+      "name": "VOCE Association",
+      "url": "https://voce.life/"
+    },
+    {
+      "@id": "README.md",
+      "@type": "File",
+      "name": "README.md"
+    },
+    {
+      "@id": "evidence-passport.json",
+      "@type": "File",
+      "name": "evidence-passport.json"
+    },
+    {
+      "@id": "codemeta.json",
+      "@type": "File",
+      "name": "codemeta.json"
+    },
+    {
+      "@id": "CITATION.cff",
+      "@type": "File",
+      "name": "CITATION.cff"
+    }
+  ]
+}
