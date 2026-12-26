@@ -41,7 +41,7 @@ jobs:
             exit 0
           fi
           if [ "$HOST" = qwen-agent ]; then
-            python -m pip install --only-binary=soundfile 'qwen-agent[mcp]==0.0.34' 'mcp<2' numpy 'soundfile==0.13.1'
+            python -m pip install --only-binary=soundfile 'qwen-agent[mcp]==0.0.34' 'mcp<2' numpy 'soundfile==0.13.1' 'tqdm==4.67.2' 'python-dateutil==2.9.0.post0'
           else
             python -m pip install 'agentscope==2.0.4' 'mcp<2'
           fi
