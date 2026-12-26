@@ -9,6 +9,7 @@ import {createPrivateKey,createPublicKey,sign,verify} from 'node:crypto';
 import {createConsumeTransport,makeQueueExchange} from './argos-consume-transport.mjs';
 import {createPublisherQueueClient,ownerTransportJournal} from './argos-publisher-queue-client.mjs';
 import {sha256,must,hex,exact,uuid,canonical,releaseFields,releaseIdentity,parseFrozenPayload} from './argos-release-payload-v2.mjs';
+import {assertProductionCommissioningBinding,AUTHORITY_ACCOUNT_PIN} from './argos-production-binding.mjs';
 
 function key(s,fp){
  must(typeof s==='string'&&hex(fp,64));const b=Buffer.from(s,'base64');must(b.toString('base64')===s&&sha256(b)===fp);
@@ -54,6 +55,7 @@ export function authenticateProduction({pins,policy,release,approval,artifact},n
  const p=open(policy,k.attestor),v=open(release?.verdict,k.verdict),t=open(release?.trust,k.attestor),o=open(approval,k.owner);
  must(exact(p,releasePolicyKeys.join(','))&&p.schema==='argos-publisher-policy-v1'&&p.budgetAdditionalEUR===0&&hex(p.auditSha256,64)&&p.pinsSha256===sha256(JSON.stringify(pins)));
  releaseIdentity(Object.fromEntries(releaseFields.map(f=>[f,p[f]])));
+ assertProductionCommissioningBinding(p,pins);
  must([p.publisherAccount,p.queueAccount,p.requestQ,p.receiptQ].every(x=>hex(x,32))&&p.publisherAccount!==p.queueAccount&&p.requestQ!==p.receiptQ&&uuid(p.baselineDeployment)&&uuid(p.baselineVersion)&&hex(p.ledgerSha,40));
  must(Number.isSafeInteger(p.auditUntil)&&Number.isSafeInteger(p.expires)&&now<p.expires&&p.expires<=p.auditUntil);
  must(exact(release,'verdict,trust')&&v.schema==='voce-argos-release-v1'&&v.repository==='voceassociation/github'&&v.verdict==='PASS'&&v.scope==='mcp-excellence-predictive-intelligence'&&Array.isArray(v.anomalies)&&v.anomalies.length===0);
@@ -169,7 +171,7 @@ export async function executeOwnerProduction(){
   const requestKey=createPrivateKey(privateRead(transportDir,'request-private.pem',10000));
   must(requestKey.asymmetricKeyType==='ed25519'&&createPublicKey(requestKey).export({type:'spki',format:'der'}).toString('base64')===material.pins.request.spki);
   const queueToken=token(read('queue-token')),publisherToken=token(read('publisher-token'));must(queueToken!==publisherToken);
-  const client=createPublisherQueueClient({account:a.p.queueAccount,requestQ:a.p.requestQ,receiptQ:a.p.receiptQ,expectedAccountSha256:sha256(a.p.queueAccount),expectedRequestQ:a.p.requestQ,expectedReceiptQ:a.p.receiptQ,token:queueToken,scopeReviewed:true});
+  const client=createPublisherQueueClient({account:a.p.queueAccount,requestQ:a.p.requestQ,receiptQ:a.p.receiptQ,expectedAccountSha256:AUTHORITY_ACCOUNT_PIN,expectedRequestQ:a.p.requestQ,expectedReceiptQ:a.p.receiptQ,token:queueToken,scopeReviewed:true});
   const consume=createConsumeTransport({requestKey:material.pins.request.spki,receiptKey:material.pins.receipt.spki,signRequest:async m=>{const payload=JSON.stringify(m);return {payload,signature:sign(null,Buffer.from(payload),requestKey).toString('base64url')}},exchange:makeQueueExchange(client,ownerTransportJournal({custodyConfirmed:true}))});
   const provider=cloudflareProvider(a.p,publisherToken,check,record);
   record('attempt',{artifact:a.p.artifact,policyDigest:sha256(material.policy.payload),verdictDigest:sha256(material.release.verdict.payload),trustDigest:sha256(material.release.trust.payload),ownerOkDigest:sha256(material.approval.payload)});
