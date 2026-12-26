@@ -21,13 +21,15 @@ jobs:
             package: amazon-braket-sdk==1.128.2
           - provider: cudaq
             package: cudaq==0.17.0
+          - provider: qibo
+            package: qibo==0.3.7
           - provider: pyqpanda
             package: pyqpanda==3.8.5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.provider == 'qibo' && '3.12' || '3.11' }}
       - run: pip install qiskit==2.2.3 "${{ matrix.package }}"
       - run: pip freeze
       - run: python -m unittest -v test_multibackend
