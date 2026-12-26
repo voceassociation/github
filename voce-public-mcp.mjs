@@ -38,6 +38,13 @@ function publicURL(s){
  return p==='health-agent'&&(u.hash==='#medical-technologies'||/^#medical-tech-[a-z-]+$/.test(u.hash));
  }catch{return false}
 }
+const preparedTitles=new WeakMap();
+const preparedIds=new WeakMap();
+function findRecord(records,id){
+ let index=preparedIds.get(records);
+ if(!index){index=new Map();for(const r of records)if(!index.has(r.id))index.set(r.id,r);preparedIds.set(records,index);}
+ return index.get(id);
+}
 let indexCache=null;
 async function getIndex(env){
  if(indexCache?.env===env.ASSETS&&indexCache.expires>Date.now())return indexCache.promise;
@@ -55,21 +62,27 @@ const toolError=message=>({isError:true,content:[{type:'text',text:message}]});
 function searchRecords(records,query){
  const tokens=words(indexedQuery(query));if(!tokens.length)return [];
  const scored=[];
+ const compare=(a,b)=>b.score-a.score||String(b.x.date||'').localeCompare(String(a.x.date||''))||a.x.id.localeCompare(b.x.id);
  for(const x of records){
    const keys=x.keywords;
    let score=0,matched=0;
    for(const t of tokens){if(keys.includes(t)){matched++;score+=t.length>=4?3:1}}
    if(!matched||matched<Math.min(2,Math.ceil(tokens.length/2)))continue;
-   const title=normalize(x.title);
+   let title=preparedTitles.get(x);
+   if(title===undefined){title=normalize(x.title);preparedTitles.set(x,title);}
    for(const t of tokens){if(title.includes(t))score+=5}
    if(x.kind==='topic-overview')score+=4;
-   scored.push({x,score});
+   const candidate={x,score};
+   // Maintain only the best unique citation URLs, preserving stable tie ordering.
+   if(scored.length===LIMIT&&compare(candidate,scored[LIMIT-1])>=0)continue;
+   const duplicate=scored.findIndex(item=>item.x.url===x.url);
+   if(duplicate!==-1){if(compare(candidate,scored[duplicate])>=0)continue;scored.splice(duplicate,1);}
+   let position=scored.length;
+   while(position>0&&compare(candidate,scored[position-1])<0)position--;
+   scored.splice(position,0,candidate);
+   if(scored.length>LIMIT)scored.pop();
  }
- scored.sort((a,b)=>b.score-a.score||String(b.x.date||'').localeCompare(String(a.x.date||''))||a.x.id.localeCompare(b.x.id));
- // Avoid repeated citation URLs for different localized overviews with the same destination.
- const urls=new Set(),out=[];
- for(const {x} of scored){if(urls.has(x.url))continue;urls.add(x.url);out.push({id:x.id,title:x.title,url:x.url});if(out.length>=LIMIT)break}
- return out
+ return scored.map(({x})=>({id:x.id,title:x.title,url:x.url}));
 }
 function headers(origin,secure){
  const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','x-voce-mcp-version':'1.0.1','vary':'Origin'};
@@ -118,10 +131,11 @@ export async function handlePublicMcp(request,env){
    try{
      const records=await getIndex(env);
      if(p.name==='search')return ok(result({results:searchRecords(records,a.query)}));
-     const x=records.find(r=>r.id===a.id);
+     const x=findRecord(records,a.id);
      if(!x)return ok(toolError('Public citation record not found. Run search again.'));
      return ok(result({id:x.id,title:x.title,url:x.url,text:x.text,metadata:{publisher:'VOCE Association',type:x.kind,language:x.lang||'und',date:x.date||null,rights:RIGHTS,scope:x.kind==='archive-citation'?'Bounded excerpt; read the canonical article for context.':'Editorial overview; consult the canonical page and underlying sources.',citation:'VOCE Association, '+x.title+(x.date?', '+x.date:'')+', '+x.url}}));
    }catch{return ok(toolError('Public research index temporarily unavailable.'))}
  }
  return fault(id,-32601,'Method not supported',200,h)
 }
+
