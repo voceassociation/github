@@ -1,0 +1,39 @@
+name: ARGOS lock recovery (offline review only)
+on:
+  push:
+    branches: ['argos/lock-evidence-20261226']
+permissions:
+  contents: read
+jobs:
+  lock-evidence:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/argos/lock-evidence-20261226'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Recover public transitive lock without running dependency scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir "$RUNNER_TEMP/argos-lock"
+          cd "$RUNNER_TEMP/argos-lock"
+          printf '%s\n' '{"name":"argos-build-toolchain","private":true,"version":"1.0.0","dependencies":{"wrangler":"4.145.0","ignore":"5.3.1","mime":"4.0.7"}}' > package.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          sha256sum package.json package-lock.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const bytes=fs.readFileSync('package-lock.json');
+          const json=JSON.parse(bytes);
+          for (const [p,m] of Object.entries(json.packages||{})) {
+            if(p && (!m.integrity || !/^https:\/\/registry\.npmjs\.org\//.test(m.resolved||''))) throw Error('unexpected package source or missing integrity');
+          }
+          const b64=bytes.toString('base64');
+          console.log('ARGOS_LOCK_BEGIN '+bytes.length);
+          for (let i=0;i<b64.length;i+=800) console.log('ARGOS_LOCK_CHUNK '+String(i/800).padStart(4,'0')+' '+b64.slice(i,i+800));
+          console.log('ARGOS_LOCK_END');
+          NODE
