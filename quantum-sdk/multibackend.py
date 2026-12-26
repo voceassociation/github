@@ -1,12 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Local-only QAOA reference adapters; no remote jobs or credentials."""
-import math
-from voce_qiskit import validate
+from graph_validation import validate, validate_angles
 
 def evaluate(provider, n, edges, gamma, beta):
     edges = validate(n, edges)
-    if not edges or not all(map(math.isfinite, (gamma,beta))):
-        raise ValueError("Nonempty graph and finite angles required")
+    validate_angles(gamma, beta)
     if provider == "pennylane":
         import pennylane as qml
         @qml.qnode(qml.device("default.qubit", wires=n))
@@ -53,3 +51,4 @@ def evaluate(provider, n, edges, gamma, beta):
     else:
         raise ValueError("Unknown local provider")
     return float(sum((1-float(v))/2 for v in zz))
+
