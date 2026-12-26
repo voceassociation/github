@@ -50,12 +50,12 @@ export function validateWirePreflight(frozen,p,until,now=Date.now()){
 }
 // Pure authentication: no live access. Independent attestor signs policy as a
 // distinct document; owner's separate OK binds exact policy and BOTH envelopes.
-export function authenticateProduction({pins,policy,release,approval,artifact},now=Date.now()){
+export function authenticateProduction({pins,routingPins,policy,release,approval,artifact},now=Date.now()){
  const k=roots(pins);
  const p=open(policy,k.attestor),v=open(release?.verdict,k.verdict),t=open(release?.trust,k.attestor),o=open(approval,k.owner);
  must(exact(p,releasePolicyKeys.join(','))&&p.schema==='argos-publisher-policy-v1'&&p.budgetAdditionalEUR===0&&hex(p.auditSha256,64)&&p.pinsSha256===sha256(JSON.stringify(pins)));
  releaseIdentity(Object.fromEntries(releaseFields.map(f=>[f,p[f]])));
- assertProductionCommissioningBinding(p,pins);
+ assertProductionCommissioningBinding(p,pins,routingPins);
  must([p.publisherAccount,p.queueAccount,p.requestQ,p.receiptQ].every(x=>hex(x,32))&&p.publisherAccount!==p.queueAccount&&p.requestQ!==p.receiptQ&&uuid(p.baselineDeployment)&&uuid(p.baselineVersion)&&hex(p.ledgerSha,40));
  must(Number.isSafeInteger(p.auditUntil)&&Number.isSafeInteger(p.expires)&&now<p.expires&&p.expires<=p.auditUntil);
  must(exact(release,'verdict,trust')&&v.schema==='voce-argos-release-v1'&&v.repository==='voceassociation/github'&&v.verdict==='PASS'&&v.scope==='mcp-excellence-predictive-intelligence'&&Array.isArray(v.anomalies)&&v.anomalies.length===0);
@@ -162,7 +162,7 @@ export async function executeOwnerProduction(){
   const home=fs.realpathSync(os.homedir());must(home.startsWith('/Users/')&&!home.includes('/shared/'));
   const dir=ownedDir(path.join(home,'.argos-publisher-release-v1')),transportDir=ownedDir(path.join(home,'.argos-publisher-request-v1'));
   const read=(f,max=100000)=>privateRead(dir,f,max),doc=f=>canonical(read(f));
-  const material={pins:doc('trust-pins.json'),policy:doc('publisher-policy.json'),release:doc('release-envelopes.json'),approval:doc('owner-final-ok.json'),artifact:read('frozen-payload.json',256*1024*1024)};
+  const material={pins:doc('trust-pins.json'),routingPins:doc('routing-pins.json'),policy:doc('publisher-policy.json'),release:doc('release-envelopes.json'),approval:doc('owner-final-ok.json'),artifact:read('frozen-payload.json',256*1024*1024)};
   const a=authenticateProduction(material);
   // No real operation if stale, even after an irreversible intent. The exact
   // authenticated payload is copied into process memory and never rebuilt.
@@ -171,7 +171,7 @@ export async function executeOwnerProduction(){
   const requestKey=createPrivateKey(privateRead(transportDir,'request-private.pem',10000));
   must(requestKey.asymmetricKeyType==='ed25519'&&createPublicKey(requestKey).export({type:'spki',format:'der'}).toString('base64')===material.pins.request.spki);
   const queueToken=token(read('queue-token')),publisherToken=token(read('publisher-token'));must(queueToken!==publisherToken);
-  const client=createPublisherQueueClient({account:a.p.queueAccount,requestQ:a.p.requestQ,receiptQ:a.p.receiptQ,expectedAccountSha256:AUTHORITY_ACCOUNT_PIN,expectedRequestQ:a.p.requestQ,expectedReceiptQ:a.p.receiptQ,token:queueToken,scopeReviewed:true});
+  const client=createPublisherQueueClient({account:a.p.queueAccount,requestQ:a.p.requestQ,receiptQ:a.p.receiptQ,expectedAccountSha256:AUTHORITY_ACCOUNT_PIN,expectedRequestQ:material.routingPins.requestQ,expectedReceiptQ:material.routingPins.receiptQ,token:queueToken,scopeReviewed:true});
   const consume=createConsumeTransport({requestKey:material.pins.request.spki,receiptKey:material.pins.receipt.spki,signRequest:async m=>{const payload=JSON.stringify(m);return {payload,signature:sign(null,Buffer.from(payload),requestKey).toString('base64url')}},exchange:makeQueueExchange(client,ownerTransportJournal({custodyConfirmed:true}))});
   const provider=cloudflareProvider(a.p,publisherToken,check,record);
   record('attempt',{artifact:a.p.artifact,policyDigest:sha256(material.policy.payload),verdictDigest:sha256(material.release.verdict.payload),trustDigest:sha256(material.release.trust.payload),ownerOkDigest:sha256(material.approval.payload)});

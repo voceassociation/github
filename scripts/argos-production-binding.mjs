@@ -24,7 +24,15 @@ export function assertCommissioningBinding({policy,verdictFingerprint,publisherA
 }
 // Production must derive measured fingerprints from the signed account identifiers,
 // then compare them to the independently recorded pins above, never to themselves.
-export function assertProductionCommissioningBinding(policy,pins){
+export function assertQueueRouting(policy,routingPins){
+ must(routingPins!==null&&typeof routingPins==='object'&&!Array.isArray(routingPins)&&Object.keys(routingPins).sort().join('|')==='authorityAccountSha256|receiptQ|requestQ|schema');
+ must(routingPins.schema==='argos-routing-pins-v1'&&routingPins.authorityAccountSha256===AUTHORITY_ACCOUNT_PIN);
+ must(account(routingPins.requestQ)&&account(routingPins.receiptQ)&&routingPins.requestQ!==routingPins.receiptQ);
+ must(policy?.requestQ===routingPins.requestQ&&policy?.receiptQ===routingPins.receiptQ);
+ return true;
+}
+export function assertProductionCommissioningBinding(policy,pins,routingPins){
  must(account(policy?.publisherAccount)&&account(policy?.queueAccount)&&policy.publisherAccount!==policy.queueAccount);
+ assertQueueRouting(policy,routingPins);
  return assertCommissioningBinding({policy,verdictFingerprint:pins?.verdict?.sha256,publisherAccountFingerprint:sha(policy.publisherAccount),authorityAccountFingerprint:sha(policy.queueAccount)});
 }
