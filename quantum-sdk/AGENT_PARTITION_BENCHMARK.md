@@ -15,3 +15,7 @@ print(compare(3, edges, result['counts']))
 ## Deterministic classical heuristic
 
 `voce_quantum.greedy.greedy_maxcut(n, edges)` runs cyclic multistart greedy assignment followed by strictly improving single-vertex flips. It accepts nonnegative finite weights, supports instances larger than the exact-reference cap, and returns the chosen partition and score. It is a classical heuristic, not an optimum guarantee. Compare identical graphs, budgets, seeds and wall-clock timings across methods; no comparative result is claimed without a recorded experiment.
+
+## Reproducible CPU experiment
+
+`voce_quantum.experiment.run_experiment(n, edges, seed=42, shots=128, maxiter=12)` runs the local Qiskit solver and deterministic classical heuristic on the same synthetic instance. It records a SHA-256 fingerprint of the canonical parameters, Python and Qiskit versions, comparison metrics, optimizer status, and separate elapsed times. Output is a Python dictionary suitable for JSON serialization. Input is capped at eight vertices because statevector simulation grows exponentially. Timing is environment-dependent; do not treat a single run as a performance comparison. No external service or hardware is used.
