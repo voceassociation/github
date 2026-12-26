@@ -7,17 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       stage_release:
-        description: 'Stage the independently reviewed package using npm OIDC; maintainer approval is mandatory'
+        description: 'Direct npm staging is disabled; use independently authorized protected publisher'
         type: boolean
         default: false
-      reviewed_main_sha:
-        description: 'Exact main commit authorized for staging (40 hex characters)'
-        type: string
-        default: ''
-      reviewed_tarball_sha256:
-        description: 'SHA-256 of the independently reviewed npm tarball (64 hex characters)'
-        type: string
-        default: ''
 permissions:
   contents: read
 jobs:
@@ -93,55 +85,12 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   stage:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.stage_release == true
-    needs: preflight
+    if: github.event_name == 'workflow_dispatch' && inputs.stage_release == true
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write
-    defaults:
-      run:
-        working-directory: quantum-sdk
+    timeout-minutes: 1
+    permissions: {}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-          ref: ${{ github.sha }}
-      - name: Verify release commit and required artifact identity
-        env:
-          REVIEWED_SHA: ${{ inputs.reviewed_main_sha }}
-          REVIEWED_DIGEST: ${{ inputs.reviewed_tarball_sha256 }}
+      - name: ARGOS HOLD - reject direct publication
         run: |
-          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$REVIEWED_DIGEST" =~ ^[0-9a-f]{64}$ ]]
-          test "$(git rev-parse HEAD)" = "$REVIEWED_SHA"
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-          package-manager-cache: false
-          registry-url: 'https://registry.npmjs.org'
-      - run: |
-          npm install --global npm@11.21.0
-          test "$(npm --version)" = 11.21.0
-      - name: Verify reviewed release package and registry availability
-        env:
-          REVIEWED_DIGEST: ${{ inputs.reviewed_tarball_sha256 }}
-        run: |
-          node --input-type=module <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFileSync} from 'node:fs';
-          const p = JSON.parse(readFileSync('package.json','utf8'));
-          assert.equal(p.name, 'voce-quantum-sdk');
-          assert.equal(p.version, '0.1.1');
-          const r = await fetch('https://registry.npmjs.org/voce-quantum-sdk', {signal: AbortSignal.timeout(20000)});
-          assert.ok(r.ok, 'Registry identity not verified');
-          const m = await r.json();
-          assert.ok((m.maintainers||[]).some(x=>x.name==='voceassociation'), 'Unexpected registry maintainer');
-          assert.ok(!m.versions?.[p.version], 'Version already exists; do not overwrite');
-          JS
-          mkdir -p "$RUNNER_TEMP/voce-release"
-          npm pack --pack-destination "$RUNNER_TEMP/voce-release"
-          printf '%s  %s\n' "$REVIEWED_DIGEST" "$RUNNER_TEMP/voce-release/voce-quantum-sdk-0.1.1.tgz" | sha256sum -c -
-      - name: Stage only — npm maintainer approval required
-        run: npm stage publish "$RUNNER_TEMP/voce-release/voce-quantum-sdk-0.1.1.tgz" --access public --tag latest
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
+          exit 1

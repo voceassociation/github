@@ -1,0 +1,175 @@
+name: ARGOS final wire v2 (offline, read only)
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Independently reviewed actual PR 171 head
+        type: string
+        required: true
+      expected_base:
+        description: Independently reviewed actual PR 171 merge first parent
+        type: string
+        required: true
+      expected_merge:
+        description: Actual PR 171 merge SHA, current main tip
+        type: string
+        required: true
+      phase:
+        description: Review exact components first, freeze only with independent evidence
+        type: choice
+        options: [review, freeze]
+        default: review
+        required: true
+      reviewed_metadata:
+        description: Canonical reviewed wire metadata JSON (no secrets; freeze only)
+        type: string
+        required: false
+      reviewed_evidence:
+        description: Canonical reviewed digest binding JSON (no secrets; freeze only)
+        type: string
+        required: false
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: argos-offline-final-wire
+  cancel-in-progress: false
+jobs:
+  frozen-wire:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      EXPECTED_HEAD: ${{ inputs.expected_head }}
+      EXPECTED_BASE: ${{ inputs.expected_base }}
+      EXPECTED_MERGE: ${{ inputs.expected_merge }}
+      PHASE: ${{ inputs.phase }}
+      WRANGLER_SEND_METRICS: 'false'
+      CLOUDFLARE_API_TOKEN: ''
+      CLOUDFLARE_API_KEY: ''
+      CLOUDFLARE_EMAIL: ''
+      CLOUDFLARE_ACCOUNT_ID: ''
+      CF_API_TOKEN: ''
+      CF_API_KEY: ''
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Establish actual PR 171 merge and lock (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWED_METADATA: ${{ inputs.reviewed_metadata }}
+          REVIEWED_EVIDENCE: ${{ inputs.reviewed_evidence }}
+        run: |
+          set -euo pipefail
+          umask 077
+          ulimit -c 0
+          test "$(node --version)" = 'v24.24.0'
+          test "$PHASE" = review || test "$PHASE" = freeze
+          test "$GITHUB_SHA" = "$EXPECTED_MERGE"
+          for v in "$EXPECTED_HEAD" "$EXPECTED_BASE" "$EXPECTED_MERGE"; do
+            [[ "$v" =~ ^[0-9a-f]{40}$ && ! "$v" =~ ^0+$ ]]
+          done
+          mkdir "$RUNNER_TEMP/argos-final"
+          gh api repos/voceassociation/github/pulls/171 > "$RUNNER_TEMP/argos-final/pr.json"
+          node scripts/argos-merge-provenance.mjs "$RUNNER_TEMP/argos-final/pr.json" > "$RUNNER_TEMP/argos-final/merge.env"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_MERGE"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          printf '%s\n' '06a3fdffe5bd3d9f6cb76a83d0862e311b0f21770d0c8f349c68851d08e81889  scripts/argos-toolchain/package-lock.json' | sha256sum -c -
+          git ls-tree -r -z --full-tree HEAD > "$RUNNER_TEMP/argos-final/source-tree.z"
+          git rev-parse HEAD^{tree} > "$RUNNER_TEMP/argos-final/source-tree.txt"
+          if [[ "$PHASE" = freeze ]]; then
+            test -n "$REVIEWED_METADATA" && test -n "$REVIEWED_EVIDENCE"
+            printf '%s' "$REVIEWED_METADATA" > "$RUNNER_TEMP/argos-final/reviewed-metadata.json"
+            printf '%s' "$REVIEWED_EVIDENCE" > "$RUNNER_TEMP/argos-final/reviewed-evidence.json"
+          else
+            test -z "$REVIEWED_METADATA" && test -z "$REVIEWED_EVIDENCE"
+          fi
+      - name: Two clean locked source archives and exact multipart dry-runs
+        run: |
+          set -euo pipefail
+          umask 077
+          ulimit -c 0
+          stage="$RUNNER_TEMP/argos-final"
+          tree="$(cat "$stage/source-tree.txt")"
+          for n in 1 2; do
+            b="$stage/build-$n"
+            mkdir -p "$b/source" "$b/toolchain" "$b/bundle" "$b/home"
+            git archive --format=tar "$EXPECTED_MERGE" | tar -xf - -C "$b/source"
+            node scripts/argos-pack-actual-merge.mjs verify-archive "$GITHUB_WORKSPACE" "$EXPECTED_MERGE" "$b/source"
+            cp scripts/argos-toolchain/{package.json,package-lock.json} "$b/toolchain/"
+            (cd "$b/toolchain" && env -i HOME="$b/home" PATH="$PATH" CI=true npm ci --no-audit --no-fund --cache "$b/npm-cache")
+            test "$(node -p "require('$b/toolchain/node_modules/wrangler/package.json').version")" = "4.145.0"
+            (cd "$b/source" && env -i HOME="$b/home" PATH="$PATH" CI=true WRANGLER_SEND_METRICS=false "$b/toolchain/node_modules/.bin/wrangler" deploy --dry-run --no-autoconfig --config wrangler.jsonc --outdir "$b/bundle" --outfile "$b/provider.multipart")
+            rm -rf "$b/source/.wrangler"
+            node scripts/argos-pack-actual-merge.mjs verify-archive "$GITHUB_WORKSPACE" "$EXPECTED_MERGE" "$b/source"
+            node scripts/argos-wire-review-inspect.mjs "$b/source" "$b/provider.multipart" "$b/components.json" "$b/toolchain" "$EXPECTED_MERGE" "$tree"
+            node scripts/argos-wire-provider-parity.mjs "$b/source" "$b/toolchain" "$b/components.json" "$b/parity.json" "$EXPECTED_MERGE" "$tree"
+          done
+          cmp "$stage/build-1/components.json" "$stage/build-2/components.json"
+          cmp "$stage/build-1/components.json.manifest.json" "$stage/build-2/components.json.manifest.json"
+          cmp "$stage/build-1/parity.json" "$stage/build-2/parity.json"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Prepare review-only components and independent review input template
+        if: inputs.phase == 'review'
+        run: |
+          set -euo pipefail
+          umask 077
+          stage="$RUNNER_TEMP/argos-final"
+          mkdir "$stage/review-output"
+          cp "$stage/source-tree.z" "$stage/source-tree.txt" "$stage/review-output/"
+          cp "$stage/build-1/components.json.manifest.json" "$stage/review-output/manifest.json"
+          cp "$stage/build-1/parity.json" "$stage/review-output/parity.json"
+          gzip -n -9 -c "$stage/build-1/components.json" > "$stage/review-output/components-review-only.json.gz"
+          node --input-type=module - "$stage" <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const sha=x=>createHash('sha256').update(x).digest('hex');
+          const stage=process.argv[2];
+          const c=JSON.parse(fs.readFileSync(stage+'/build-1/components.json','utf8'));
+          const parity=fs.readFileSync(stage+'/build-1/parity.json'),p=JSON.parse(parity);
+          const cfg=c.metadata.assetConfig;
+          const draft={schema:'argos-wire-independent-input-v1',authorization:false,sourceCommit:c.sourceCommit,sourceTree:c.sourceTree,sourceConfigSha256:sha(fs.readFileSync(stage+'/build-1/source/wrangler.jsonc')),reviewComponentsSha256:p.reviewComponentsSha256,metadataSha256:null,manifestSha256:p.manifestSha256,mimeManifestSha256:p.mimeManifestSha256,headersSha256:Object.hasOwn(cfg,'_headers')?sha(cfg._headers):null,redirectsSha256:Object.hasOwn(cfg,'_redirects')?sha(cfg._redirects):null,assetParityEvidenceSha256:sha(parity),metadataReviewEvidenceSha256:null};
+          fs.writeFileSync(stage+'/review-output/independent-review-template.json',JSON.stringify(draft),{flag:'wx'});
+          NODE
+          (cd "$stage/review-output" && sha256sum * > SHA256SUMS)
+          echo "Review only; no v2 artifact, PASS, or publication authorization." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload exact review components (no authorization)
+        if: inputs.phase == 'review'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: argos-final-review-${{ env.EXPECTED_MERGE }}
+          path: ${{ runner.temp }}/argos-final/review-output/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+      - name: Freeze twice against independent metadata and inventory digests
+        if: inputs.phase == 'freeze'
+        run: |
+          set -euo pipefail
+          umask 077
+          stage="$RUNNER_TEMP/argos-final"
+          mkdir "$stage/freeze-output"
+          node scripts/argos-pack-actual-merge.mjs "$GITHUB_WORKSPACE" "$stage/pr.json" "$EXPECTED_HEAD" "$EXPECTED_BASE" "$EXPECTED_MERGE" "$stage/build-1/components.json" "$stage/build-2/components.json" "$stage/reviewed-metadata.json" "$stage/reviewed-evidence.json" "$stage/build-1/parity.json" "$stage/freeze-output/frozen-payload.json" > "$stage/freeze-output/build-evidence.json"
+          node scripts/argos-pack-actual-merge.mjs "$GITHUB_WORKSPACE" "$stage/pr.json" "$EXPECTED_HEAD" "$EXPECTED_BASE" "$EXPECTED_MERGE" "$stage/build-2/components.json" "$stage/build-1/components.json" "$stage/reviewed-metadata.json" "$stage/reviewed-evidence.json" "$stage/build-2/parity.json" "$stage/frozen-payload-second.json" > "$stage/build-evidence-second.json"
+          cmp "$stage/freeze-output/frozen-payload.json" "$stage/frozen-payload-second.json"
+          cmp "$stage/freeze-output/build-evidence.json" "$stage/build-evidence-second.json"
+          (cd "$stage/freeze-output" && sha256sum frozen-payload.json > frozen-payload.sha256 && sha256sum -c frozen-payload.sha256)
+          cp "$stage/build-1/parity.json" "$stage/freeze-output/parity.json"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          cat "$stage/freeze-output/frozen-payload.sha256" >> "$GITHUB_STEP_SUMMARY"
+          echo "Complete canonical v2 bytes reproduced. NOT a PASS, signatures or production authorization." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload exact complete wire v2 bytes (no authorization)
+        if: inputs.phase == 'freeze'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: argos-frozen-wire-v2-${{ env.EXPECTED_MERGE }}
+          path: ${{ runner.temp }}/argos-final/freeze-output/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
