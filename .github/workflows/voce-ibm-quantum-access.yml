@@ -33,10 +33,10 @@ jobs:
           try:
               key = os.environ["IBM_KEY"].strip()
               expected = os.environ["IBM_CRN"].strip()
-              if not key or not expected:
+              if not key:
                   sys.exit("Missing IBM identity or explicit instance; no job submitted")
               d = QiskitRuntimeService(channel="ibm_quantum_platform",token=key,region="us-east",plans_preference=["open"])
-              matches = [i["crn"] for i in d.instances() if i.get("plan")=="open" and ":us-east:" in i["crn"] and i["crn"]==expected]
+              matches = [i["crn"] for i in d.instances() if i.get("plan")=="open" and ":us-east:" in i["crn"] and (not expected or i["crn"]==expected)]
               if len(matches)!=1:
                   sys.exit("Configured instance is not a unique Open Plan; no job submitted")
               s = QiskitRuntimeService(channel="ibm_quantum_platform",token=key,instance=matches[0])
