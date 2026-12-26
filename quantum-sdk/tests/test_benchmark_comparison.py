@@ -20,4 +20,5 @@ class ComparisonTests(unittest.TestCase):
     def test_empty_and_zero(self):
         self.assertEqual(compare(2, [], {'00':2})['optimal_fraction'], 1)
 
-if __name__ == '__main__': unittest.main()
+if __name__ == '__main__':
+    unittest.main()
