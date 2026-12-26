@@ -6,6 +6,8 @@ on:
       - '.github/workflows/voce-publisher-payload-ci.yml'
       - 'scripts/argos-staged-publisher*.mjs'
       - 'scripts/argos-owner-production.mjs'
+      - 'scripts/argos-production-binding.mjs'
+      - 'tests/argos-production-binding.test.mjs'
       - 'scripts/argos-owner-release-cli.mjs'
       - 'scripts/argos-protected-pipeline.mjs'
       - 'scripts/argos-release-payload-v2.mjs'
@@ -33,6 +35,22 @@ permissions:
   contents: read
   pull-requests: read
 jobs:
+  production-binding:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Test production binding and denial paths (no secrets or cloud calls)
+        run: node --test tests/argos-production-binding.test.mjs tests/argos-production-source.test.mjs tests/argos-wire-compatibility.test.mjs
   freeze-worker:
     if: github.repository == 'voceassociation/github' && github.event.repository.private == false && ((github.event_name == 'pull_request' && github.event.number == 173) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     name: Freeze PR ${{ matrix.release_pr }} exact candidate payload
