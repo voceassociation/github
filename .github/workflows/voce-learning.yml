@@ -13,7 +13,7 @@ jobs:
       - run: python3 -m py_compile scripts/voce_learning_prepare.py scripts/voce_learning_train.py
       - run: python3 tests/test_voce_learning.py
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
       - run: node tests/voce-intelligence.mjs
