@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the released VOCE Quantum SDK v0.1.0, please cite the software using this metadata."
+title: "VOCE Quantum SDK"
+type: software
+version: "0.1.0"
+authors:
+  - name: "VOCE Association"
+    website: "https://voce.life/"
+url: "https://www.npmjs.com/package/voce-quantum-sdk"
+repository-code: "https://github.com/voceassociation/github/tree/54c34d3b4c67319f74d7debe0a6dca85f615fb94/quantum-sdk"
+license: Apache-2.0
