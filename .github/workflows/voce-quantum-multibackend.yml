@@ -21,6 +21,8 @@ jobs:
             package: amazon-braket-sdk==1.128.2
           - provider: cudaq
             package: cudaq==0.17.0
+          - provider: qibo
+            package: qibo==0.3.7
           - provider: pyqpanda
             package: pyqpanda==3.8.5
     steps:
