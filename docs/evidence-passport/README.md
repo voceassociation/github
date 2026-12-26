@@ -25,7 +25,7 @@ The Compute, Intelligence API and Open Benchmark services have documented resear
 
 ### Evidence you can inspect
 
-**3 physical QPU backends · 4 successful SDK candidate CI workflows · 12/12 JavaScript tests · 100% source-line coverage**
+**3 physical QPU backends · 5 successful SDK candidate CI workflows · 12/12 JavaScript tests · 100% source-line coverage**
 
 Three historical hardware observations from 11 December 2026 illustrate how VOCE documents execution results across different quantum ecosystems. Each observation used a two-qubit Bell-style circuit with 1,024 shots.
 
@@ -37,7 +37,7 @@ Three historical hardware observations from 11 December 2026 illustrate how VOCE
 
 [Inspect raw counts and methodology](https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/data/voce-open-benchmark-v1.json). These observations represent the fraction of measured outcomes 00 or 11, not state fidelity, quantum advantage or an overall provider ranking. Different execution conditions and single samples apply. The historical hardware experiments are distinct from the SDK candidate's local tests; ARGOS review of the benchmark is pending.
 
-The next SDK candidate demonstrates engineering progress: [12/12 JavaScript tests, 100% source-line coverage, 97.01% branch coverage and 100% function coverage](https://github.com/voceassociation/github/pull/178), reported at the exact candidate revision. Four successful CI workflows were checked on 25 December 2026. Explore the [released SDK v0.1.0](https://www.npmjs.com/package/voce-quantum-sdk) separately from the [candidate evidence](https://github.com/voceassociation/github/pull/178).
+The next SDK candidate demonstrates engineering progress: [12/12 JavaScript tests, 100% source-line coverage, 97.01% branch coverage and 100% function coverage](https://github.com/voceassociation/github/pull/178), reported at the exact candidate revision. Five successful CI workflows, including the ARGOS HOLD-path test, were verified at the new exact candidate revision on 26 December 2026. Explore the [released SDK v0.1.0](https://www.npmjs.com/package/voce-quantum-sdk) separately from the [candidate evidence](https://github.com/voceassociation/github/pull/178).
 
 ### Work with VOCE
 
@@ -60,17 +60,19 @@ VOCE has initiated research-software, reproducibility and benchmark discovery en
 
 ### Evidence and governance
 
-Snapshot: **25 December 2026.** This communication is a review candidate; independent ARGOS validation and final release authorisation are tracked separately.
+Snapshot: **26 December 2026.** This communication is a review candidate; independent ARGOS validation and final release authorisation are tracked separately.
 
 | Evidence layer | Direct source |
 | :--- | :--- |
 | Existing SDK package | [npm v0.1.0](https://www.npmjs.com/package/voce-quantum-sdk) |
-| Candidate engineering tests | [SDK CI](https://github.com/voceassociation/github/actions/runs/51454162213) · [Qiskit reference](https://github.com/voceassociation/github/actions/runs/51454162053) · [Multibackend local reference](https://github.com/voceassociation/github/actions/runs/51454162056) · [Package preflight](https://github.com/voceassociation/github/actions/runs/51454162206) |
+| Candidate engineering tests | [SDK CI](https://github.com/voceassociation/github/actions/runs/51991402968) · [Qiskit reference](https://github.com/voceassociation/github/actions/runs/51991402624) · [Multibackend local reference](https://github.com/voceassociation/github/actions/runs/51991402635) · [Package preflight](https://github.com/voceassociation/github/actions/runs/51991402644) · [ARGOS HOLD](https://github.com/voceassociation/github/actions/runs/51991402629) |
 | Historical hardware research | [Raw counts, conditions and receipts](https://github.com/voceassociation/github/blob/54c34d3b4c67319f74d7debe0a6dca85f615fb94/data/voce-open-benchmark-v1.json) |
 | MCP publication | [Distribution dossier](../mcp-distribution.md) (historical publication, live registry recheck pending) |
 | Evidence provenance | [Structured evidence passport](evidence-passport.json) · [RO-Crate metadata](ro-crate-metadata.json) · [CodeMeta](codemeta.json) · [Software citation](CITATION.cff) |
 
-The candidate commit is `d6405d768c23ad5160eefe5ed61f88016760de7c`. Coverage figures describe candidate source tests, not provider performance. The package preflight succeeded; OIDC stage was skipped. The candidate artifact's archive digest and expiry (30 December 2026, 22:33 UTC) are available in the structured evidence. Local CUDA-Q CPU and simulator/reference tests are distinct from GPU benchmarks and physical QPU measurements. Comparable external CPU/GPU/QPU performance rankings and independent release approval remain to be established; ARGOS HOLD applies to commissioning. The descriptive RO-Crate is metadata for this evidence collection, not a scientific workflow submission. No endorsement or affiliation is implied by provider references or discovery enquiries.
+The candidate commit is `a68fd45505ed0f2c667c473119d2e4a86de1ac68`. Coverage figures describe candidate source tests, not provider performance. The package preflight succeeded; direct stage is denial-only and was skipped. The package tarball SHA-256 is `41ab9fe8ffb57b548b9016e351909023dbbd6297b0ef9532eafd64f31490103a`; [the exact-head artifact](https://github.com/voceassociation/github/actions/runs/51991402644/artifacts/17928383807) expires 2 January 2027, 18:41 UTC. The structured evidence retains earlier revisions as historical only. No publication of 0.1.1 or independently authorized release is implied. Local CUDA-Q CPU and simulator/reference tests are distinct from GPU benchmarks and physical QPU measurements. Comparable external CPU/GPU/QPU performance rankings and independent release approval remain to be established; ARGOS HOLD applies to commissioning. The descriptive RO-Crate is metadata for this evidence collection, not a scientific workflow submission. No endorsement or affiliation is implied by provider references or discovery enquiries.
+
+**Compliance readiness:** scoped ISO information-security, privacy, AI governance, quality, continuity and service-management controls and applicable SOC 2 Trust Services Criteria are readiness targets. Candidate CI and HOLD checks are limited technical evidence, not certification or independent CPA attestation. The structured evidence identifies the main control families and unverified operating evidence; regulated medical standards are conditional on a separate product classification.
 
 **VOCE — No one left unheard.**  
 VOCE Association · [voce.life](https://voce.life/)

@@ -1,5 +1,13 @@
 // Vocabulary shared by the public citation gateway and the research form.
 const concepts = [
+  ['oncology', /肿瘤学|腫瘤學|肿瘤|腫瘤|ऑन्कोलॉजी|علم الأورام|腫瘍学|종양학/gu],
+  ['rehabilitation robotics', /康复机器人|康復機器人|リハビリロボット|재활 로봇|روبوتات إعادة التأهيل/gu],
+  ['genomics', /基因组学|基因組學|ゲノミクス|유전체학|علم الجينوم/gu],
+  ['agent identity', /エージェントの識別|에이전트 신원/gu],
+  ['quantum computing', /量子コンピューティング|양자 컴퓨팅/gu],
+  ['post-quantum cryptography', /耐量子暗号|양자 내성 암호/gu],
+  ['medical research', /医学研究|의학 연구/gu],
+  ['education courses', /教育講座|교육 과정/gu],
   ['agent identity', /(?:एआई )?एजेंट(?:ों)? की पहचान|एजेंट पहचान|智能体身份|代理身份|هوية (?:وكيل|الوكلاء|الوكيل)(?: الذكاء الاصطناعي)?/gu],
   ['AI governance', /(?:कृत्रिम बुद्धिमत्ता|एआई)(?: का| की)? (?:शासन|गवर्नेंस)|人工智能治理|人工智慧治理|حوكمة الذكاء الاصطناعي/gu],
   ['agent permissions', /एजेंट(?:ों)? की अनुमति(?:याँ)?|智能体权限|代理权限|صلاحيات (?:وكيل|الوكيل|الوكلاء)/gu],

@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0.0",
-  "snapshotDate": "2026-12-25",
+  "snapshotDate": "2026-12-26",
   "publicationStatus": "draft_pending_independent_review",
   "issuer": {
     "name": "VOCE Association",
     "url": "https://voce.life/",
     "github": "https://github.com/voceassociation"
   },
-  "scope": "Public technical and research-discovery evidence only. No clinical, production, physical quantum, or third-party endorsement claims.",
+  "scope": "Public technical and research-discovery evidence only, including separately identified historical hardware observations. No clinical validation, production release, SDK hardware validation, certification or third-party endorsement claims.",
   "releaseGate": {
     "authority": "ARGOS",
     "decision": "HOLD",
     "independentlySigned": false,
     "productionAuthorization": false,
     "source": "https://github.com/voceassociation/github/pull/178",
-    "note": "PR #178 explicitly preserves HOLD. No independent approval claimed."
+    "note": "Exact candidate preflight and HOLD validation succeed; source review and independent cryptographic authorization remain outstanding. Direct npm stage remains denial-only. No production approval."
   },
   "assets": [
     {
@@ -33,10 +33,11 @@
       "id": "sdk-candidate",
       "name": "VOCE Quantum SDK hardening candidate",
       "kind": "SoftwareSourceCode",
-      "status": "draft_not_released",
-      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "status": "candidate_not_released_pending_independent_review",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
       "url": "https://github.com/voceassociation/github/pull/178",
-      "source": "https://github.com/voceassociation/github/tree/d6405d768c23ad5160eefe5ed61f88016760de7c/quantum-sdk"
+      "source": "https://github.com/voceassociation/github/tree/a68fd45505ed0f2c667c473119d2e4a86de1ac68/quantum-sdk",
+      "version": "0.1.1"
     },
     {
       "id": "mcp",
@@ -50,57 +51,67 @@
   ],
   "evidence": [
     {
-      "id": "ci-51454162213",
+      "id": "ci-51991402968",
       "asset": "sdk-candidate",
-      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
       "type": "github_actions",
       "result": "success",
-      "dateChecked": "2026-12-25",
-      "url": "https://github.com/voceassociation/github/actions/runs/51454162213",
-      "scope": "SDK tests and security checks"
+      "dateChecked": "2026-12-26",
+      "url": "https://github.com/voceassociation/github/actions/runs/51991402968",
+      "scope": "SDK tests and security checks; 12/12 JS tests; source coverage verified in CI logs"
     },
     {
-      "id": "ci-51454162053",
+      "id": "ci-51991402624",
       "asset": "sdk-candidate",
-      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
       "type": "github_actions",
       "result": "success",
-      "dateChecked": "2026-12-25",
-      "url": "https://github.com/voceassociation/github/actions/runs/51454162053",
-      "scope": "Qiskit reference tests; fake backend only"
+      "dateChecked": "2026-12-26",
+      "url": "https://github.com/voceassociation/github/actions/runs/51991402624",
+      "scope": "Qiskit local reference tests; no hardware execution"
     },
     {
-      "id": "ci-51454162056",
+      "id": "ci-51991402635",
       "asset": "sdk-candidate",
-      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
       "type": "github_actions",
       "result": "success",
-      "dateChecked": "2026-12-25",
-      "url": "https://github.com/voceassociation/github/actions/runs/51454162056",
-      "scope": "Multibackend local reference checks (PennyLane, Braket, CUDA-Q CPU, pyQPanda)"
+      "dateChecked": "2026-12-26",
+      "url": "https://github.com/voceassociation/github/actions/runs/51991402635",
+      "scope": "Four multibackend local reference jobs (PennyLane, Braket, CUDA-Q CPU, pyQPanda)"
     },
     {
-      "id": "ci-51454162206",
+      "id": "ci-51991402644",
       "asset": "sdk-candidate",
-      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
       "type": "github_actions",
       "result": "success",
-      "dateChecked": "2026-12-25",
-      "url": "https://github.com/voceassociation/github/actions/runs/51454162206",
-      "scope": "npm package preflight; OIDC stage skipped"
+      "dateChecked": "2026-12-26",
+      "url": "https://github.com/voceassociation/github/actions/runs/51991402644",
+      "scope": "npm package preflight; direct stage skipped and denial-only"
     },
     {
-      "id": "artifact-17714421309",
+      "id": "ci-51991402629",
       "asset": "sdk-candidate",
-      "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
+      "type": "github_actions",
+      "result": "success",
+      "dateChecked": "2026-12-26",
+      "url": "https://github.com/voceassociation/github/actions/runs/51991402629",
+      "scope": "ARGOS direct publication HOLD denial-only validation"
+    },
+    {
+      "id": "artifact-17928383807",
+      "asset": "sdk-candidate",
+      "commit": "a68fd45505ed0f2c667c473119d2e4a86de1ac68",
       "type": "github_actions_artifact",
       "status": "unexpired_at_check",
-      "dateChecked": "2026-12-25",
-      "expiresAt": "2026-12-30T22:33:07Z",
-      "url": "https://github.com/voceassociation/github/actions/runs/51454162206/artifacts/17714421309",
-      "archiveDigest": "sha256:9a76a6bc2de3234d8ba8638e21fedca6cc78a672420e6e0917949efdedd31ed4",
-      "tarballDigestReportedInPR": "sha256:63580e705275d28d938ff786a5d9c8536a7a84e6c79813492215f671ec0a4886",
-      "note": "Archive digest returned by GitHub metadata; tarball digest reported in PR, bytes not independently re-hashed. Not a signed release."
+      "dateChecked": "2026-12-26",
+      "expiresAt": "2027-01-02T18:41:19Z",
+      "url": "https://github.com/voceassociation/github/actions/runs/51991402644/artifacts/17928383807",
+      "archiveDigest": "sha256:30c4ee5f2c58a5212d5c07ba5d268b046c77abf13f77703ee3773ba54f8909a2",
+      "tarballDigestReportedInCI": "sha256:41ab9fe8ffb57b548b9016e351909023dbbd6297b0ef9532eafd64f31490103a",
+      "note": "GitHub archive digest and tarball SHA-256 from exact-head preflight log. Not an independent byte rehash or signed release."
     }
   ],
   "metrics": [
@@ -111,8 +122,8 @@
       "denominator": 12,
       "unit": "tests passed",
       "source": "https://github.com/voceassociation/github/pull/178",
-      "evidenceId": "ci-51454162213",
-      "qualifier": "Reported in PR; exact-SHA workflow success checked."
+      "evidenceId": "ci-51991402968",
+      "qualifier": "12/12 verified in exact-head CI logs."
     },
     {
       "id": "sdk-line-coverage",
@@ -120,8 +131,8 @@
       "value": 100,
       "unit": "percent",
       "source": "https://github.com/voceassociation/github/pull/178",
-      "evidenceId": "ci-51454162213",
-      "qualifier": "Source-only coverage, reported in PR."
+      "evidenceId": "ci-51991402968",
+      "qualifier": "Source-only coverage verified in exact-head CI logs; not provider performance."
     },
     {
       "id": "sdk-branch-coverage",
@@ -129,8 +140,8 @@
       "value": 97.01,
       "unit": "percent",
       "source": "https://github.com/voceassociation/github/pull/178",
-      "evidenceId": "ci-51454162213",
-      "qualifier": "Source-only coverage, reported in PR."
+      "evidenceId": "ci-51991402968",
+      "qualifier": "Source-only coverage verified in exact-head CI logs; not provider performance."
     },
     {
       "id": "sdk-function-coverage",
@@ -138,8 +149,8 @@
       "value": 100,
       "unit": "percent",
       "source": "https://github.com/voceassociation/github/pull/178",
-      "evidenceId": "ci-51454162213",
-      "qualifier": "Source-only coverage, reported in PR."
+      "evidenceId": "ci-51991402968",
+      "qualifier": "Source-only coverage verified in exact-head CI logs; not provider performance."
     },
     {
       "id": "cpu-performance",
@@ -345,6 +356,134 @@
         "elapsedMs": null,
         "workflowJobsChecked": "success",
         "verifiedAt": "2026-12-25"
+      }
+    ]
+  },
+  "historicalCandidateEvidence": {
+    "note": "Superseded candidate evidence; not proof for current source SHA.",
+    "initialCommit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+    "evidence": [
+      {
+        "id": "ci-51454162213",
+        "asset": "sdk-candidate",
+        "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+        "type": "github_actions",
+        "result": "success",
+        "dateChecked": "2026-12-25",
+        "url": "https://github.com/voceassociation/github/actions/runs/51454162213",
+        "scope": "SDK tests and security checks"
+      },
+      {
+        "id": "ci-51454162053",
+        "asset": "sdk-candidate",
+        "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+        "type": "github_actions",
+        "result": "success",
+        "dateChecked": "2026-12-25",
+        "url": "https://github.com/voceassociation/github/actions/runs/51454162053",
+        "scope": "Qiskit reference tests; fake backend only"
+      },
+      {
+        "id": "ci-51454162056",
+        "asset": "sdk-candidate",
+        "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+        "type": "github_actions",
+        "result": "success",
+        "dateChecked": "2026-12-25",
+        "url": "https://github.com/voceassociation/github/actions/runs/51454162056",
+        "scope": "Multibackend local reference checks (PennyLane, Braket, CUDA-Q CPU, pyQPanda)"
+      },
+      {
+        "id": "ci-51454162206",
+        "asset": "sdk-candidate",
+        "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+        "type": "github_actions",
+        "result": "success",
+        "dateChecked": "2026-12-25",
+        "url": "https://github.com/voceassociation/github/actions/runs/51454162206",
+        "scope": "npm package preflight; OIDC stage skipped"
+      },
+      {
+        "id": "artifact-17714421309",
+        "asset": "sdk-candidate",
+        "commit": "d6405d768c23ad5160eefe5ed61f88016760de7c",
+        "type": "github_actions_artifact",
+        "status": "unexpired_at_check",
+        "dateChecked": "2026-12-25",
+        "expiresAt": "2026-12-30T22:33:07Z",
+        "url": "https://github.com/voceassociation/github/actions/runs/51454162206/artifacts/17714421309",
+        "archiveDigest": "sha256:9a76a6bc2de3234d8ba8638e21fedca6cc78a672420e6e0917949efdedd31ed4",
+        "tarballDigestReportedInPR": "sha256:63580e705275d28d938ff786a5d9c8536a7a84e6c79813492215f671ec0a4886",
+        "note": "Archive digest returned by GitHub metadata; tarball digest reported in PR, bytes not independently re-hashed. Not a signed release."
+      }
+    ],
+    "subsequentCommit": "c333d70a280925ad6aaacf9d4c7f8f0609499992",
+    "subsequentEvidence": {
+      "runs": [
+        "https://github.com/voceassociation/github/actions/runs/51809791202",
+        "https://github.com/voceassociation/github/actions/runs/51809791121",
+        "https://github.com/voceassociation/github/actions/runs/51809791369",
+        "https://github.com/voceassociation/github/actions/runs/51809791132"
+      ],
+      "artifact": "https://github.com/voceassociation/github/actions/runs/51809791202/artifacts/17858281462",
+      "tarballDigest": "sha256:41ab9fe8ffb57b548b9016e351909023dbbd6297b0ef9532eafd64f31490103a",
+      "expiresAt": "2027-01-01T15:49:56Z"
+    }
+  },
+  "readiness": {
+    "status": "readiness_assessment_only",
+    "scope": "Applicability and independent audit remain to be established; no certification or SOC 2 attestation.",
+    "controlFamilies": [
+      {
+        "scope": "Information security and privacy",
+        "frameworks": [
+          "ISO/IEC 27001",
+          "ISO/IEC 27701",
+          "ISO/IEC 27017",
+          "ISO/IEC 27018"
+        ],
+        "evidence": [
+          "ci-51991402968",
+          "ci-51991402629"
+        ],
+        "limitations": "Candidate code/security and denial checks do not establish organization-wide control effectiveness, data-flow or supplier audit."
+      },
+      {
+        "scope": "AI governance and risk",
+        "frameworks": [
+          "ISO/IEC 42001",
+          "ISO/IEC 23894"
+        ],
+        "limitations": "Scope, risk owners, assessment and ongoing oversight evidence remain to be independently reviewed."
+      },
+      {
+        "scope": "Continuity, quality and IT service management",
+        "frameworks": [
+          "ISO 22301",
+          "ISO 9001",
+          "ISO/IEC 20000-1"
+        ],
+        "limitations": "Operating evidence, continuity exercises, quality and service controls not attested."
+      },
+      {
+        "scope": "SOC 2",
+        "frameworks": [
+          "Security",
+          "Availability",
+          "Processing Integrity",
+          "Confidentiality",
+          "Privacy"
+        ],
+        "limitations": "Applicability, design and operating effectiveness evidence, and independent CPA attestation not verified."
+      },
+      {
+        "scope": "Regulated clinical use (conditional only)",
+        "frameworks": [
+          "ISO 13485",
+          "ISO 14971",
+          "IEC 62304"
+        ],
+        "limitations": "Only if applicable to a separately assessed regulated product; no medical-device claim."
       }
     ]
   }
