@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -54,9 +56,10 @@ jobs:
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 1
     permissions: {}
     steps:
-      - name: Reject direct deployment outside the independent runner
+      - name: ARGOS HOLD - reject direct publication
         run: |
-          echo "::error::ARGOS protected runner required. Direct Cloudflare publication disabled."
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
           exit 1

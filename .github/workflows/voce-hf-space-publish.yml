@@ -21,34 +21,13 @@ jobs:
   repair:
     if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.repair) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[hf-space-repair]')))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      id-token: write
+    timeout-minutes: 1
+    permissions: {}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - name: Validate and stage only approved public assets
+      - name: ARGOS HOLD - reject direct publication
         run: |
-          set -eu
-          mkdir -p "$RUNNER_TEMP/voce-hf-approved"
-          cp integrations/huggingface/README.md integrations/huggingface/index.html "$RUNNER_TEMP/voce-hf-approved/"
-          python - <<'PY'
-          from pathlib import Path
-          s = Path('integrations/huggingface/index.html').read_text()
-          assert s.lower().startswith('<!doctype html>') and 'function maxCut' in s
-          r = Path('integrations/huggingface/README.md').read_text()
-          assert 'sdk: static' in r and 'app_file: index.html' in r
-          print('PASS: only README.md and index.html staged')
-          PY
-      - name: Install official Hub client
-        run: python -m pip install --disable-pip-version-check 'huggingface_hub==1.19.0'
-      - name: Publish to existing Space using short-lived OIDC authorization
-        env:
-          HF_OIDC_RESOURCE: spaces/Voceassociation/voce-global-intelligence
-        run: |
-          hf upload Voceassociation/voce-global-intelligence "$RUNNER_TEMP/voce-hf-approved" . --repo-type space --commit-message "VOCE approved Space repair from ${GITHUB_SHA::7}"
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
+          exit 1
   verify:
     if: always() && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
     needs: repair

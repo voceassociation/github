@@ -40,9 +40,10 @@ jobs:
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 1
     permissions: {}
     steps:
-      - name: Reject direct deployment outside the independent runner
+      - name: ARGOS HOLD - reject direct publication
         run: |
-          echo "::error::ARGOS protected runner required. Direct Cloudflare publication disabled."
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
           exit 1
