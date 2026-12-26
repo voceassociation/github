@@ -1,9 +1,6 @@
 name: VOCE IQM Garnet read-only access
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/voce-iqm-access.yml']
 permissions: {}
 jobs:
   inspect:

@@ -1,8 +1,5 @@
 name: OpenBMB Kaggle read-only preflight
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/openbmb-kaggle-preflight.yml']
   workflow_dispatch:
 permissions:
   contents: read

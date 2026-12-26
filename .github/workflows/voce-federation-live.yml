@@ -1,10 +1,5 @@
 name: VOCE Federation — live production receipts
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'integrations/federation/**'
-      - '.github/workflows/voce-federation-live.yml'
   workflow_dispatch:
 permissions:
   contents: read
