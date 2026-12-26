@@ -188,12 +188,12 @@ test("transport broker rejects unsigned request before authority effect",async()
 test("queue adapter sends once and acknowledges only independently authenticated correlated receipt",async()=>{
  const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);let reply, pushes=0,acks=0;
  const q={pushRequest:async e=>{pushes++;reply=await t.cfg.exchange(e);return true},pullReceipt:async()=>({lease:"lease",envelope:reply}),ackReceipt:async l=>{assert.equal(l,"lease");acks++;return true}};
- try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q)});assert.equal((await rehearseStagedPublisher(f)).ok,true);assert.equal(pushes,1);assert.equal(acks,1)}finally{ledger.close()}
+ try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q,{persistRequest:async()=>true,persistReceipt:async()=>true,persistAck:async()=>true})});assert.equal((await rehearseStagedPublisher(f)).ok,true);assert.equal(pushes,1);assert.equal(acks,1)}finally{ledger.close()}
 });
 test("queue adapter does not acknowledge forged receipt or repeat submission",async()=>{
  const ledger=runtime(),f=stageFixture(fixture(),ledger),t=transportFixture(ledger);let reply,pushes=0,acks=0;
  const q={pushRequest:async e=>{pushes++;reply=await t.cfg.exchange(e);return true},pullReceipt:async()=>({lease:"lease",envelope:{...reply,signature:"A".repeat(86)}}),ackReceipt:async()=>{acks++;return true}};
- try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q)});assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.equal(pushes,1);assert.equal(acks,0);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
+ try{f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(q,{persistRequest:async()=>true,persistReceipt:async()=>true,persistAck:async()=>true})});assert.equal((await rehearseStagedPublisher(f)).ok,false);assert.equal(pushes,1);assert.equal(acks,0);assert.deepEqual(f.attempts,[])}finally{ledger.close()}
 });
 
 test("exact independent v2 transport claim survives SQLite restart, same envelope and rewrapped nonce denied",async()=>{
@@ -242,7 +242,7 @@ function httpFixture(ledger,mode="ok"){
   }
   throw Error("unexpected request");
  });
- f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(client,{pollMs:100,maxPolls:2})});
+ f.consume=createConsumeTransport({...t.cfg,exchange:makeQueueExchange(client,{persistRequest:async()=>true,persistReceipt:async()=>true,persistAck:async()=>true,pollMs:100,maxPolls:2})});
  return {f,calls};
 }
 test("actual pinned HTTP queue client: base64 wire receipt, SQLite consumption and one staged effect",async()=>{
@@ -255,7 +255,7 @@ for(const [mode,expected] of Object.entries({"lost-push":["push"],"http-denied":
 }
 test("queue exchange rejects unbounded polling configuration",()=>{
  const client={pushRequest:async()=>true,pullReceipt:async()=>null,ackReceipt:async()=>true};
- for(const maxPolls of [0,21,1.5,Infinity])assert.throws(()=>makeQueueExchange(client,{maxPolls}),/invalid queue interface/);
+ for(const maxPolls of [0,21,1.5,Infinity])assert.throws(()=>makeQueueExchange(client,{persistRequest:async()=>true,persistReceipt:async()=>true,persistAck:async()=>true,maxPolls}),/invalid queue interface/);
 });
 
 test("production queue client rejects synthetic account before any network call",async()=>{

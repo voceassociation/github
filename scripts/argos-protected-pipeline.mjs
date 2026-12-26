@@ -38,3 +38,6 @@ export async function executeProtectedRelease({command,artifact,authority,ledger
   catch{return deny("publisher_failed_reconcile");}
   return {ok:true,action,receiptId:r.receiptId};
 }
+
+// Never map a local v1 receipt into the independent dual-signature contract.
+export {executeStagedProduction as executeProtectedProduction} from './argos-staged-publisher.mjs';

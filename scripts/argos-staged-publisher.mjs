@@ -33,3 +33,6 @@ export async function rehearseStagedPublisher({release,artifact,consume,provider
   // No automated retry or rollback on ambiguous remote state. Reconcile independently.
   return result.ok?{...result,receipt}:result;
 }
+
+// Real publication uses only the protected owner executable; rehearsal stays local.
+export {executeIndependentProduction as executeStagedProduction} from './argos-independent-bridge.mjs';

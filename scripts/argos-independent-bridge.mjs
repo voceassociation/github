@@ -38,3 +38,6 @@ export async function executeIndependentCandidate({release,artifact,consume,publ
   catch{return deny("publisher_unknown_reconcile");}
   return {ok:true,digest,nonce:v.nonce};
 }
+
+// Production entry does not accept injected ledger/publisher callbacks.
+export {executeOwnerProduction as executeIndependentProduction} from './argos-owner-production.mjs';

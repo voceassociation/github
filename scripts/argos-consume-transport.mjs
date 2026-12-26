@@ -29,7 +29,7 @@ async function request(e,key){
 async function receipt(e,key,r){
  const p=await open(e,key);
  must(exact(p,'schema,audience,id,requestDigest,decision,issued,expires')&&p.schema==='argos-consume-receipt-v2'&&p.audience==='voce-protected-publisher'&&p.id===r.id&&p.requestDigest===r.requestDigest&&['consumed','denied'].includes(p.decision));
- fresh(p,Date.now());must(p.expires<=r.expires&&p.issued>=r.issued&&Date.now()<r.expires);return p;
+ fresh(p,Date.now());must(p.expires===r.expires&&p.issued>=r.issued&&Date.now()<r.expires);return p;
 }
 function id(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('')}
 // Publisher can only interpret a correctly signed, correlated consumed receipt.
@@ -66,19 +66,27 @@ export async function processConsumeTransport({envelope,requestKey,receiptKey,cl
 // The transport owner supplies the authenticated client only after scope review.
 // Exactly one push; pull polling is bounded by the signed request expiry and count. Never
 // ack an unverified/unrelated receipt or retry an ambiguous push/ack.
-export function makeQueueExchange(client,{pollMs=1000,maxPolls=20}={}){
- if(!client||!['pushRequest','pullReceipt','ackReceipt'].every(k=>typeof client[k]==='function')||!Number.isSafeInteger(pollMs)||pollMs<100||pollMs>5000||!Number.isSafeInteger(maxPolls)||maxPolls<1||maxPolls>20)throw Error('invalid queue interface');
- return async (envelope,{expires,verify})=>{
+export function makeQueueExchange(client,{persistRequest,persistReceipt,persistAck,pollMs=1000,maxPolls=20}={}){
+ if(![persistRequest,persistReceipt,persistAck].every(f=>typeof f==='function')||!client||!['pushRequest','pullReceipt','ackReceipt'].every(k=>typeof client[k]==='function')||!Number.isSafeInteger(pollMs)||pollMs<100||pollMs>5000||!Number.isSafeInteger(maxPolls)||maxPolls<1||maxPolls>20)throw Error('invalid queue interface');
+ return async (envelope,{id,expires,verify})=>{
   must(typeof verify==='function'&&Number.isSafeInteger(expires)&&Date.now()<expires);
-  must(await client.pushRequest(envelope)===true);
+  must(hex(id,64)&&exact(envelope,'payload,signature'));
+  const raw=JSON.stringify(envelope), snapshot=Object.freeze(JSON.parse(raw));
+  const p=JSON.parse(snapshot.payload);
+  must(p.id===id&&p.expires===expires&&JSON.stringify(p)===snapshot.payload&&enc.encode(raw).length<=MAX);
+  must(await persistRequest({id,raw,expires})===true&&Date.now()<expires);
+  must(await client.pushRequest(snapshot)===true);
   for(let polls=0;polls<maxPolls&&Date.now()<expires;polls++){
    const message=await client.pullReceipt();
    if(message===null){if(polls+1<maxPolls)await new Promise(resolve=>setTimeout(resolve,Math.min(pollMs,Math.max(0,expires-Date.now()))));continue}
    must(exact(message,'lease,envelope')&&typeof message.lease==='string'&&Date.now()<expires);
-   await verify(message.envelope); // authenticate and correlate before acknowledging
-   must(await client.ackReceipt(message.lease)===true);
+   const receiptRaw=JSON.stringify(message.envelope), receiptSnapshot=Object.freeze(JSON.parse(receiptRaw)), lease=message.lease;
+   await verify(receiptSnapshot); // authenticate and correlate before journaling
+   must(await persistReceipt({id,raw:receiptRaw,lease,expires})===true&&Date.now()<expires);
+   must(await client.ackReceipt(lease)===true);
+   must(await persistAck({id,raw:receiptRaw,lease,expires})===true);
    must(Date.now()<expires);
-   return message.envelope;
+   return receiptSnapshot;
   }
   throw Error('receipt timed out; reconcile, do not replay');
  };
