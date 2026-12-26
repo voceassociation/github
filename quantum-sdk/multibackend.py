@@ -16,6 +16,16 @@ def evaluate(provider, n, edges, gamma, beta):
             for i in range(n): qml.RX(2*beta,wires=i)
             return [qml.expval(qml.PauliZ(a) @ qml.PauliZ(b)) for a,b in edges]
         zz = circuit()
+    elif provider == "qibo":
+        from qibo import Circuit, gates, set_backend
+        set_backend("numpy")
+        c = Circuit(n)
+        for i in range(n): c.add(gates.H(i))
+        for a,b in edges: c.add(gates.RZZ(a,b,theta=-gamma))
+        for i in range(n): c.add(gates.RX(i,theta=2*beta))
+        state = c().state()
+        probs = [abs(value)**2 for value in state]
+        zz = [sum(float(v)*(1 if ((i>>(n-1-a))&1)==((i>>(n-1-b))&1) else -1) for i,v in enumerate(probs)) for a,b in edges]
     elif provider == "braket":
         from braket.circuits import Circuit, Observable
         from braket.devices import LocalSimulator
