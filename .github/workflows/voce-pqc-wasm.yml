@@ -18,8 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm install --prefix security/pqc --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4.173.1
@@ -51,38 +53,13 @@ jobs:
           printf '\n'
           if [ "$STATUS" != 200 ]; then sleep 2; exit 1; fi
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/pqc-result.json")); for(const k of ["ML_KEM_768","ML_DSA_65","SLH_DSA_SHA2_192f"]) if(r[k]!=="PASS") throw Error(k+" failed"); console.log(JSON.stringify(r));'
-      - name: Check authorization and cost gate without revealing secrets
-        if: always()
-        env:
-          TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-          ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-          COST_GATE: ${{ vars.VOCE_PQC_COST_GATE == 'verified' }}
-        run: printf 'Token present=%s Account present=%s PQC cost gate=%s\n' "$TOKEN_PRESENT" "$ACCOUNT_PRESENT" "$COST_GATE"
   deploy:
-    needs: test
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.deploy && vars.VOCE_PQC_COST_GATE == 'verified'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 6
-    concurrency: voce-pqc-staging-deployment
+    timeout-minutes: 1
+    permissions: {}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Deploy isolated Worker without public routes or scheduled triggers
-        working-directory: security/pqc
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_SEND_METRICS: 'false'
+      - name: ARGOS HOLD - reject direct publication
         run: |
-          set -euo pipefail
-          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
-          test "$(cat wrangler.toml)" = "$(printf 'name = "voce-pqc-staging"\nmain = "worker.mjs"\ncompatibility_date = "2026-12-13"\ncompatibility_flags = ["nodejs_compat"]\nworkers_dev = false\npreview_urls = false')"
-          npm install --no-save --package-lock=false --ignore-scripts @oqs/liboqs-js@0.15.1 wrangler@4.173.1
-          node prepare-wasm.mjs --edge
-          ./node_modules/.bin/wrangler deploy --config ./wrangler.toml
-          ./node_modules/.bin/wrangler deployments list --config ./wrangler.toml
-          echo 'Isolated publication only; live authenticated test and independent audit still required.'
+          echo "::error::ARGOS independent protected publisher required; direct publication disabled."
+          exit 1
