@@ -1,43 +1,68 @@
-name: VOCE IBM Quantum isolated preflight
+name: VOCE IBM Quantum isolated MaxCut test
 on:
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  discover:
+  maxcut:
     if: github.ref == 'refs/heads/codex/ibm-maxcut-free-preflight-20261224'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 120
     environment: quantum-access
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: de87007cb0fb99218c03976a8e64b017ac046c6c
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'qiskit-ibm-runtime==0.43.1'
-      - name: Inspect the Open Plan and usage without submitting a job
+      - run: python -m pip install './quantum-sdk[runtime]'
+      - name: Run one synthetic MaxCut circuit on verified Open Plan
         env:
           IBM_KEY: ${{ secrets.IBM_QUANTUM_API_KEY }}
           IBM_CRN: ${{ secrets.IBM_QUANTUM_CRN }}
         run: |
-          python - <<'PY'
+          python -u - <<'PY'
           import json, logging, os, sys
-          from qiskit_ibm_runtime import QiskitRuntimeService
+          from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+          from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+          from qiskit.quantum_info import Statevector
+          from voce_quantum import maxcut_circuit, exact_optimum
           logging.disable(logging.CRITICAL)
           try:
               key = os.environ["IBM_KEY"].strip()
               expected = os.environ["IBM_CRN"].strip()
-              if not key:
-                  sys.exit("IBM key unavailable")
-              discovery = QiskitRuntimeService(channel="ibm_quantum_platform", token=key, region="us-east", plans_preference=["open"])
-              matches = [i["crn"] for i in discovery.instances() if i.get("plan") == "open" and ":us-east:" in i["crn"] and (not expected or expected == i["crn"])]
-              if len(matches) != 1:
-                  sys.exit("No uniquely identified Open Plan instance")
-              service = QiskitRuntimeService(channel="ibm_quantum_platform", token=key, instance=matches[0])
-              print("OPEN_PLAN_VERIFIED")
-              print("BACKENDS", json.dumps(sorted(b.name for b in service.backends(simulator=False))))
-              usage = service.usage()
-              allowed = ("usage", "remaining", "limit", "allocation", "period")
-              safe = {str(k): v for k, v in usage.items() if any(x in str(k).lower() for x in allowed) and isinstance(v, (str, int, float, bool, type(None)))}
-              print("USAGE", json.dumps(safe, default=str))
+              if not key or not expected:
+                  sys.exit("Missing IBM identity or explicit instance; no job submitted")
+              d = QiskitRuntimeService(channel="ibm_quantum_platform",token=key,region="us-east",plans_preference=["open"])
+              matches = [i["crn"] for i in d.instances() if i.get("plan")=="open" and ":us-east:" in i["crn"] and i["crn"]==expected]
+              if len(matches)!=1:
+                  sys.exit("Configured instance is not a unique Open Plan; no job submitted")
+              s = QiskitRuntimeService(channel="ibm_quantum_platform",token=key,instance=matches[0])
+              u = s.usage()
+              remaining = u.get("usage_remaining_seconds")
+              if u.get("usage_limit_reached") is not False or not isinstance(remaining,(float,int)) or remaining < 30:
+                  sys.exit("Free-plan quota insufficient or unverified; no job submitted")
+              edges=[(0,1,2.0),(1,2,3.0),(0,2,1.0)]
+              c=maxcut_circuit(3,edges,reps=1)
+              c=c.assign_parameters([0.3,0.7])
+              ideal=Statevector.from_instruction(c).probabilities_dict()
+              c.measure_all()
+              backend=s.least_busy(operational=True,simulator=False,instance=matches[0])
+              isa=generate_preset_pass_manager(backend=backend,optimization_level=1).run(c)
+              job=SamplerV2(mode=backend).run([isa],shots=256)
+              print("SUBMITTED",json.dumps({"job_id":job.job_id(),"backend":backend.name,"remaining_seconds_before":remaining,"plan":"open","sdk_commit":"de87007cb0fb99218c03976a8e64b017ac046c6c"}),flush=True)
+              counts=job.result()[0].data.meas.get_counts()
+              if sum(counts.values())!=256: raise RuntimeError("Unexpected counts")
+              def score(bits):
+                  v=[int(x) for x in bits[::-1]]
+                  return sum(w for a,b,w in edges if v[a]!=v[b])
+              obs=sum(score(k)*v for k,v in counts.items())/256
+              exp=sum(score(k)*v for k,v in ideal.items())
+              print("MAXCUT_RESULT",json.dumps({"counts":counts,"sampled_mean":obs,"ideal_mean":exp,"exact_optimum":exact_optimum(3,edges),"shots":256,"job_id":job.job_id(),"backend":backend.name}),flush=True)
+              print("METRICS",json.dumps(job.metrics().get("usage",{}),default=str),flush=True)
+              print("USAGE_AFTER",json.dumps({k:v for k,v in s.usage().items() if k in ("usage_consumed_seconds","usage_consumed_ru","usage_remaining_seconds","usage_limit_ru","usage_limit_reached")}),flush=True)
           except Exception as exc:
-              sys.exit("IBM preflight failed: " + type(exc).__name__)
+              sys.exit("MaxCut test failed: "+type(exc).__name__)
           PY
