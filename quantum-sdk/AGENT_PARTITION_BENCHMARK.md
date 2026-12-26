@@ -11,3 +11,7 @@ print(compare(3, edges, result['counts']))
 ```
 
 `compare` expects Qiskit bitstrings with vertex 0 at the right, and returns the best cut in vertex order, the observed mean, optimum fraction, exact optimum and uniform-random expected score. Exhaustive comparison is capped at 16 vertices by default, with an explicit hard maximum of 20; runtime remains exponential. This implementation does not prove utility beyond existing tools; validate against realistic authorized cases and independent classical and Qiskit-community baselines before claiming differentiation. Only positive shot frequencies and finite nonnegative weights are accepted.
+
+## Deterministic classical heuristic
+
+`voce_quantum.greedy.greedy_maxcut(n, edges)` runs cyclic multistart greedy assignment followed by strictly improving single-vertex flips. It accepts nonnegative finite weights, supports instances larger than the exact-reference cap, and returns the chosen partition and score. It is a classical heuristic, not an optimum guarantee. Compare identical graphs, budgets, seeds and wall-clock timings across methods; no comparative result is claimed without a recorded experiment.
