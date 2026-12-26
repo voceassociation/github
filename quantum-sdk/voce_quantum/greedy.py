@@ -23,7 +23,7 @@ def greedy_maxcut(n, edges):
             raise ValueError('duplicate edge')
         seen.add(pair)
         weights.append((a, b, float(w)))
-    adj = [[] for _ in range(n)]
+    adj: list[list[tuple[int, float]]] = [[] for _ in range(n)]
     for a, b, w in weights:
         adj[a].append((b, w))
         adj[b].append((a, w))
