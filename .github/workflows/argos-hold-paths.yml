@@ -2,15 +2,6 @@ name: ARGOS HOLD path validation
 on:
   pull_request:
     branches: [main]
-    paths:
-      - '.github/workflows/argos-hold-paths.yml'
-      - '.github/workflows/voce-federation-deploy.yml'
-      - '.github/workflows/voce-pqc-wasm.yml'
-      - '.github/workflows/publish-mcp-registry.yml'
-      - '.github/workflows/voce-hf-space-publish.yml'
-      - '.github/workflows/voce-quantum-npm.yml'
-      - '.github/workflows/ingest-current-publications.yml'
-      - '.github/workflows/voce-linkedin-secondary-source.yml'
 permissions:
   contents: read
 jobs:
@@ -33,6 +24,13 @@ jobs:
             'voce-hf-space-publish.yml': 'repair',
             'voce-quantum-npm.yml': 'stage',
           }
+          for name in [*paths, 'ingest-current-publications.yml', 'voce-linkedin-secondary-source.yml', 'argos-hold-paths.yml']:
+              raw = (Path('.github/workflows') / name).read_text()
+              for action in re.findall(r'^\s*-\s*uses:\s*(\S+)', raw, re.M):
+                  assert re.fullmatch(r'[^@\s]+@[0-9a-f]{40}', action), (name, action)
+              assert not re.search(r'^\s*(?:id-token|contents):\s*write\s*$', raw, re.M), name
+              assert not re.search(r'\$\{\{\s*secrets\.', raw), name
+              assert not re.search(r'^\s*persist-credentials:\s*true\s*$', raw, re.M), name
           for name, job in paths.items():
               raw = (Path('.github/workflows') / name).read_text()
               assert 'id-token: write' not in raw, name
@@ -50,7 +48,7 @@ jobs:
           for name in ['ingest-current-publications.yml','voce-linkedin-secondary-source.yml']:
               raw=(Path('.github/workflows') / name).read_text()
               assert 'contents: write' not in raw and 'git push' not in raw and 'persist-credentials: false' in raw, name
-              assert 'actions/upload-artifact@v4' in raw, name
+              assert 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' in raw, name
               assert 'https://www.bing.com/indexnow' not in raw, name
               print('PASS candidate generation preserved without direct publication:',name)
           PY

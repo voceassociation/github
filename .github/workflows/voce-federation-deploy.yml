@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Validate isolated worker and build without remote calls
@@ -37,13 +37,6 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const c=JSON.parse(fs.readFileSync("wrangler.jsonc")); if(c.name!=="voce-agent-federation"||c.workers_dev!==true||c.limits?.cpu_ms!==50||c.preview_urls!==false||c.routes||c.triggers||c.ai||c.workflows) throw Error("Unexpected deployment scope"); if(c.migrations[0].new_sqlite_classes[0]!=="VoceAgent")throw Error("SQLite storage required");'
           npm install --no-audit --no-fund
           npx --no-install wrangler deploy --dry-run --outdir "$RUNNER_TEMP/voce-federation-dist"
-      - name: Check existing authorization without exposing secret values
-        env:
-          CF_TOKEN_PRESENT: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-          CF_ACCOUNT_PRESENT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-          COST_GATE: ${{ vars.VOCE_FEDERATION_COST_GATE == 'verified' }}
-        run: |
-          printf 'Cloudflare deployment token present: %s\nAccount ID present: %s\nVerified account cost gate: %s\n' "$CF_TOKEN_PRESENT" "$CF_ACCOUNT_PRESENT" "$COST_GATE"
   deploy:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
