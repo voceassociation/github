@@ -1,5 +1,5 @@
 # VOCE Quantum local multibackend (experimental)
-Install Python 3.11 and Qiskit 2.2.3, then one provider in an isolated virtual environment:
+Install Python 3.11 and Qiskit 2.2.3, then one provider in an isolated virtual environment. Qibo 0.3.7 requires Python 3.12:
 - pennylane==0.45.1
 - amazon-braket-sdk==1.128.2
 - cudaq==0.17.0
