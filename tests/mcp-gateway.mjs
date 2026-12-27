@@ -68,3 +68,36 @@ assert.equal((await handlePublicMcp(new Request(url,{method:'POST',headers:H,bod
 assert.equal((await handlePublicMcp(new Request(url,{method:'POST',headers:H,body:JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})}),env)).status,202);
 assert.equal(reads,1);assert(index.records.filter(x=>x.kind==='archive-citation').length>1000);
 console.log('PASS protocol, bounded public citations, security and cache tests; index records:',index.records.length);
+
+// Fixed public-topic cache: aliases, fresh request IDs and origins stay independent;
+// expiry and a different binding must not reuse the previous validated snapshot.
+const cacheTopic={id:'topic:cache-test',title:'Agent identity A',url:'https://voce.life/agents',
+  text:'Public overview A',keywords:'agent identity',kind:'topic-overview'};
+let cacheSnapshot={schema:1,records:[cacheTopic]}, cacheReads=0;
+const isolated={ASSETS:{fetch:async()=>{cacheReads++;return Response.json(cacheSnapshot)}}};
+const cached=async (binding,query,id,origin='https://chatgpt.com')=>{
+  const response=await handlePublicMcp(new Request(url,{method:'POST',headers:{...H,origin},
+    body:JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name:'search',arguments:{query}}})}),binding);
+  assert.equal(response.headers.get('access-control-allow-origin'),origin);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  const message=await response.json();assert.equal(message.id,id);
+  return message.result.structuredContent.results;
+};
+const originalNow=Date.now;
+try{
+  const now=originalNow();Date.now=()=>now;
+  const first=await cached(isolated,'agent identity',31);
+  assert.equal(first[0].title,'Agent identity A');
+  assert.deepEqual(await cached(isolated,'智能体身份',32,'https://claude.ai'),first);
+  assert.equal(cacheReads,1);
+  cacheSnapshot={schema:1,records:[{...cacheTopic,title:'Agent identity B'}]};
+  Date.now=()=>now+60001;
+  assert.equal((await cached(isolated,'agent identity',33))[0].title,'Agent identity B');
+  assert.equal(cacheReads,2);
+  const other={ASSETS:{fetch:async()=>Response.json({schema:1,records:[]})}};
+  assert.deepEqual(await cached(other,'agent identity',34),[]);
+  assert.equal((await cached(isolated,'agent identity',35))[0].title,'Agent identity B');
+  assert.equal(cacheReads,3);
+  assert.deepEqual(await cached(isolated,'nonexistent uncached token',36),[]);
+}finally{Date.now=originalNow;}
+console.log('PASS fixed public-topic cache: alias, origin/ID privacy, expiry, binding isolation');
