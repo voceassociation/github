@@ -1,0 +1,93 @@
+// Opt-in, loopback-only extension of VOCE Open Benchmark. No hosted API, downloads or publication.
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { routeTask, localAdapter } from '../../scripts/voce_agent_router.mjs';
+
+export const families = ['ibm', 'qwen', 'mistral', 'tencent', 'sarvam'];
+const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+const backends = ['cpu','cuda','rocm','metal'];
+const maxWorkers = 10;
+// Explicitly synthetic, public fixtures; neither a translation quality test nor a model ranking.
+export const cases = [
+  {id:'en-1', language:'en', prompt:'Synthetic source: Arrival day was corrected from Monday to Thursday. Return only the final day in English.', expected:'Thursday'},
+  {id:'fr-1', language:'fr', prompt:'Source fictive : la date corrigée est le 19 mai et non le 17 mai. Répondre uniquement par le numéro du jour.', expected:'19'},
+  {id:'zh-1', language:'zh', prompt:'虚构材料：展览日期由5月17日改为5月19日。只输出最终日期的日号（阿拉伯数字）。', expected:'19'},
+  {id:'hi-1', language:'hi', prompt:'काल्पनिक स्रोत: तारीख 17 मई से बदलकर 19 मई कर दी गई। केवल अंतिम दिन की संख्या अरबी अंकों में लिखें।', expected:'19'},
+  {id:'en-2', language:'en', prompt:'Synthetic source: the final approved identifier is VOCE-42, replacing VOCE-24. Return only the approved identifier.', expected:'VOCE-42'}
+];
+
+export function validateInventory(rows) {
+  if (!Array.isArray(rows) || rows.length > maxWorkers) throw Error('Expected 0–10 explicitly authorised workers');
+  const ids = new Set(), ports = new Set();
+  for (const w of rows) {
+    if (!w || typeof w.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(w.id) || ids.has(w.id) ||
+      !families.includes(w.family) || typeof w.model !== 'string' || !w.model.trim() || w.model.length > 160 ||
+      typeof w.revision !== 'string' || !/^[a-f0-9]{40}$|^[a-f0-9]{64}$/.test(w.revision) || /^0+$/.test(w.revision) ||
+      !Number.isInteger(w.port) || w.port < 1 || w.port > 65535 || ports.has(w.port) ||
+      !backends.includes(w.backend) || !Array.isArray(w.languages) || !w.languages.length ||
+      w.languages.some(l => !['en','fr','zh','hi'].includes(l)) || new Set(w.languages).size !== w.languages.length ||
+      w.zeroAdditionalCostConfirmed !== true || w.rightsAndRegionConfirmed !== true || w.localOrAuthorizedTunnel !== true) {
+      throw Error('Inventory refused: identity, pinned declared revision, unique loopback port, capability, rights and zero-cost confirmations required');
+    }
+    ids.add(w.id); ports.add(w.port);
+  }
+  return rows;
+}
+
+export async function checkListed(w, fetchFn=fetch) {
+  try {
+    const response = await fetchFn('http://127.0.0.1:'+w.port+'/v1/models', {signal:AbortSignal.timeout(3000),redirect:'error'});
+    if (!response.ok) return false;
+    return (await response.json()).data?.some(m=>m.id===w.model) === true;
+  } catch {return false;}
+}
+
+function exactAdapter(w, fetchFn) {
+  const checkedFetch = async (url, opts) => {
+    // localAdapter provides the URL and fixed request options; never accept a URL from inventory or task.
+    if (url !== 'http://127.0.0.1:'+w.port+'/v1/chat/completions' || opts.redirect !== 'error') throw Error('Unexpected route');
+    const response = await fetchFn(url,opts);
+    if (!response.ok) return response;
+    const body = await response.json();
+    if (body.model !== w.model) throw Error('Response alias mismatch or absent');
+    return new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});
+  };
+  return localAdapter({id:w.id,model:w.model,port:w.port,priority:0,kinds:['research'],fetchFn:checkedFetch,timeoutMs:30000});
+}
+
+export async function benchmark(rows, {run=false, fetchFn=fetch} = {}) {
+  validateInventory(rows); // validate ALL rows before ANY request
+  const receipts=[];
+  for (const w of rows) {
+    const listed=await checkListed(w,fetchFn);
+    const result={id:w.id,family:w.family,model:w.model,declaredRevision:w.revision,declaredBackend:w.backend,
+      modelListed:listed,state:!listed?'not_listed':run?'measured':'listed_only',runs:[]};
+    if (listed && run) for (const c of cases) {
+      if (!w.languages.includes(c.language)) { result.runs.push({caseId:c.id,language:c.language,status:'not_declared',pass:null}); continue; }
+      const task={prompt:c.prompt,kind:'research',dataClass:'synthetic'};
+      const r=await routeTask(task,[exactAdapter(w,fetchFn)],{allowedProviders:[w.id],maxCostMicros:0,maxAttempts:1});
+      const observed=r.status==='ok'?r.text.trim():null;
+      result.runs.push({caseId:c.id,language:c.language,inputDigest:sha(task),outputDigest:observed===null?null:sha(observed),
+        status:r.status,pass:observed===null?null:observed===c.expected,attempts:r.attempts});
+    }
+    const executed=result.runs.filter(x=>x.status==='ok').length;
+    if (run && listed) result.state=executed?'inference_response_observed':'no_inference_response';
+    receipts.push(result);
+  }
+  const reference=receipts.find(r=>r.family==='mistral'&&r.runs.some(x=>x.status==='ok'));
+  const comparisons=cases.map(c=>({caseId:c.id,language:c.language,referenceObserved:receipts.some(r=>r.family==='mistral'&&r.runs.some(x=>x.caseId===c.id&&x.status==='ok')),
+    observations:receipts.flatMap(r=>r.runs.filter(x=>x.caseId===c.id).map(x=>({worker:r.id,status:x.status,pass:x.pass})))}));
+  return {schema:'voce.provider-benchmark.v1',observedAt:new Date().toISOString(),mode:run?'run':'status',
+    auditStatus:'unaudited',scope:'Fixed synthetic regression fixtures; no general ranking. Alias observed, revision/backend and zero-cost assurance operator-declared; no hardware, billing or provider attestation.',
+    fixtureDigest:sha(cases),referenceStatus:reference?'mistral_response_observed':'mistral_reference_missing',
+    configuredFamilies:families.map(f=>({family:f,configured:rows.filter(w=>w.family===f).length,listed:receipts.filter(r=>r.family===f&&r.modelListed).length,inferenceResponses:receipts.filter(r=>r.family===f&&r.runs.some(x=>x.status==='ok')).length})),
+    externalModelAttribution:'unverified',additionalApiCost:'declared_zero_not_billing_attested',receipts,comparisons};
+}
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const [mode,path,...extra]=process.argv.slice(2);
+  if (!['--status','--run'].includes(mode)||!path||extra.length) throw Error('Use --status or --run with an explicitly authorised inventory JSON path');
+  const rows=JSON.parse(await readFile(path,'utf8'));
+  console.log(JSON.stringify(await benchmark(rows,{run:mode==='--run'}),null,2));
+}
