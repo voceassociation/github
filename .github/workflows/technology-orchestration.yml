@@ -1,0 +1,24 @@
+name: VOCE technology orchestration
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/**'
+      - '.github/workflows/technology-orchestration.yml'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python integrations/openbmb/orchestrator.py > qualification-plan.json
+          cat qualification-plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: technology-qualification-plan
+          path: qualification-plan.json
+          retention-days: 7

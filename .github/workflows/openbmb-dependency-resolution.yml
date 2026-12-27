@@ -1,0 +1,35 @@
+name: OpenBMB dependency resolution
+on:
+  pull_request:
+    paths:
+      - 'integrations/openbmb/kaggle/**'
+      - '.github/workflows/openbmb-dependency-resolution.yml'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [minicpm, voxcpm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Resolve model dependencies
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          if [ "$MODEL" = minicpm ]; then
+            python -m pip install --dry-run --ignore-installed --only-binary=:all: --report /tmp/resolution.json transformers==5.18.0 accelerate
+          else
+            python -m pip install --dry-run --ignore-installed --only-binary=:all: --no-binary=argbind --report /tmp/resolution.json voxcpm==1.5.0
+          fi
+          python - <<'PY'
+          import json
+          r=json.load(open("/tmp/resolution.json"))
+          for x in r["install"]:
+              print(x["metadata"]["name"],x["metadata"]["version"])
+          PY
