@@ -9,6 +9,9 @@ on:
       - 'scripts/argos-production-binding.mjs'
       - 'tests/argos-production-binding.test.mjs'
       - 'scripts/argos-owner-release-cli.mjs'
+      - 'scripts/argos-owner-prepare-cli.mjs'
+      - 'scripts/argos-owner-signature-v2.mjs'
+      - 'tests/argos-prepare-boundary.test.mjs'
       - 'scripts/argos-protected-pipeline.mjs'
       - 'scripts/argos-release-payload-v2.mjs'
       - 'scripts/argos-freeze-wire-payload.mjs'
@@ -50,7 +53,7 @@ jobs:
         with:
           node-version: '24.24.0'
       - name: Test production binding and denial paths (no secrets or cloud calls)
-        run: node --test tests/argos-production-binding.test.mjs tests/argos-production-source.test.mjs tests/argos-wire-compatibility.test.mjs
+        run: node --test tests/argos-production-binding.test.mjs tests/argos-production-source.test.mjs tests/argos-wire-compatibility.test.mjs tests/argos-prepare-boundary.test.mjs
   freeze-worker:
     if: github.repository == 'voceassociation/github' && github.event.repository.private == false && ((github.event_name == 'pull_request' && github.event.number == 173) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     name: Freeze PR ${{ matrix.release_pr }} exact candidate payload
