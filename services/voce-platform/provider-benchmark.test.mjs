@@ -43,3 +43,27 @@ test('wrong output is an observed failure, not a missing result',async()=>fixtur
 test('empty registry means unavailable, not zero scores',async()=>{
  const r=await benchmark([],{run:true});assert.equal(r.receipts.length,0);assert.equal(r.referenceStatus,'mistral_reference_missing');assert.ok(r.configuredFamilies.every(x=>x.configured===0));
 });
+
+test('operator routing respects capabilities, preflights alias and caps attempts',async()=>{
+ const {routeProviderTask}=await import('./provider-benchmark.mjs');
+ const calls=[];
+ const task={dataClass:'synthetic',kind:'research',languages:['hi'],prompt:'Test',backend:'cpu'};
+ const rows=[entry(21001,{id:'tencent-1',family:'tencent',model:'first',languages:['hi']}),
+   entry(21002,{id:'sarvam-1',family:'sarvam',model:'second',languages:['hi']}),
+   entry(21003,{id:'ibm-1',family:'ibm',model:'third',languages:['hi']}),
+   entry(21004,{id:'qwen-1',family:'qwen',model:'fourth',languages:['en']})];
+ const fetchFn=async(url,opts)=>{
+   calls.push(url);
+   if(url.endsWith('/v1/models'))return new Response(JSON.stringify({data:[{id:url.includes(':21002')?'second':'unlisted'}]}));
+   const p=JSON.parse(opts.body);assert.equal(p.model,'second');
+   return new Response(JSON.stringify({model:'second',choices:[{message:{content:'fixture answer'}}]}));
+ };
+ const r=await routeProviderTask(task,rows,{fetchFn});
+ assert.equal(r.status,'ok');assert.equal(r.provider,'sarvam-1');assert.equal(r.eligibleWorkers,3);
+ assert.equal(r.attempts.length,2);assert.equal(r.proof.aliasChecked,true);
+ assert.equal(r.proof.externalModelAttribution,'unverified');
+ assert.deepEqual(calls,['http://127.0.0.1:21001/v1/models','http://127.0.0.1:21002/v1/models','http://127.0.0.1:21002/v1/chat/completions']);
+ calls.length=0;
+ for(const invalid of [{...task,dataClass:'private'},{...task,languages:[]},{...task,url:'https://example.invalid'}])await assert.rejects(routeProviderTask(invalid,rows,{fetchFn}),/Invalid public/);
+ assert.equal(calls.length,0);
+});

@@ -7,6 +7,8 @@ import { routeTask, localAdapter } from '../../scripts/voce_agent_router.mjs';
 export const families = ['ibm', 'qwen', 'mistral', 'tencent', 'sarvam'];
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const backends = ['cpu','cuda','rocm','metal'];
+const supportedLanguages = ['en','fr','zh','hi'];
+const taskKinds = ['research','coding','general'];
 const maxWorkers = 10;
 // Explicitly synthetic, public fixtures; neither a translation quality test nor a model ranking.
 export const cases = [
@@ -26,7 +28,9 @@ export function validateInventory(rows) {
       typeof w.revision !== 'string' || !/^[a-f0-9]{40}$|^[a-f0-9]{64}$/.test(w.revision) || /^0+$/.test(w.revision) ||
       !Number.isInteger(w.port) || w.port < 1 || w.port > 65535 || ports.has(w.port) ||
       !backends.includes(w.backend) || !Array.isArray(w.languages) || !w.languages.length ||
-      w.languages.some(l => !['en','fr','zh','hi'].includes(l)) || new Set(w.languages).size !== w.languages.length ||
+      w.languages.some(l => !supportedLanguages.includes(l)) || new Set(w.languages).size !== w.languages.length ||
+      (w.kinds !== undefined && (!Array.isArray(w.kinds) || !w.kinds.length ||
+        w.kinds.some(k=>!taskKinds.includes(k)) || new Set(w.kinds).size!==w.kinds.length)) ||
       w.zeroAdditionalCostConfirmed !== true || w.rightsAndRegionConfirmed !== true || w.localOrAuthorizedTunnel !== true) {
       throw Error('Inventory refused: identity, pinned declared revision, unique loopback port, capability, rights and zero-cost confirmations required');
     }
@@ -43,7 +47,7 @@ export async function checkListed(w, fetchFn=fetch) {
   } catch {return false;}
 }
 
-function exactAdapter(w, fetchFn) {
+function exactAdapter(w, fetchFn, kinds=['research'], priority=0) {
   const checkedFetch = async (url, opts) => {
     // localAdapter provides the URL and fixed request options; never accept a URL from inventory or task.
     if (url !== 'http://127.0.0.1:'+w.port+'/v1/chat/completions' || opts.redirect !== 'error') throw Error('Unexpected route');
@@ -53,7 +57,43 @@ function exactAdapter(w, fetchFn) {
     if (body.model !== w.model) throw Error('Response alias mismatch or absent');
     return new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});
   };
-  return localAdapter({id:w.id,model:w.model,port:w.port,priority:0,kinds:['research'],fetchFn:checkedFetch,timeoutMs:30000});
+  return localAdapter({id:w.id,model:w.model,port:w.port,priority,kinds,fetchFn:checkedFetch,timeoutMs:30000});
+}
+
+// Separate explicitly approved inventory. Missing configuration never falls back to defaults.
+export async function authorisedInventory(path=process.env.VOCE_PROVIDER_INVENTORY_FILE) {
+  if (!path) return [];
+  return validateInventory(JSON.parse(await readFile(path,'utf8')));
+}
+
+// Private operator inference. A data classification is an operator assertion, not a DLP scan.
+// Every attempted worker must advertise and return the exact alias. At most two attempts,
+// including failed discovery attempts. The operator's inventory order is the priority.
+export async function routeProviderTask(task, rows, {fetchFn=fetch}={}) {
+  if (!task || Array.isArray(task) || Object.keys(task).some(k=>!['prompt','dataClass','kind','languages','backend'].includes(k))
+      || !['synthetic','public'].includes(task.dataClass) || !taskKinds.includes(task.kind)
+      || typeof task.prompt!=='string' || !task.prompt.trim() || task.prompt.length>20000
+      || !Array.isArray(task.languages) || !task.languages.length
+      || task.languages.some(l=>!supportedLanguages.includes(l)) || new Set(task.languages).size!==task.languages.length
+      || (task.backend!==undefined&&!backends.includes(task.backend))) throw Error('Invalid public/synthetic provider task');
+  validateInventory(rows);
+  const eligible=rows.filter(w=>task.languages.every(l=>w.languages.includes(l))
+    && (w.kinds??['research']).includes(task.kind)
+    && (!task.backend||w.backend===task.backend));
+  const providers=eligible.map((w,index)=>{
+    const a=exactAdapter(w,fetchFn,w.kinds??['research'],index);
+    return {...a,run:async request=>{
+      if (!await checkListed(w,fetchFn)) throw Error('Expected alias not listed');
+      return a.run(request);
+    }};
+  });
+  const result=await routeTask(task,providers,{allowedProviders:providers.map(w=>w.id),maxAttempts:2,maxCostMicros:0});
+  const worker=eligible.find(w=>w.id===result.provider);
+  return {...result, eligibleWorkers:eligible.length, proof:{
+    family:worker?.family??null, declaredRevision:worker?.revision??null,
+    declaredBackend:worker?.backend??null, aliasChecked:result.status==='ok',
+    externalModelAttribution:'unverified', additionalApiCost:'declared_zero_not_billing_attested'
+  }};
 }
 
 export async function benchmark(rows, {run=false, fetchFn=fetch} = {}) {

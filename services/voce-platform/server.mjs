@@ -4,10 +4,11 @@ import {pathToFileURL} from 'node:url';
 import {evaluate} from '../../quantum-sdk/voce_quantum_eval.mjs';
 import {configuredWorkers,selectWorkers,makeAdapter} from '../../scripts/voce_network.mjs';
 import {routeTask} from '../../scripts/voce_agent_router.mjs';
+import {authorisedInventory, benchmark, routeProviderTask} from './provider-benchmark.mjs';
 const sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 
 const MAX=24000;
-export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter}={}){
+export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter, providerInventory=authorisedInventory}={}){
  if(typeof token!=='string'||token.length<32)throw Error('Set a strong VOCE_API_TOKEN (32+ characters)');
  const salt=randomBytes(32);
  const expected=scryptSync('Bearer '+token,salt,32);
@@ -23,7 +24,7 @@ export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter}
  if(authInFlight>=2||!allowAuth())return send(429,{error:'authentication rate limited'});
  authInFlight++;
  try{if(!await matches(req.headers.authorization))return send(403,{error:'forbidden'});}catch{return send(503,{error:'authentication unavailable'});}finally{authInFlight--;}
- if(req.method!=='POST'||!['/v1/compute','/v1/inference'].includes(req.url))return send(404,{error:'not found'});
+ if(req.method!=='POST'||!['/v1/compute','/v1/inference','/v1/provider-status','/v1/provider-inference'].includes(req.url))return send(404,{error:'not found'});
  if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(415,{error:'JSON required'});
  if(busy)return send(429,{error:'one execution at a time'});
  busy=true;const started=Date.now();const receipt={id:randomUUID(),startedAt:new Date(started).toISOString(),additionalProviderBudgetMicros:0};
@@ -35,6 +36,11 @@ export function makeServer({token,workers=configuredWorkers,adapter=makeAdapter}
  let result;
  if(req.url==='/v1/compute'){
    result=evaluate(body);
+ }else if(req.url==='/v1/provider-status'){
+   if(Object.keys(body).length!==1||body.dataClass!=='synthetic')throw Error('invalid status request');
+   result={status:'ok',...await benchmark(await providerInventory(),{run:false})};
+ }else if(req.url==='/v1/provider-inference'){
+   result=await routeProviderTask(body,await providerInventory());
  }else{
    if(Object.keys(body).some(k=>!['prompt','dataClass','kind','languages','backend'].includes(k)))throw Error('invalid inference fields');
    const selected=selectWorkers(await workers(),body);

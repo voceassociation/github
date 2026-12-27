@@ -1,3 +1,5 @@
+// This is the entry point of the existing VOCE Compute Intelligence Benchmark workflow.
+import './provider-benchmark.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
@@ -33,4 +35,40 @@ test('operator API authenticates, rejects private tasks and returns reproducible
  const r=await post('/v1/compute',graph);assert.equal(r.status,200);const x=await r.json();assert.equal(x.result.classical.optimum,1);assert.match(x.receipt.inputSha256,/^[a-f0-9]{64}$/);
  const m=await post('/v1/inference',{dataClass:'synthetic',kind:'research',prompt:'Fixture'});assert.equal(m.status,200);assert.equal((await m.json()).result.text,'fixture answer');
  }finally{await new Promise(resolve=>s.close(resolve))}
+});
+
+test('provider API is operator-only, denies unconfigured and private calls, and never accepts client routes', async()=>{
+ const token='fixture-provider-auth-not-production-123456789';
+ const s=makeServer({token,providerInventory:async()=>[]});s.listen(0,'127.0.0.1');await once(s,'listening');
+ const base='http://127.0.0.1:'+s.address().port;
+ const post=(path,body,auth=true)=>fetch(base+path,{method:'POST',headers:{'content-type':'application/json',...(auth?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+ try {
+   const task={dataClass:'synthetic',kind:'research',prompt:'Return only 19.',languages:['en']};
+   assert.equal((await post('/v1/provider-status',{dataClass:'synthetic'},false)).status,403);
+   const status=await post('/v1/provider-status',{dataClass:'synthetic'});assert.equal(status.status,200);assert.equal((await status.json()).result.receipts.length,0);
+   const missing=await post('/v1/provider-inference',task);assert.equal(missing.status,503);assert.equal((await missing.json()).result.attempts.length,0);
+   assert.equal((await post('/v1/provider-inference',{...task,dataClass:'private'})).status,400);
+   assert.equal((await post('/v1/provider-inference',{...task,endpoint:'https://example.invalid'})).status,400);
+ } finally {await new Promise(resolve=>s.close(resolve))}
+});
+
+test('authenticated API routes through real loopback HTTP with declared alias, no public exposure',async()=>{
+ const {createServer}=await import('node:http');
+ let postCount=0;
+ const model=createServer(async(req,res)=>{
+   res.setHeader('content-type','application/json');
+   if(req.url==='/v1/models')return res.end(JSON.stringify({data:[{id:'fixture-model'}]}));
+   if(req.url!=='/v1/chat/completions'){res.statusCode=404;return res.end('{}')}
+   postCount++;let input='';for await(const chunk of req)input+=chunk;
+   assert.equal(JSON.parse(input).model,'fixture-model');
+   return res.end(JSON.stringify({model:'fixture-model',choices:[{message:{content:'19'}}]}));
+ });
+ model.listen(0,'127.0.0.1');await once(model,'listening');
+ const token='fixture-operator-token-not-production-123456789';
+ const rows=[{id:'fixture-only',family:'qwen',model:'fixture-model',revision:'1'.repeat(40),port:model.address().port,backend:'cpu',languages:['en'],kinds:['research'],zeroAdditionalCostConfirmed:true,rightsAndRegionConfirmed:true,localOrAuthorizedTunnel:true}];
+ const api=makeServer({token,providerInventory:async()=>rows});api.listen(0,'127.0.0.1');await once(api,'listening');
+ try{
+   const r=await fetch('http://127.0.0.1:'+api.address().port+'/v1/provider-inference',{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify({dataClass:'synthetic',kind:'research',languages:['en'],prompt:'Return only 19.'})});
+   assert.equal(r.status,200);const {result,receipt}=await r.json();assert.equal(postCount,1);assert.equal(result.text,'19');assert.equal(result.proof.aliasChecked,true);assert.equal(result.proof.externalModelAttribution,'unverified');assert.equal(receipt.additionalProviderBudgetMicros,0);assert.match(receipt.outputSha256,/^[a-f0-9]{64}$/);
+ }finally{await new Promise(resolve=>api.close(resolve));await new Promise(resolve=>model.close(resolve))}
 });
