@@ -101,3 +101,28 @@ try{
   assert.deepEqual(await cached(isolated,'nonexistent uncached token',36),[]);
 }finally{Date.now=originalNow;}
 console.log('PASS fixed public-topic cache: alias, origin/ID privacy, expiry, binding isolation');
+
+// Every fixed topic is exercised, not only the examples in the benchmark.
+// A test-only getter observes scans without introducing production telemetry.
+const fixedTopics=['agent identity','agent permissions','ai governance','post quantum cryptography',
+ 'quantum computing','hybrid cpu gpu qpu','open benchmark','intelligence api',
+ 'scientific publications','medical research','education courses','intellectual capital',
+ 'oncology','genomics','rehabilitation robotics','cognition','post saas mcp',
+ 'retinal screening','mammographie dxa','esoscheletri','oncologie'];
+let keywordReads=0;
+const keywordRecord={...cacheTopic,get keywords(){keywordReads++;return fixedTopics.join(' ');}};
+const matrixEnv={ASSETS:{fetch:async()=>({ok:true,json:async()=>({schema:1,records:[keywordRecord]})})}};
+for(const [i,q] of fixedTopics.entries()){
+  const before=keywordReads;
+  const first=await cached(matrixEnv,q,100+i);
+  assert(keywordReads>before,'first search should scan: '+q);
+  assert.equal(first[0].id,cacheTopic.id);
+  const after=keywordReads;
+  assert.deepEqual(await cached(matrixEnv,q,200+i,'https://claude.ai'),first);
+  assert.equal(keywordReads,after,'warm fixed signature should not scan: '+q);
+}
+await cached(matrixEnv,'unlisted synthetic words',301);
+const afterUnlisted=keywordReads;
+await cached(matrixEnv,'unlisted synthetic words',302);
+assert(keywordReads>afterUnlisted,'arbitrary query must not be retained in cache');
+console.log('PASS all 21 fixed topic signatures and uncached arbitrary query');

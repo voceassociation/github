@@ -16,7 +16,8 @@ const targets=[
  'agent identity','智能体身份','quantum computing','post-quantum cryptography','oncology',
  'intellectual capital','hybrid CPU GPU QPU','scientific publications','rehabilitation robotics',
  'retinal screening','mammographie DXA','genomics','education courses','AI governance',
- 'intelligence API','post-saas MCP','cognition','open benchmark'
+ 'intelligence API','post-saas MCP','cognition','open benchmark',
+ 'agent permissions','medical research','esoscheletri','oncologie'
 ];
 const holdout=[
  'governance audit traceability','medical technology prevention','architecture heritage',
@@ -54,13 +55,14 @@ const compare=async(group,values,repetitions,cold=false)=>{
  return {checked,baselineMs:stats(times[0]),candidateMs:stats(times[1])};
 };
 // First-touch compares independent index generations; warm requests mix alternating lanes.
-const cold=await compare('search',targets.slice(0,8),3,true);
+const cold=await compare('search',targets,3,true);
+const coldHoldout=await compare('search',holdout,3,true);
 // Warm both handlers on every fixed topic and holdout before recording.
 for(const q of [...targets,...holdout])for(let j=0;j<2;j++)await timed(fns[j],envs[j],'search',q,0);
 const hot=await compare('search',targets,30);
 const unknown=await compare('search',holdout,30);
-const mixed=await compare('search',targets.flatMap((x,i)=>[x,holdout[i]]),20);
+const mixed=await compare('search',targets.flatMap((x,i)=>[x,holdout[i%holdout.length]]),20);
 const protocol=await compare('discovery',discovery,100);
 console.log(JSON.stringify({node:process.version,indexSha256:createHash('sha256').update(raw).digest('hex'),
- records:index.records.length,cold,hot,holdout:unknown,mixed,discovery:protocol,
+ records:index.records.length,cold,coldHoldout,hot,holdout:unknown,mixed,discovery:protocol,
  scope:'Local handler wall time; shared fixed public-topic cache only, no network, no hosting, no external score.'},null,2));
