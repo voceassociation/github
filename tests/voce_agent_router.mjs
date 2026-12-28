@@ -21,3 +21,35 @@ async function runChecks(routeTask) {
   return n;
 }
 console.log('PASS '+await runChecks(routeTask)+' synthetic routing checks');
+
+import {loadRoles,dispatchRole,probeRole,validateBindings} from "../scripts/voce_global_network.mjs";
+import {createServer} from "node:http";
+import assert from "node:assert/strict";
+const roles=await loadRoles();
+assert.ok(roles.length>=80);
+assert.equal(new Set(roles.map(r=>r.id)).size,roles.length);
+const server=createServer(async(req,res)=>{
+  try{
+    if(req.method!=="POST"||req.url!=="/v1/chat/completions"){res.writeHead(404).end();return;}
+    let raw="";for await(const chunk of req)raw+=chunk;
+    const prompt=JSON.parse(raw).messages[0].content;
+    const token=prompt.match(/other text: ([a-zA-Z0-9-]+)$/)?.[1];
+    res.writeHead(200,{"Content-Type":"application/json"}).end(JSON.stringify({choices:[{message:{content:token??"fixture output"}}]}));
+  }catch{res.writeHead(400).end();}
+});
+await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
+try{
+  const workers=[{id:"fixture",model:"fixture-only",port:server.address().port,priority:1,kinds:["general","research","coding"],languages:["en"],backend:"cpu"}];
+  const bindings=Object.fromEntries(roles.map(r=>[r.id,{owner:"test-fixture",version:"1",kind:"general",providers:["fixture"],languages:["en"]}]));
+  for(const role of roles){
+    const result=await probeRole({roles,bindings,workers,roleId:role.id},"test-"+role.id);
+    assert.equal(result.status,"transport_verified",role.id);
+  }
+  const cfg={roles,bindings,workers,roleId:roles[0].id};
+  assert.equal((await probeRole({...cfg,bindings:{}})).status,"unbound");
+  assert.throws(()=>validateBindings(roles,{...bindings,"V-999":bindings[roles[0].id]},workers),/Invalid role binding/);
+  assert.throws(()=>validateBindings(roles,{[roles[0].id]:{...bindings[roles[0].id],providers:["unknown"]}},workers),/Invalid role binding/);
+  await assert.rejects(dispatchRole({...cfg,task:{kind:"general",dataClass:"private",prompt:"do not send"}}),/Invalid public/);
+  await assert.rejects(dispatchRole({...cfg,task:{kind:"coding",dataClass:"synthetic",prompt:"wrong kind"}}),/conflicts/);
+  console.log("PASS "+roles.length+" global role synthetic loopback round-trips; no external agent deployment proven");
+}finally{await new Promise(resolve=>server.close(resolve));}
