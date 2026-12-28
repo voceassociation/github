@@ -40,6 +40,14 @@ Allow: /
 User-agent: GPTBot
 Disallow: /
 
+# Mistral search and user-directed retrieval, distinct from training
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
 # Other major discovery crawlers
 User-agent: Applebot
 User-agent: DuckDuckBot
