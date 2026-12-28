@@ -16,12 +16,49 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 SCHEMA = "voce.linkedin-secondary-syndication.v1"
-POST_ID_RE = re.compile(r"^(?:urn:li:(?:ugcPost|share):)?(\d{15,22})$")
-POST_URL_RE = re.compile(r"^/feed/update/urn:li:(?:ugcPost|share):(\d{15,22})/?$")
+POST_ID_RE = re.compile(r"^(?:urn:li:(?:ugcPost|share|activity):)?(\d{15,22})$")
+POST_URL_RE = re.compile(r"^/feed/update/urn:li:(?:ugcPost|share|activity):(\d{15,22})/?$")
 PROFILE_POST_RE = re.compile(r"^/posts/voce-association-0030763b6_[^/?#]*activity-(\d{15,22})-[^/?#]+/?$", re.I)
 
 
-def valid_original(post):
+def load_activity_evidence(corpus_path):
+    """Match activity URNs to exact, authenticated VOCE browser evidence."""
+    evidence = set()
+    browser_dir = corpus_path.parent.parent / "backfill" / "raw" / "browser"
+    for packet_path in sorted(browser_dir.glob("*.json")):
+        packet = json.loads(packet_path.read_text(encoding="utf-8"))
+        if not isinstance(packet, dict) or packet.get("schema") != "voce.linkedin-browser-source.v1":
+            continue
+        author_url = urlparse(packet.get("author_url") or "")
+        if (author_url.scheme != "https"
+                or author_url.hostname not in {"www.linkedin.com", "fr.linkedin.com", "linkedin.com"}
+                or author_url.path.rstrip("/") != "/in/voce-association-0030763b6"
+                or packet.get("access_verified") is not True
+                or packet.get("source") != "authenticated_linkedin_browser"):
+            continue
+        for item in packet.get("verified_posts", []):
+            proof = item.get("verification") or {}
+            item_id = item.get("linkedin_id") or ""
+            item_text = item.get("text")
+            item_url = item.get("source_url")
+            item_day = item.get("publication_date")
+            if (not re.fullmatch(r"urn:li:activity:\d{15,22}", item_id)
+                    or item.get("author") != "VOCE Association"
+                    or item.get("source") != "authenticated_linkedin_browser"
+                    or item.get("url_resolved") is not True
+                    or item.get("linebreaks_preserved") is not True
+                    or proof.get("activity_id_matches_post_card") is not True
+                    or proof.get("permalink_observed_in_embed_dialog") is not True
+                    or not isinstance(item_text, str) or not item_text.strip()
+                    or not isinstance(item_url, str)
+                    or not isinstance(item_day, str)
+                    or not item.get("date_basis") or not item.get("retrieved_at")):
+                continue
+            evidence.add((item_id, item_url, item_day, hashlib.sha256(item_text.encode("utf-8")).hexdigest()))
+    return evidence
+
+
+def valid_original(post, activity_evidence=frozenset()):
     """Accept only the VOCE archive's LinkedIn originals, not external drafts."""
     if post.get("platform") != "linkedin" or not str(post.get("id", "")).startswith("linkedin:"):
         return None
@@ -55,6 +92,13 @@ def valid_original(post):
             published_at = when.isoformat()
     except (TypeError, ValueError, KeyError):
         return None
+    text_sha256 = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    if "/feed/update/urn:li:activity:" in parsed.path or str(post.get("platform_id", "")).startswith("urn:li:activity:"):
+        activity_id = f"urn:li:activity:{match.group(1)}"
+        if (post.get("id") != f"linkedin:{match.group(1)}"
+                or post.get("platform_id") != activity_id
+                or (activity_id, source_url, published_on, text_sha256) not in activity_evidence):
+            return None
     return {
         "id": match.group(1),
         "url": source_url,
@@ -62,16 +106,17 @@ def valid_original(post):
         "published_on": published_on,
         "date_precision": "day" if published_at is None else "instant",
         "text": text,
-        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "text_sha256": text_sha256,
         "verified_in": "data/corpus.ndjson",
     }
 
 
-def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit: int):
+def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit: int | None):
     since = now - timedelta(days=days)
     found = {}
     if not corpus_path.is_file():
         raise FileNotFoundError(f"Verified VOCE corpus not found: {corpus_path}")
+    activity_evidence = load_activity_evidence(corpus_path)
     for line in corpus_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
@@ -79,7 +124,7 @@ def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit:
             item = json.loads(line)
         except json.JSONDecodeError:
             raise ValueError("Invalid verified corpus NDJSON; stop without publishing")
-        post = valid_original(item)
+        post = valid_original(item, activity_evidence)
         if not post:
             continue
         if post["published_at"]:
@@ -93,7 +138,15 @@ def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit:
             in_window = local_today - timedelta(days=days) <= published_day <= local_today
         if in_window:
             found[post["id"]] = post
-    posts = sorted(found.values(), key=lambda p: (p["published_on"], p["published_at"] or "", p["id"]), reverse=True)[:limit]
+    posts = []
+    seen_text = set()
+    for post in sorted(found.values(), key=lambda p: (p["published_on"], p["published_at"] or "", p["id"])):
+        if post["text_sha256"] in seen_text:
+            continue
+        seen_text.add(post["text_sha256"])
+        posts.append(post)
+    if limit is not None:
+        posts = posts[:limit]
     result = {
         "schema": SCHEMA,
         "source": "VOCE archived and verified LinkedIn original publications only",
@@ -113,11 +166,11 @@ def main():
     parser.add_argument("--corpus", type=Path, default=Path("data/corpus.ndjson"))
     parser.add_argument("--output", type=Path, default=Path("data/syndication/linkedin-verified-queue.json"))
     parser.add_argument("--days", type=int, default=7)
-    parser.add_argument("--limit", type=int, default=40)
+    parser.add_argument("--limit", type=int, default=None, help="Optional explicit cap; default: all verified originals")
     parser.add_argument("--now", help="UTC ISO timestamp; for deterministic testing only")
     args = parser.parse_args()
-    if args.days not in range(1, 31) or args.limit not in range(1, 201):
-        parser.error("--days must be 1-30 and --limit 1-200")
+    if args.days not in range(1, 31) or (args.limit is not None and args.limit < 1):
+        parser.error("--days must be 1-30 and --limit must be positive if supplied")
     now = datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else datetime.now(timezone.utc)
     if now.tzinfo is None:
         parser.error("--now must include a timezone")
