@@ -51,7 +51,7 @@ for i,region in enumerate(regions):
     language=slot["languages"][0]
     with tempfile.TemporaryDirectory() as d:
         brief=Path(d)/"brief.txt"
-        brief.write_text(f"Synthetic transport test. Approved reference: {code}. Return the exact approved reference, with no additional content. Preserve the reference exactly regardless of language.",encoding="utf-8")
+        brief.write_text(f"Synthetic transport test. Approved reference: {code}. Return the exact approved reference as plain text only. Do not use Markdown, bold, asterisks, quotes, code fences, labels or explanations. Preserve the reference exactly regardless of language.",encoding="utf-8")
         start=time.monotonic()
         record={"slot":slot["id"],"region":region,"requestedLanguage":language,"model":model,"backend":"cpu","expected":code}
         try:
