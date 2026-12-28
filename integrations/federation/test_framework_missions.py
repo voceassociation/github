@@ -2,7 +2,7 @@ import copy
 import itertools
 import unittest
 
-from framework_missions import ROOT, authorize, canonical, digest, load_inputs, plan_for, qualify, snapshot_input
+from framework_missions import ROOT, authorize, canonical, digest, load_inputs, mission_batches, plan_for, qualify, snapshot_input
 
 
 class FrameworkMissionsTest(unittest.TestCase):
@@ -22,6 +22,19 @@ class FrameworkMissionsTest(unittest.TestCase):
         self.assertEqual(len({m["slotId"].split("--")[0] for m in first}), 10)
         with self.assertRaises(ValueError):
             plan_for(800, 0, self.inputs)
+
+    def test_bounded_batches(self):
+        all_items = list(itertools.chain.from_iterable(self.plans))
+        batches = mission_batches(all_items)
+        self.assertEqual(len(batches), 80)
+        self.assertTrue(all(len(b) == 10 for b in batches))
+        self.assertEqual(list(itertools.chain.from_iterable(batches)), all_items)
+        self.assertEqual(mission_batches([]), [])
+        self.assertEqual([len(b) for b in mission_batches(all_items[:21])], [10, 10, 1])
+        with self.assertRaises(ValueError):
+            mission_batches(all_items + [all_items[0]])
+        with self.assertRaises(ValueError):
+            mission_batches([all_items[0], all_items[0]])
 
     def test_authorization(self):
         plan = self.plans[0]
