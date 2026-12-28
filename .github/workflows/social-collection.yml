@@ -4,14 +4,16 @@ on:
     branches: [main]
     paths: ['data/social-collection.json','scripts/build-social-collection.py','.github/workflows/social-collection.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
   render:
+    permissions:
+      contents: write
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/voce-social-collection'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.head_ref }}
       - run: python3 -m pip install Pillow
@@ -30,7 +32,7 @@ jobs:
             git commit -m "Render VOCE social collection and localized sharing metadata"
             git push origin HEAD:refs/heads/feature/voce-social-collection
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: voce-social-collection
           path: assets/social-collection
