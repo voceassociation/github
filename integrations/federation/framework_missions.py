@@ -7,6 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SERIES = "regional-provider-qualification-v1"
 STAGES = {10: 0, 80: 10, 800: 80}
+BATCH_LIMIT = 10
+CAPACITY_LIMIT = 800
+
+
+def mission_batches(plan):
+    """Partition an admitted plan without changing mission identities."""
+    if len(plan) > CAPACITY_LIMIT:
+        raise ValueError("Capacity exceeded")
+    if len({a['slotId'] for a in plan}) != len(plan) or len({a['missionId'] for a in plan}) != len(plan):
+        raise ValueError("Duplicate mission or slot")
+    return [plan[i:i + BATCH_LIMIT] for i in range(0, len(plan), BATCH_LIMIT)]
+
 QUERIES = {
     "africa-north-west": "SmolLM2", "africa-east-south": "SmolLM2",
     "gcc-mena": "Qwen", "latin-america-caribbean": "SmolLM2",
