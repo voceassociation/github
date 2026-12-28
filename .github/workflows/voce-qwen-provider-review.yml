@@ -1,6 +1,12 @@
 name: VOCE Qwen and Z.ai review
 on:
   workflow_dispatch:
+    inputs:
+      mission:
+        description: 'Public SEO/GEO/AEO review mission'
+        required: true
+        type: string
+        default: 'Audit public VOCE Association (voce.life) SEO, GEO and AEO. Compare Qwen, Tencent, Mistral, IBM and xAI documentation and discovery practices. Propose measurable improvements to canonical URLs, hreflang, structured data, sitemap, citation provenance and developer discovery. Distinguish hypotheses from observed facts; do not invent rankings or external endorsements.'
   pull_request:
     branches: [main]
     paths:
@@ -29,8 +35,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Generate public mission draft on CPU
+        env:
+          PUBLIC_MISSION: ${{ inputs.mission }}
         run: |
-          printf '%s\n' 'Design a measurable acceptance test for recovery of an expired mission lease without duplicate completion.' | bash scripts/voce_cpu_pilot.sh --qwen-draft > qwen-draft.json
+          printf '%s\n' "$PUBLIC_MISSION" | bash scripts/voce_cpu_pilot.sh --qwen-draft > qwen-draft.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: qwen-draft
