@@ -11,7 +11,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from framework_missions import (
-    ROOT, authorize, canonical, digest, load_inputs, plan_for, qualify,
+    ROOT, authorize, canonical, digest, load_inputs, mission_batches, plan_for, qualify,
     read_json, snapshot_input, write_bytes, write_json,
 )
 
@@ -105,19 +105,36 @@ async def execute(authorized, inputs, out):
                 except Exception as exc:
                     print("MCP session cleanup:", type(exc).__name__, file=sys.stderr)
 
-    pending = authorized
-    for attempt in (1, 2):
-        if not pending:
+    batches = mission_batches(authorized)
+    cursor, window = 0, 1
+    while cursor < len(batches):
+        # Double admitted batch capacity after a successful wave; actual
+        # concurrency remains bounded to four local MCP sessions.
+        wave = batches[cursor:cursor + window]
+        for batch in wave:
+            pending = batch
+            for attempt in (1, 2):
+                if not pending:
+                    break
+                lanes = min(4, len(pending))
+                await asyncio.gather(*(lane(pending[i::lanes], attempt) for i in range(lanes)))
+                pending = [item for item in pending if item["missionId"] not in receipts]
+            write_json(out / "voce-federation-receipts.json",
+                       [receipts[item["missionId"]] for item in authorized if item["missionId"] in receipts])
+            write_json(out / "voce-federation-deliverables.json", results)
+            write_json(out / "voce-federation-failures.json", list(failures.values()))
+        cursor += len(wave)
+        if failures:
             break
-        # Independent sessions avoid sharing an AgentScope MCP transport between tasks.
-        lanes = min(4, len(pending))
-        await asyncio.gather(*(lane(pending[i::lanes], attempt) for i in range(lanes)))
-        pending = [item for item in pending if item["missionId"] not in receipts]
+        window = min(window * 2, 80)
 
+    # Preserve empty-plan outputs and explicitly identify unexecuted missions.
     write_json(out / "voce-federation-receipts.json",
                [receipts[item["missionId"]] for item in authorized if item["missionId"] in receipts])
     write_json(out / "voce-federation-deliverables.json", results)
     write_json(out / "voce-federation-failures.json", list(failures.values()))
+    write_json(out / "voce-federation-deferred.json",
+               [item for item in authorized if item["missionId"] not in receipts and item["missionId"] not in failures])
     print(json.dumps({"cpuToolReceipts": len(receipts), "isolatedFailures": len(failures),
                       "inferences": 0, "physicalQpu": 0, "gpuJobs": 0}))
 
