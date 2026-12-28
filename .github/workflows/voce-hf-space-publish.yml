@@ -43,6 +43,7 @@ jobs:
           import hashlib, json, pathlib, time, urllib.request, urllib.error
           base='https://huggingface.co/spaces/Voceassociation/voce-global-intelligence'
           api='https://huggingface.co/api/spaces/Voceassociation/voce-global-intelligence'
+          expected_host='https://voceassociation-voce-global-intelligence.static.hf.space'
           def get(url):
               req=urllib.request.Request(url,headers={'User-Agent':'voce-space-verification/1.0'})
               with urllib.request.urlopen(req,timeout=15) as r:
@@ -54,6 +55,9 @@ jobs:
                   meta=json.loads(raw)
                   print('Space:',json.dumps({k:meta.get(k) for k in ('id','sdk','private','sha')}))
                   print('Runtime stage:',(meta.get('runtime') or {}).get('stage'))
+                  advertised=meta.get('host')
+                  if not isinstance(advertised,str) or advertised.rstrip('/') != expected_host:
+                      raise ValueError('Unexpected or missing canonical static Space host')
                   match=True
                   for name in ('README.md','index.html'):
                       local=pathlib.Path('integrations/huggingface',name).read_bytes()
@@ -63,7 +67,7 @@ jobs:
                       if name=='index.html':
                           print('HTML doctype:',remote.lstrip().lower().startswith(b'<!doctype html>'),'escaped doctype:',remote.lstrip().lower().startswith(b'&lt;!doctype html'))
                       match &= same
-                  status, body=get('https://voceassociation-voce-global-intelligence.hf.space/')
+                  status, body=get(expected_host+'/')
                   rendered=status==200 and b'VOCE Intelligence' in body and b'function maxCut' in body
                   print('Public app response:',status,'expected HTML markers:',rendered)
                   ok=match and rendered and meta.get('private') is False and meta.get('sdk')=='static'
