@@ -16,11 +16,11 @@ if(live) assert.match(region||'',/^(EU|US|ASIA|UNKNOWN)$/,'Label actual runner r
 const count=self?3:10;
 const operations=['initialize','notifications/initialized','ping','tools/list','voce/probe-unsupported'];
 const q=(xs,p)=>xs.length?Number([...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*p)-1].toFixed(3)):null;
-let fixture;
+let fixture,fixtureRay=0;
 if(self){
  fixture=http.createServer((req,res)=>{
   let s='';req.on('data',v=>s+=v);req.on('end',()=>{
-   const m=JSON.parse(s);res.setHeader('cache-control','no-store');res.setHeader('content-type','application/json; charset=utf-8');
+   const m=JSON.parse(s);res.setHeader('cf-ray',(++fixtureRay).toString(16).padStart(16,'0')+'-TST');res.setHeader('cache-control','no-store');res.setHeader('content-type','application/json; charset=utf-8');
    if(m.method==='notifications/initialized'){res.statusCode=202;res.end();return}
    const result=m.method==='initialize'?{protocolVersion:'2025-11-25',serverInfo:{name:'fixture',version:'1'},capabilities:{tools:{}}}:m.method==='tools/list'?{tools:[{name:'search'},{name:'fetch'}]}:{};
    res.end(JSON.stringify({jsonrpc:'2.0',id:m.id,...(m.method==='voce/probe-unsupported'?{error:{code:-32601,message:'Method not supported'}}:{result})}));
@@ -33,7 +33,7 @@ const transport=self?http:https;
 const common={maxSockets:1,maxFreeSockets:1,maxCachedSessions:0};
 const agents={fresh:new transport.Agent({...common,keepAlive:false}),reuse:new transport.Agent({...common,keepAlive:true})};
 function request(agent,method,id){
- const start=performance.now();
+ const startedAtUtc=new Date().toISOString(),start=performance.now();
  const data=JSON.stringify({jsonrpc:'2.0',...(method==='notifications/initialized'?{}:{id}),method,params:method==='initialize'?{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'voce-bounded-transport-probe',version:'1'}}:{}});
  return new Promise((resolve,reject)=>{
   let dns=null,tcp=null,tls=null,ttfb=null;
@@ -51,7 +51,10 @@ function request(agent,method,id){
      if(method==='voce/probe-unsupported') assert.equal(j.error?.code,-32601);
      else{assert(j.result&&!j.error);if(method==='initialize')assert.equal(j.result.protocolVersion,'2025-11-25');if(method==='tools/list')assert.deepEqual(j.result.tools.map(t=>t.name).sort(),['fetch','search'])}
     }
-    resolve({method,status:res.statusCode,bytes:size,reused:!!req.reusedSocket,dns,tcp,tls,ttfb,total:performance.now()-start,colo:String(res.headers['cf-ray']||'').split('-')[1]||null});
+    // CF-Ray is a response correlation ID from this probe, not a credential. Never log request bodies or other headers.
+    const rawRay=String(res.headers['cf-ray']||'');
+    const rayId=/^[0-9a-f]{16,32}-[A-Z]{3}$/i.test(rawRay)?rawRay:null;
+    resolve({method,status:res.statusCode,bytes:size,reused:!!req.reusedSocket,startedAtUtc,rayId,dns,tcp,tls,ttfb,total:performance.now()-start,colo:rayId?.split('-')[1]||null});
    }catch(e){reject(e)}});
   });
   req.on('socket',socket=>{
@@ -90,7 +93,7 @@ try{
   }
  }
  const reuseRows=rows.filter(r=>r.mode==='reuse'), reuseCount=reuseRows.filter(r=>r.reused).length;
- console.log(JSON.stringify({scope:self?'loopback fixture, not network or production':'public HTTPS only, not BOTERNITY rank; fresh socket != cold isolate',region:self?'loopback':region,planned:count*2*operations.length,completed:rows.length,errors,reuseCount,reuseTotal:reuseRows.length,rows,summary:result},null,2));
- if(self){assert.equal(rows.length,30);assert.equal(errors.length,0);assert(reuseCount>=12);assert(rows.every(r=>r.mode!=='fresh'||!r.reused))}
+ console.log(JSON.stringify({scope:self?'loopback fixture, not network or production':'public HTTPS only, not BOTERNITY rank; fresh socket != cold isolate',region:self?'loopback':region,planned:count*2*operations.length,completed:rows.length,errors,reuseCount,reuseTotal:reuseRows.length,rayCoverage:rows.filter(r=>r.rayId).length,rows,summary:result},null,2));
+ if(self){assert.equal(rows.length,30);assert.equal(errors.length,0);assert(reuseCount>=12);assert(rows.every(r=>r.mode!=='fresh'||!r.reused));assert.equal(new Set(rows.map(r=>r.rayId)).size,30);assert(rows.every(r=>r.rayId&&Number.isFinite(Date.parse(r.startedAtUtc))))}
  else if(!errors.length)assert(reuseCount>=reuseRows.length*.8,'Connection reuse insufficient; comparison invalid');
 }
