@@ -40,6 +40,16 @@ function publicURL(s){
 }
 const preparedTitles=new WeakMap();
 const preparedIds=new WeakMap();
+// Fixed public topics only: never retain arbitrary client queries or request identifiers.
+// The WeakMap is tied to the validated index snapshot, so reloads cannot serve old hits.
+const publicSearchResults=new WeakMap();
+const publicQueryKeys=new Set([
+ 'agent identity','agent permissions','ai governance','post quantum cryptography',
+ 'quantum computing','hybrid cpu gpu qpu','open benchmark','intelligence api',
+ 'scientific publications','medical research','education courses','intellectual capital',
+ 'oncology','genomics','rehabilitation robotics','cognition','post saas mcp',
+ 'retinal screening','mammographie dxa','esoscheletri','oncologie'
+].map(q=>words(indexedQuery(q)).join(' ')));
 function findRecord(records,id){
  let index=preparedIds.get(records);
  if(!index){index=new Map();for(const r of records)if(!index.has(r.id))index.set(r.id,r);preparedIds.set(records,index);}
@@ -61,6 +71,15 @@ const result=x=>({content:[{type:'text',text:JSON.stringify(x)}],structuredConte
 const toolError=message=>({isError:true,content:[{type:'text',text:message}]});
 function searchRecords(records,query){
  const tokens=words(indexedQuery(query));if(!tokens.length)return [];
+ // The key is used for lookup only; write exclusively under the fixed public vocabulary.
+ const key=tokens.join(' ');
+ const known=publicQueryKeys.has(key);
+ let cache;
+ if(known){
+   cache=publicSearchResults.get(records);
+   if(!cache){cache=new Map();publicSearchResults.set(records,cache);}
+   if(cache.has(key))return cache.get(key);
+ }
  const scored=[];
  const compare=(a,b)=>b.score-a.score||String(b.x.date||'').localeCompare(String(a.x.date||''))||a.x.id.localeCompare(b.x.id);
  for(const x of records){
@@ -82,7 +101,9 @@ function searchRecords(records,query){
    scored.splice(position,0,candidate);
    if(scored.length>LIMIT)scored.pop();
  }
- return scored.map(({x})=>({id:x.id,title:x.title,url:x.url}));
+ const hits=scored.map(({x})=>({id:x.id,title:x.title,url:x.url}));
+ if(known)cache.set(key,hits);
+ return hits;
 }
 function headers(origin,secure){
  const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','x-voce-mcp-version':'1.0.1','vary':'Origin'};
