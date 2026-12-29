@@ -1,6 +1,7 @@
 // Manual bounded probe. No credentials, no tool calls, no retry, no production changes.
 // node tests/mcp-top10-transport-probe.mjs --live --region EU
 // node tests/mcp-top10-transport-probe.mjs --self-test
+// node tests/mcp-top10-transport-probe.mjs --self-test --stress (1,000 loopback requests)
 import http from 'node:http';
 import https from 'node:https';
 import assert from 'node:assert/strict';
@@ -13,7 +14,9 @@ assert.notEqual(self,live,'Choose one: --self-test or --live');
 const region=args[args.indexOf('--region')+1];
 if(live) assert.match(region||'',/^(EU|US|ASIA|UNKNOWN)$/,'Label actual runner region EU, US, ASIA or UNKNOWN (unverified)');
 // UNKNOWN is intentional for GitHub-hosted runners whose location is not guaranteed.
-const count=self?3:10;
+const stress=args.includes('--stress');
+assert(!stress||self,'Stress mode is loopback-only; live traffic remains bounded');
+const count=self?(stress?100:3):10;
 const operations=['initialize','notifications/initialized','ping','tools/list','voce/probe-unsupported'];
 const q=(xs,p)=>xs.length?Number([...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*p)-1].toFixed(3)):null;
 let fixture,fixtureRay=0;
@@ -94,6 +97,6 @@ try{
  }
  const reuseRows=rows.filter(r=>r.mode==='reuse'), reuseCount=reuseRows.filter(r=>r.reused).length;
  console.log(JSON.stringify({scope:self?'loopback fixture, not network or production':'public HTTPS only, not BOTERNITY rank; fresh socket != cold isolate',region:self?'loopback':region,planned:count*2*operations.length,completed:rows.length,errors,reuseCount,reuseTotal:reuseRows.length,rayCoverage:rows.filter(r=>r.rayId).length,rows,summary:result},null,2));
- if(self){assert.equal(rows.length,30);assert.equal(errors.length,0);assert(reuseCount>=12);assert(rows.every(r=>r.mode!=='fresh'||!r.reused));assert.equal(new Set(rows.map(r=>r.rayId)).size,30);assert(rows.every(r=>r.rayId&&Number.isFinite(Date.parse(r.startedAtUtc))))}
+ if(self){assert.equal(rows.length,count*2*operations.length);assert.equal(errors.length,0);assert(reuseCount>=count*4);assert(rows.every(r=>r.mode!=='fresh'||!r.reused));assert.equal(new Set(rows.map(r=>r.rayId)).size,rows.length);assert(rows.every(r=>r.rayId&&Number.isFinite(Date.parse(r.startedAtUtc))))}
  else if(!errors.length)assert(reuseCount>=reuseRows.length*.8,'Connection reuse insufficient; comparison invalid');
 }
