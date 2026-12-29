@@ -1,0 +1,58 @@
+name: VOCE native CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voce-native-ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  voce-native-ci:
+    name: voce-native-ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.24.0'
+      - name: Verify PR merged tree
+        if: github.event_name == 'pull_request'
+        run: git diff --check HEAD^1 HEAD
+      - name: Public MCP protocol and isolation
+        run: |
+          node --check voce-public-mcp.mjs
+          node tests/mcp-gateway.mjs
+          node tests/mcp-excellence-protocol.mjs
+          node tests/mcp-excellence-fuzz.mjs
+          node tests/mcp-excellence-auth.mjs
+      - name: Quantum SDK JavaScript and Python safety
+        run: |
+          node --test quantum-sdk/sdk.test.mjs
+          (cd quantum-sdk && python3 -m unittest -v test_graph_validation)
+      - name: Ecosystem offline smoke tests
+        env:
+          VOCE_HEALTH_LIVE: '0'
+        run: |
+          node tests/health-agent.test.mjs
+          node --test services/voce-platform/platform.test.mjs
+          node --test integrations/autonomous-os/policy.test.mjs
+      - name: Validate registry manifest and package metadata
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          registry=json.loads(Path('server.json').read_text())
+          assert registry['name']=='io.github.voceassociation/voce-research'
+          assert any(x.get('url')=='https://voce.life/mcp' and x.get('type')=='streamable-http' for x in registry['remotes'])
+          sdk=json.loads(Path('quantum-sdk/package.json').read_text())
+          assert sdk['name']=='voce-quantum-sdk' and sdk['license']=='Apache-2.0'
+          print('Native CI: MCP and npm metadata validated.')
+          PY

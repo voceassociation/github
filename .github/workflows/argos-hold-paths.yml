@@ -1,4 +1,4 @@
-name: ARGOS HOLD path validation
+name: VOCE native and protected publication path validation
 on:
   pull_request:
     branches: [main]
@@ -51,4 +51,39 @@ jobs:
               assert 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' in raw, name
               assert 'https://www.bing.com/indexnow' not in raw, name
               print('PASS candidate generation preserved without direct publication:',name)
+          # Native VOCE SDK publisher is deliberately scoped to the internal registries.
+          # Existing denial-only customer/production paths above remain unchanged.
+          native = (Path('.github/workflows') / 'voce-sdk-release.yml').read_text()
+          header = native.split('\njobs:\n', 1)[0]
+          assert '  workflow_dispatch:\n' in header and 'pull_request' not in header
+          assert 'id-token: write' not in header
+          assert not re.search(r'^\s*contents:\s*write\s*$', native, re.M)
+          assert not re.search(r'\$\{\{\s*secrets\.', native)
+          assert not re.search(r'^\s*persist-credentials:\s*true\s*$', native, re.M)
+          for action in re.findall(r'^\s*(?:-\s*)?uses:\s*(\S+)', native, re.M):
+              assert re.fullmatch(r'[^@\s]+@[0-9a-f]{40}', action), action
+          jobs = dict(re.findall(r'^  ([a-z][a-z-]+):\n(.*?)(?=^  [a-z][a-z-]+:\n|\Z)', native.split('\njobs:\n', 1)[1], re.M | re.S))
+          assert set(jobs) == {'prepare-npm','prepare-pypi','publish-npm','publish-pypi','verify-npm','verify-pypi'}, jobs.keys()
+          for target in ('npm', 'pypi'):
+              prep, pub, verify = (jobs[f'{stage}-{target}'] for stage in ('prepare','publish','verify'))
+              for block in (prep,pub):
+                  assert "github.repository == 'voceassociation/github'" in block
+                  assert "github.ref == 'refs/heads/main'" in block
+                  assert 'github.ref_protected' in block
+                  assert "github.event_name == 'workflow_dispatch'" in block
+              assert 'test "$EXPECTED_SHA" = "$GITHUB_SHA"' in prep
+              assert 'required_reviewers' in prep and 'prevent_self_review' in prep
+              assert 'protected_branches' in prep
+              assert 'inputs.publish == true' in pub
+              assert f'    environment: sdk-{target}\n' in pub
+              assert f'    needs: prepare-{target}\n' in pub
+              assert 'actions/checkout@' not in pub
+              assert 'sha256sum -c SHA256SUMS' in pub
+              assert '    permissions:\n      id-token: write\n' in pub
+              assert 'id-token: write' not in prep + verify
+              assert '    permissions: {}\n' in verify
+          assert native.count('id-token: write') == 2
+          assert 'npm publish "release/dist/voce-quantum-sdk-$VERSION.tgz" --ignore-scripts --provenance --access public' in jobs['publish-npm']
+          assert 'pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086' in jobs['publish-pypi']
+          print('PASS native SDK registry-only publication boundary')
           PY

@@ -1,6 +1,6 @@
 {
   "name": "voce-quantum-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "type": "module",
   "license": "Apache-2.0",
@@ -12,7 +12,8 @@
     "./evaluate": "./voce_quantum_eval.mjs"
   },
   "scripts": {
-    "test": "node --test sdk.test.mjs"
+    "test": "node --test sdk.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage sdk.test.mjs"
   },
   "description": "Experimental local QAOA MaxCut research and teaching toolkit; no hardware or clinical validation.",
   "repository": {
@@ -29,7 +30,10 @@
     "LICENSE",
     "NOTICE",
     "CODE_OF_CONDUCT.md",
-    "SUPPORT.md"
+    "SUPPORT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
