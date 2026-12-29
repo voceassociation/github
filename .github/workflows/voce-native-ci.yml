@@ -45,6 +45,8 @@ jobs:
           node tests/health-agent.test.mjs
           node --test services/voce-platform/platform.test.mjs
           node --test integrations/autonomous-os/policy.test.mjs
+      - name: Validate Intelligence page discovery metadata
+        run: python3 -m unittest discover -s tests -p 'test_intelligence_discovery.py' -v
       - name: Validate registry manifest and package metadata
         run: |
           python3 - <<'PY'
