@@ -1,0 +1,19 @@
+# PULSE — technical indexability and Google index coverage
+
+## Public PULSE, existing workflow
+The hourly service monitor remains separate. At 04:37 UTC daily and by explicit main-branch manual dispatch, the same workflow runs a full, bounded public audit (all unique URLs in live sitemap trees plus source sitemap URLs). It verifies declared robots.txt sitemap roots, sitemap XML, HTTP errors/redirects, Googlebot robots rules, meta noindex, X-Robots-Tag, and canonical conflicts. Source-only URLs show a potential deployment/sitemap mismatch. Uses an honest VOCE audit user agent, no credentials, no external redirects, no automatic publication, three requests/second and eight workers. Limits or inventory failures produce an explicit incomplete report; non-HTML and unknown robots states are not asserted eligible. No additional paid service. Existing public Actions runners only. No claim that Googlebot receives identical responses, no JavaScript rendering or soft-404 inference.
+
+The `voce-pulse-indexability` artifact contains `pulse-indexability.json` with every audited URL and causes. Nonzero exit flags confirmed technical contradictions or an incomplete inventory. Canonical mismatch is a review item (duplicates should not necessarily be indexed). Never remove intentional noindex or access controls blindly. An eligible URL is **not** evidence of Google's index membership.
+
+## Private Google Search Console, operator lane
+Search Console's Page Indexing report supplies aggregate counts and example URLs, not a complete list of all Google-known URLs. Export each relevant exclusion reason (CSV with URL in first column) into a private location and optionally pass it with repeated `--extra-urls`. The union of audited public URLs and exported, allowlisted URLs is inspected individually. Query-bearing or external extras are excluded and counted, not silently called indexed. No website ownership verification bypass. Google URL Inspection describes Google's stored version, not Google's live fetch.
+
+Only use an authorized read-only OAuth access token for the VOCE Search Console property; keep the token out of Git, shell history, logs, artifacts, and chat. Obtain/refresh it in the private operator's credential mechanism and export as `GOOGLE_SEARCH_CONSOLE_ACCESS_TOKEN`. Use a persistent directory outside the checkout, with access limited to the operator. Example:
+```sh
+python3 pulse/google_index.py --technical-report /private/pulse-indexability.json \
+  --private-dir /private/voce-pulse --extra-urls /private/google-excluded.csv
+```
+For a URL-prefix property explicitly supply `--property https://voce.life/`.
+The script reserves tokens from a rolling local 24-hour request budget before each call, never exceeds 1000 attempts from one persistent state per 24 hours, waits one second between calls, stops on API errors, and prioritizes never-inspected then oldest URLs. Coordinate with all other consumers of the Google property-wide quota. Run daily with the same private state directory and a refreshed access token. A few thousand pages require multiple days; no guarantee on the duration if quotas/auth change. The JSON output explicitly distinguishes indexed, not indexed, unknown, not inspected, and stale (>7 days), with Google's reasons and canonical choices. The private report includes a separate nonindexed list and unverified list. No credential or private inspection evidence is submitted by the public Actions job; the operator script refuses to run in GitHub Actions. Its activation requires an authorized private runner and recurring OAuth refresh, not just merging this change. Never store private reports in a public artifact.
+
+References: https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect ; https://developers.google.com/webmaster-tools/limits ; https://support.google.com/webmasters/answer/7440203

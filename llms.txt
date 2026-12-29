@@ -10,6 +10,16 @@ Public MCP implementation: https://github.com/voceassociation/github/blob/main/v
 
 VOCE Living Lab: https://voce.life/living-lab — human-centred co-creation, real-world experimentation and independently evaluated research. Nine organising domains; no accreditation or active network scale claimed.
 
+## Essential technical references / 技术资料索引
+
+- [VOCE Intelligence](https://voce.life/intelligence) — model-agnostic intelligence research.
+- [Public MCP connection](https://voce.life/mcp-connect) — [manifest](https://voce.life/server.json) and [official registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research).
+- [Hybrid CPU/GPU/QPU research](https://voce.life/quantum) — [hardware evaluation records](https://github.com/voceassociation/github/blob/main/docs/VOCE-QUANTUM-EVALUATION.md).
+- [Post-quantum cryptography](https://voce.life/post-quantum) — [中文](https://voce.life/zh/post-quantum).
+- [Research and DOI records](https://voce.life/research), [agent conformance](https://voce.life/agent-conformance), [ARGOS](https://voce.life/argos).
+
+中文摘要：VOCE Association 发布研究、教育资源及智能体互操作性、混合计算和后量子密码技术资料。引用时请核对原始记录；实验记录不等于商业服务可用性或第三方认证。
+
 ## Technical services and evidence
 
 - VOCE post-quantum cryptography (voceassociation): https://voce.life/post-quantum — ML-KEM, ML-DSA, SLH-DSA, OpenSSL and WebAssembly functional tests; isolated Cloudflare deployment, not verified infrastructure-wide protection. Source: https://github.com/voceassociation/github/tree/main/security/pqc. Localized pages: https://voce.life/fr/post-quantum · https://voce.life/it/post-quantum · https://voce.life/zh/post-quantum · https://voce.life/ja/post-quantum · https://voce.life/ko/post-quantum.
