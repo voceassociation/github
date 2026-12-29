@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-29",
+  "registryId": "io.github.voceassociation/voce-research",
+  "publicProtocolVersion": "1.0.1",
+  "endpoint": "https://voce.life/mcp",
+  "transport": "streamable-http",
+  "authentication": "none",
+  "tools": [
+    {
+      "name": "search",
+      "arguments": [
+        "query"
+      ]
+    },
+    {
+      "name": "fetch",
+      "arguments": [
+        "id"
+      ]
+    }
+  ],
+  "readOnly": true,
+  "corpusLanguages": [
+    "en",
+    "fr",
+    "it"
+  ],
+  "selectedQueryAliasLanguages": [
+    "zh-Hans",
+    "zh-Hant",
+    "hi",
+    "ar",
+    "ja",
+    "ko"
+  ],
+  "quickstart": "https://voce.life/mcp-connect",
+  "recognition": "https://voce.life/global",
+  "directoryReferences": [
+    {
+      "name": "VerifyMCP",
+      "url": "https://verifymcp.io/servers/voceassociation-voce-research/voce"
+    },
+    {
+      "name": "AI Gate",
+      "url": "https://aigate.me/en/library/mcp/voce-public-research",
+      "note": "Registry-derived, not independently tested by AI Gate"
+    },
+    {
+      "name": "Glama",
+      "url": "https://glama.ai/mcp/connectors?query=VOCE%20Public%20Research"
+    }
+  ],
+  "note": "An informational discovery manifest, not a standard registry submission or vendor endorsement."
+}
