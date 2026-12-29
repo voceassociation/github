@@ -33,6 +33,7 @@ jobs:
           node tests/mcp-excellence-protocol.mjs
           node tests/mcp-excellence-fuzz.mjs
           node tests/mcp-excellence-auth.mjs
+          node tests/mcp-top10-tool-contract.mjs
       - name: Quantum SDK JavaScript and Python safety
         run: |
           node --test quantum-sdk/sdk.test.mjs
