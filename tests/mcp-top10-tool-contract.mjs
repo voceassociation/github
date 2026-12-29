@@ -1,7 +1,7 @@
 // Public MCP role contract. CI only: no production runtime dependency.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {TOOLS} from '../voce-public-mcp.mjs';
+import {TOOLS,handlePublicMcp} from '../voce-public-mcp.mjs';
 
 const canonical = value => Array.isArray(value) ? value.map(canonical) :
   value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k => [k, canonical(value[k])])) : value;
@@ -17,6 +17,13 @@ function verify(tools) {
   assert.deepEqual(canonical(ordered(tools)),canonical(ordered(expected)),'Public tool contract drift: explicit reviewed baseline update required');
 }
 verify(TOOLS);
+// Verify the actual wire contract for each supported revision, not only the export.
+const noAssets={ASSETS:{fetch(){throw Error('Discovery must not access assets');}}};
+for(const version of ['2025-03-26','2025-06-18','2025-11-25']){
+ const response=await handlePublicMcp(new Request('https://voce.life/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json','mcp-protocol-version':version},body:JSON.stringify({jsonrpc:'2.0',id:version,method:'tools/list',params:{}})}),noAssets);
+ assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+ const wire=await response.json();assert.equal(wire.id,version);assert.equal(wire.jsonrpc,'2.0');verify(wire.result.tools);
+}
 for (const mutate of [
  t=>t.push({...t[0],name:'write'}),
  t=>t[0].annotations.readOnlyHint=false,
@@ -27,4 +34,4 @@ for (const mutate of [
 ]) {
  const changed=structuredClone(TOOLS); mutate(changed); assert.throws(()=>verify(changed));
 }
-console.log(JSON.stringify({role:'public-anonymous',sha256:digest(ordered(TOOLS)),tools:ordered(TOOLS).map(t=>({name:t.name,sha256:digest(t)})),negativeTests:6},null,2));
+console.log(JSON.stringify({role:'public-anonymous',sha256:digest(ordered(TOOLS)),tools:ordered(TOOLS).map(t=>({name:t.name,sha256:digest(t)})),negativeTests:6,wireRevisions:3},null,2));
