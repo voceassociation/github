@@ -96,4 +96,3 @@ for(const worker of [baseline,candidate]){
  assert.deepEqual(calls,[['asset','/data/voce-index-registry.json']]);
 }
 console.log('PASS: '+c.length+' HTTP routes/status/header/body parity checks; 2 synthetic scheduled invocations (first registry failure observed via waitUntil); no live network, no production accounts.');
-

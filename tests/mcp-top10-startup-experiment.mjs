@@ -100,4 +100,3 @@ if(process.argv[2]==='--child'){
   console.log(JSON.stringify({scope:'Node ESM process import and first real local initialize; NOT workerd or network',node:process.version,routeComparisons:calls.length*2,scheduledVariants:3,report},null,2));
  }finally{await rm(folder,{recursive:true,force:true})}
 }
-
