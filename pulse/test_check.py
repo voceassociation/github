@@ -6,9 +6,10 @@ from check import check_service, mcp_valid, MAX_BODY
 
 
 class Response(io.BytesIO):
-    def __init__(self, data, status=200):
+    def __init__(self, data, status=200, content_type="application/json"):
         super().__init__(data)
         self.status = status
+        self.headers = {"Content-Type": content_type}
 
 
 class PulseTests(unittest.TestCase):
@@ -33,6 +34,20 @@ class PulseTests(unittest.TestCase):
         self.assertEqual(result['failure'], 'mcp-contract-mismatch')
         result = check_service(self.service, lambda *a, **k: Response(b'x' * (MAX_BODY + 1)))
         self.assertEqual(result['failure'], 'response-too-large')
+
+    def test_persistent_sse_stops_after_matching_event(self):
+        class Stream(Response):
+            def read(self, *args):
+                raise AssertionError('must not wait for stream EOF')
+        stream = Stream(b': heartbeat\n\ndata: {"jsonrpc":"2.0",\ndata: "id":1,"result":{"protocolVersion":"v","serverInfo":{"name":"ok"}}}\n\n', content_type='text/event-stream; charset=utf-8')
+        result = check_service(self.service, lambda *a, **k: stream)
+        self.assertTrue(result['verified'])
+
+    def test_sse_invalid_and_oversized(self):
+        bad = b'data: {"jsonrpc":"2.0","id":1,"error":{"code":-1}}\n\n'
+        response = lambda payload: Response(payload, content_type='text/event-stream')
+        self.assertEqual(check_service(self.service, lambda *a, **k: response(bad))['failure'], 'mcp-contract-mismatch')
+        self.assertEqual(check_service(self.service, lambda *a, **k: response(b'x' * (MAX_BODY + 1)))['failure'], 'response-too-large')
 
     def test_http_error_and_unsupported_probe(self):
         def fail(*args, **kwargs):
