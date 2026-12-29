@@ -47,6 +47,12 @@ jobs:
           node --test integrations/autonomous-os/policy.test.mjs
       - name: Validate Intelligence page discovery metadata
         run: python3 -m unittest discover -s tests -p 'test_intelligence_discovery.py' -v
+      - name: Reproduce internal site review bundle without publishing
+        run: |
+          python3 -m unittest discover -s tests -p 'test_site_review.py' -v
+          python3 scripts/voce_site_review.py --prepare "$RUNNER_TEMP/site-a.zip"
+          python3 scripts/voce_site_review.py --prepare "$RUNNER_TEMP/site-b.zip"
+          cmp "$RUNNER_TEMP/site-a.zip" "$RUNNER_TEMP/site-b.zip"
       - name: Validate registry manifest and package metadata
         run: |
           python3 - <<'PY'
