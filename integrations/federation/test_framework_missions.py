@@ -2,23 +2,23 @@ import copy
 import itertools
 import unittest
 
-from framework_missions import ROOT, authorize, canonical, digest, load_inputs, mission_batches, plan_for, qualify, snapshot_input
+from framework_missions import ROOT, STAGES, authorize, canonical, digest, load_inputs, mission_batches, plan_for, qualify, snapshot_input
 
 
 class FrameworkMissionsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.inputs = load_inputs()
-        cls.plans = [plan_for(10, 0, cls.inputs), plan_for(80, 10, cls.inputs), plan_for(800, 80, cls.inputs)]
+        cls.plans = [plan_for(stage, previous, cls.inputs) for stage, previous in STAGES.items()]
 
     def test_gated_distinct_assignments(self):
-        first, second, _ = self.plans
+        first = self.plans[0]
         all_items = list(itertools.chain.from_iterable(self.plans))
-        self.assertEqual([len(p) for p in self.plans], [10, 70, 720])
+        self.assertEqual([len(p) for p in self.plans], [10, 10, 20, 40, 80, 160, 320, 160])
         self.assertEqual(len({m["missionId"] for m in all_items}), 800)
         self.assertEqual(len({m["slotId"] for m in all_items}), 800)
         self.assertEqual(len({m["mission"] for m in all_items}), 800)
-        self.assertEqual(len({m["slotId"].split("--")[1] for m in first + second}), 80)
+        self.assertEqual(len({m["slotId"].split("--")[1] for m in all_items[:80]}), 80)
         self.assertEqual(len({m["slotId"].split("--")[0] for m in first}), 10)
         with self.assertRaises(ValueError):
             plan_for(800, 0, self.inputs)

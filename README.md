@@ -4,6 +4,8 @@ Independent public research, education and editorial infrastructure for health, 
 
 [Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive)
 
+Canonical digital identity: **voceassociation**. [Exact MCP implementation](voce-public-mcp.mjs) · [Production endpoint](https://voce.life/mcp).
+
 ## VOCE Public Research
 
 Canonical metadata for clients and directory maintainers: [Source repository](https://github.com/voceassociation/github) · [Manifest](https://github.com/voceassociation/github/blob/main/server.json) · [Documentation](https://voce.life/mcp-connect) · [Dated release history](https://github.com/voceassociation/github/blob/main/CHANGELOG.md) · [Licensing and rights notice](https://github.com/voceassociation/github/blob/main/LICENSE.md). Public access is not a general open-source license.
@@ -90,3 +92,7 @@ Production website source: `main` branch.
 - [LICENSE](LICENSE.md): explicit rights and component-specific licensing boundaries.
 - [Corpus rights](CORPUS_RIGHTS.txt): public discovery and citation conditions.
 - [MCP server manifest](server.json): version and canonical remote endpoint.
+
+## Post-quantum security research
+
+[Public documentation](https://voce.life/post-quantum) · [PQC implementation and migration gates](security/pqc/README.md) · [Functional tests and isolated deployment](https://github.com/voceassociation/github/actions/runs/49281731031). No claim of full-system quantum resistance.

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "status": "foundation-only",
+  "targetProfiles": 800,
+  "targetCountries": 157,
+  "additionalBudget": 0,
+  "pillars": [
+    {
+      "id": "runtime",
+      "gate": "authenticated distinct mission receipts and recovery",
+      "stageTargets": [
+        10,
+        80,
+        800
+      ]
+    },
+    {
+      "id": "router",
+      "gate": "verified provider quota and measured execution",
+      "default": "deny-unverified-provider"
+    },
+    {
+      "id": "memory",
+      "gate": "durable provenance and authorized data",
+      "privateDataInPublicRepo": false
+    },
+    {
+      "id": "business",
+      "gate": "accepted deliverable and authorized invoice",
+      "automaticContracting": false
+    },
+    {
+      "id": "evolution",
+      "gate": "reproducible benchmark and independent ARGOS review"
+    }
+  ],
+  "audit": {
+    "role": "ARGOS",
+    "readOnly": true
+  },
+  "productionClaims": false
+}

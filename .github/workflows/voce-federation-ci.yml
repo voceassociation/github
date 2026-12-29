@@ -12,29 +12,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - name: Check mission construction, failure handling and live-client protocol offline
         run: |
           python integrations/federation/test_framework_missions.py
-          node --test integrations/federation/live-client.test.mjs
-      - name: Verify three disjoint plans cover 800 configurations
+          node --test integrations/federation/live-client.test.mjs integrations/federation/business-client.test.mjs integrations/federation/business-index.test.mjs
+      - name: Verify eight disjoint stages cover 800 configurations
         shell: bash
         run: |
           set -euo pipefail
           previous=0
-          for stage in 10 80 800; do
+          for stage in 10 20 40 80 160 320 640 800; do
             export VOCE_STAGE="$stage" VOCE_PREVIOUS_STAGE="$previous"
             export VOCE_FEDERATION_DIR="$RUNNER_TEMP/voce-plans/$stage"
             mkdir -p "$VOCE_FEDERATION_DIR"
-            python integrations/federation/framework-pilot.py --plan
+            python integrations/federation/business-pilot.py --plan
             previous="$stage"
           done
           python - <<'PY'
@@ -43,7 +43,7 @@ jobs:
           from pathlib import Path
 
           seen_slots, seen_missions = set(), set()
-          for stage, delta in [(10, 10), (80, 70), (800, 720)]:
+          for stage, delta in [(10,10),(20,10),(40,20),(80,40),(160,80),(320,160),(640,320),(800,160)]:
               path = Path(os.environ["RUNNER_TEMP"]) / "voce-plans" / str(stage) / "voce-federation-plan.json"
               plan = json.loads(path.read_text())
               slots = {row["slotId"] for row in plan}

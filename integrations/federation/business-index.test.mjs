@@ -17,7 +17,7 @@ test("review index requires 800 distinct and attributable product/lease pairs", 
   await write("data/voce-global-agent-network.json", {cohorts, profileIds});
   let previousStage = 0;
   let lastFile, lastProof;
-  for (const stage of [10, 80, 800]) {
+  for (const stage of [10,20,40,80,160,320,640,800]) {
     const directory = "federation-stages/" + stage;
     await mkdir(join(root, directory), {recursive: true});
     const missions = [], leaseProofs = [], deliverables = {};
@@ -30,7 +30,7 @@ test("review index requires 800 distinct and attributable product/lease pairs", 
       deliverables[missionId] = {cohort, profile, profileSource: "https://example.org/catalog", businessCategory: "provider-qualification"};
     }
     lastFile = directory + "/voce-federation-production-proof.json";
-    lastProof = {stage, previousStage, runId: "1", missions, leaseProofs, failures: []};
+    lastProof = {stage, previousStage, runId: "1", missions, leaseProofs, failures: [], completed:true, verifiedPersistentReceipts:missions.length};
     await write(lastFile, lastProof);
     await write(directory + "/voce-federation-deliverables.json", deliverables);
     previousStage = stage;

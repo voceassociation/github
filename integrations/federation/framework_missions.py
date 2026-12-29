@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SERIES = "regional-provider-qualification-v1"
-STAGES = {10: 0, 80: 10, 800: 80}
+STAGES = {10: 0, 20: 10, 40: 20, 80: 40, 160: 80, 320: 160, 640: 320, 800: 640}
 BATCH_LIMIT = 10
 CAPACITY_LIMIT = 800
 

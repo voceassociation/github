@@ -1,0 +1,4 @@
+# Security floors derived from GitHub Actions run 49510436178.
+# orjson has no fixed version in that report; do not suppress its advisories.
+filelock>=4.3.0
+setuptools>=84.1.0

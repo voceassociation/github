@@ -2,7 +2,25 @@
 
 A dependency-free JavaScript reference toolkit for small QAOA MaxCut evaluations and portable OpenQASM 2.0 circuit generation. Part of VOCE's research programme: https://voce.life/quantum.
 
-## Experimental native Qiskit integration
+## Python SDK v0.2.0 (release candidate)
+
+The installable Python package implements weighted MaxCut with configurable QAOA depth, native SciPy optimization and injectable Qiskit V2 primitives. There is no fixed eight-vertex limit; available memory and backend capacity constrain problem size. The exhaustive classical reference is optional and separately limited.
+
+```sh
+cd quantum-sdk
+python -m pip install '.[runtime,test]'
+python -m pytest tests -v
+```
+
+```python
+from voce_quantum import solve
+result = solve(3, [(0,1,2.0),(1,2,3.0)], reps=2, baseline=True)
+print(result["best_cut"], result["best_score"], result["exact_optimum"])
+```
+
+See [Qiskit workflow and API guide](QISKIT_WORKFLOW.md) for local and IBM Runtime simulation examples. Python v0.2.0 is a source-installable release candidate, not yet a published PyPI release. No physical QPU execution or quantum advantage is claimed.
+
+## Legacy Python reference (v0.1 integration)
 
 A research/educational application for unweighted MaxCut graphs of 2–8 vertices, not a production-ready biomedical SDK. The Python module exposes circuit construction, exact classical optimization and local Qiskit statevector evaluation.
 
@@ -14,6 +32,14 @@ python -c 'from voce_qiskit import evaluate; print(evaluate(3, [(0,1),(1,2)], .3
 ```
 
 The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
+
+## Install the published JavaScript SDK
+
+```sh
+npm install voce-quantum-sdk@0.1.0
+```
+
+The npm package exposes the JavaScript gateway and evaluator; the Python integration and repository test suite remain available from source.
 
 ## Run the original JavaScript reference
 
@@ -28,14 +54,15 @@ node voce_quantum_gateway.mjs local-cpu example.json
 
 The reference evaluator uses an ideal CPU state-vector simulator for 2–8 vertices and compares the result with an exhaustive classical optimum. The gateway exports a portable circuit and can describe candidate providers; it does not submit to hardware. No clinical validation, hardware execution or quantum advantage is claimed by this SDK.
 
-The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The input is a small public or synthetic unweighted graph, not a patient record. See the validation rules in the source.
+The JavaScript reference uses only Node.js built-ins; the Python integration uses Qiskit and IBM Runtime. The input is a small public or synthetic unweighted graph, not a patient record. Both legacy reference implementations accept 2–8 vertices and 1–28 unique undirected edges, with integer endpoints in the vertex range and no self-loops. JavaScript accepts only own graph fields `dataClass`, `vertices`, and `edges`; CLI input must be a regular JSON file of at most 8192 bytes. The Python adapter accepts lists or tuples of endpoint pairs and finite integer or floating-point angles (including the derived RX angle); invalid inputs raise ValueError. This bounds the local simulation only, not arbitrary caller code or physical hardware. The v0.2 Python package additionally supports weighted graphs; its scaling limits and validation rules are described above.
 
 ## Scope and licence
 
 Apache-2.0 applies only to the standalone files in this directory, as released by VOCE Association. The software is copied from the association's existing public research reference implementation; no corpus, publications, patient data, credentials or third-party SDKs are included. Other repository files, VOCE trademarks and the scientific/editorial corpus are not relicensed. See LICENSE, NOTICE and ../CORPUS_RIGHTS.txt.
 
-Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quantum_gateway.mjs at commit 7e02f04a610ed795672947723f6e9631a7bedc2e. SPDX headers added; package metadata, example and tests are new. This is a source distribution, not an npm publication.
+Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quantum_gateway.mjs at commit 7e02f04a610ed795672947723f6e9631a7bedc2e. SPDX headers added; package metadata, example and tests are new. The JavaScript SDK is also publicly distributed as [voce-quantum-sdk@0.1.0](https://www.npmjs.com/package/voce-quantum-sdk/v/0.1.0). The npm registry lists VOCE as maintainer; the package does not include the Python integration or proprietary corpus.
 
 ## Community
 
-[Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
+[Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
+

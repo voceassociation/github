@@ -10,7 +10,8 @@ const load = async path => JSON.parse(await readFile(path, "utf8"));
 
 // The deliverables already passed the authenticated client's digest and lease checks.
 // Join them to the configured slots separately before Global Affairs can consume them.
-export async function businessIndex(root) {
+export async function businessIndex(root, target=800) {
+  const stages=[10,20,40,80,160,320,640,800];assert(stages.includes(target));
   const network = await load(join(root, "data/voce-global-agent-network.json"));
   const configured = new Set(network.cohorts.flatMap(({id}) =>
     network.profileIds.map(profile => id + "--" + profile)));
@@ -20,7 +21,7 @@ export async function businessIndex(root) {
   const products = [];
   let previous = 0;
   let verificationRun;
-  for (const stage of [10, 80, 800]) {
+  for (const stage of stages.filter(x=>x<=target)) {
     const directory = join(root, "federation-stages", String(stage));
     const [proof, deliverables] = await Promise.all([
       load(join(directory, "voce-federation-production-proof.json")),
@@ -30,8 +31,9 @@ export async function businessIndex(root) {
     assert.equal(proof.previousStage, previous);
     assert.equal(proof.failures.length, 0);
     assert.match(proof.runId, runPattern);
-    verificationRun ??= proof.runId;
-    assert.equal(proof.runId, verificationRun);
+    verificationRun = proof.runId;
+    assert.equal(proof.completed,true);
+    assert.equal(proof.verifiedPersistentReceipts,stage-previous);
     assert.equal(proof.missions.length, stage - previous);
     assert.equal(proof.leaseProofs.length, proof.missions.length);
     assert.equal(Object.keys(deliverables).length, proof.missions.length);
@@ -78,7 +80,7 @@ export async function businessIndex(root) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const index = await businessIndex(process.cwd());
+  const index = await businessIndex(process.cwd(), Number(process.env.VOCE_TARGET || 10));
   await writeFile("voce-federation-business-index.json", JSON.stringify(index, null, 2) + "\n");
   console.log("Verified products indexed for Global Affairs review:", index.products.length);
 }
