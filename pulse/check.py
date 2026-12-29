@@ -30,6 +30,37 @@ def mcp_valid(body):
     return False
 
 
+def read_mcp_response(response):
+    """Read one complete SSE event without waiting for a persistent stream to close."""
+    content_type = response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower()
+    if content_type != 'text/event-stream':
+        body = response.read(MAX_BODY + 1)
+        return 'response-too-large' if len(body) > MAX_BODY else (None if mcp_valid(body) else 'mcp-contract-mismatch')
+    size = 0
+    data = []
+    while True:
+        line = response.readline(MAX_BODY + 1)
+        size += len(line)
+        if size > MAX_BODY:
+            return 'response-too-large'
+        if not line:
+            return 'mcp-contract-mismatch'
+        line = line.rstrip(b'\r\n')
+        if not line:
+            if data:
+                body = b'\n'.join(data)
+                try:
+                    obj = json.loads(body)
+                except (ValueError, UnicodeDecodeError):
+                    data = []
+                    continue
+                if isinstance(obj, dict) and obj.get('id') == 1:
+                    return None if mcp_valid(body) else 'mcp-contract-mismatch'
+            data = []
+        elif line.startswith(b'data:'):
+            data.append(line[5:].removeprefix(b' '))
+
+
 def check_service(service, opener=urllib.request.urlopen):
     result = {'id': service['id'], 'url': service['url'], 'verified': False,
               'http_status': None, 'failure': None}
@@ -51,13 +82,8 @@ def check_service(service, opener=urllib.request.urlopen):
             if not 200 <= response.status < 300:
                 result['failure'] = 'http-status'
             elif data:
-                body = response.read(MAX_BODY + 1)
-                if len(body) > MAX_BODY:
-                    result['failure'] = 'response-too-large'
-                elif mcp_valid(body):
-                    result['verified'] = True
-                else:
-                    result['failure'] = 'mcp-contract-mismatch'
+                result['failure'] = read_mcp_response(response)
+                result['verified'] = result['failure'] is None
             else:
                 result['verified'] = True
     except urllib.error.HTTPError as exc:
