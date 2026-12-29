@@ -51,7 +51,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.24.0'
-          package-manager-cache: false
       - name: Bind unchanged inventory and exact page bytes
         run: |
           set -euo pipefail
@@ -60,7 +59,7 @@ jobs:
           python3 scripts/voce_site_review.py --prepare "$RUNNER_TEMP/pages.zip"
           node scripts/voce-site-manifest.mjs baseline-site "$RUNNER_TEMP"
           cd "$RUNNER_TEMP"
-          echo "cdfc16c8e52a7456c5b9cefeadae7d41ba8e85cd0aea85e3ad42c1213c1fe782  plan.json" | sha256sum -c -
+          echo "dd8ea37a54f23a0ec064a5213af0601d5e2f42b5702315dea5b11b489f916c5b  plan.json" | sha256sum -c -
           {
             echo "### Independent review for the three Intelligence pages"
             echo "Source $GITHUB_SHA. No provider operation by GitHub Actions."
@@ -84,4 +83,4 @@ jobs:
           set -euo pipefail
           test "$GITHUB_RUN_ATTEMPT" = 1
           echo "Approval only. Check the protected review history and live baseline before publication." >> "$GITHUB_STEP_SUMMARY"
-          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA plan=cdfc16c8e52a7456c5b9cefeadae7d41ba8e85cd0aea85e3ad42c1213c1fe782" >> "$GITHUB_STEP_SUMMARY"
+          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA plan=dd8ea37a54f23a0ec064a5213af0601d5e2f42b5702315dea5b11b489f916c5b" >> "$GITHUB_STEP_SUMMARY"

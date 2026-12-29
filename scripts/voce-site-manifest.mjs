@@ -75,6 +75,10 @@ const plan = {
   baselineCommit:'d7a5be47cb9424c27e443e773205d1ead2e52e3c',
   baselineDeployment:'b87d37b9-2d25-4251-9c5c-46353ad02ef1',
   baselineVersion:'3cba7972-6729-4899-b60d-f93171abb72a',
+  inheritedModules:{
+    'art-vault-shared-entry.js':'759800bac600454268120add3d4497d46ded37d4e5cc3c27d9cd215338665e11',
+    '_headers':sha(readFileSync(join(root,'_headers')))
+  },
   total:names.length, unchanged:names.length-changes.length, changes,
   manifestSHA256:hashes, inventorySHA256:inventories
 };
