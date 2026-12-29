@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'tests/mcp-top10-transport-probe.mjs'
+      - 'tests/mcp-top10-tool-contract.mjs'
+      - 'voce-public-mcp.mjs'
       - '.github/workflows/mcp-top10-bounded-transport.yml'
 
 permissions:
@@ -33,6 +35,8 @@ jobs:
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$PR_HEAD"
           node --version
+      - name: Verify public tool contract and negative cases
+        run: node tests/mcp-top10-tool-contract.mjs
       - name: Verify loopback fixture
         run: node tests/mcp-top10-transport-probe.mjs --self-test
       - name: Bounded production discovery baseline (unknown runner geography)
