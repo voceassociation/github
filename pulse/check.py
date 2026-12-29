@@ -1,6 +1,7 @@
 """Bounded synthetic health checks; one observation is not an availability SLO."""
 import datetime
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -61,6 +62,16 @@ def read_mcp_response(response):
             data.append(line[5:].removeprefix(b' '))
 
 
+def edge_metadata(headers):
+    """Return only bounded Cloudflare response metadata, never the request identifier."""
+    ray = headers.get('CF-Ray', '')
+    match = re.fullmatch(r'[0-9a-fA-F]{16,32}-([A-Z]{3})', ray)
+    cache = headers.get('CF-Cache-Status', '').upper()
+    allowed = {'HIT', 'MISS', 'BYPASS', 'DYNAMIC', 'EXPIRED', 'STALE', 'UPDATING', 'REVALIDATED'}
+    return {'cloudflare_edge_code': match.group(1) if match else None,
+            'cache_status': cache if cache in allowed else None}
+
+
 def check_service(service, opener=urllib.request.urlopen):
     result = {'id': service['id'], 'url': service['url'], 'verified': False,
               'http_status': None, 'failure': None}
@@ -79,6 +90,7 @@ def check_service(service, opener=urllib.request.urlopen):
         request = urllib.request.Request(service['url'], data=data, headers=headers)
         with opener(request, timeout=15) as response:
             result['http_status'] = response.status
+            result['edge'] = edge_metadata(response.headers)
             if not 200 <= response.status < 300:
                 result['failure'] = 'http-status'
             elif data:
@@ -108,7 +120,8 @@ def main():
               'observation': {'vantage': 'single GitHub Actions runner; region unknown',
                               'expected': len(services), 'observed': len(results),
                               'successful': sum(r['verified'] for r in results),
-                              'latency': 'one end-to-end request per service, not p95 or uptime'},
+                              'latency': 'one end-to-end request per service, not p95 or uptime',
+                              'edge_scope': 'Cloudflare response edge code only; not user location or global coverage'},
               'note': 'Service checks do not establish third-party agent integration or activity.'}
     Path('pulse-report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))

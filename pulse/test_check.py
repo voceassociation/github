@@ -2,7 +2,7 @@ import io
 import json
 import unittest
 import urllib.error
-from check import check_service, mcp_valid, MAX_BODY
+from check import check_service, mcp_valid, edge_metadata, MAX_BODY
 
 
 class Response(io.BytesIO):
@@ -48,6 +48,13 @@ class PulseTests(unittest.TestCase):
         response = lambda payload: Response(payload, content_type='text/event-stream')
         self.assertEqual(check_service(self.service, lambda *a, **k: response(bad))['failure'], 'mcp-contract-mismatch')
         self.assertEqual(check_service(self.service, lambda *a, **k: response(b'x' * (MAX_BODY + 1)))['failure'], 'response-too-large')
+
+    def test_edge_metadata_is_bounded_and_does_not_include_request_id(self):
+        headers = {'CF-Ray': 'a1b2c3d4e5f67890-LHR', 'CF-Cache-Status': 'HIT'}
+        self.assertEqual(edge_metadata(headers), {'cloudflare_edge_code': 'LHR', 'cache_status': 'HIT'})
+        self.assertEqual(edge_metadata({'CF-Ray': 'untrusted-LHR', 'CF-Cache-Status': 'arbitrary'}),
+                         {'cloudflare_edge_code': None, 'cache_status': None})
+        self.assertEqual(edge_metadata({}), {'cloudflare_edge_code': None, 'cache_status': None})
 
     def test_http_error_and_unsupported_probe(self):
         def fail(*args, **kwargs):
