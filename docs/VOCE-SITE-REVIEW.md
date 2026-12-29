@@ -51,3 +51,34 @@ services. The HTML check tests selected public markers, not byte identity, as
 the Worker transforms responses. On failure stop promotion, record the observed
 version and use the separately authorized rollback procedure. Verify the prior
 version and responses again. Never infer external indexing from an HTTP check.
+
+## December 2026 Intelligence release
+
+The manual **VOCE Intelligence site release review** workflow binds the historical
+source of build 49325290-18e4-46bb-acff-8cc0ba7291b9 to the approved three page
+hashes. Its prebuild changed only the excluded art-vault-worker.js. Preserve the
+live compiled Worker including that patch. The pinned manifest covers 2,873
+static files. A separate SHA-256 inventory binds the original bytes alongside
+the provider hashes. Any new inventory or change to the pages needs a new review.
+
+Use the exact reviewed main commit, successful native push CI and a fresh run.
+The protected environment is voce-site-production. Require independent approval
+for this one release and immediate recovery to version 791 on regression.
+A successful PR run, a preparation-only run or a skipped review cannot authorize
+publication. The review job deliberately creates no GitHub deployment or cloud
+credential. The external operator must verify the workflow ID, run ID, protected
+branch tip, approved history and both job conclusions directly on GitHub. Expire
+after 30 minutes from approval. Never reuse a decision, including after an
+ambiguous response. Record the provider deployment ID and verify before retrying.
+
+The existing authenticated Cloudflare publisher must compare the exact active
+deployment and latest version with the reviewed plan. Stop if either differs,
+the historical inventory cannot be confirmed, or another update is in flight.
+Use the complete candidate manifest. Stop if any unreviewed hash is requested.
+Inherit the existing modules and settings unchanged, create a non-live version
+first, and compare bindings, asset configuration, code and headers to baseline.
+Verify the three pages on preview before activation. Recheck baseline and
+approval immediately before promotion. Record the active version separately
+from GitHub approval and run the production checks above. On regression, only
+recover the specified baseline while this exact replacement remains active.
+No activation of operator integrations or customer operations is covered.
