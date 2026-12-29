@@ -2,9 +2,15 @@
 
 A dependency-free JavaScript reference toolkit for small QAOA MaxCut evaluations and portable OpenQASM 2.0 circuit generation. Part of VOCE's research programme: https://voce.life/quantum.
 
-## Python SDK v0.2.0 (release candidate)
+## Install the published Python SDK v0.2.0
 
 The installable Python package implements weighted MaxCut with configurable QAOA depth, native SciPy optimization and injectable Qiskit V2 primitives. There is no fixed eight-vertex limit; available memory and backend capacity constrain problem size. The exhaustive classical reference is optional and separately limited.
+
+```sh
+python -m pip install voce-quantum==0.2.0
+```
+
+For development from source:
 
 ```sh
 cd quantum-sdk
@@ -18,7 +24,7 @@ result = solve(3, [(0,1,2.0),(1,2,3.0)], reps=2, baseline=True)
 print(result["best_cut"], result["best_score"], result["exact_optimum"])
 ```
 
-See [Qiskit workflow and API guide](QISKIT_WORKFLOW.md) for local and IBM Runtime simulation examples. Python v0.2.0 is a source-installable release candidate, not yet a published PyPI release. No physical QPU execution or quantum advantage is claimed.
+See [Qiskit workflow and API guide](QISKIT_WORKFLOW.md) for local and IBM Runtime simulation examples. [Python v0.2.0 is published on PyPI](https://pypi.org/project/voce-quantum/0.2.0/); native publication and clean-install verification succeeded in [run 52364787140](https://github.com/voceassociation/github/actions/runs/52364787140). No physical QPU execution or quantum advantage is claimed.
 
 ## Legacy Python reference (v0.1 integration)
 
@@ -39,7 +45,7 @@ The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV
 npm install voce-quantum-sdk@0.1.0
 ```
 
-The npm package exposes the JavaScript gateway and evaluator; the Python integration and repository test suite remain available from source.
+The npm package exposes the JavaScript gateway and evaluator. Its version is independent of Python; check [npm](https://www.npmjs.com/package/voce-quantum-sdk) for the current release. A source version alone is not proof of publication. The Python package is available separately on PyPI.
 
 ## Run the original JavaScript reference
 
@@ -61,6 +67,12 @@ The JavaScript reference uses only Node.js built-ins; the Python integration use
 Apache-2.0 applies only to the standalone files in this directory, as released by VOCE Association. The software is copied from the association's existing public research reference implementation; no corpus, publications, patient data, credentials or third-party SDKs are included. Other repository files, VOCE trademarks and the scientific/editorial corpus are not relicensed. See LICENSE, NOTICE and ../CORPUS_RIGHTS.txt.
 
 Source provenance: original scripts/voce_quantum_eval.mjs and scripts/voce_quantum_gateway.mjs at commit 7e02f04a610ed795672947723f6e9631a7bedc2e. SPDX headers added; package metadata, example and tests are new. The JavaScript SDK is also publicly distributed as [voce-quantum-sdk@0.1.0](https://www.npmjs.com/package/voce-quantum-sdk/v/0.1.0). The npm registry lists VOCE as maintainer; the package does not include the Python integration or proprietary corpus.
+
+## Discover and cite
+
+[Research page](https://voce.life/quantum) · [Source](https://github.com/voceassociation/github/tree/main/quantum-sdk) · [PyPI](https://pypi.org/project/voce-quantum/) · [npm](https://www.npmjs.com/package/voce-quantum-sdk) · [Hugging Face demo](https://huggingface.co/spaces/Voceassociation/voce-global-intelligence).
+
+Cite the exact release and source commit. See [benchmark methodology](GLOBAL_BENCHMARKS.md), [Python API](QISKIT_WORKFLOW.md) and [changelog](CHANGELOG.md). Registry listings do not establish a comparative rank.
 
 ## Community
 

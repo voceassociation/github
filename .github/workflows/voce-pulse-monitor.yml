@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s pulse -p 'test_indexability.py' -v
+      - run: python3 -m unittest discover -s pulse -p 'test_*.py' -v
   pulse:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || github.event.schedule == '17 * * * *')
     runs-on: ubuntu-latest

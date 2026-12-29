@@ -37,5 +37,17 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "keywords": [
+    "quantum-computing",
+    "quantum-optimization",
+    "qaoa",
+    "maxcut",
+    "openqasm",
+    "simulation",
+    "research"
+  ],
+  "bugs": {
+    "url": "https://github.com/voceassociation/github/issues"
   }
 }
