@@ -1,6 +1,21 @@
 name: VOCE Federation — live production receipts
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Choose legacy control or bounded business missions'
+        type: choice
+        options: [legacy, business]
+        default: legacy
+      target:
+        description: 'Cumulative business configuration cap (start with 10)'
+        type: choice
+        options: ['10','20','40','80','160','320','640','800']
+        default: '10'
+      resume_run:
+        description: 'Optional earlier business workflow run ID for verified continuation'
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -8,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   live:
-    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main'
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.mode == 'legacy'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     permissions:
@@ -46,4 +61,65 @@ jobs:
           path: |
             voce-federation-receipts.json
             voce-federation-production-proof.json
+          retention-days: 7
+
+  business:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.mode == 'business'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    steps:
+      - name: Verify existing cost gate
+        env:
+          VOCE_FEDERATION_COST_GATE: ${{ vars.VOCE_FEDERATION_COST_GATE }}
+        run: test "$VOCE_FEDERATION_COST_GATE" = verified
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Offline regression checks before execution
+        run: |
+          python integrations/federation/test_framework_missions.py
+          node --test integrations/federation/live-client.test.mjs integrations/federation/business-client.test.mjs integrations/federation/business-index.test.mjs
+      - name: Retrieve prior evidence from this workflow only
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_RUN: ${{ inputs.resume_run }}
+        run: |
+          set -euo pipefail
+          [[ "$PRIOR_RUN" =~ ^[0-9]{1,20}$ ]]
+          gh run view "$PRIOR_RUN" --repo "$GITHUB_REPOSITORY" --json workflowName,headBranch,event --jq '.workflowName == "VOCE Federation — live production receipts" and .headBranch == "main" and .event == "workflow_dispatch"' | grep -Fx true
+          gh run download "$PRIOR_RUN" --repo "$GITHUB_REPOSITORY" --name voce-federation-business-evidence --dir resume
+      - name: Install existing CPU-only tool runtimes
+        run: python -m pip install 'smolagents==1.22.0' 'agentscope==2.0.4' 'mcp>=1.12,<2'
+      - name: Run bounded batches with durable proof
+        env:
+          VOCE_TARGET: ${{ inputs.target }}
+          VOCE_RESUME_DIR: ${{ inputs.resume_run != '' && 'resume' || '' }}
+          VOCE_FEDERATION_COST_GATE: ${{ vars.VOCE_FEDERATION_COST_GATE }}
+        run: |
+          node integrations/federation/business-client.mjs
+          node integrations/federation/business-index.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('federation-stages/**/voce-federation-plan.json') != ''
+        with:
+          name: voce-federation-business-evidence
+          path: federation-stages/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: voce-federation-business-index
+          path: voce-federation-business-index.json
+          if-no-files-found: error
           retention-days: 7

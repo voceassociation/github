@@ -73,7 +73,7 @@ jobs:
         if: always()
         run: node scripts/mcp-boternity-rank.mjs --self-test
 
-      - name: Track BOTERNITY top 30 independently of gateway health
+      - name: Track BOTERNITY Top 10 and Top 30 milestone independently of gateway health
         if: always()
         continue-on-error: true
         run: node scripts/mcp-boternity-rank.mjs
