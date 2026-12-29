@@ -40,6 +40,16 @@ function publicURL(s){
 }
 const preparedTitles=new WeakMap();
 const preparedIds=new WeakMap();
+// Fixed public topics only: never retain arbitrary client queries or request identifiers.
+// The WeakMap is tied to the validated index snapshot, so reloads cannot serve old hits.
+const publicSearchResults=new WeakMap();
+const publicQueryKeys=new Set([
+ 'agent identity','agent permissions','ai governance','post quantum cryptography',
+ 'quantum computing','hybrid cpu gpu qpu','open benchmark','intelligence api',
+ 'scientific publications','medical research','education courses','intellectual capital',
+ 'oncology','genomics','rehabilitation robotics','cognition','post saas mcp',
+ 'retinal screening','mammographie dxa','esoscheletri','oncologie'
+].map(q=>words(indexedQuery(q)).join(' ')));
 function findRecord(records,id){
  let index=preparedIds.get(records);
  if(!index){index=new Map();for(const r of records)if(!index.has(r.id))index.set(r.id,r);preparedIds.set(records,index);}
@@ -61,18 +71,33 @@ const result=x=>({content:[{type:'text',text:JSON.stringify(x)}],structuredConte
 const toolError=message=>({isError:true,content:[{type:'text',text:message}]});
 function searchRecords(records,query){
  const tokens=words(indexedQuery(query));if(!tokens.length)return [];
+ // The key is used for lookup only; write exclusively under the fixed public vocabulary.
+ const key=tokens.join(' ');
+ const known=publicQueryKeys.has(key);
+ let cache;
+ if(known){
+   cache=publicSearchResults.get(records);
+   if(!cache){cache=new Map();publicSearchResults.set(records,cache);}
+   if(cache.has(key))return cache.get(key);
+ }
  const scored=[];
- const compare=(a,b)=>b.score-a.score||String(b.x.date||'').localeCompare(String(a.x.date||''))||a.x.id.localeCompare(b.x.id);
+ const minimum=Math.min(2,Math.ceil(tokens.length/2));
+ const weights=tokens.map(t=>t.length>=4?3:1);
+ const ceiling=5*tokens.length;
+ const compare=(a,b)=>b.score-a.score||b.date.localeCompare(a.date)||a.x.id.localeCompare(b.x.id);
  for(const x of records){
    const keys=x.keywords;
    let score=0,matched=0;
-   for(const t of tokens){if(keys.includes(t)){matched++;score+=t.length>=4?3:1}}
-   if(!matched||matched<Math.min(2,Math.ceil(tokens.length/2)))continue;
+   for(let i=0;i<tokens.length;i++){if(keys.includes(tokens[i])){matched++;score+=weights[i]}}
+   if(matched<minimum)continue;
+   if(x.kind==='topic-overview')score+=4;
+   // Strict score bound only: never prune equal scores, whose date/ID may win.
+   if(scored.length===LIMIT&&score+ceiling<scored[LIMIT-1].score)continue;
    let title=preparedTitles.get(x);
    if(title===undefined){title=normalize(x.title);preparedTitles.set(x,title);}
    for(const t of tokens){if(title.includes(t))score+=5}
-   if(x.kind==='topic-overview')score+=4;
-   const candidate={x,score};
+   if(scored.length===LIMIT&&score<scored[LIMIT-1].score)continue;
+   const candidate={x,score,date:String(x.date||'')};
    // Maintain only the best unique citation URLs, preserving stable tie ordering.
    if(scored.length===LIMIT&&compare(candidate,scored[LIMIT-1])>=0)continue;
    const duplicate=scored.findIndex(item=>item.x.url===x.url);
@@ -82,14 +107,22 @@ function searchRecords(records,query){
    scored.splice(position,0,candidate);
    if(scored.length>LIMIT)scored.pop();
  }
- return scored.map(({x})=>({id:x.id,title:x.title,url:x.url}));
+ const hits=scored.map(({x})=>({id:x.id,title:x.title,url:x.url}));
+ if(known)cache.set(key,hits);
+ return hits;
 }
-function headers(origin,secure){
+function buildHeaders(origin,secure){
  const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','x-voce-mcp-version':'1.0.1','vary':'Origin'};
  // HSTS on HTTPS only; no subdomain or preload policy is asserted.
  if(secure)h['strict-transport-security']='max-age=31536000';
  if(origin&&ORIGINS.has(origin)){h['access-control-allow-origin']=origin;h['access-control-allow-methods']='POST, GET, OPTIONS';h['access-control-allow-headers']='Content-Type, Accept, MCP-Protocol-Version';}
- return h
+ return Object.freeze(h)
+}
+// Only fixed allowlisted response header templates are shared; no request data is cached.
+const headerTemplates=new Map([false,true].map(secure=>[secure,new Map([null,...ORIGINS].map(origin=>[origin,buildHeaders(origin,secure)]))]));
+function headers(origin,secure){
+ const templates=headerTemplates.get(secure);
+ return templates.get(origin)||templates.get(null);
 }
 const reply=(body,status,h)=>new Response(body===null?null:JSON.stringify(body),{status,headers:h});
 const fault=(id,code,message,status,h)=>reply({jsonrpc:'2.0',id,error:{code,message}},status,h);
@@ -101,7 +134,7 @@ async function readLimited(request){
  try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>MAX_BODY){await reader.cancel();throw Error('too-large')}s+=decoder.decode(value,{stream:true})}s+=decoder.decode();return JSON.parse(s)}finally{reader.releaseLock()}
 }
 export async function handlePublicMcp(request,env){
- const origin=request.headers.get('origin'),h=headers(origin,new URL(request.url).protocol==='https:');
+ const origin=request.headers.get('origin'),h=headers(origin,request.url.startsWith('https://'));
  if(origin&&!ORIGINS.has(origin))return fault(null,-32600,'Origin not allowed',403,h);
  if(request.method==='OPTIONS')return reply(null,204,h);
  if(request.method!=='POST')return reply(null,405,{...h,allow:'POST, GET, OPTIONS'});
@@ -120,7 +153,7 @@ export async function handlePublicMcp(request,env){
    if(!plain(p)||typeof p.protocolVersion!=='string')return fault(id,-32602,'Missing protocol version',200,h);
    return discovery(initJSON.get(p.protocolVersion)??initJSON.get(LATEST));
  }
- if(m.method==='ping')return ok({});
+ if(m.method==='ping')return discovery('{}');
  if(m.method==='tools/list')return discovery(toolListJSON);
  if(m.method==='tools/call'){
    if(!plain(p)||typeof p.name!=='string'||!plain(p.arguments))return fault(id,-32602,'Invalid tool arguments',200,h);

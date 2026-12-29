@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { routeTask, localAdapter } from '../../scripts/voce_agent_router.mjs';
 
-export const families = ['ibm', 'qwen', 'mistral', 'tencent', 'sarvam'];
+export const families = Object.freeze(['ibm', 'qwen', 'mistral', 'tencent', 'sarvam', 'zai', 'kimi']);
 const sha = x => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const backends = ['cpu','cuda','rocm','metal'];
 const supportedLanguages = ['en','fr','zh','hi'];
@@ -39,11 +39,21 @@ export function validateInventory(rows) {
   return rows;
 }
 
+// Bound data read from even an authorised loopback service. No unbounded JSON allocation.
+async function boundedJSON(response, limit=262144) {
+  if(!response.body)throw Error('Missing local response body');
+  const reader=response.body.getReader();let bytes=0;const chunks=[];
+  try {while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;
+    if(bytes>limit){await reader.cancel();throw Error('Local response too large');}chunks.push(value);}}
+  finally{reader.releaseLock();}
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
 export async function checkListed(w, fetchFn=fetch) {
   try {
     const response = await fetchFn('http://127.0.0.1:'+w.port+'/v1/models', {signal:AbortSignal.timeout(3000),redirect:'error'});
-    if (!response.ok) return false;
-    return (await response.json()).data?.some(m=>m.id===w.model) === true;
+    if (!response.ok) {await response.body?.cancel();return false;}
+    const data=(await boundedJSON(response)).data;
+    return Array.isArray(data)&&data.some(m=>m?.id===w.model);
   } catch {return false;}
 }
 
@@ -52,8 +62,8 @@ function exactAdapter(w, fetchFn, kinds=['research'], priority=0) {
     // localAdapter provides the URL and fixed request options; never accept a URL from inventory or task.
     if (url !== 'http://127.0.0.1:'+w.port+'/v1/chat/completions' || opts.redirect !== 'error') throw Error('Unexpected route');
     const response = await fetchFn(url,opts);
-    if (!response.ok) return response;
-    const body = await response.json();
+    if (!response.ok) {await response.body?.cancel();return new Response(null,{status:response.status});}
+    const body = await boundedJSON(response);
     if (body.model !== w.model) throw Error('Response alias mismatch or absent');
     return new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});
   };
@@ -104,7 +114,7 @@ export async function benchmark(rows, {run=false, fetchFn=fetch} = {}) {
     const result={id:w.id,family:w.family,model:w.model,declaredRevision:w.revision,declaredBackend:w.backend,
       modelListed:listed,state:!listed?'not_listed':run?'measured':'listed_only',runs:[]};
     if (listed && run) for (const c of cases) {
-      if (!w.languages.includes(c.language)) { result.runs.push({caseId:c.id,language:c.language,status:'not_declared',pass:null}); continue; }
+      if (!(w.kinds??['research']).includes('research') || !w.languages.includes(c.language)) { result.runs.push({caseId:c.id,language:c.language,status:'not_declared',pass:null}); continue; }
       const task={prompt:c.prompt,kind:'research',dataClass:'synthetic'};
       const r=await routeTask(task,[exactAdapter(w,fetchFn)],{allowedProviders:[w.id],maxCostMicros:0,maxAttempts:1});
       const observed=r.status==='ok'?r.text.trim():null;

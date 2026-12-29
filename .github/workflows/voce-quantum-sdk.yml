@@ -11,9 +11,66 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify evaluated commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-      - run: node --test quantum-sdk/sdk.test.mjs
+          package-manager-cache: false
+      - name: Check JavaScript syntax
+        run: |
+          for file in quantum-sdk/*.mjs; do
+            node --check "$file" || exit 1
+          done
+      - name: Run SDK tests and report source coverage
+        run: node --test --experimental-test-coverage --test-coverage-exclude='**/*.test.mjs' --test-coverage-lines=90 --test-coverage-branches=90 --test-coverage-functions=90 quantum-sdk/sdk.test.mjs
       - run: node quantum-sdk/voce_quantum_gateway.mjs local-cpu quantum-sdk/example.json
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify evaluated commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Python bounds regression tests without quantum dependencies
+        working-directory: quantum-sdk
+        run: python -m unittest -v test_graph_validation
+      - name: JavaScript static analysis (no runtime dependency)
+        env:
+          npm_config_ignore_scripts: 'true'
+        run: |
+          npm exec --yes --package=eslint@10.17.0 -- eslint --no-config-lookup \
+            --global process --global Buffer --global console --global performance \
+            --rule 'no-undef:error' --rule 'no-eval:error' --rule 'no-implied-eval:error' \
+            --rule 'no-new-func:error' --rule 'no-unreachable:error' --rule 'no-dupe-keys:error' \
+            --rule 'no-unsafe-finally:error' --max-warnings 0 \
+            quantum-sdk/voce_quantum_eval.mjs quantum-sdk/voce_quantum_gateway.mjs
+      - name: Python static analysis and advisory scan tooling
+        run: python -m pip install --disable-pip-version-check 'ruff==0.17.8' 'pip-audit==2.10.1'
+      - name: Python static security checks
+        run: ruff check --select E9,F,S quantum-sdk/graph_validation.py quantum-sdk/voce_qiskit.py quantum-sdk/multibackend.py
+      - name: Audit pinned Qiskit requirements and resolved dependencies
+        run: pip-audit --progress-spinner off -r quantum-sdk/requirements-qiskit.txt

@@ -67,3 +67,22 @@ test('operator routing respects capabilities, preflights alias and caps attempts
  for(const invalid of [{...task,dataClass:'private'},{...task,languages:[]},{...task,url:'https://example.invalid'}])await assert.rejects(routeProviderTask(invalid,rows,{fetchFn}),/Invalid public/);
  assert.equal(calls.length,0);
 });
+
+test('Z.ai and Kimi are declared candidates only, still subject to rights and cost checks',()=> {
+  assert.equal(validateInventory([entry(21001,{family:'zai'}),entry(21002,{id:'kimi-1',family:'kimi'})]).length,2);
+  assert.throws(()=>validateInventory([entry(21001,{family:'kimi',zeroAdditionalCostConfirmed:false})]),/Inventory refused/);
+});
+test('research benchmark never executes on a coding-only declared worker',async()=>fixture(async(port,count)=>{
+ const r=await benchmark([entry(port,{kinds:['coding']})],{run:true});
+ assert.equal(count(),0);assert.ok(r.receipts[0].runs.every(x=>x.status==='not_declared'));
+}));
+test('oversized loopback discovery and inference responses fail closed',async()=>{
+ const {routeProviderTask}=await import('./provider-benchmark.mjs');
+ const rows=[entry(21001)];const task={dataClass:'synthetic',kind:'research',languages:['en'],prompt:'Test'};
+ let posts=0;
+ const oversized=()=>new Response(JSON.stringify({data:'x'.repeat(262145)}));
+ const a=await routeProviderTask(task,rows,{fetchFn:async(url)=>{if(url.endsWith('/v1/models'))return oversized();posts++;return oversized();}});
+ assert.equal(a.status,'unavailable');assert.equal(posts,0);
+ const b=await routeProviderTask(task,rows,{fetchFn:async(url)=>{if(url.endsWith('/v1/models'))return new Response(JSON.stringify({data:[{id:'fixture-alias'}]}));posts++;return oversized();}});
+ assert.equal(b.status,'unavailable');assert.equal(posts,1);
+});

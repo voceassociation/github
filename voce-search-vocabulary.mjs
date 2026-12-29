@@ -24,6 +24,10 @@ const concepts = [
 export function indexedQuery(value) {
   const original = String(value).trim();
   let terms = original.normalize('NFKC');
-  for (const [equivalent, pattern] of concepts) terms = terms.replace(pattern, ' ' + equivalent + ' ');
+  // Every vocabulary pattern contains non-ASCII characters. Skip the regex scan
+  // only after NFKC, which may convert fullwidth strings into ASCII.
+  if (/[^\x00-\x7f]/.test(terms)) {
+    for (const [equivalent, pattern] of concepts) terms = terms.replace(pattern, ' ' + equivalent + ' ');
+  }
   return terms.trim().replace(/\s+/g, ' ');
 }
