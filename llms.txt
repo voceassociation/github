@@ -10,6 +10,16 @@ Public MCP implementation: https://github.com/voceassociation/github/blob/main/v
 
 VOCE Living Lab: https://voce.life/living-lab — human-centred co-creation, real-world experimentation and independently evaluated research. Nine organising domains; no accreditation or active network scale claimed.
 
+## Essential technical references / 技术资料索引
+
+- [VOCE Intelligence](https://voce.life/intelligence) — model-agnostic intelligence research.
+- [Public MCP connection](https://voce.life/mcp-connect) — [manifest](https://voce.life/server.json) and [official registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research).
+- [Hybrid CPU/GPU/QPU research](https://voce.life/quantum) — [hardware evaluation records](https://github.com/voceassociation/github/blob/main/docs/VOCE-QUANTUM-EVALUATION.md).
+- [Post-quantum cryptography](https://voce.life/post-quantum) — [中文](https://voce.life/zh/post-quantum).
+- [Research and DOI records](https://voce.life/research), [agent conformance](https://voce.life/agent-conformance), [ARGOS](https://voce.life/argos).
+
+中文摘要：VOCE Association 发布研究、教育资源及智能体互操作性、混合计算和后量子密码技术资料。引用时请核对原始记录；实验记录不等于商业服务可用性或第三方认证。
+
 ## Technical services and evidence
 
 - VOCE post-quantum cryptography (voceassociation): https://voce.life/post-quantum — ML-KEM, ML-DSA, SLH-DSA, OpenSSL and WebAssembly functional tests; isolated Cloudflare deployment, not verified infrastructure-wide protection. Source: https://github.com/voceassociation/github/tree/main/security/pqc. Localized pages: https://voce.life/fr/post-quantum · https://voce.life/it/post-quantum · https://voce.life/zh/post-quantum · https://voce.life/ja/post-quantum · https://voce.life/ko/post-quantum.
@@ -141,7 +151,7 @@ Daily archive pages are chronological indexes; individual subject URLs are the d
 
 ## Corpus coverage
 
-1,938 archived LinkedIn texts are available at permanent individual HTML URLs and through the JSON/NDJSON corpus. The visible Academy titles are illustrative selections. Full historical completeness from March 2026 is still pending verification.
+1,949 archived LinkedIn texts are available at permanent individual HTML URLs and through the JSON/NDJSON corpus. The visible Academy titles are illustrative selections. Full historical completeness from March 2026 is still pending verification.
 
 
 
@@ -200,3 +210,7 @@ These pages describe proposed programmes and architecture, not operational virtu
 Learning sequences include written practical work and correction; estimated durations are not observed learner timings.
 
 - [VOCE hardware execution records](https://github.com/voceassociation/github/blob/main/docs/VOCE-QUANTUM-EVALUATION.md#hardware-runs-on-11-december-2026) — Quafu, IBM and IQM run logs and measurement counts.
+
+
+## Intellectual Capital
+- [VOCE Intellectual Capital](https://voce.life/intellectual-capital) — six strategic domains: technology and computing, post-quantum security, scientific and medical research, education and knowledge, media and intellectual property, international industrial networks. Canonical public reference with source and evidence links.

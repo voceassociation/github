@@ -1,12 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Local-only QAOA reference adapters; no remote jobs or credentials."""
-import math
-from voce_qiskit import validate
+from graph_validation import validate, validate_angles
 
 def evaluate(provider, n, edges, gamma, beta):
     edges = validate(n, edges)
-    if not edges or not all(map(math.isfinite, (gamma,beta))):
-        raise ValueError("Nonempty graph and finite angles required")
+    validate_angles(gamma, beta)
     if provider == "pennylane":
         import pennylane as qml
         @qml.qnode(qml.device("default.qubit", wires=n))
@@ -16,6 +14,16 @@ def evaluate(provider, n, edges, gamma, beta):
             for i in range(n): qml.RX(2*beta,wires=i)
             return [qml.expval(qml.PauliZ(a) @ qml.PauliZ(b)) for a,b in edges]
         zz = circuit()
+    elif provider == "qibo":
+        from qibo import Circuit, gates, set_backend
+        set_backend("numpy")
+        c = Circuit(n)
+        for i in range(n): c.add(gates.H(i))
+        for a,b in edges: c.add(gates.RZZ(a,b,theta=-gamma))
+        for i in range(n): c.add(gates.RX(i,theta=2*beta))
+        state = c().state()
+        probs = [abs(value)**2 for value in state]
+        zz = [sum(float(v)*(1 if ((i>>(n-1-a))&1)==((i>>(n-1-b))&1) else -1) for i,v in enumerate(probs)) for a,b in edges]
     elif provider == "braket":
         from braket.circuits import Circuit, Observable
         from braket.devices import LocalSimulator
@@ -53,3 +61,4 @@ def evaluate(provider, n, edges, gamma, beta):
     else:
         raise ValueError("Unknown local provider")
     return float(sum((1-float(v))/2 for v in zz))
+

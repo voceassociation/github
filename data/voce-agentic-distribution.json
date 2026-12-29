@@ -77,9 +77,9 @@
       "guide": "https://github.com/voceassociation/github/blob/main/scripts/voce_global_slots.mjs",
       "runtime": "800 configurations; persistent execution and external reach unverified",
       "passport": {
-        "identifier": "urn:git:blob:aef1437c62715eaa5e4e79b13c5d6630282d4937",
+        "identifier": "urn:git:blob:61a8acb35bb7bb4f4f905a5beca5f719481300ea",
         "sourcePath": "data/voce-global-agent-network.json",
-        "gitBlobSha": "aef1437c62715eaa5e4e79b13c5d6630282d4937",
+        "gitBlobSha": "61a8acb35bb7bb4f4f905a5beca5f719481300ea",
         "integrityType": "git-blob-object-id",
         "digitalSignature": false,
         "sourceRepository": "https://github.com/voceassociation/github",

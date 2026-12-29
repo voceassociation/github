@@ -27,6 +27,8 @@ try{
  try{
  await client.connect(new StreamableHTTPClientTransport(url));
  const {tools}=await client.listTools();assert.deepEqual(tools.map(t=>t.name),['search','fetch']);
+ for(const tool of tools){const key=tool.name==='search'?'query':'id';assert.equal(tool.annotations?.readOnlyHint,true);assert.equal(tool.annotations?.destructiveHint,false);assert(tool.inputSchema.properties[key].description.length>15);assert.equal(tool.inputSchema.examples[0][key],tool.inputSchema.properties[key].examples[0]);}
+ const example=await client.callTool({name:'fetch',arguments:tools[1].inputSchema.examples[0]});assert(!example.isError);assert.equal((example.structuredContent||JSON.parse(example.content[0].text)).id,'topic:atlas');
  const search=await client.callTool({name:'search',arguments:{query:'mammographie DXA'}});
  const hits=search.structuredContent?.results||JSON.parse(search.content[0].text).results;assert(hits?.length>0);
  const fetched=await client.callTool({name:'fetch',arguments:{id:hits[0].id}});

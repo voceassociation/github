@@ -1,27 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Experimental Qiskit integration for small unweighted MaxCut graphs."""
 from itertools import product
-from math import isfinite
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector, SparsePauliOp
-
-def validate(n, edges):
-    if type(n) is not int or not 2 <= n <= 8:
-        raise ValueError("Expected 2–8 vertices")
-    result = []
-    for a,b in edges:
-        if type(a) is not int or type(b) is not int or not 0 <= a < n or not 0 <= b < n or a == b:
-            raise ValueError("Invalid edge")
-        edge = tuple(sorted((a,b)))
-        if edge in result:
-            raise ValueError("Duplicate edge")
-        result.append(edge)
-    return result
+from graph_validation import validate, validate_angles
 
 def maxcut_circuit(n, edges, gamma, beta):
     edges = validate(n, edges)
-    if not isfinite(gamma) or not isfinite(beta):
-        raise ValueError("Angles must be finite")
+    validate_angles(gamma, beta)
     qc = QuantumCircuit(n)
     qc.h(range(n))
     for a,b in edges:
@@ -89,3 +75,4 @@ def sample_local(n, edges, gamma, beta, shots=1024, *, seed=42):
             "counts": counts, "optimum": optimum,
             "mean_cut": sum(score * count for score, count in scores) / shots,
             "optimal_fraction": sum(count for score, count in scores if score == optimum) / shots}
+
