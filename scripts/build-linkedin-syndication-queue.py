@@ -70,6 +70,7 @@ def valid_original(post):
 def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit: int):
     since = now - timedelta(days=days)
     found = {}
+    conflicts = set()
     if not corpus_path.is_file():
         raise FileNotFoundError(f"Verified VOCE corpus not found: {corpus_path}")
     for line in corpus_path.read_text(encoding="utf-8").splitlines():
@@ -92,14 +93,25 @@ def build(corpus_path: Path, output_path: Path, now: datetime, days: int, limit:
             published_day = date.fromisoformat(post["published_on"])
             in_window = local_today - timedelta(days=days) <= published_day <= local_today
         if in_window:
-            found[post["id"]] = post
+            post_id = post["id"]
+            if post_id in conflicts:
+                continue
+            previous = found.get(post_id)
+            if previous and (previous["text_sha256"], previous["published_on"]) != (post["text_sha256"], post["published_on"]):
+                # Never pick an arbitrary revision or date for distribution.
+                conflicts.add(post_id)
+                del found[post_id]
+                continue
+            if previous is None:
+                found[post_id] = post
     posts = sorted(found.values(), key=lambda p: (p["published_on"], p["published_at"] or "", p["id"]), reverse=True)[:limit]
     result = {
         "schema": SCHEMA,
         "source": "VOCE archived and verified LinkedIn original publications only",
         "linkedin_profile": "https://fr.linkedin.com/in/voce-association-0030763b6",
         "window_days": days,
-        "state": "verified_sources_ready" if posts else "blocked_no_recent_verified_linkedin_sources",
+        "state": "verified_sources_ready" if posts else ("blocked_conflicting_linkedin_sources" if conflicts else "blocked_no_recent_verified_linkedin_sources"),
+        "conflicting_source_count": len(conflicts),
         "posts": posts,
         "note": "Not a publication log: ChatGPT checks Metricool for duplicates and final publication status.",
     }
@@ -128,12 +140,17 @@ def main():
     if summary.exists():
         with summary.open("a", encoding="utf-8") as f:
             f.write(f"### VOCE LinkedIn to secondary networks\n\nStatus: **{result['state']}**. Verified source posts in last {args.days} days: **{len(result['posts'])}**.\n\n")
-            if not result["posts"]:
+            if result["state"] == "blocked_conflicting_linkedin_sources":
+                f.write("Conflicting recent verified records were excluded. Resolve the source before cross-posting.\n")
+            elif not result["posts"]:
                 f.write("No verified fresh LinkedIn original found in the GitHub archive. Do not cross-post. This is not an Adobe re-approval request.\n")
             else:
+                if result["conflicting_source_count"]:
+                    f.write(f"Excluded {result['conflicting_source_count']} conflicting recent source IDs.\n\n")
                 for post in result["posts"][:5]:
                     f.write(f"- {post['published_at'] or post['published_on']}: {post['url']}\n")
 
 
 if __name__ == "__main__":
     main()
+
