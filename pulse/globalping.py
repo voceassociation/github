@@ -47,4 +47,6 @@ def run():
     return output
 
 if __name__ == '__main__':
-    run()
+    report = run()
+    if report['status'] != 'finished':
+        raise SystemExit(1)
