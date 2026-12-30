@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Test LinkedIn source conflict handling
+        run: python3 -m unittest discover -s tests -p 'test_linkedin_source_conflicts.py' -v
       - name: Validate new LinkedIn originals and build queue
         run: python3 scripts/build-linkedin-syndication-queue.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
