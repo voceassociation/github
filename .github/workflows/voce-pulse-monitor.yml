@@ -1,25 +1,80 @@
 name: VOCE Pulse Monitor
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'pulse/**'
+      - '.github/workflows/voce-pulse-monitor.yml'
   push:
     paths:
       - 'pulse/**'
       - '.github/workflows/voce-pulse-monitor.yml'
   schedule:
     - cron: '17 * * * *'
+    - cron: '37 4 * * *'
 permissions:
   contents: read
 jobs:
+  indexing-tests:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s pulse -p 'test_*.py' -v
   pulse:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || github.event.schedule == '17 * * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - name: Check public services and produce evidence report
         run: python3 pulse/check.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: voce-pulse-report
           path: pulse-report.json
+          retention-days: 7
+  public-indexability:
+    # No crawl on PRs; no GSC data or credentials in this public workflow.
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '37 4 * * *'))
+    concurrency:
+      group: voce-public-indexability
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Audit full public sitemap inventory
+        run: python3 pulse/indexability.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('pulse-indexability.json') != ''
+        with:
+          name: voce-pulse-indexability
+          path: pulse-indexability.json
+          retention-days: 7
+
+  regional-observation:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '17 * * * *'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Observe HTTPS from independent regional probes
+        run: python3 pulse/globalping.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('pulse-globalping.json') != ''
+        with:
+          name: voce-pulse-regional
+          path: pulse-globalping.json
           retention-days: 7

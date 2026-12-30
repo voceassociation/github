@@ -1,0 +1,43 @@
+name: Anthropic WIF smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'predictive-intelligence/anthropic_wif.py'
+      - '.github/workflows/anthropic-wif-test.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: ${{ vars.VOCE_ENABLE_ANTHROPIC_TEST == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VOCE_ENABLE_INFERENCE: 'true'
+      ANTHROPIC_FEDERATION_RULE_ID: fdrl_016Tca2mhg8dGpq18rYTAfS7
+      ANTHROPIC_ORGANIZATION_ID: b61a2be7-9e40-81e8-8000-04edba8dabf9
+      ANTHROPIC_SERVICE_ACCOUNT_ID: svac_018U7c9FnzWbcW6khQWAeCxY
+      ANTHROPIC_WORKSPACE_ID: wrkspc_017oeXVwUFB5oPHQHP8igfKD
+      ANTHROPIC_MODEL: claude-sonnet-5-6
+      OIDC_AUDIENCE: ${{ vars.ANTHROPIC_OIDC_AUDIENCE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SDK
+        run: python -m pip install anthropic
+      - name: Fetch GitHub OIDC token
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${OIDC_AUDIENCE:?Configure Anthropic OIDC audience first}"
+          audience=$(jq -rn --arg a "$OIDC_AUDIENCE" '$a|@uri')
+          jwt=$(curl --fail --silent --show-error -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$audience" | jq -er '.value')
+          echo "::add-mask::$jwt"
+          printf 'JWT=%s\n' "$jwt" >> "$GITHUB_ENV"
+      - name: Run smoke test
+        run: python predictive-intelligence/anthropic_wif.py
