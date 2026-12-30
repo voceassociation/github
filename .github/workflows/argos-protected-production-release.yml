@@ -1,0 +1,40 @@
+name: ARGOS Protected Production Release
+on:
+  pull_request:
+    paths:
+      - 'services/argos-release-ledger/**'
+      - 'scripts/argos-*.mjs'
+      - 'tests/argos-*.mjs'
+      - '.github/workflows/argos-*.yml'
+      - 'docs/ARGOS-*.md'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Explicitly select one operation
+        required: true
+        type: choice
+        options: [deploy, rollback]
+permissions:
+  contents: read
+jobs:
+  isolated-pipeline:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/argos-ledger-runtime-ci.yml
+    permissions:
+      contents: read
+  authorize-deploy:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.operation == 'deploy'
+    runs-on: ubuntu-latest
+    steps:
+      - name: ARGOS HOLD until independent consumer and exclusive publisher are validated
+        run: |
+          echo "::error::ARGOS HOLD: production DEPLOY is not connected to the independent publisher."
+          exit 1
+  authorize-rollback:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && inputs.operation == 'rollback'
+    runs-on: ubuntu-latest
+    steps:
+      - name: ARGOS HOLD until independent consumer and exclusive publisher are validated
+        run: |
+          echo "::error::ARGOS HOLD: production ROLLBACK is not connected to the independent publisher."
+          exit 1
