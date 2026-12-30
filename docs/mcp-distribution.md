@@ -1,6 +1,6 @@
 # VOCE Public Research — distribution dossier
 
-Last prepared: 2026-12-07. Statuses are evidence-based; a configuration or a submission is not approval.
+Last updated: 2026-12-30. Statuses are evidence-based; a configuration or a submission is not approval.
 
 ## Listing metadata
 
@@ -25,7 +25,7 @@ Last prepared: 2026-12-07. Statuses are evidence-based; a configuration or a sub
 | PulseMCP | Public submissions paused when checked; monitor official registry ingestion and reopening. |
 | GitHub MCP Registry | Check curated discovery; do not claim inclusion solely from official registry listing. |
 | mcp.so | Check current free submission route and duplicates; submit if free and eligible. |
-| mcpservers.org | Check current free submission route and duplicates. |
+| mcpservers.org | [Live listing](https://mcpservers.org/servers/voce-life-mcp-connect) verified 2026-12-30; no duplicate submission. |
 | Smithery | Check current eligibility and account requirements; no paid hosting or subscription. |
 | OpenAI ChatGPT / Codex directory | Prepare package, verified publisher identity, tool scan, five positive/three negative cases, demo recording and review submission via authorized dashboard. |
 | Anthropic directory | Check current application requirements; authorized submission and terms review needed. |
@@ -56,3 +56,48 @@ Track separately: listing published, listing claimed, client connected, successf
 ## Expansion
 
 Candidate services (not separate registered servers yet): VOCE Atlas evidence graph, Agent Conformance/ARGOS, Academy and public health research. Only publish a distinct service if it has a specific tool contract, separately tested endpoint and clear user value; no duplicate mirrors, no private or patient data.
+
+## External verification snapshot — 2026-12-17
+
+| Directory | Evidence | Status / next action |
+| --- | --- | --- |
+| [VerifyMCP](https://verifymcp.io/servers/voceassociation-voce-research/voce) | 73/100 on 2026-12-16, public report; latest internal DNSSEC and HSTS evidence: [gateway run](https://github.com/voceassociation/github/actions/runs/49899838441) | Re-scan pending; no new external score claimed |
+| [TestedMCP](https://testedmcp.com/tools/voce-research-remote/) | 50/100 on 2026-12-08; handshake and 1/1 read-only call passed; docs, changelog and licence not discovered | Existing listing; source, dated changelog, rights notice and connection docs now present; use existing [free claim/review form](https://testedmcp.com/suggest/?slug=voce-research-remote&type=claim) or support contact to request fresh assessment. Never imply general OSS licence. |
+| [GetMCPIndex](https://getmcpindex.com/s/io-github-voceassociation-voce-research) | Public entry for version 1.0.1, canonical endpoint, source repository and registry link | Indexed; not an endpoint test or adoption measure |
+| [MCP Servers Atlas](https://mcpserversatlas.com/mcp-server/voce-public-research-mcp) | Public listing surfaced in search; endpoint and publisher match | Indexed; do not duplicate |
+| Toolpulse | [Search-discovered listing](https://toolpulse.avanciq.com/s/io-github-voceassociation-voce-research-43466c/) references version 1.0.1 | Direct page retrieval failed; verify before counting as confirmed |
+| Serverdex | Prior production backlink proof recorded in global-recognition.md | Listing acceptance not newly verified; no resubmission |
+| SealKeeper | No accessible public evidence obtained | Unverified; do not claim attestation |
+
+No credentials, paid listing, external usage metrics, new submissions, client marketplace approval or independent certification inferred from these checks.
+
+### TestedMCP review request — 2026-12-17
+
+One free claim/review request for the existing `voce-research-remote` listing was sent through TestedMCP's official form. It included the canonical endpoint, GitHub source, MCP docs, changelog, limited rights notice, successful gateway/DNSSEC job, and the existing organizational contact. The browser displayed “Thanks, it's in the review queue” at https://testedmcp.com/submit/thanks/ and confirmed private queue receipt; no unique request ID was displayed. Status: submitted / in review, not accepted or retested. No paid placement, duplicate, new licensing grant or score claim. Monitor the existing listing and organizational follow-up; do not send another request unless explicitly needed.
+
+## Developer acquisition and independent evidence — 2026-12-30
+
+VOCE Public Research is now discoverable in [MCP Servers](https://mcpservers.org/servers/voce-life-mcp-connect) under Search. The live third-party page was opened and its canonical endpoint, public read-only scope, no-key requirement and hosted install instructions matched. The directory's home page displayed 39,863 servers and tools on 2026-12-30 (catalogue size, not audience or adoption). Its sponsored “Try this MCP” link is not a VOCE partnership or endorsement. Use the existing listing only; no resubmission or paid placement.
+
+Other public discovery links: [MCP Servers Atlas](https://mcpserversatlas.com/mcp-server/voce-public-research-mcp), [AIGate](https://aigate.me/en/library/mcp/voce-public-research), [VerifyMCP](https://verifymcp.io/servers/voceassociation-voce-research/voce).
+
+[BOTERNITY MCP Index](https://boternity.com/mcp-index/server?name=io.github.voceassociation%2Fvoce-research): 100/100, grade A, 157th of 48,080 healthy servers (observation 2026-12-29 21:23 UTC); two tools, 526 tool-list tokens. This is a dated independent quality/ranking observation, not a certification or an adoption count. Top-10 remains a target.
+
+### Discovery to first useful citation
+
+Public developer CTA: **Connect VOCE Public Research to your AI agent and retrieve verifiable citations on health, education, AI governance and society.** One canonical endpoint; no new account or paid VOCE tier required for this public research service. Client/platform availability and costs are separate.
+
+For existing supported CLI installations, use the native client path documented in the repository README:
+
+```sh
+codex mcp add voce-research --url https://voce.life/mcp
+claude mcp add --transport http voce-research https://voce.life/mcp
+```
+
+Use only the command for the installed client; if VOCE is already configured, reuse the existing connection instead. For UI clients, follow [MCP Connect](https://voce.life/mcp-connect). The directory also offers its own installer; it is third-party, not required.
+
+First useful request: “Search VOCE for public AI governance research. Fetch one matching source using its returned ID. Cite the canonical URL and distinguish the source's findings from inference.” For research discovery in French and Italian, use the same endpoint and tools; do not invent missing citations. All requests must avoid private/patient data. Respect [corpus rights](https://voce.life/CORPUS_RIGHTS.txt).
+
+### Single measurement lane (existing issue #61 / PULSE)
+
+Use existing aggregate analytics and native health checks; no new tracker, agent, endpoint, paid service or personal identifiers. Record directory discovery, referral visits to the existing setup page (only where available), actual successful search/fetch calls (only where already measured), and independent quality/rank observations separately. Report 7/28-day deltas where a baseline exists; otherwise mark unavailable. Do not count directory page views, bots, synthetic tests or listing acceptance as customer adoption. Do not add tracking parameters to the canonical MCP endpoint. The latency agent owns runtime performance; the registry agent owns listing freshness; the SEO/GEO/AEO lane owns reciprocal discovery. Scope remains public research; customer governance stays separate.
