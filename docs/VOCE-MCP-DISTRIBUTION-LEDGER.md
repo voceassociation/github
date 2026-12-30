@@ -1,5 +1,5 @@
 # VOCE Public Research – global distribution evidence
-Observed 2026-12-29. Target: 50 distinct public operators. Zero additional expenditure; no production Worker or network changes.
+Observed 2026-12-29; submission and regional review updated 2026-12-30. Target: 50 distinct public operators. Zero additional expenditure; no production Worker or network changes.
 Canonical identity: io.github.voceassociation/voce-research; v1.0.1; https://voce.life/mcp (Streamable HTTP, no authentication, public read-only research search/fetch).
 ## Public footprint: 15 distinct operators
 | Operator | Evidence | Status |
@@ -23,7 +23,12 @@ Canonical identity: io.github.voceassociation/voce-research; v1.0.1; https://voc
 - Socketlist: submission email sent 2026-12-29.
 - AgentSkillsDir: manual review received, 2026-12-29. No private receipt token stored here.
 - MCPServers.org: submission received, publication unverified.
-- GateOfAI: account setup gate. AIBase: association session verified; form prepared, logo upload interrupted browser connection; no submission confirmed.
+- AIBase: submission successfully received 2026-12-30, under VOCE Association, official logo uploaded, MCP Server type, public endpoint and configuration supplied. Confirmation: “Submitted, we'll process it ASAP.” Awaiting public listing; not counted.
+- MCPNav: no exact listing returned by its search 2026-12-30; operator contacted via its published support email requesting normal free registry synchronization. Awaiting response; not counted.
+- GateOfAI: account setup gate.
+- FindMCP: browser connection error; no submission.
+- MCPServer.cc: security verification; no submission.
+- MCP.so: submission page requires $69/$99; excluded under zero-budget policy.
 - AgenticSkills: CAPTCHA; no successful submission confirmed.
 - MCP Atlas (mcpatlas.dev): submission endpoint 404; distinct from MCP Servers Atlas.
 ## Regional strategy
