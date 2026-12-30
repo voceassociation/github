@@ -5,12 +5,13 @@ on:
       - '.github/workflows/voce-site-release.yml'
       - 'scripts/voce-site-manifest.mjs'
       - 'scripts/voce-seo-release-plan.mjs'
+      - 'scripts/voce-seo-live-parity.py'
   workflow_dispatch:
     inputs:
       profile:
         description: Exact public release profile
         type: choice
-        options: [intelligence, seo]
+        options: [intelligence, seo, seo-verify]
         default: intelligence
       expected_plan_sha:
         description: SEO plan SHA256 from inventory (required for approval)
@@ -143,6 +144,8 @@ jobs:
           echo "plan_sha=$PLAN" >> "$GITHUB_OUTPUT"
           echo "SEO plan SHA256 $PLAN; source $GITHUB_SHA; baseline verification required immediately before external publication." >> "$GITHUB_STEP_SUMMARY"
           echo 'No Cloudflare credentials, write operations or automatic publication are granted to this workflow.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify source discovery and negative cases (no network)
+        run: python3 scripts/voce-seo-live-parity.py
   seo-release-review:
     needs: seo-inventory
     if: github.event_name == 'workflow_dispatch' && inputs.profile == 'seo' && inputs.authorize == true && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.expected_sha == github.sha && github.run_attempt == 1 && inputs.expected_plan_sha == needs.seo-inventory.outputs.plan_sha
@@ -160,3 +163,21 @@ jobs:
           set -euo pipefail
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA profile=seo plan=$PLAN" >> "$GITHUB_STEP_SUMMARY"
           echo "External publisher must reconcile active baseline and resulting public asset bytes; no provider mutation here." >> "$GITHUB_STEP_SUMMARY"
+
+  seo-live-parity:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'seo-verify' && inputs.authorize == false && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.expected_sha == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify exact public SEO scope after deployment
+        run: python3 scripts/voce-seo-live-parity.py --live
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('seo-live-parity.json') != ''
+        with:
+          name: voce-seo-live-parity
+          path: seo-live-parity.json
+          retention-days: 7
