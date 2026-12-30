@@ -1,0 +1,132 @@
+name: VOCE commissioning evidence (isolated)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/voce-commissioning-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  freeze-source:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Freeze exact candidate source bytes (not a deployable Worker)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git archive --format=tar "$HEAD_SHA" | gzip -n -9 > "$RUNNER_TEMP/argos-candidate.tar.gz"
+          git archive --format=tar "$HEAD_SHA" | gzip -n -9 > "$RUNNER_TEMP/argos-candidate-repeat.tar.gz"
+          cmp "$RUNNER_TEMP/argos-candidate.tar.gz" "$RUNNER_TEMP/argos-candidate-repeat.tar.gz"
+          DIGEST="$(sha256sum "$RUNNER_TEMP/argos-candidate.tar.gz" | cut -d' ' -f1)"
+          SIZE="$(stat -c%s "$RUNNER_TEMP/argos-candidate.tar.gz")"
+          printf 'SOURCE_HEAD=%s\nSOURCE_BASE=%s\nSOURCE_SHA256=%s\nSOURCE_BYTES=%s\n' "$HEAD_SHA" "$BASE_SHA" "$DIGEST" "$SIZE" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Reproduce from the immutable Git commit with git archive --format=tar SHA | gzip -n -9. Source-only; not production payload, not verdict.' >> "$GITHUB_STEP_SUMMARY"
+          rm "$RUNNER_TEMP/argos-candidate-repeat.tar.gz"
+      - name: Store immutable review artifact (public source only, one-day retention)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: argos-source-review-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/argos-candidate.tar.gz
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  mcp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: python3 scripts/build-mcp-public-index.py
+      - run: node tests/mcp-gateway.mjs
+      - run: node tests/mcp-dnssec-probe.mjs --self-test
+      - run: npm install --ignore-scripts --no-save --no-package-lock @modelcontextprotocol/sdk@1
+      - name: Real MCP SDK on loopback only
+        env:
+          VOCE_MCP_LIVE: '0'
+        run: node tests/mcp-sdk.mjs
+  compute-quantum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test services/voce-platform/platform.test.mjs
+      - run: node --test quantum-sdk/sdk.test.mjs
+      - run: node quantum-sdk/voce_quantum_gateway.mjs local-cpu quantum-sdk/example.json
+  pqc:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 10
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends openssl python3 git ca-certificates
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: openssl version
+      - run: python3 security/pqc/voce_pqc.py
+  federation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node integrations/federation/oidc-test.mjs
+      - run: node --test integrations/federation/mission-lease.test.mjs
+      - name: Verify 800 configured slots and persisted synthetic receipts locally
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('data/voce-global-agent-network.json'));
+          const ids=r.cohorts.flatMap(c=>r.profileIds.map(p=>c.id+'--'+p));
+          assert.equal(ids.length,800);assert.equal(new Set(ids).size,800);
+          fs.writeFileSync('voce-federation-receipts.json',JSON.stringify(ids.slice(0,3).map(slotId=>({slotId,status:'tools-executed',processor:'local-cpu',remoteSubmission:false,optimum:2,models:1,mission:'synthetic-isolated-regression-only'}))));
+          NODE
+          cd integrations/federation
+          npm install --no-audit --no-fund
+          export VOCE_FEDERATION_TOKEN="$(openssl rand -hex 32)"
+          echo "::add-mask::$VOCE_FEDERATION_TOKEN"
+          printf 'VOCE_FEDERATION_TOKEN=%s\n' "$VOCE_FEDERATION_TOKEN" > .dev.vars
+          STATE="$RUNNER_TEMP/voce-regression-federation"
+          start() {
+            setsid node_modules/.bin/wrangler dev --local --ip 127.0.0.1 --port 8789 --persist-to "$STATE" > "$RUNNER_TEMP/voce-regression.log" 2>&1 &
+            PID=$!
+          }
+          stop() {
+            if [ -n "${PID:-}" ]; then kill -TERM -- "-$PID" 2>/dev/null || true; wait "$PID" || true; PID=""; fi
+          }
+          trap 'stop; rm -f .dev.vars; tail -40 "$RUNNER_TEMP/voce-regression.log" | sed -E "s/$VOCE_FEDERATION_TOKEN/[MASKED]/g" || true' EXIT
+          start
+          node test.mjs
+          stop
+          start
+          node test.mjs check-only
+          stop
