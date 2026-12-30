@@ -1,5 +1,7 @@
 import math
 import unittest
+import tempfile
+from pathlib import Path
 from chinese_forecasters import forecast, compare, load_local_predictor
 
 class ForecastTests(unittest.TestCase):
@@ -25,6 +27,11 @@ class ForecastTests(unittest.TestCase):
         with self.assertRaises(ValueError): forecast('time-moe-50m', [1,2], 0, predictor=lambda h,n:[])
     def test_no_unreviewed_checkpoint_load(self):
         with self.assertRaises(ValueError): load_local_predictor('.', reviewed_custom_code=False)
+    def test_wrong_checkpoint_hash_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "config.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                load_local_predictor(d, model="time-moe-50m", reviewed_custom_code=True)
     def test_context_limit(self):
         with self.assertRaises(ValueError): forecast('time-moe-50m', [1]*4096, 1, predictor=lambda h,n:[1])
 
