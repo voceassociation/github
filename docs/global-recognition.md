@@ -20,7 +20,7 @@ Confirmed baseline: official MCP publication verified by GitHub Actions run 4756
 | [PulseMCP](https://www.pulsemcp.com/) | To verify | Check ingestion/submission | — |
 | [Smithery](https://smithery.ai/) | To verify | Check free eligibility | — |
 | [MCP.so](https://mcp.so/) | Submitted (2026-12-10); listing pending | Monitor public listing and review; do not resubmit | [Public submission](https://github.com/chatmcp/mcpso/issues/1#issuecomment-7602156409) |
-| [MCPServers.org](https://mcpservers.org/) | To verify | Check listing and submission | — |
+| [MCPServers.org](https://mcpservers.org/servers/voce-life-mcp-connect) | Public listing verified 2026-12-30 | Reuse existing listing; prioritize verified developer activation, not duplicate submissions | [Distribution evidence and CTA](mcp-distribution.md#developer-acquisition-and-independent-evidence--2026-12-30) |
 | [Google Cloud Agent Registry](https://docs.cloud.google.com/agent-registry/a2a-protocol) | To verify | Enterprise integration, not necessarily public directory | — |
 
 ## Asia
