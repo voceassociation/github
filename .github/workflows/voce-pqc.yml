@@ -14,6 +14,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - run: apt-get update && apt-get install -y --no-install-recommends openssl python3 git ca-certificates
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: openssl version
       - run: python3 security/pqc/voce_pqc.py

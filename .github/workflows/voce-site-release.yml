@@ -1,0 +1,183 @@
+name: VOCE Intelligence site release review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/voce-site-release.yml'
+      - 'scripts/voce-site-manifest.mjs'
+      - 'scripts/voce-seo-release-plan.mjs'
+      - 'scripts/voce-seo-live-parity.py'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Exact public release profile
+        type: choice
+        options: [intelligence, seo, seo-verify]
+        default: intelligence
+      expected_plan_sha:
+        description: SEO plan SHA256 from inventory (required for approval)
+        type: string
+        required: false
+      expected_sha:
+        description: Exact reviewed protected main commit
+        type: string
+        required: true
+      authorize:
+        description: Request one production approval for the selected exact public inventory
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: voce-site-review-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.repository == 'voceassociation/github' && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && github.ref_protected && inputs.profile == 'intelligence'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Require reviewed main, green native CI and independent environment policy
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED" = "$GITHUB_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          curl --fail --silent --show-error --max-time 20 "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/voce-native-ci.yml/runs?event=push&head_sha=$GITHUB_SHA" |
+            jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
+            jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
+          path: baseline-site
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Bind unchanged inventory and exact page bytes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C baseline-site rev-parse HEAD)" = d7a5be47cb9424c27e443e773205d1ead2e52e3c
+          python3 scripts/voce_site_review.py --prepare "$RUNNER_TEMP/pages.zip"
+          node scripts/voce-site-manifest.mjs baseline-site "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          echo "dd8ea37a54f23a0ec064a5213af0601d5e2f42b5702315dea5b11b489f916c5b  plan.json" | sha256sum -c -
+          {
+            echo "### Independent review for the three Intelligence pages"
+            echo "Source $GITHUB_SHA. No provider operation by GitHub Actions."
+            echo '~~~json'
+            cat plan.json
+            echo
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+  release-review:
+    needs: inventory
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'intelligence' && inputs.authorize == true && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.expected_sha == github.sha && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    environment:
+      name: voce-site-production
+      deployment: false
+    permissions: {}
+    steps:
+      - name: Record decision for the external publisher without Cloudflare access
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          echo "Approval only. Check the protected review history and live baseline before publication." >> "$GITHUB_STEP_SUMMARY"
+          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA plan=dd8ea37a54f23a0ec064a5213af0601d5e2f42b5702315dea5b11b489f916c5b" >> "$GITHUB_STEP_SUMMARY"
+
+  seo-inventory:
+    if: github.repository == 'voceassociation/github' && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && github.ref_protected && inputs.profile == 'seo'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      plan_sha: ${{ steps.plan.outputs.plan_sha }}
+    steps:
+      - name: Require protected main and independent native policy
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED" = "$GITHUB_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          curl --fail --silent --show-error --max-time 20 "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/voce-native-ci.yml/runs?event=push&head_sha=$GITHUB_SHA" |
+            jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
+            jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
+          path: baseline-site
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Bind only 11 public files to exact reviewed blobs
+        id: plan
+        env:
+          EXPECTED_PLAN: ${{ inputs.expected_plan_sha }}
+          AUTHORIZE: ${{ inputs.authorize }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C baseline-site rev-parse HEAD)" = d7a5be47cb9424c27e443e773205d1ead2e52e3c
+          node scripts/voce-seo-release-plan.mjs baseline-site "$RUNNER_TEMP"
+          PLAN="$(sha256sum "$RUNNER_TEMP/plan.json" | cut -d ' ' -f 1)"
+          if [ "$AUTHORIZE" = 'true' ]; then test "$EXPECTED_PLAN" = "$PLAN"; fi
+          echo "plan_sha=$PLAN" >> "$GITHUB_OUTPUT"
+          echo "SEO plan SHA256 $PLAN; source $GITHUB_SHA; baseline verification required immediately before external publication." >> "$GITHUB_STEP_SUMMARY"
+          echo 'No Cloudflare credentials, write operations or automatic publication are granted to this workflow.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify source discovery and negative cases (no network)
+        run: python3 scripts/voce-seo-live-parity.py
+  seo-release-review:
+    needs: seo-inventory
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'seo' && inputs.authorize == true && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.expected_sha == github.sha && github.run_attempt == 1 && inputs.expected_plan_sha == needs.seo-inventory.outputs.plan_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    environment:
+      name: voce-site-production
+      deployment: false
+    permissions: {}
+    steps:
+      - name: Record native approval for exact public SEO inventory
+        env:
+          PLAN: ${{ needs.seo-inventory.outputs.plan_sha }}
+        run: |
+          set -euo pipefail
+          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA profile=seo plan=$PLAN" >> "$GITHUB_STEP_SUMMARY"
+          echo "External publisher must reconcile active baseline and resulting public asset bytes; no provider mutation here." >> "$GITHUB_STEP_SUMMARY"
+
+  seo-live-parity:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'seo-verify' && inputs.authorize == false && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.expected_sha == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify exact public SEO scope after deployment
+        run: python3 scripts/voce-seo-live-parity.py --live
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && hashFiles('seo-live-parity.json') != ''
+        with:
+          name: voce-seo-live-parity
+          path: seo-live-parity.json
+          retention-days: 7

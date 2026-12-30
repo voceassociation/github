@@ -1,8 +1,5 @@
 name: OpenBMB Kaggle read-only preflight
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/openbmb-kaggle-preflight.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -103,7 +100,7 @@ jobs:
               print("Audio duration seconds:",w.getnframes()/w.getframerate())
           print("Provider receipt:",json.dumps(receipt))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: voxcpm-research-evidence
