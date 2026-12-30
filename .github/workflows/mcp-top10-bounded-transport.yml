@@ -1,6 +1,11 @@
 name: MCP Top 10 bounded live transport (research)
 
 on:
+  push:
+    branches: ['research/mcp-isolation-tls-20261229']
+    paths:
+      - 'tests/mcp-fresh-alpn-probe.mjs'
+      - '.github/workflows/mcp-top10-bounded-transport.yml'
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -13,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mcp-top10-bounded-transport-${{ github.event.pull_request.number }}
+  group: mcp-top10-bounded-transport-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -41,3 +46,24 @@ jobs:
         run: node tests/mcp-top10-transport-probe.mjs --self-test
       - name: Bounded production discovery baseline (unknown runner geography)
         run: node tests/mcp-top10-transport-probe.mjs --live --region UNKNOWN
+
+  fresh-alpn:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/research/mcp-isolation-tls-20261229' && github.repository == 'voceassociation/github'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Fetch exact public research SHA without credentials
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init .
+          git remote add origin https://github.com/voceassociation/github.git
+          git fetch --no-tags --depth=1 origin "$SOURCE_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - name: Loopback proof
+        run: node tests/mcp-fresh-alpn-probe.mjs
+      - name: Single fresh-connection matched-edge production measurement
+        run: node tests/mcp-fresh-alpn-probe.mjs --live
