@@ -93,6 +93,12 @@ Production website source: `main` branch.
 - [Corpus rights](CORPUS_RIGHTS.txt): public discovery and citation conditions.
 - [MCP server manifest](server.json): version and canonical remote endpoint.
 
+## VOCE Predictive Intelligence
+
+[Multilingual public evidence explorer](https://huggingface.co/spaces/Voceassociation/voce-predictive-intelligence) · [Public benchmark dataset](https://huggingface.co/datasets/Voceassociation/voce-predictive-pulse-benchmark) · [Reproduction and distribution evidence](predictive-intelligence/PUBLIC-RELEASE.md).
+
+Three real public web/MCP latency forecasting runs, 768 observations, 384 model inferences; adaptive policy compared with Time-MoE, Timer and simple baselines. US-edge research only, no global SLA or public live inference API. No claim of model training or ownership.
+
 ## Post-quantum security research
 
 [Public documentation](https://voce.life/post-quantum) · [PQC implementation and migration gates](security/pqc/README.md) · [Functional tests and isolated deployment](https://github.com/voceassociation/github/actions/runs/49281731031). No claim of full-system quantum resistance.
