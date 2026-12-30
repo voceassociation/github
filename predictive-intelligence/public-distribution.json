@@ -15,7 +15,7 @@
       "channel": "Hugging Face Spaces",
       "type": "public static evidence explorer",
       "url": "https://huggingface.co/spaces/Voceassociation/voce-predictive-intelligence",
-      "revision": "0b4d9ba1002e8155f94d9eef7d5b618684d790a9",
+      "revision": "0d7be7f43c80c8da7443059c5383c3a9f5bcc1bf",
       "status": "public, running; hub iframe verified",
       "languages": [
         "en",
@@ -25,7 +25,8 @@
         "ar",
         "es"
       ],
-      "cost": "static service, no paid hardware selected"
+      "cost": "static service, no paid hardware selected",
+      "discovery": "Listed in Hub query; canonical/hreflang, sitemap.xml, robots.txt, llms.txt and CITATION.cff; general search indexing not verified"
     },
     {
       "channel": "Hugging Face Datasets",
@@ -34,7 +35,7 @@
       "revision": "9168593c8a0b9c8b866d1f3857cde4a961128457",
       "rows": 42,
       "scope": "not raw telemetry",
-      "status": "public; 0 downloads observed at initial metadata verification"
+      "status": "public; listed in Hub query; 0 downloads observed at initial metadata verification"
     }
   ],
   "not_verified": [

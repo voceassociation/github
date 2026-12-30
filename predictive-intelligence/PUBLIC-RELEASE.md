@@ -6,6 +6,7 @@ This directory mirrors the reviewed static distribution bundle. The source data 
 
 - [Benchmark CSV](public/benchmark.csv), 42 rows; [evidence JSON](public/evidence.json), exact runs, commit and dataset hashes.
 - [Dataset card](PUBLIC-DATASET-CARD.md), [regional replication protocol](REGIONAL-REPLICATION.md), [distribution verification ledger](public-distribution.json).
+- Discovery on the public mirror: reciprocal language URLs, sitemap, robots.txt, llms.txt and a structured CITATION.cff; direct Hub listing search verified, wider search indexing not claimed.
 - Public multilingual snapshot: EN, FR, IT, zh-Hans, AR (RTL), ES; translations are working research translations, not independently certified.
 - Verify using `python3 -m unittest discover -s predictive-intelligence -p 'test_public_benchmark.py' -v`. The browser app performs same-origin reads only, uses no remote model API, and receives no user uploads. Hosting-provider metrics are distinct from app-side tracking.
 

@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 from html.parser import HTMLParser
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
@@ -96,6 +97,20 @@ class PublicBenchmarkTests(unittest.TestCase):
                 self.assertTrue({"benchmark.csv", "evidence.json"} <= p.links)
                 if language == "ar":
                     self.assertEqual(p.html.get("dir"), "rtl")
+
+    def test_discovery_manifest(self):
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+              "h": "http://www.w3.org/1999/xhtml"}
+        root = ET.parse(PUBLIC / "sitemap.xml").getroot()
+        rows = root.findall("s:url", ns)
+        expected = {lang: ORIGIN + fn for fn, lang in LOCALES.items()}
+        expected["x-default"] = ORIGIN + "index.html"
+        self.assertEqual({row.findtext("s:loc", namespaces=ns) for row in rows}, {ORIGIN + fn for fn in LOCALES})
+        for row in rows:
+            self.assertEqual({x.attrib["hreflang"]: x.attrib["href"] for x in row.findall("h:link", ns)}, expected)
+            self.assertEqual(row.findtext("s:lastmod", namespaces=ns), "2026-12-30")
+        self.assertIn(ORIGIN + "sitemap.xml", (PUBLIC / "robots.txt").read_text())
+        self.assertIn("US edge codes only", (PUBLIC / "llms.txt").read_text())
 
     def test_versioned_publication_ledger(self):
         ledger = json.loads((ROOT / "public-distribution.json").read_text())

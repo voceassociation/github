@@ -1,0 +1,26 @@
+# VOCE Predictive Intelligence
+
+> VOCE Association publishes reproducible research on public web and MCP endpoint latency forecasting. Evidence snapshot: 30 December 2026.
+
+Canonical publisher: https://voce.life/ | GitHub: https://github.com/voceassociation/github
+Public explorer: https://huggingface.co/spaces/Voceassociation/voce-predictive-intelligence
+Public dataset: https://huggingface.co/datasets/Voceassociation/voce-predictive-pulse-benchmark
+
+## Evidence
+- [Exact implementation](https://github.com/voceassociation/github/tree/f31e42619bc36ba89212a9db04128d5b2b7ea001/predictive-intelligence): Time-MoE 50M, THUML Timer 84M and causal adaptive selection.
+- [Reviewed PR and actual run receipts](https://github.com/voceassociation/github/pull/209): three short CPU trials; 768 real observations, 384 actual model inferences, 144 held-out origins; the adaptive policy beat persistence in 6/6 series and best simple reference in 4/6.
+- [Benchmark CSV](https://voceassociation-voce-predictive-intelligence.static.hf.space/benchmark.csv): 42 aggregate results, exact run IDs and digests.
+- [Evidence JSON](https://voceassociation-voce-predictive-intelligence.static.hf.space/evidence.json): aggregate reports, model revisions and provenance.
+
+## Localized explorer
+- [en](https://voceassociation-voce-predictive-intelligence.static.hf.space/index.html)
+- [fr](https://voceassociation-voce-predictive-intelligence.static.hf.space/fr.html)
+- [it](https://voceassociation-voce-predictive-intelligence.static.hf.space/it.html)
+- [zh-Hans](https://voceassociation-voce-predictive-intelligence.static.hf.space/zh.html)
+- [ar](https://voceassociation-voce-predictive-intelligence.static.hf.space/ar.html)
+- [es](https://voceassociation-voce-predictive-intelligence.static.hf.space/es.html)
+
+## Limits
+US edge codes only, not independent Asia/GCC validation; no global SLA or general model superiority. Aggregate evidence, not raw telemetry or public inference API. No clinical, financial or automatic traffic intervention. No new license for unrelated materials; attribute factual results and the original run. Upstream models have their own licenses.
+
+Contact: contact@voce.life
