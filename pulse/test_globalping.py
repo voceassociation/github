@@ -29,3 +29,110 @@ class ConfirmedServerErrorTests(unittest.TestCase):
         ]
         self.assertEqual(globalping.confirmed_server_errors({'results': rows}), [rows[0]])
         self.assertEqual(globalping.confirmed_server_errors({}), [])
+
+
+class EvidenceVerdictTests(unittest.TestCase):
+    @staticmethod
+    def probe(country, code=200, status='finished'):
+        return {'probe': {'country': country, 'city': country},
+                'result': {'status': status, 'statusCode': code}}
+
+    def observe(self, payload):
+        with patch('globalping.request_json', side_effect=[{'id': 'abc123'}, payload]) as req, \
+             patch('globalping.Path.write_text') as write, patch('builtins.print'):
+            report = globalping.run()
+        self.assertEqual(req.call_count, 2)
+        write.assert_called_once()
+        import json
+        self.assertEqual(json.loads(write.call_args.args[0]), report)
+        return report
+
+    def all_probes(self):
+        return [self.probe(c) for c in globalping.COUNTRIES]
+
+    def assert_alert(self, report):
+        with patch('globalping.run', return_value=report):
+            with self.assertRaises(SystemExit) as raised:
+                globalping.main()
+        self.assertEqual(raised.exception.code, 1)
+
+    def test_complete_healthy_observation_passes(self):
+        report = self.observe({'status': 'finished', 'results': self.all_probes()})
+        self.assertEqual(report['verdict'], 'all-requested-countries-http-2xx')
+        self.assertEqual(report['coverage'], {'expected_countries': 9,
+                         'completed_http_countries': 9, 'healthy_http_countries': 9,
+                         'unverified_countries': []})
+        self.assertEqual(report['alert_reasons'], [])
+        with patch('globalping.run', return_value=report):
+            globalping.main()
+
+    def test_missing_country_cannot_be_replaced_by_duplicate_probe(self):
+        probes = self.all_probes()[:-1] + [self.probe('SG')]
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['coverage']['completed_http_countries'], 8)
+        self.assertEqual(report['missing_countries'], ['OM'])
+        self.assertEqual(report['coverage']['unverified_countries'], ['OM'])
+        self.assertEqual(report['verdict'], 'insufficient-evidence')
+        self.assertEqual(report['alert_reasons'], ['coverage-gap'])
+        self.assert_alert(report)
+
+    def test_failed_probe_has_location_but_no_http_coverage(self):
+        probes = self.all_probes()[:-1] + [self.probe('OM', None, 'failed')]
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['missing_countries'], [])
+        self.assertEqual(report['coverage']['unverified_countries'], ['OM'])
+        self.assertEqual(report['alert_reasons'], ['coverage-gap', 'probe-incomplete'])
+        self.assertEqual(report['confirmed_server_errors'], [])
+        self.assert_alert(report)
+
+    def test_malformed_rows_do_not_hide_confirmed_server_failure(self):
+        probes = [None, {'probe': {'country': 'OM'}, 'result': []},
+                  self.probe('SG', '200'), self.probe('AE', 503)]
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['malformed_probe_count'], 3)
+        self.assertEqual(report['coverage']['completed_http_countries'], 1)
+        self.assertEqual(report['confirmed_server_errors'],
+                         [{'country': 'AE', 'city': 'AE', 'http_status': 503}])
+        self.assertEqual(report['alert_reasons'],
+                         ['coverage-gap', 'malformed-probe', 'confirmed-http-5xx'])
+        self.assertEqual(report['verdict'], 'http-non-2xx-observed')
+        self.assert_alert(report)
+
+    def test_non_2xx_is_not_mislabeled_server_failure_even_with_duplicate_200(self):
+        probes = self.all_probes() + [self.probe('SG', 403), self.probe('OM', 302)]
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['coverage']['completed_http_countries'], 9)
+        self.assertEqual(report['coverage']['healthy_http_countries'], 7)
+        self.assertEqual(report['confirmed_server_errors'], [])
+        self.assertEqual([r['http_status'] for r in report['unexpected_http_responses']], [403, 302])
+        self.assertEqual(report['alert_reasons'], ['unexpected-http-status'])
+        self.assert_alert(report)
+
+    def test_invalid_provider_envelope_still_writes_report(self):
+        for payload in (None, [], {'status': 'finished', 'results': {}},
+                        {'status': 'finished', 'results': None}):
+            with self.subTest(payload=payload):
+                report = self.observe(payload)
+                self.assertEqual(report['status'], 'provider-error')
+                self.assertEqual(report['alert_reasons'], ['provider-error', 'coverage-gap'])
+                self.assert_alert(report)
+
+    def test_invalid_http_codes_do_not_verify_coverage(self):
+        for value in (True, '200', 200.0, -1, 600, None):
+            with self.subTest(value=value):
+                probes = self.all_probes()[:-1] + [self.probe('OM', value)]
+                report = self.observe({'status': 'finished', 'results': probes})
+                self.assertEqual(report['coverage']['unverified_countries'], ['OM'])
+                self.assertEqual(report['alert_reasons'], ['coverage-gap', 'malformed-probe'])
+                self.assert_alert(report)
+
+    def test_poll_timeout_preserves_partial_evidence_and_alerts(self):
+        payload = {'status': 'in-progress', 'results': [self.probe('OM')]}
+        with patch('globalping.request_json', side_effect=[{'id': 'abc123'}]+[payload]*10) as req, \
+             patch('globalping.time.sleep'), patch('globalping.Path.write_text') as write, patch('builtins.print'):
+            report = globalping.run()
+        self.assertEqual(req.call_count, 11)
+        self.assertEqual(report['coverage']['completed_http_countries'], 1)
+        self.assertEqual(report['alert_reasons'], ['measurement-incomplete', 'coverage-gap'])
+        write.assert_called_once()
+        self.assert_alert(report)
