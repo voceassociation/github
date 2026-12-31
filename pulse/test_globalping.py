@@ -35,7 +35,7 @@ class EvidenceVerdictTests(unittest.TestCase):
     @staticmethod
     def probe(country, code=200, status='finished'):
         return {'probe': {'country': country, 'city': country},
-                'result': {'status': status, 'statusCode': code}}
+                'result': {'status': status, 'statusCode': code, 'timings': {'total': 25, 'dns': 5}}}
 
     def observe(self, payload):
         with patch('globalping.request_json', side_effect=[{'id': 'abc123'}, payload]) as req, \
@@ -135,4 +135,66 @@ class EvidenceVerdictTests(unittest.TestCase):
         self.assertEqual(report['coverage']['completed_http_countries'], 1)
         self.assertEqual(report['alert_reasons'], ['measurement-incomplete', 'coverage-gap'])
         write.assert_called_once()
+        self.assert_alert(report)
+
+
+    def test_missing_total_timing_is_not_a_server_failure(self):
+        probes = self.all_probes()
+        probes[-1]['result']['timings'] = {'dns': 4}
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['coverage']['healthy_http_countries'], 9)
+        self.assertEqual(report['timing_evidence']['valid_total_countries'], 8)
+        self.assertEqual(report['timing_evidence']['unverified_total_countries'], ['OM'])
+        self.assertEqual(report['timing_evidence']['phase_coverage']['dns'], 8)
+        self.assertEqual(report['alert_reasons'], ['latency-evidence-gap'])
+        self.assertEqual(report['confirmed_server_errors'], [])
+        self.assert_alert(report)
+
+    def test_zero_duration_valid_and_missing_optional_phase_not_fabricated(self):
+        probes = self.all_probes()
+        probes[-1]['result']['timings'] = {'total': 0, 'download': 0, 'dns': None}
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['timing_evidence']['valid_total_countries'], 9)
+        self.assertEqual(report['timing_evidence']['phase_coverage']['dns'], 8)
+        self.assertEqual(report['timing_evidence']['phase_coverage']['download'], 1)
+        self.assertEqual(report['timing_evidence']['phase_coverage']['tls'], 0)
+        self.assertEqual(report['results'][-1]['timings']['download'], 0)
+        self.assertIsNone(report['results'][-1]['timings']['dns'])
+        self.assertEqual(report['alert_reasons'], [])
+
+    def test_invalid_timing_values_are_excluded_without_losing_http_evidence(self):
+        for invalid in (True, '42', -1, float('nan'), float('inf'), {}):
+            with self.subTest(invalid=invalid):
+                probes = self.all_probes()
+                probes[-1]['result']['timings'] = {'total': invalid, 'dns': 5}
+                report = self.observe({'status': 'finished', 'results': probes})
+                self.assertIsNone(report['results'][-1]['timings']['total'])
+                self.assertEqual(report['coverage']['healthy_http_countries'], 9)
+                self.assertEqual(report['timing_evidence']['unverified_total_countries'], ['OM'])
+                self.assertEqual(report['alert_reasons'], ['latency-evidence-gap', 'malformed-timing'])
+                self.assert_alert(report)
+
+    def test_invalid_optional_phase_and_real_http_error_both_remain_visible(self):
+        probes = self.all_probes()
+        probes[-1]['result']['statusCode'] = 503
+        probes[-1]['result']['timings'] = {'total': 21.5, 'dns': -2, 'tls': 3}
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['timing_evidence']['valid_total_countries'], 9)
+        self.assertEqual(report['timing_evidence']['phase_coverage']['tls'], 1)
+        self.assertEqual(report['timing_evidence']['malformed_timing_rows'],
+                         [{'country': 'OM', 'city': 'OM', 'fields': ['dns']}])
+        self.assertEqual(report['confirmed_server_errors'],
+                         [{'country': 'OM', 'city': 'OM', 'http_status': 503}])
+        self.assertEqual(report['alert_reasons'], ['confirmed-http-5xx', 'malformed-timing'])
+        self.assert_alert(report)
+
+    def test_duplicate_timings_do_not_fill_a_different_countrys_gap(self):
+        probes = self.all_probes()
+        probes[-1]['result']['timings'] = []
+        probes.append(self.probe('SG'))
+        report = self.observe({'status': 'finished', 'results': probes})
+        self.assertEqual(report['timing_evidence']['valid_total_countries'], 8)
+        self.assertEqual(report['timing_evidence']['unverified_total_countries'], ['OM'])
+        self.assertEqual(report['timing_evidence']['malformed_timing_rows'],
+                         [{'country': 'OM', 'city': 'OM', 'fields': ['timings']}])
         self.assert_alert(report)
