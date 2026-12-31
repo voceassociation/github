@@ -2,9 +2,13 @@
 
 Independent public research, education and editorial infrastructure for health, AI governance, technology, culture and social impact.
 
-[Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive)
+[Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive) · [VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/)
 
 Canonical digital identity: **voceassociation**. [Exact MCP implementation](voce-public-mcp.mjs) · [Production endpoint](https://voce.life/mcp).
+
+## Discover VOCE resources
+
+[VOCE Growth Engine — resource discovery, sharing and integration](docs/VOCE-GROWTH-ENGINE.md). Explore the technical and educational collection, then follow VOCE on LinkedIn for new research and engineering updates.
 
 ## VOCE Public Research
 
