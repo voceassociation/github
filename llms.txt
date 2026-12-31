@@ -214,8 +214,3 @@ Learning sequences include written practical work and correction; estimated dura
 
 ## Intellectual Capital
 - [VOCE Intellectual Capital](https://voce.life/intellectual-capital) — six strategic domains: technology and computing, post-quantum security, scientific and medical research, education and knowledge, media and intellectual property, international industrial networks. Canonical public reference with source and evidence links.
-
-## VOCE Frontier Intelligence
-- https://voce.life/frontier-intelligence — nine research and integration pathways (health, predictive medicine, industry, robotics, autonomous mobility, exoskeletons, OTA, energy, water); localized hubs EN, FR, IT, zh-Hans, zh-Hant, JA, KO, AR, HI, HE, ES. Research reference, no live clinical or actuator control.
-- Evidence: https://github.com/voceassociation/github/pull/221 · https://github.com/voceassociation/github/actions/runs/52945315726 (real CPU weights on public Pulse/MCP series, adaptive policy did not beat best simple baseline) · https://github.com/voceassociation/github/actions/runs/52945453780 (IBM read-only access).
-- https://voce.life/sitemap-frontier.xml — canonical sector and language URLs.
