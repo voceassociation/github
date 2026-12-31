@@ -15,6 +15,14 @@ def request_json(url, data=None):
         return json.load(response)
 
 
+def confirmed_server_errors(report):
+    """Count only completed regional responses explicitly reporting HTTP 5xx."""
+    return [r for r in report.get('results', [])
+            if r.get('status') == 'finished'
+            and type(r.get('http_status')) is int
+            and 500 <= r['http_status'] <= 599]
+
+
 def run():
     output = {'provider': 'Globalping', 'scope': 'HTTPS root only; not MCP; selected probes are independent and availability is not guaranteed', 'requested_countries': list(COUNTRIES), 'measurement': None, 'status': 'unknown', 'results': [], 'missing_countries': list(COUNTRIES)}
     body = json.dumps({'type': 'http', 'target': 'voce.life', 'locations': [{'country': c, 'limit': 1} for c in COUNTRIES]}).encode()
@@ -42,11 +50,15 @@ def run():
     except (urllib.error.URLError, TimeoutError, ValueError, KeyError, OSError) as exc:
         output['status'] = 'provider-error'
         output['error_type'] = type(exc).__name__
+    output['confirmed_server_errors'] = [
+        {'country': r['country'], 'city': r.get('city'), 'http_status': r['http_status']}
+        for r in confirmed_server_errors(output)
+    ]
     Path('pulse-globalping.json').write_text(json.dumps(output, indent=2) + '\n')
     print(json.dumps(output, indent=2))
     return output
 
 if __name__ == '__main__':
     report = run()
-    if report['status'] != 'finished':
+    if report['status'] != 'finished' or confirmed_server_errors(report):
         raise SystemExit(1)

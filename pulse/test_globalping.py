@@ -17,3 +17,15 @@ class RegionalTests(unittest.TestCase):
     def test_invalid_id_fails_closed(self, req, write):
         self.assertEqual(globalping.run()['status'], 'provider-error')
         self.assertEqual(req.call_count, 1)
+
+class ConfirmedServerErrorTests(unittest.TestCase):
+    def test_only_completed_5xx_responses_are_confirmed(self):
+        rows = [
+            {'status': 'finished', 'http_status': 503, 'country': 'AE'},
+            {'status': 'finished', 'http_status': 200, 'country': 'SG'},
+            {'status': 'failed', 'http_status': None, 'country': 'OM'},
+            {'status': 'finished', 'http_status': None, 'country': 'QA'},
+            {'status': 'finished', 'http_status': '503', 'country': 'BH'},
+        ]
+        self.assertEqual(globalping.confirmed_server_errors({'results': rows}), [rows[0]])
+        self.assertEqual(globalping.confirmed_server_errors({}), [])
