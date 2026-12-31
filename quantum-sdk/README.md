@@ -78,3 +78,6 @@ Cite the exact release and source commit. See [benchmark methodology](GLOBAL_BEN
 
 [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
 
+## Connected technology discovery
+
+Explore the complementary MCP research, agent profiles and predictive experiments. [VOCE technology discovery](../docs/VOCE-GROWTH-ENGINE.md) · [Follow VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/). These links are optional documentation, not a change to runtime output or publication policy.

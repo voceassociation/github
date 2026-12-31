@@ -16,3 +16,7 @@ Enterprise hybrid intelligence architecture. Reuse existing MCP and Quantum SDK;
 
 ## Commercial readiness
 Validate provider costs, service availability, legal contracting entity, data protection, support and SLA before accepting paid workloads.
+
+## Connected technology discovery
+
+Explore the complementary MCP research, agent profiles and Quantum SDK. [VOCE technology discovery](../docs/VOCE-GROWTH-ENGINE.md) · [Follow VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/). These links are optional documentation, not a change to runtime output or publication policy.
