@@ -21,12 +21,22 @@ SCENARIOS = {
     "health-operations": (60, 0.09, 12, 8),
     "industrial-maintenance": (30, 0.16, 4, 12),
     "robotic-logistics": (45, 0.04, 8, -10),
+    "mobility-fleet-demand": (80, 0.11, 18, -15),
+    "exoskeleton-equipment-utilization": (12, 0.02, 3, 5),
+    "travel-ota-demand": (100, 0.25, 25, -30),
+    "energy-load": (150, 0.18, 32, 20),
+    "water-network-demand": (70, 0.06, 10, 9),
 }
 # Hypothetical shared-resource conflict graphs, not routes or schedules.
 GRAPHS = {
     "health-operations": [[0,1],[0,2],[1,3],[2,3],[0,3]],
     "industrial-maintenance": [[0,1],[1,2],[2,3],[0,3],[1,3]],
     "robotic-logistics": [[0,1],[1,2],[2,3],[0,3],[0,2]],
+    "mobility-fleet-demand": [[0,1],[0,2],[1,3],[2,3],[0,3]],
+    "exoskeleton-equipment-utilization": [[0,1],[1,2],[2,3],[0,3],[1,3]],
+    "travel-ota-demand": [[0,1],[1,2],[2,3],[0,3],[0,2]],
+    "energy-load": [[0,1],[0,2],[1,3],[2,3],[0,3]],
+    "water-network-demand": [[0,1],[1,2],[2,3],[0,3],[1,3]],
 }
 
 
