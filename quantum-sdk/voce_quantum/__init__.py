@@ -86,7 +86,8 @@ def maxcut_circuit(n: int, edges: Iterable[Edge], reps: int = 1) -> QuantumCircu
 def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
           estimator=None, sampler=None, backend=None,
           initial_point: Sequence[float] | None = None, shots: int = 1024,
-          seed: int = 42, maxiter: int = 100, baseline: bool = False) -> SolveResultWithBaseline:
+          seed: int = 42, maxiter: int = 100, baseline: bool = False,
+          starts: int = 1) -> SolveResultWithBaseline:
     """Optimize expected cut, then return the highest-scoring sampled cut.
     Caller supplies authorized Runtime primitives and backend if desired.
     No remote service is created implicitly.
@@ -94,6 +95,10 @@ def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
     edges=validate(n,edges)
     if type(shots) is not int or shots<1 or type(maxiter) is not int or maxiter<1:
         raise ValueError("shots and maxiter must be positive integers")
+    if type(starts) is not int or not 1 <= starts <= min(8, maxiter):
+        raise ValueError("starts must be within 1..8 and total evaluation budget")
+    if starts > 1 and maxiter // starts < 2*reps+2:
+        raise ValueError("Insufficient evaluation budget per start")
     if baseline and n > 20:
         raise ValueError("Optional exhaustive baseline exceeds configured limit")
     if backend is not None and n > backend.num_qubits:
@@ -116,12 +121,26 @@ def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
     def bind(circuit,x):
         values=dict(zip(params,x))
         return circuit.assign_parameters({p:values[p] for p in circuit.parameters})
+    has_weight = any(w != 0 for _, _, w in edges)
     def objective(x):
         # A zero Hamiltonian has an exactly known expectation; V2 rejects empty observables.
-        if not any(w != 0 for _, _, w in edges):
+        if not has_weight:
             return 0.0
         return -float(np.asarray(est.run([(bind(qc,x),op)]).result()[0].data.evs).item())
-    opt=minimize(objective,x0,method="COBYLA",options={"maxiter":maxiter})
+    # Optional fixed-budget multistart: never increases total evaluation budget.
+    # Use one final sampler call, preserving explicit remote opt-in behavior.
+    rng = np.random.default_rng(seed)
+    rng.uniform(0.1,1.0,2*reps)  # preserve the original seeded first start
+    candidates_opt = []
+    remaining = maxiter
+    for index in range(starts):
+        allocation = remaining // (starts-index)
+        point = x0 if index == 0 else rng.uniform(0.1,1.0,2*reps)
+        opt_i = minimize(objective,point,method="COBYLA",options={"maxiter":allocation})
+        candidates_opt.append(opt_i)
+        remaining -= int(opt_i.nfev)
+    opt = min(candidates_opt,key=lambda candidate: float(candidate.fun))
+    total_evaluations = sum(int(candidate.nfev) for candidate in candidates_opt)
     counts=sam.run([bind(measured,opt.x)],shots=shots).result()[0].data.meas.get_counts()
     if not counts or sum(counts.values()) != shots:
         raise RuntimeError("Sampler returned an empty or incomplete result")
@@ -131,7 +150,7 @@ def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
     best,bits=max(candidates)
     result: SolveResultWithBaseline={"best_cut":bits[::-1],"best_score":best,"expectation":-float(opt.fun),
             "parameters":opt.x.tolist(),"counts":counts,"optimizer_success":bool(opt.success),
-            "optimizer_message":str(opt.message),"evaluations":int(opt.nfev)}
+            "optimizer_message":str(opt.message),"evaluations":total_evaluations}
     if baseline:
         result["exact_optimum"]=exact_optimum(n,edges)
     return result

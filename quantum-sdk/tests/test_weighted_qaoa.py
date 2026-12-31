@@ -32,3 +32,15 @@ def test_validation():
         maxcut_circuit(3,[(0,0)],2)
     with pytest.raises(ValueError):
         maxcut_circuit(3,[(0,1)],0)
+
+def test_multistart_budget_and_repeatability():
+    kwargs = dict(reps=1, shots=128, maxiter=40, starts=2, seed=42, baseline=True)
+    a = solve(3,[(0,1,2),(1,2,3)],**kwargs)
+    b = solve(3,[(0,1,2),(1,2,3)],**kwargs)
+    assert a["evaluations"] <= 40
+    assert a["counts"] == b["counts"]
+    assert a["parameters"] == b["parameters"]
+    assert a["best_score"] == a["exact_optimum"] == 5
+    for starts in (0, True, 9, 8):
+        with pytest.raises(ValueError):
+            solve(3,[(0,1)],maxiter=8,starts=starts)

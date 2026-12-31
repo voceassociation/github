@@ -14,6 +14,28 @@ def evaluate(provider, n, edges, gamma, beta):
             for i in range(n): qml.RX(2*beta,wires=i)
             return [qml.expval(qml.PauliZ(a) @ qml.PauliZ(b)) for a,b in edges]
         zz = circuit()
+    elif provider == "cirq":
+        import math
+        import numpy as np
+        import cirq
+        q = cirq.LineQubit.range(n)
+        c = cirq.Circuit(cirq.H.on_each(*q))
+        c.append(cirq.ZZPowGate(exponent=-gamma/math.pi, global_shift=-0.5)(q[a],q[b]) for a,b in edges)
+        c.append(cirq.rx(2*beta)(v) for v in q)
+        state = cirq.Simulator(dtype=np.complex128).simulate(c,qubit_order=q).final_state_vector
+        probs = np.abs(state)**2
+        ids = np.arange(2**n)
+        zz = [float(probs @ (1-2*(((ids>>(n-1-a))^(ids>>(n-1-b)))&1))) for a,b in edges]
+    elif provider == "tensorcircuit":
+        import tensorcircuit as tc
+        tc.set_backend("numpy")
+        tc.set_dtype("complex128")
+        c = tc.Circuit(n)
+        for i in range(n): c.H(i)
+        for a,b in edges:
+            c.CNOT(a,b); c.rz(b,theta=-gamma); c.CNOT(a,b)
+        for i in range(n): c.rx(i,theta=2*beta)
+        zz = [complex(c.expectation_ps(z=[a,b])).real for a,b in edges]
     elif provider == "qibo":
         from qibo import Circuit, gates, set_backend
         set_backend("numpy")
