@@ -1,0 +1,20 @@
+name: VOCE predictive offline CI
+on:
+  pull_request:
+    paths:
+      - 'predictive-intelligence/**'
+      - '.github/workflows/voce-predictive-offline-ci.yml'
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Predictive regressions (no models, no provider calls)
+        run: |
+          python3 -m unittest discover -s predictive-intelligence -p 'test_*.py' -v
+          node --test predictive-intelligence/backtest.test.mjs predictive-intelligence/public-app.test.mjs

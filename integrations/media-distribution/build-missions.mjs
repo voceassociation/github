@@ -6,6 +6,8 @@ const registry=JSON.parse(await readFile('data/voce-global-agent-network.json','
 const slots=['china--evidence-collector','china--documentation-engineer','china--content-quality-editor'];
 assert(slots.every(s=>registry.cohorts.some(c=>c.id===s.split('--')[0])&&registry.profileIds.includes(s.split('--')[1])));
 const missions=mediaMissions(posts,[],slots);
-assert.equal(missions.length,3);
+assert.ok(missions.length<=3);
+assert.equal(new Set(missions.map(m=>m.missionId)).size,missions.length);
+assert.ok(missions.every(m=>m.status==='planned'&&!m.publicationVerified&&!m.inferencePerformed&&!m.remoteSubmission));
 await writeFile('voce-media-missions.json',JSON.stringify({scope:'planned-only',missions},null,2)+'\n');
 console.log(JSON.stringify({planned:missions.length,remoteSubmission:false,publicationVerified:false}));

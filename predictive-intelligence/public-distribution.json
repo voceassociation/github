@@ -1,0 +1,65 @@
+{
+  "schema": "voce.predictive-distribution.v1",
+  "as_of": "2026-12-30",
+  "canonical_identity": "voceassociation",
+  "source_pr": "https://github.com/voceassociation/github/pull/209",
+  "confirmed": [
+    {
+      "channel": "GitHub",
+      "type": "reviewed code and operational run",
+      "url": "https://github.com/voceassociation/github/pull/209",
+      "revision": "f31e42619bc36ba89212a9db04128d5b2b7ea001",
+      "scope": "Merged internal research, not a public live prediction API"
+    },
+    {
+      "channel": "Hugging Face Spaces",
+      "type": "public static evidence explorer",
+      "url": "https://huggingface.co/spaces/Voceassociation/voce-predictive-intelligence",
+      "revision": "0d7be7f43c80c8da7443059c5383c3a9f5bcc1bf",
+      "status": "public, running; hub iframe verified",
+      "languages": [
+        "en",
+        "fr",
+        "it",
+        "zh-Hans",
+        "ar",
+        "es"
+      ],
+      "cost": "static service, no paid hardware selected",
+      "discovery": "Listed in Hub query; canonical/hreflang, sitemap.xml, robots.txt, llms.txt and CITATION.cff; general search indexing not verified"
+    },
+    {
+      "channel": "Hugging Face Datasets",
+      "type": "public aggregate benchmark",
+      "url": "https://huggingface.co/datasets/Voceassociation/voce-predictive-pulse-benchmark",
+      "revision": "9168593c8a0b9c8b866d1f3857cde4a961128457",
+      "rows": 42,
+      "scope": "not raw telemetry",
+      "status": "public; listed in Hub query; 0 downloads observed at initial metadata verification"
+    }
+  ],
+  "not_verified": [
+    {
+      "channel": "voce.life",
+      "scope": "dedicated predictive page",
+      "reason": "Separate exact-inventory production review is required; no Worker change or release authorization reused"
+    },
+    {
+      "channel": "ModelScope / AIBase / Alibaba / Tencent / Baidu",
+      "scope": "external registration, independent adoption or local accessibility",
+      "reason": "No verified publication or authorized publisher session"
+    },
+    {
+      "channel": "GCC / Asia",
+      "scope": "independent research replication",
+      "reason": "No regional predictive measurement from initial runs"
+    }
+  ],
+  "measurement": {
+    "public_pages": "Count verified live URLs, not planned listings",
+    "dataset": "30-day downloads from Hub metadata; downloads are not unique users",
+    "citations": "External public URL + date + distinct organization",
+    "regional": "Independent region receipt + dataset digest + held-out quality; not inferred from edge code",
+    "cost": "No paid hardware, paid API calls or advertising; verify usage if expanded"
+  }
+}
