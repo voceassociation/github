@@ -24,7 +24,11 @@ result = solve(3, [(0,1,2.0),(1,2,3.0)], reps=2, baseline=True)
 print(result["best_cut"], result["best_score"], result["exact_optimum"])
 ```
 
-See [Qiskit workflow and API guide](QISKIT_WORKFLOW.md) for local and IBM Runtime simulation examples. [Python v0.2.0 is published on PyPI](https://pypi.org/project/voce-quantum/0.2.0/); native publication and clean-install verification succeeded in [run 52364787140](https://github.com/voceassociation/github/actions/runs/52364787140). No physical QPU execution or quantum advantage is claimed.
+See [Qiskit workflow and API guide](QISKIT_WORKFLOW.md) for local and IBM Runtime simulation examples. [Python v0.2.0 is published on PyPI](https://pypi.org/project/voce-quantum/0.2.0/); native publication and clean-install verification succeeded in [run 52364787140](https://github.com/voceassociation/github/actions/runs/52364787140). A separately pinned SDK 0.2.0 source candidate sampled a weighted three-vertex MaxCut circuit on IBM Kingston on 26 December 2026 (256 physical shots; best score 5/5, constrained best 4/4 with 30/256 feasible shots; [execution receipt](https://github.com/voceassociation/github/actions/runs/52012487811)). This does not validate all SDK releases, workloads or quantum advantage. A read-only check on 30 December returned IBM Fez and Kingston ([receipt](https://github.com/voceassociation/github/actions/runs/52838144949)).
+
+## Current source benchmark (31 December 2026)
+
+The source candidate includes an exact direct local statevector objective, with explicit estimator/backend behavior unchanged. Paired local CPU tests on 12 small synthetic graph/seed cases (60 evaluation cap, 256 simulated shots) measured a median 2.29x speedup compared with the V2 estimator path and the same best scores in all 12 cases. Cirq and TensorCircuit each matched Qiskit on 21 local numerical cases; seven numerical adapter jobs passed in [native CI](https://github.com/voceassociation/github/actions/runs/52985207490). Optional fixed-budget multistart is experimental and is not the default: it did not improve convergence in the trial. These are source-candidate results, not a new PyPI/npm release, hardware speedup or worldwide ranking.
 
 ## Legacy Python reference (v0.1 integration)
 
@@ -37,7 +41,7 @@ python -m unittest -v test_voce_qiskit
 python -c 'from voce_qiskit import evaluate; print(evaluate(3, [(0,1),(1,2)], .3, .7))'
 ```
 
-The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. It has not been hardware validated; no cloud submission is performed in CI. No clinical use, GPU execution or quantum advantage is demonstrated.
+The pinned requirements include IBM Runtime. SamplerV2 was tested on FakeManilaV2 (128 shots); physical hardware requires an authorized backend and explicit opt-in. The legacy adapter itself has not been hardware validated; no cloud submission is performed in CI. A separate IBM Bell connectivity test ran on ibm_marrakesh on 11 December 2026 (1,024 shots; [receipt](https://github.com/voceassociation/github/actions/runs/48887128714)). No clinical use, GPU execution or quantum advantage is demonstrated.
 
 ## Install the published JavaScript SDK
 
@@ -78,3 +82,6 @@ Cite the exact release and source commit. See [benchmark methodology](GLOBAL_BEN
 
 [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md). We adhere to the [Qiskit Code of Conduct](https://qisk.it/coc).
 
+## Connected technology discovery
+
+Explore the complementary MCP research, agent profiles and predictive experiments. [VOCE technology discovery](../docs/VOCE-GROWTH-ENGINE.md) · [Follow VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/). These links are optional documentation, not a change to runtime output or publication policy.

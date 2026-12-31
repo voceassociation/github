@@ -17,4 +17,4 @@ jobs:
       - name: Predictive regressions (no models, no provider calls)
         run: |
           python3 -m unittest discover -s predictive-intelligence -p 'test_*.py' -v
-          node --test predictive-intelligence/backtest.test.mjs
+          node --test predictive-intelligence/backtest.test.mjs predictive-intelligence/public-app.test.mjs

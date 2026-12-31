@@ -29,3 +29,8 @@ See `benchmark-evidence-2026-12-30.json`. Each scenario has 160 synthetic points
 Time-MoE was selected 24/24 in the first scenario and 11/24 in the shift scenario, with persistence selected the remaining 13. Median CPU inference was about 241–254ms for Time-MoE and 33–35ms for Timer; these exclude model loading and are not endpoint latency. Empirical coverage was 24/24 and 23/24, with wide intervals (mean widths 7.18 and 10.80). The adaptive method underperformed persistence on the shift scenario. This is a smoke test, not a benchmark of general superiority or calibrated statistical coverage. Real held-out datasets with provenance, contamination checks, multiple independent series and independent review are next; no production deployment or clinical use is approved by this evidence.
 
 Regression tests: `python3 -m unittest discover -s predictive-intelligence -p 'test_*.py' -v` and `node --test predictive-intelligence/backtest.test.mjs` from repository root.
+
+
+## Public operational evidence
+
+Three subsequent real public web/MCP runs, including the merged-main execution, are available in the [public benchmark](PUBLIC-RELEASE.md) and [reviewed source PR #209](https://github.com/voceassociation/github/pull/209). Public aggregate publication and static explorer do not expose the legacy inference stack or create a publicly callable prediction service. The evidence is fixed to 30 Dec 2026; the daily research job is separate.

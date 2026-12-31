@@ -2,9 +2,13 @@
 
 Independent public research, education and editorial infrastructure for health, AI governance, technology, culture and social impact.
 
-[Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive)
+[Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive) · [VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/)
 
 Canonical digital identity: **voceassociation**. [Exact MCP implementation](voce-public-mcp.mjs) · [Production endpoint](https://voce.life/mcp).
+
+## Discover VOCE resources
+
+[VOCE Growth Engine — resource discovery, sharing and integration](docs/VOCE-GROWTH-ENGINE.md). Explore the technical and educational collection, then follow VOCE on LinkedIn for new research and engineering updates.
 
 ## VOCE Public Research
 
@@ -92,6 +96,12 @@ Production website source: `main` branch.
 - [LICENSE](LICENSE.md): explicit rights and component-specific licensing boundaries.
 - [Corpus rights](CORPUS_RIGHTS.txt): public discovery and citation conditions.
 - [MCP server manifest](server.json): version and canonical remote endpoint.
+
+## VOCE Predictive Intelligence
+
+[Multilingual public evidence explorer](https://huggingface.co/spaces/Voceassociation/voce-predictive-intelligence) · [Public benchmark dataset](https://huggingface.co/datasets/Voceassociation/voce-predictive-pulse-benchmark) · [Reproduction and distribution evidence](predictive-intelligence/PUBLIC-RELEASE.md).
+
+Three real public web/MCP latency forecasting runs, 768 observations, 384 model inferences; adaptive policy compared with Time-MoE, Timer and simple baselines. US-edge research only, no global SLA or public live inference API. No claim of model training or ownership.
 
 ## Post-quantum security research
 
