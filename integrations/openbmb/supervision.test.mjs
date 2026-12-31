@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {prepare,inspect} from './supervision.mjs';
-import {reviewMission} from '../../scripts/voce_qwen_zai_review.mjs';
+import {writeDraft,reviewDraft} from '../../scripts/voce_qwen_zai_review.mjs';
 import {buildSlots,cohorts} from '../../scripts/voce_global_slots.mjs';
 
 const catalog=JSON.parse(await readFile(new URL('../../voce-connect/catalog.json',import.meta.url),'utf8'));
@@ -13,7 +13,7 @@ const digests=new Set(slots.map(s=>prepare(catalog,s.id,s.languages[0],brief,'sy
 assert.equal(digests.size,800);
 const args=[catalog,slot,'zh',brief,'synthetic'];
 const task=prepare(...args);
-const routes=[['zai','ZAI'],['kimi','MOONSHOT'],['minimax','MINIMAX'],['hunyuan','HUNYUAN'],['siliconflow','SILICONFLOW'],['ark','ARK'],['mimo','MIMO']];
+const routes=[['zai','ZAI']];
 let last;
 for (const [provider,prefix] of routes) {
   let calls=0;
@@ -28,7 +28,8 @@ for (const [provider,prefix] of routes) {
     return {ok:true,json:async()=>({model:body.model,id:'fixture-'+calls,
       choices:[{finish_reason:'stop',message:{content:calls===1?'Synthetic draft':'Synthetic review'}}]})};
   };
-  const result=await reviewMission(task.mission,'fixture-key',fake,{VOCE_REVIEW_PROVIDER:provider,[prefix+'_FREE_MODEL']:'fixture-model'});
+  const draft=await writeDraft(task.mission,fake);
+  const result=await reviewDraft(draft,{VOCE_REVIEW_PROVIDER:provider,ZAI_API_KEY:'fixture-key'},fake);
   assert.equal(calls,2);
   const receipt=inspect(...args,result);
   assert.equal(receipt.missionDigest,task.missionDigest);
@@ -48,6 +49,7 @@ assert.throws(()=>inspect(...args,{...last,provider:'unknown'}));
 assert.throws(()=>inspect(...args,{...last,draft:{...last.draft,model:'different'}}));
 assert.throws(()=>inspect(...args,{...last,review:{...last.review,content:''}}));
 assert.throws(()=>inspect(...args,{...last,review:{...last.review,completedAt:'2000-01-01T00:00:00Z'}}));
-assert.throws(()=>inspect(...args,{...last,provider:'zai'}));
-await assert.rejects(reviewMission(task.mission,'fixture-key',async()=>({ok:false,status:429}),{VOCE_REVIEW_PROVIDER:'zai'}));
+assert.throws(()=>inspect(...args,{...last,review:{...last.review,model:'wrong'}}));
+await assert.rejects(writeDraft(task.mission,async()=>({ok:false,status:429})));
+for(const provider of ['kimi','minimax','hunyuan','siliconflow','ark','mimo']) await assert.rejects(reviewDraft({mission:last.mission,draft:last.draft},{VOCE_REVIEW_PROVIDER:provider,ZAI_API_KEY:'fixture-key'},()=>{throw Error('Unexpected network call');}),/Provider disabled/);
 console.log(JSON.stringify({status:'passed',configuredSlots:800,providerContractFixtures:routes.length,negativeTests:12,liveProviderCalls:0,activeAgentsVerified:null,scope:'offline compatibility only'}));
