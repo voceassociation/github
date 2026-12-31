@@ -38,6 +38,49 @@
       "unit": "fleet",
       "initialDeliverable": "simulation assessment",
       "physicalControl": false
+    },
+    {
+      "id": "autonomous-mobility-remote-guidance",
+      "scope": "fleet demand and digital twins; no driver or guidance commands",
+      "initialDeliverable": "simulation assessment",
+      "unit": "fleet or integration",
+      "physicalControl": false
+    },
+    {
+      "id": "exoskeleton-rehabilitation",
+      "scope": "aggregate equipment utilisation; no actuation or rehabilitation advice",
+      "initialDeliverable": "equipment assessment",
+      "unit": "centre or equipment fleet",
+      "physicalControl": false
+    },
+    {
+      "id": "predictive-medicine",
+      "scope": "research study design and non-clinical evidence assessment; no individual risk predictions",
+      "initialDeliverable": "scoped research engagement",
+      "unit": "research engagement",
+      "clinicalDecision": false,
+      "implementation": "research-roadmap-only"
+    },
+    {
+      "id": "travel-ota-intelligence",
+      "scope": "aggregate booking and occupancy demand",
+      "initialDeliverable": "offline demand benchmark",
+      "unit": "property group or platform",
+      "bookingEnabled": false
+    },
+    {
+      "id": "predictive-energy",
+      "scope": "aggregate energy load forecasting",
+      "initialDeliverable": "offline load forecast",
+      "unit": "site or portfolio",
+      "physicalControl": false
+    },
+    {
+      "id": "predictive-water",
+      "scope": "aggregate network demand and reliability analysis",
+      "initialDeliverable": "offline demand forecast",
+      "unit": "utility or network",
+      "physicalControl": false
     }
   ],
   "requiredGates": [
@@ -48,5 +91,13 @@
     "existing Compute payment confirmation",
     "ARGOS client authorization",
     "signed evidence and rollback plan"
+  ],
+  "candidateExtensions": [
+    "real estate digital twins",
+    "smart cities",
+    "predictive agriculture",
+    "supply-chain resilience",
+    "advanced manufacturing",
+    "renewable storage"
   ]
 }
