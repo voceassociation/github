@@ -2,7 +2,7 @@
 
 Independent public research, education and editorial infrastructure for health, AI governance, technology, culture and social impact.
 
-[Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive) · [VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/)
+[Website](https://voce.life) · [Connect MCP](https://voce.life/mcp-connect) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?search=io.github.voceassociation/voce-research) · [Research archive](https://voce.life/archive) · [VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/) · [VOCE on Hugging Face](https://huggingface.co/Voceassociation) · [VOCE on ModelScope / 魔搭社区](https://www.modelscope.ai/profile/Voce_Association)
 
 Canonical digital identity: **voceassociation**. [Exact MCP implementation](voce-public-mcp.mjs) · [Production endpoint](https://voce.life/mcp).
 
