@@ -60,7 +60,7 @@ Internal offline pilot only. Preserve reviewed CI/CD. No additional paid compute
 | VOCE Predictive Energy | Aggregate demand and efficiency analysis | Site or portfolio |
 | VOCE Predictive Water | Aggregate demand and operational reliability assessment | Utility, city or network segment |
 
-Pricing is intentionally unset until cost and contractual approval. No order, invoice or subscription is activated by this release. Target packages: scoped baseline study, controlled integration pilot, then managed enterprise subscription.
+Owner-approved indicative EUR packages (31 December 2026): free public demonstration; sector predictive assessment €2,500–€10,000; industrial pilot €15,000–€50,000; hospital or robotics integration €30,000–€150,000; enterprise licence €2,000–€20,000/month; OEM/white-label by contract. These are indicative bands, not binding quotations; scope, eligibility, supplier rights, applicable tax, cost ceiling and contracting terms must be confirmed. The existing Compute payment lane remains inactive for this catalog until customer-specific gates pass. No order, invoice or subscription is automatically activated. The catalog is the single pricing source; Global Affairs uses it for region-specific review-only campaign briefs, not an automatic publishing or mailing bot.
 
 ### Unified capability layers
 

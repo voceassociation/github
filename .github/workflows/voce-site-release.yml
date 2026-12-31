@@ -7,12 +7,13 @@ on:
       - 'scripts/voce-seo-release-plan.mjs'
       - 'scripts/voce-seo-live-parity.py'
       - 'scripts/voce-mcp-dev-release-plan.mjs'
+      - 'scripts/voce-frontier-release-plan.mjs'
   workflow_dispatch:
     inputs:
       profile:
         description: Exact public release profile
         type: choice
-        options: [intelligence, seo, seo-verify, mcp-dev]
+        options: [intelligence, seo, seo-verify, mcp-dev, frontier]
         default: intelligence
       expected_plan_sha:
         description: Exact plan SHA256 from inventory (required for scoped approval)
@@ -247,4 +248,71 @@ jobs:
         run: |
           set -euo pipefail
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA profile=mcp-dev plan=$PLAN" >> "$GITHUB_STEP_SUMMARY"
+          echo "External publisher must reconcile active baseline and resulting public asset bytes; no provider mutation here." >> "$GITHUB_STEP_SUMMARY"
+
+  frontier-inventory:
+    if: github.repository == 'voceassociation/github' && (github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && github.ref_protected && inputs.profile == 'frontier'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      plan_sha: ${{ steps.plan.outputs.plan_sha }}
+    steps:
+      - name: Require protected main and independent native policy
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          test "$EXPECTED" = "$GITHUB_SHA"
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          curl --fail --silent --show-error --max-time 20 "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/voce-native-ci.yml/runs?event=push&head_sha=$GITHUB_SHA" |
+            jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
+            jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
+          path: baseline-site
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Bind only the 23 Frontier public files to exact reviewed blobs
+        id: plan
+        env:
+          EXPECTED_PLAN: ${{ inputs.expected_plan_sha }}
+          AUTHORIZE: ${{ inputs.authorize }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C baseline-site rev-parse HEAD)" = d7a5be47cb9424c27e443e773205d1ead2e52e3c
+          python3 tests/test_frontier_discovery.py
+          node scripts/voce-frontier-release-plan.mjs baseline-site "$RUNNER_TEMP"
+          PLAN="$(sha256sum "$RUNNER_TEMP/plan.json" | cut -d ' ' -f 1)"
+          if [ "$AUTHORIZE" = 'true' ]; then test "$EXPECTED_PLAN" = "$PLAN"; fi
+          echo "plan_sha=$PLAN" >> "$GITHUB_OUTPUT"
+          echo "Frontier plan SHA256 $PLAN; source $GITHUB_SHA; baseline verification required immediately before external publication." >> "$GITHUB_STEP_SUMMARY"
+          echo 'No Cloudflare credentials, write operations or automatic publication are granted to this workflow.' >> "$GITHUB_STEP_SUMMARY"
+  frontier-release-review:
+    needs: frontier-inventory
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'frontier' && inputs.authorize == true && github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && inputs.expected_sha == github.sha && github.run_attempt == 1 && inputs.expected_plan_sha == needs.frontier-inventory.outputs.plan_sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    environment:
+      name: voce-site-production
+      deployment: false
+    permissions: {}
+    steps:
+      - name: Record native approval for exact public Frontier inventory
+        env:
+          PLAN: ${{ needs.frontier-inventory.outputs.plan_sha }}
+        run: |
+          set -euo pipefail
+          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA profile=frontier plan=$PLAN" >> "$GITHUB_STEP_SUMMARY"
           echo "External publisher must reconcile active baseline and resulting public asset bytes; no provider mutation here." >> "$GITHUB_STEP_SUMMARY"
