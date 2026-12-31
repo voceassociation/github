@@ -40,3 +40,33 @@ Both pinned Time-MoE and Timer checkpoints are required in this mode. Their real
 ## Release boundary
 
 Internal offline pilot only. Preserve reviewed CI/CD. No additional paid compute, production clinical use, physical actuation or unrestricted external inference. The next gates: documented model/dependency review, real held-out non-sensitive equipment datasets with provenance, hardware-in-loop simulator, independent clinical/industrial review and operator authorization before any real-world integration. Client deployments remain under ARGOS governance.
+
+## Commercial architecture — one shared platform, three product lines
+
+| Offering | First paid deliverable after validation | Commercial unit |
+|---|---|---|
+| VOCE Health Intelligence | Aggregate hospital capacity and equipment utilisation assessment | Pilot engagement, then site subscription |
+| VOCE Industrial Intelligence | Offline predictive-maintenance and asset reliability benchmark | Site or asset fleet subscription |
+| VOCE Robotics Intelligence | Simulation-based fleet workload and operational throughput assessment | Integration fee and fleet subscription |
+
+Pricing is intentionally unset until cost and contractual approval. No order, invoice or subscription is activated by this release. Target packages: scoped baseline study, controlled integration pilot, then managed enterprise subscription.
+
+### Unified capability layers
+
+- **VOCE MCP:** public evidence, citations and discovery; separate authenticated interface for client data, never reuse public research endpoints for private requests.
+- **VOCE Predictive:** shared model registry, CPU baselines, pinned Chinese Time-MoE and Timer adapters; qualification per dataset and domain.
+- **VOCE Quantum SDK + IBM:** local QAOA/exact baseline; optional separately authorised IBM hardware study. Charge for the scoped study, not an unproven quantum advantage.
+- **VOCE Compute:** existing authenticated job/receipt lane, CPU/GPU/QPU cost routing and bounded resource policies. Reuse existing client payment-before-execution gate; no duplicate checkout, scheduler or account.
+- **VOCE Pulse:** shared monitoring and operational metrics; measure model drift, latency, accuracy and cost per trial. No new telemetry collection is enabled by this pilot.
+- **ARGOS:** separate customer-operation approval, evidence and audit trail; not a gate on internal VOCE development. Client endpoints and entitlements require authentication and tenant isolation.
+- **VOCE Health Task Force:** clinical and scientific review where relevant, with operational staff and safety engineers for the other domains. No clinical or actuator decision in the initial commercial pilot.
+
+### Stage gates for monetisation
+
+1. Internal synthetic evidence (this branch).
+2. Reproducible isolated model runs and independent non-sensitive held-out dataset benchmarking.
+3. Scoped customer statement of work, approved commercial price and data handling; native controls for internal work and ARGOS for customer operations.
+4. Confirm payment/entitlement through the existing Compute operator lane; verify cost cap, tenant separation, test-only mode and rollback.
+5. Deliver attributable report and receipt. Any production integration or real-world action is a separate validated release.
+
+Commercial activation is denied until all relevant gates are documented. No new expenditure, medical claims, customer onboarding, credentials or robot commands are part of this change.
