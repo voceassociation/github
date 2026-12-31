@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker,{discover,route,build,VERSION} from '../scripts/voce-growth-distribution.mjs';
+const base='https://voce-growth.voceassociation.workers.dev';
+const get=(path,method='GET')=>worker.fetch(new Request(base+path,{method}));
+const cases=[
+ ['MCP integration','en','mcp'],['connecter un client MCP','fr','mcp'],['integrazione MCP','it','mcp'],
+ ['calcul quantique QPU','fr','quantum'],['calcolo quantistico','it','quantum'],['量子','en','quantum'],['양자','en','quantum'],
+ ['governance audit','en','argos'],['gouvernance audit','fr','argos'],['governance rischio','it','argos'],
+ ['agent infrastructure','en','agent-infrastructure'],['Qwen DeepSeek retrieval','en','intelligence'],['archives publications','fr','academy']
+];
+for(const [q,l,id] of cases)test('intent '+q,()=>assert.equal(discover(q,l)[0]?.id,id));
+test('unrelated intent does not invent a match',()=>assert.deepEqual(discover('banana zzz999','en'),[]));
+test('route unique three resources',()=>{const r=route('MCP','fr');assert.equal(r.length,3);assert.equal(new Set(r.map(x=>x.id)).size,3);assert.equal(r[0].id,'mcp');assert.deepEqual(route('zzzz'),[])});
+test('all canonical locales and LinkedIn destination',()=>{for(const l of ['en','fr','it']){const r=discover('',l);assert.equal(r.length,6);assert.equal(new Set(r.map(x=>x.url)).size,6);for(const x of r){assert.equal(new URL(x.url).origin,'https://voce.life');assert.equal(x.locale,l);assert.equal(x.linkedin,'https://www.linkedin.com/in/voce-association-0030763b6/');assert.equal(new URL(x.share_url).searchParams.get('url'),x.url)}}assert.equal(discover('quantum','it')[0].url,'https://voce.life/it/quantistica')});
+test('approval, allowlist, dedup, escaping',()=>{const x={source:'https://voce.life/mcp-connect',locale:'en',title:'<script>alert(1)</script>',summary:'&',approved:true};const r=build([x,x,{...x,approved:false},{...x,source:'https://voce.life.evil.example/mcp-connect'},{...x,source:'https://voce.life/art/private'},{...x,source:'https://voce.life/mcp-connect?private=true'}]);assert.equal(r.length,1);assert(!r[0].html.includes('<script>'));assert(r[0].html.includes('&lt;script&gt;'));assert(r[0].html.includes('&amp;'))});
+test('public API and metadata',async()=>{const res=get('/v1/discover?q=MCP&lang=fr');assert.equal(res.status,200);assert.equal(res.headers.get('access-control-allow-origin'),'*');const body=await res.json();assert.equal(body.version,VERSION);assert.equal(body.resources[0].id,'mcp');assert.equal((await get('/v1/route?q=quantum').json()).path.length,3);const kit=await get('/v1/share-kit?id=mcp').json();assert(kit.markdown.includes('linkedin.com'));assert.equal(get('/v1/share-kit?id=bad').status,404);assert.equal((await get('/openapi.json').json()).openapi,'3.1.0')});
+test('indexable and shareable entry points',async()=>{const html=await get('/fr').text();assert(html.includes('lang="fr"'));assert(html.includes('https://www.linkedin.com/in/voce-association-0030763b6/'));assert(html.includes('hreflang="it"'));assert(!html.includes('noindex,follow'));assert((await get('/sitemap.xml').text()).includes(base+'/it'));assert((await get('/feed.xml').text()).includes('xmlns="http://www.w3.org/2005/Atom"'));assert.equal(get('/en').status,308);assert.equal(get('/widget?q=MCP').headers.get('x-robots-tag'),'noindex, follow')});
+test('query privacy and request limits',async()=>{const r=get('/?q=%3Cscript%3E%3C%2Fscript%3E');assert.equal(r.headers.get('cache-control'),'no-store');assert(!(await r.text()).includes('<script>'));assert.equal(get('/v1/discover?q='+('x'.repeat(161))).status,400);assert.equal(get('/v1/discover','POST').status,405);assert.equal(await get('/','HEAD').text(),'');assert.equal(get('/random').status,404);assert.equal(get('/?lang=it').headers.get('content-type'),'text/html; charset=utf-8');assert((await get('/?lang=it').text()).includes('lang="en"'))});
