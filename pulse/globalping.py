@@ -23,42 +23,118 @@ def confirmed_server_errors(report):
             and 500 <= r['http_status'] <= 599]
 
 
+def completed_http_response(row):
+    return (row.get('status') == 'finished'
+            and type(row.get('http_status')) is int
+            and 100 <= row['http_status'] <= 599)
+
+
+def add_evidence_verdict(report):
+    """A successful provider job is not sufficient evidence of healthy coverage."""
+    completed = [r for r in report['results'] if completed_http_response(r)]
+    observed = {r['country'] for r in completed}
+    healthy = observed - {r['country'] for r in completed if not 200 <= r['http_status'] <= 299}
+    report['coverage'] = {
+        'expected_countries': len(COUNTRIES),
+        'completed_http_countries': len(observed),
+        'healthy_http_countries': len(healthy),
+        'unverified_countries': [c for c in COUNTRIES if c not in observed],
+    }
+    report['confirmed_server_errors'] = [
+        {'country': r['country'], 'city': r.get('city'), 'http_status': r['http_status']}
+        for r in confirmed_server_errors(report)
+    ]
+    report['unexpected_http_responses'] = [
+        {'country': r['country'], 'city': r.get('city'), 'http_status': r['http_status']}
+        for r in completed if not 200 <= r['http_status'] <= 299 and r['http_status'] < 500
+    ]
+    reasons = []
+    if report['status'] == 'provider-error':
+        reasons.append('provider-error')
+    elif report['status'] != 'finished':
+        reasons.append('measurement-incomplete')
+    if report['coverage']['unverified_countries']:
+        reasons.append('coverage-gap')
+    if report['malformed_probe_count']:
+        reasons.append('malformed-probe')
+    if report['incomplete_probe_count']:
+        reasons.append('probe-incomplete')
+    if report['confirmed_server_errors']:
+        reasons.append('confirmed-http-5xx')
+    if report['unexpected_http_responses']:
+        reasons.append('unexpected-http-status')
+    report['alert_reasons'] = reasons
+    report['verdict'] = (
+        'http-non-2xx-observed' if report['confirmed_server_errors'] or report['unexpected_http_responses']
+        else 'insufficient-evidence' if reasons
+        else 'all-requested-countries-http-2xx'
+    )
+
+
+def require_object(value):
+    if not isinstance(value, dict):
+        raise ValueError('expected provider JSON object')
+    return value
+
+
 def run():
-    output = {'provider': 'Globalping', 'scope': 'HTTPS root only; not MCP; selected probes are independent and availability is not guaranteed', 'requested_countries': list(COUNTRIES), 'measurement': None, 'status': 'unknown', 'results': [], 'missing_countries': list(COUNTRIES)}
+    output = {'provider': 'Globalping', 'scope': 'HTTPS root only; not MCP; selected probes are independent and availability is not guaranteed', 'requested_countries': list(COUNTRIES), 'measurement': None, 'status': 'unknown', 'results': [], 'missing_countries': list(COUNTRIES), 'malformed_probe_count': 0, 'incomplete_probe_count': 0}
     body = json.dumps({'type': 'http', 'target': 'voce.life', 'locations': [{'country': c, 'limit': 1} for c in COUNTRIES]}).encode()
+    seen = set()
     try:
-        created = request_json(API, body)
+        created = require_object(request_json(API, body))
         mid = created['id']
         if not isinstance(mid, str) or not mid.isalnum() or len(mid) > 64:
             raise ValueError('invalid measurement id')
         output['measurement'] = mid
         for _ in range(10):
-            data = request_json(API + '/' + mid)
+            data = require_object(request_json(API + '/' + mid))
             if data.get('status') == 'finished':
                 break
             time.sleep(3)
         output['status'] = data.get('status', 'unknown')
-        seen = set()
-        for item in data.get('results', []):
-            probe, result = item.get('probe', {}), item.get('result', {})
+        if not isinstance(output['status'], str):
+            raise ValueError('invalid measurement status')
+        items = data.get('results', [])
+        if not isinstance(items, list):
+            raise ValueError('invalid measurement results')
+        for item in items:
+            if not isinstance(item, dict) or not isinstance(item.get('probe'), dict):
+                output['malformed_probe_count'] += 1
+                continue
+            probe, result = item['probe'], item.get('result')
             country = probe.get('country')
+            if not isinstance(country, str):
+                output['malformed_probe_count'] += 1
+                continue
             if country not in COUNTRIES:
                 continue
             seen.add(country)
-            output['results'].append({'country': country, 'city': probe.get('city'), 'status': result.get('status'), 'http_status': result.get('statusCode'), 'timings': result.get('timings')})
-        output['missing_countries'] = [c for c in COUNTRIES if c not in seen]
+            if not isinstance(result, dict):
+                output['malformed_probe_count'] += 1
+                continue
+            row = {'country': country, 'city': probe.get('city'), 'status': result.get('status'),
+                   'http_status': result.get('statusCode'), 'timings': result.get('timings')}
+            if not isinstance(row['status'], str) or (row['status'] == 'finished' and not completed_http_response(row)):
+                output['malformed_probe_count'] += 1
+            elif row['status'] != 'finished':
+                output['incomplete_probe_count'] += 1
+            output['results'].append(row)
     except (urllib.error.URLError, TimeoutError, ValueError, KeyError, OSError) as exc:
         output['status'] = 'provider-error'
         output['error_type'] = type(exc).__name__
-    output['confirmed_server_errors'] = [
-        {'country': r['country'], 'city': r.get('city'), 'http_status': r['http_status']}
-        for r in confirmed_server_errors(output)
-    ]
+    output['missing_countries'] = [c for c in COUNTRIES if c not in seen]
+    add_evidence_verdict(output)
     Path('pulse-globalping.json').write_text(json.dumps(output, indent=2) + '\n')
     print(json.dumps(output, indent=2))
     return output
 
-if __name__ == '__main__':
+
+def main():
     report = run()
-    if report['status'] != 'finished' or confirmed_server_errors(report):
+    if report['alert_reasons']:
         raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()
