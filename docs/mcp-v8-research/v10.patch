@@ -1,0 +1,67 @@
+--- candidate-net/voce-public-mcp.mjs	2026-12-31 19:38:52.103714989 +0100
++++ candidate-v10/voce-public-mcp.mjs	2026-12-31 20:32:41.767472592 +0100
+@@ -15,10 +15,15 @@
+  {name:'fetch',title:'Read a VOCE citation record',description:'Read-only local VOCE citation lookup by search ID. Returns overview or excerpt, citation, date if known and rights. No private records or full-text export.',inputSchema:{type:'object',properties:{id:{type:'string',description:'Exact ID from search. URLs are rejected.',minLength:1,maxLength:160,examples:['topic:atlas']}},required:['id'],additionalProperties:false,examples:[{id:'topic:atlas'}]},outputSchema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},url:{type:'string',format:'uri'},text:{type:'string'},metadata:{type:'object'}},required:['id','title','url','text','metadata'],additionalProperties:false},annotations:annotation}
+ ];
+ // Only immutable protocol results are shared. IDs and headers remain request-specific.
+-const toolListJSON=JSON.stringify({tools:TOOLS});
+-const initJSON=new Map([...VERSIONS].map(protocolVersion=>[protocolVersion,JSON.stringify({
+- protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:INFO,instructions:INSTRUCTIONS
+-})]));
++let toolListJSON;
++const initJSON=new Map();
++function initializeJSON(requested){
++ const protocolVersion=VERSIONS.has(requested)?requested:LATEST;
++ if(!initJSON.has(protocolVersion))initJSON.set(protocolVersion,JSON.stringify({
++  protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:INFO,instructions:INSTRUCTIONS
++ }));
++ return initJSON.get(protocolVersion);
++}
+ const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+ const idOK=s=>typeof s==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,159}$/.test(s);
+@@ -31,10 +36,18 @@
+  return Object.freeze(h)
+ }
+ // Only fixed allowlisted response header templates are shared; no request data is cached.
+-const headerTemplates=new Map([false,true].map(secure=>[secure,new Map([null,...ORIGINS].map(origin=>[origin,buildHeaders(origin,secure)]))]));
+-function headers(origin,secure){
+- const templates=headerTemplates.get(secure);
+- return templates.get(origin)||templates.get(null);
++const headerTemplates=[new Map(),new Map()];
++function headers(origin,secure,request){
++ const templates=headerTemplates[Number(secure)];
++ const key=ORIGINS.has(origin)?origin:null;
++ if(!templates.has(key))templates.set(key,buildHeaders(key,secure));
++ const base=templates.get(key);
++ // Explicit network probe only. Never store client metadata in the shared templates.
++ if(request.headers.get('x-voce-probe')==='1'){
++  const rtt=request.cf?.clientTcpRtt;
++  if(Number.isFinite(rtt)&&rtt>0)return {...base,'server-timing':'voce_tcp_rtt;dur='+Math.round(rtt)};
++ }
++ return base;
+ }
+ const reply=(body,status,h)=>new Response(body===null?null:JSON.stringify(body),{status,headers:h});
+ const fault=(id,code,message,status,h)=>reply({jsonrpc:'2.0',id,error:{code,message}},status,h);
+@@ -46,7 +59,7 @@
+  try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>MAX_BODY){await reader.cancel();throw Error('too-large')}s+=decoder.decode(value,{stream:true})}s+=decoder.decode();return JSON.parse(s)}finally{reader.releaseLock()}
+ }
+ export async function handlePublicMcp(request,env){
+- const origin=request.headers.get('origin'),h=headers(origin,request.url.startsWith('https://'));
++ const origin=request.headers.get('origin'),h=headers(origin,request.url.startsWith('https://'),request);
+  if(origin&&!ORIGINS.has(origin))return fault(null,-32600,'Origin not allowed',403,h);
+  if(request.method==='OPTIONS')return reply(null,204,origin&&request.headers.get('access-control-request-method')==='POST'?{...h,'access-control-max-age':'600','vary':'Origin, Access-Control-Request-Method'}:h);
+  if(request.method!=='POST')return reply(null,405,{...h,allow:'POST, GET, OPTIONS'});
+@@ -63,10 +76,10 @@
+  const ok=x=>reply({jsonrpc:'2.0',id,result:x},200,h);
+  if(m.method==='initialize'){
+    if(!plain(p)||typeof p.protocolVersion!=='string')return fault(id,-32602,'Missing protocol version',200,h);
+-   return discovery(initJSON.get(p.protocolVersion)??initJSON.get(LATEST));
++   return discovery(initializeJSON(p.protocolVersion));
+  }
+  if(m.method==='ping')return discovery('{}');
+- if(m.method==='tools/list')return discovery(toolListJSON);
++ if(m.method==='tools/list')return discovery(toolListJSON??=JSON.stringify({tools:TOOLS}));
+  if(m.method==='tools/call'){
+    if(!plain(p)||typeof p.name!=='string'||!plain(p.arguments))return fault(id,-32602,'Invalid tool arguments',200,h);
+    const a=p.arguments;
