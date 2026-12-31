@@ -1,5 +1,6 @@
 """Bounded independent HTTPS observations, not an uptime or geographic coverage claim."""
 import json
+import math
 import time
 import urllib.request
 import urllib.error
@@ -7,6 +8,7 @@ from pathlib import Path
 
 API = 'https://api.globalping.io/v1/measurements'
 COUNTRIES = ('SG', 'JP', 'IN', 'AE', 'SA', 'QA', 'BH', 'KW', 'OM')
+TIMING_PHASES = ('dns', 'tcp', 'tls', 'firstByte', 'download')
 
 
 def request_json(url, data=None):
@@ -29,6 +31,58 @@ def completed_http_response(row):
             and 100 <= row['http_status'] <= 599)
 
 
+def valid_duration(value):
+    """Accept only finite nonnegative JSON numbers, not booleans or strings."""
+    return (type(value) is int and value >= 0
+            or type(value) is float and math.isfinite(value) and value >= 0)
+
+
+def validate_timings(raw):
+    """Validate reported durations without inferring missing phases or network causes."""
+    values = {}
+    invalid = []
+    if isinstance(raw, dict):
+        for name in ('total', *TIMING_PHASES):
+            if name not in raw:
+                continue
+            value = raw[name]
+            if valid_duration(value):
+                values[name] = value
+            else:
+                values[name] = None
+                if value is not None:
+                    invalid.append(name)
+    elif raw is not None:
+        invalid.append('timings')
+    return values if isinstance(raw, dict) else None, {
+        'total_valid': valid_duration(values.get('total')),
+        'valid_phases': [name for name in TIMING_PHASES if valid_duration(values.get(name))],
+        'invalid_fields': invalid,
+    }
+
+
+def add_timing_evidence(report, completed):
+    """HTTP coverage and timing evidence are orthogonal; no missing timing becomes zero."""
+    observed = {r['country'] for r in completed}
+    timed = {r['country'] for r in completed if r['timing_quality']['total_valid']}
+    malformed = [r for r in completed if r['timing_quality']['invalid_fields']]
+    report['timing_evidence'] = {
+        'scope': 'numeric validation of provider-reported durations only; no causal inference or percentile',
+        'http_observed_countries': len(observed),
+        'valid_total_countries': len(timed),
+        'unverified_total_countries': [c for c in COUNTRIES if c in observed and c not in timed],
+        'phase_coverage': {
+            name: len({r['country'] for r in completed if r['timing_quality']['total_valid']
+                       and name in r['timing_quality']['valid_phases']})
+            for name in TIMING_PHASES
+        },
+        'malformed_timing_rows': [
+            {'country': r['country'], 'city': r['city'], 'fields': r['timing_quality']['invalid_fields']}
+            for r in malformed
+        ],
+    }
+
+
 def add_evidence_verdict(report):
     """A successful provider job is not sufficient evidence of healthy coverage."""
     completed = [r for r in report['results'] if completed_http_response(r)]
@@ -48,6 +102,7 @@ def add_evidence_verdict(report):
         {'country': r['country'], 'city': r.get('city'), 'http_status': r['http_status']}
         for r in completed if not 200 <= r['http_status'] <= 299 and r['http_status'] < 500
     ]
+    add_timing_evidence(report, completed)
     reasons = []
     if report['status'] == 'provider-error':
         reasons.append('provider-error')
@@ -63,6 +118,10 @@ def add_evidence_verdict(report):
         reasons.append('confirmed-http-5xx')
     if report['unexpected_http_responses']:
         reasons.append('unexpected-http-status')
+    if report['timing_evidence']['unverified_total_countries']:
+        reasons.append('latency-evidence-gap')
+    if report['timing_evidence']['malformed_timing_rows']:
+        reasons.append('malformed-timing')
     report['alert_reasons'] = reasons
     report['verdict'] = (
         'http-non-2xx-observed' if report['confirmed_server_errors'] or report['unexpected_http_responses']
@@ -113,8 +172,9 @@ def run():
             if not isinstance(result, dict):
                 output['malformed_probe_count'] += 1
                 continue
+            timings, quality = validate_timings(result.get('timings'))
             row = {'country': country, 'city': probe.get('city'), 'status': result.get('status'),
-                   'http_status': result.get('statusCode'), 'timings': result.get('timings')}
+                   'http_status': result.get('statusCode'), 'timings': timings, 'timing_quality': quality}
             if not isinstance(row['status'], str) or (row['status'] == 'finished' and not completed_http_response(row)):
                 output['malformed_probe_count'] += 1
             elif row['status'] != 'finished':
