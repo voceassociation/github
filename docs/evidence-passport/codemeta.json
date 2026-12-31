@@ -1,0 +1,18 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "VOCE Quantum SDK",
+  "version": "0.1.0",
+  "description": "Experimental local QAOA MaxCut research and teaching toolkit; no physical hardware or clinical validation is asserted.",
+  "identifier": "https://www.npmjs.com/package/voce-quantum-sdk",
+  "url": "https://www.npmjs.com/package/voce-quantum-sdk",
+  "codeRepository": "https://github.com/voceassociation/github/tree/54c34d3b4c67319f74d7debe0a6dca85f615fb94/quantum-sdk",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "author": {
+    "@type": "Organization",
+    "name": "VOCE Association",
+    "url": "https://voce.life/"
+  },
+  "programmingLanguage": "JavaScript",
+  "runtimePlatform": "Node.js >=20"
+}
