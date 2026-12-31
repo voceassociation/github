@@ -30,7 +30,7 @@ class HealthIndustryRoboticsTest(unittest.TestCase):
     def test_reproducible_distinct_scenarios(self):
         series = [synthetic_series(name) for name in SCENARIOS]
         self.assertTrue(all(len(s) == 160 for s in series))
-        self.assertEqual(len({tuple(s) for s in series}), 3)
+        self.assertEqual(len({tuple(s) for s in series}), len(SCENARIOS))
         self.assertEqual(series[0], synthetic_series(next(iter(SCENARIOS))))
 
     def test_model_review_required(self):
