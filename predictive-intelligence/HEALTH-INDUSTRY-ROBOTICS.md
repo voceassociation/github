@@ -7,6 +7,11 @@ Internal VOCE reference pilot; tracked through issue #61. Reuses the existing MC
 | Health operations | Aggregate hospital workload | Hypothetical shared-resource conflict graph |
 | Industrial maintenance | Equipment signal with trend and shift | Hypothetical maintenance-window conflict graph |
 | Robotics logistics | Aggregate throughput signal with shift | Hypothetical shared-resource conflict graph |
+| Mobility and remote guidance | Aggregate fleet demand; no driving or guidance commands | Hypothetical resource conflict graph |
+| Exoskeletons | Aggregate equipment utilisation; no rehabilitation protocol or actuation | Hypothetical equipment resource conflicts |
+| Tourism OTA | Synthetic booking demand; no booking or payment | Hypothetical inventory conflict graph |
+| Predictive energy | Synthetic aggregate load; no grid control | Hypothetical resource conflict graph |
+| Predictive water | Synthetic aggregate demand; no pump or valve control | Hypothetical resource conflict graph |
 
 The forecast and MaxCut references exercise two distinct components; they do not perform end-to-end scheduling or robot control. No personal data, real equipment telemetry, medical diagnosis, treatment, actuator commands, or autonomous control.
 
@@ -19,7 +24,7 @@ python3 predictive-intelligence/health_industry_robotics.py
 python3 -m unittest discover -s predictive-intelligence -p 'test_health_industry_robotics.py' -v
 ```
 
-The standard offline CI runs the tests with no checkpoint download or provider calls. The classical baseline evaluates three independent fixed-seed synthetic signals, with 24 held-out one-step observations after calibration per signal. The SDK evaluates three bounded four-vertex graphs by ideal state-vector simulation, compared with exact classical MaxCut. These are component smoke tests only.
+The standard offline CI runs the tests with no checkpoint download or provider calls. The classical baseline evaluates eight independent fixed-seed synthetic signals, with 24 held-out one-step observations after calibration per signal. The SDK evaluates eight bounded four-vertex graphs by ideal state-vector simulation, compared with exact classical MaxCut. These are component smoke tests only.
 
 ## Reuse the Chinese models, safely
 
@@ -41,13 +46,19 @@ Both pinned Time-MoE and Timer checkpoints are required in this mode. Their real
 
 Internal offline pilot only. Preserve reviewed CI/CD. No additional paid compute, production clinical use, physical actuation or unrestricted external inference. The next gates: documented model/dependency review, real held-out non-sensitive equipment datasets with provenance, hardware-in-loop simulator, independent clinical/industrial review and operator authorization before any real-world integration. Client deployments remain under ARGOS governance.
 
-## Commercial architecture — one shared platform, three product lines
+## Commercial architecture — one shared platform, shared product lines
 
 | Offering | First paid deliverable after validation | Commercial unit |
 |---|---|---|
 | VOCE Health Intelligence | Aggregate hospital capacity and equipment utilisation assessment | Pilot engagement, then site subscription |
 | VOCE Industrial Intelligence | Offline predictive-maintenance and asset reliability benchmark | Site or asset fleet subscription |
 | VOCE Robotics Intelligence | Simulation-based fleet workload and operational throughput assessment | Integration fee and fleet subscription |
+| VOCE Autonomous Mobility & Remote Guidance | Fleet demand and digital-twin evaluation | Fleet or integration subscription |
+| VOCE Exoskeleton & Rehabilitation | Equipment availability and simulation assessment | Rehabilitation centre or equipment fleet |
+| VOCE Predictive Medicine | Research study design and non-clinical evidence assessment; no diagnosis or individual predictions | Scoped research engagement |
+| VOCE Travel Intelligence (OTA) | Demand and occupancy forecast assessment | Property group, distributor or booking platform |
+| VOCE Predictive Energy | Aggregate demand and efficiency analysis | Site or portfolio |
+| VOCE Predictive Water | Aggregate demand and operational reliability assessment | Utility, city or network segment |
 
 Pricing is intentionally unset until cost and contractual approval. No order, invoice or subscription is activated by this release. Target packages: scoped baseline study, controlled integration pilot, then managed enterprise subscription.
 
@@ -70,3 +81,7 @@ Pricing is intentionally unset until cost and contractual approval. No order, in
 5. Deliver attributable report and receipt. Any production integration or real-world action is a separate validated release.
 
 Commercial activation is denied until all relevant gates are documented. No new expenditure, medical claims, customer onboarding, credentials or robot commands are part of this change.
+
+## Frontier expansion roadmap
+
+Treat predictive medicine (oncology, longitudinal biomarkers, longevity) as a separate science and validation track; aggregate hospital operations is not disease prediction. Treat autonomous mobility and remote guidance as digital-twin/teleoperation research under manufacturer safeguards, never as remote-driving functionality in this release. Exoskeleton integration is limited to utilisation research until a device-specific validation plan exists. Tourism OTA means online travel agency/inventory demand, not over-the-air firmware updates. Candidate extensions include digital twins for real estate and smart cities, predictive agriculture, supply-chain resilience, advanced manufacturing and renewable storage. No claim of market uniqueness without independent competitive research. Prioritize reusable data contracts, deployment validation and attributable customer value, not the number of sectors.
