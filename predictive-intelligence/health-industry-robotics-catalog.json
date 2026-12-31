@@ -1,0 +1,52 @@
+{
+  "schema": "voce.vertical-commercial-catalog.v1",
+  "state": "research-pilot",
+  "productionCustomerExecution": false,
+  "billing": {
+    "active": false,
+    "price": null,
+    "currency": null,
+    "existingLane": "VOCE Compute operator-only payment-before-execution"
+  },
+  "sharedLayers": [
+    "VOCE MCP",
+    "VOCE Predictive",
+    "VOCE Quantum SDK",
+    "IBM Quantum",
+    "VOCE Pulse",
+    "VOCE Compute",
+    "ARGOS (client operations)"
+  ],
+  "products": [
+    {
+      "id": "health-intelligence",
+      "scope": "aggregate hospital operations and equipment utilization",
+      "unit": "site",
+      "initialDeliverable": "offline assessment",
+      "clinicalDecision": false
+    },
+    {
+      "id": "industrial-intelligence",
+      "scope": "equipment maintenance and asset reliability",
+      "unit": "site or asset fleet",
+      "initialDeliverable": "offline benchmark",
+      "physicalControl": false
+    },
+    {
+      "id": "robotics-intelligence",
+      "scope": "simulated fleet workload and throughput",
+      "unit": "fleet",
+      "initialDeliverable": "simulation assessment",
+      "physicalControl": false
+    }
+  ],
+  "requiredGates": [
+    "independent non-sensitive validation",
+    "approved data handling and statement of work",
+    "approved commercial price and cost cap",
+    "authenticated customer isolation",
+    "existing Compute payment confirmation",
+    "ARGOS client authorization",
+    "signed evidence and rollback plan"
+  ]
+}
