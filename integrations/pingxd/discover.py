@@ -69,20 +69,28 @@ def read_response(response, request_id):
 
 
 class Client:
-    def __init__(self, key, protocol=LEGACY, connection_factory=None):
+    def __init__(self, key, protocol=LEGACY, connection_factory=None, *, quota_enabled=False):
         if not isinstance(key, str) or not key.startswith('pxd_live_') or not re.fullmatch(r'[A-Za-z0-9_-]{20,160}', key):
             raise DiscoveryError('missing-or-invalid-secret')
         if protocol not in (LEGACY, STATELESS):
             raise DiscoveryError('unsupported-protocol')
         self._key, self.protocol, self.session, self.counter = key, protocol, None, 0
+        self._quota_enabled = quota_enabled is True and protocol == LEGACY
+        self._quota_ready = False
+        self._quota_attempted = False
         self._factory = connection_factory or (lambda: http.client.HTTPSConnection(HOST, timeout=12, context=ssl.create_default_context()))
 
     def request(self, method, params=None, notification=False):
-        # No arbitrary RPC, tools/call, redirects, target URLs or forwarded credentials.
-        if method not in ('initialize', 'notifications/initialized', 'tools/list'):
+        # No arbitrary RPC or diagnostic calls; only the exact quota query after discovery.
+        if method == 'tools/call':
+            if (not self._quota_enabled or not self._quota_ready or self._quota_attempted
+                    or notification or params != {'name': 'pingxd_get_quota', 'arguments': {}}):
+                raise DiscoveryError('method-not-allowed')
+            self._quota_attempted = True
+        elif method not in ('initialize', 'notifications/initialized', 'tools/list'):
             raise DiscoveryError('method-not-allowed')
         self.counter += 1
-        if self.counter > 3:
+        if self.counter > (4 if self._quota_enabled else 3):
             raise DiscoveryError('request-budget-exhausted')
         payload = {'jsonrpc': '2.0', 'method': method}
         if not notification:
@@ -137,7 +145,11 @@ class Client:
                 'io.modelcontextprotocol/protocolVersion': STATELESS,
                 'io.modelcontextprotocol/clientCapabilities': {},
                 'io.modelcontextprotocol/clientInfo': {'name': 'VOCE-PingXD-discovery', 'version': '1.0.0'}}})
-        return summarize(result, self.protocol, self._key)
+        catalog = summarize(result, self.protocol, self._key)
+        self._quota_ready = catalog['catalog_complete'] and any(
+            t['name'] == 'pingxd_get_quota' and not t['fields'] and not t['required']
+            for t in catalog['tools'])
+        return catalog
 
 
 def summarize(result, protocol, key):
