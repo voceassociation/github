@@ -101,3 +101,7 @@ First useful request: “Search VOCE for public AI governance research. Fetch on
 ### Single measurement lane (existing issue #61 / PULSE)
 
 Use existing aggregate analytics and native health checks; no new tracker, agent, endpoint, paid service or personal identifiers. Record directory discovery, referral visits to the existing setup page (only where available), actual successful search/fetch calls (only where already measured), and independent quality/rank observations separately. Report 7/28-day deltas where a baseline exists; otherwise mark unavailable. Do not count directory page views, bots, synthetic tests or listing acceptance as customer adoption. Do not add tracking parameters to the canonical MCP endpoint. The latency agent owns runtime performance; the registry agent owns listing freshness; the SEO/GEO/AEO lane owns reciprocal discovery. Scope remains public research; customer governance stays separate.
+
+## Connected technology discovery
+
+Explore complementary agent profiles, Quantum SDK and predictive-intelligence evaluation guides. [VOCE technology discovery](VOCE-GROWTH-ENGINE.md) · [Follow VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/). These links are optional documentation, not a change to runtime output or publication policy.
