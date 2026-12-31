@@ -40,4 +40,23 @@ class QuotaTests(unittest.TestCase):
     def test_unknown_shape_never_authorizes(self):
         r=summarize_quota({'message': 'unrecognized', 'id':123})
         self.assertFalse(r['quota_fields_recognized']); self.assertFalse(r['spending_authorized'])
+    def test_known_credit_aliases_and_decimal_strings(self):
+        r=summarize_quota({'plan':'free','credit_balance':{'daily_credit_limit':150,'credits_used_today':'2','credits_remaining_today':'148'}})
+        self.assertEqual(r['quota_counters'],{'creditbalance.dailycreditlimit':150,'creditbalance.creditsusedtoday':2,'creditbalance.creditsremainingtoday':148})
+        self.assertEqual(r['quota_counter_types'],{'creditbalance.dailycreditlimit':'integer','creditbalance.creditsusedtoday':'decimal-string','creditbalance.creditsremainingtoday':'decimal-string'})
+        self.assertFalse(r['spending_authorized'])
+    def test_reject_noncanonical_or_oversized_strings(self):
+        r=summarize_quota({'credits_remaining': '000150','daily_credit_limit':'10000001','credits_used': '2.0','used_today': True,'credits_available':' 3'})
+        self.assertFalse(r['quota_fields_recognized'])
+        self.assertTrue(all(v=='invalid' for v in r['quota_counter_types'].values()))
+    def test_unknown_shape_counts_only(self):
+        r=summarize_quota({'plan':'free','private-account-9876':123,'secret-name':{'limit':999},'id':'1234','text':'private@example.com'})
+        self.assertEqual(r['unmapped_numeric_fields'],2)
+        self.assertEqual(r['unmapped_object_fields'],1)
+        self.assertFalse(r['quota_fields_recognized'])
+        for v in ('private-account-9876','secret-name','private@example.com','999','1234'):
+            self.assertNotIn(v,json.dumps(r))
+    def test_canonical_alias_collision_fails(self):
+        with self.assertRaisesRegex(DiscoveryError,'ambiguous-quota-counter'):
+            summarize_quota({'credits_remaining': '148','creditsRemaining':148})
 if __name__=='__main__': unittest.main()
