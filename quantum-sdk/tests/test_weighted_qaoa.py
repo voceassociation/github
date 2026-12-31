@@ -44,3 +44,11 @@ def test_multistart_budget_and_repeatability():
     for starts in (0, True, 9, 8):
         with pytest.raises(ValueError):
             solve(3,[(0,1)],maxiter=8,starts=starts)
+
+def test_direct_local_matches_explicit_estimator():
+    edges = [(0,1,2),(1,2,3)]
+    common = dict(shots=256, seed=42, maxiter=60)
+    direct = solve(3,edges,**common)
+    primitive = solve(3,edges,estimator=StatevectorEstimator(seed=42),**common)
+    assert abs(direct["expectation"]-primitive["expectation"]) < 1e-6
+    assert direct["best_score"] == primitive["best_score"]

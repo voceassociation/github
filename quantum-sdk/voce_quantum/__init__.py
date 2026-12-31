@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import minimize
 from qiskit import QuantumCircuit
 from qiskit.circuit import ParameterVector
-from qiskit.quantum_info import SparsePauliOp
+from qiskit.quantum_info import SparsePauliOp, Statevector
 from qiskit.primitives import StatevectorEstimator, StatevectorSampler
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
@@ -108,6 +108,7 @@ def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
     measured=qc.copy()
     measured.measure_all()
     params=list(qc.parameters)
+    direct_local = estimator is None and backend is None
     est=estimator if estimator is not None else StatevectorEstimator(seed=seed)
     sam=sampler if sampler is not None else StatevectorSampler(seed=seed)
     if backend is not None:
@@ -126,7 +127,10 @@ def solve(n: int, edges: Iterable[Edge], reps: int = 1, *,
         # A zero Hamiltonian has an exactly known expectation; V2 rejects empty observables.
         if not has_weight:
             return 0.0
-        return -float(np.asarray(est.run([(bind(qc,x),op)]).result()[0].data.evs).item())
+        bound = bind(qc,x)
+        if direct_local:
+            return -float(Statevector.from_instruction(bound).expectation_value(op).real)
+        return -float(np.asarray(est.run([(bound,op)]).result()[0].data.evs).item())
     # Optional fixed-budget multistart: never increases total evaluation budget.
     # Use one final sampler call, preserving explicit remote opt-in behavior.
     rng = np.random.default_rng(seed)
