@@ -19,3 +19,21 @@ test('entitlement always disabled',()=>assert.equal(quote({...sample,entitlement
 test('reject zero price',()=>assert.throws(()=>quote({...sample,priceCents:0})));
 test('hold cannot be bypassed via input',()=>{const s=releaseStatus({approved:true});assert.equal(s.mode,'HOLD');assert.equal(s.paidCallsAllowed,false);assert.equal(s.additionalSpendLimitCents,0);});
 test('no invented vendor audit',()=>assert.ok(Object.values(releaseStatus().providerReviews).every(x=>x==='NOT_EXECUTED')));
+
+import {meteredOffers,estimateMeteredUsage} from './catalog.mjs';
+const evt={eventId:'sim_1',offerId:'payment-intelligence',units:100,outcome:'success'};
+test('eight metered offers unique',()=>assert.equal(new Set(meteredOffers.map(x=>x.id)).size,8));
+test('metered estimate exact micros',()=>assert.equal(estimateMeteredUsage([evt]).estimatedMicroEUR,2000000));
+test('duplicate receipts counted once',()=>{let r=estimateMeteredUsage([evt,evt]);assert.equal(r.duplicates,1);assert.equal(r.estimatedMicroEUR,2000000);});
+test('conflicting event ids fail closed',()=>assert.throws(()=>estimateMeteredUsage([evt,{...evt,units:101}])));
+test('failed and cancelled not billable',()=>{let r=estimateMeteredUsage([{...evt,outcome:'failed'},{...evt,eventId:'sim_2',outcome:'cancelled'}]);assert.equal(r.estimatedMicroEUR,0);assert.equal(r.excluded,2);});
+test('unknown outcomes rejected',()=>assert.throws(()=>estimateMeteredUsage([{...evt,outcome:'pending'}])));
+test('reject real event IDs',()=>assert.throws(()=>estimateMeteredUsage([{...evt,eventId:'customer_1'}])));
+test('reject unknown product',()=>assert.throws(()=>estimateMeteredUsage([{...evt,offerId:'unknown'}])));
+test('reject fractional and negative usage',()=>{for(const units of [0,-1,0.5,100001])assert.throws(()=>estimateMeteredUsage([{...evt,units}]));});
+test('reject extra fields including PII and approval flags',()=>assert.throws(()=>estimateMeteredUsage([{...evt,customerEmail:'synthetic@example.invalid',approved:true}])));
+test('unpriced provider usage never silently free',()=>{let r=estimateMeteredUsage([{...evt,offerId:'media-generation'}]);assert.equal(r.complete,false);assert.equal(r.unpricedUnits,100);assert.equal(r.lines[0].estimatedMicroEUR,null);});
+test('multiple services aggregate exact amounts',()=>{let r=estimateMeteredUsage([evt,{...evt,eventId:'sim_2',offerId:'mcp-request',units:2}]);assert.equal(r.estimatedMicroEUR,2100000);assert.equal(r.lines.length,2);});
+test('empty preview has no debit',()=>{let r=estimateMeteredUsage([]);assert.equal(r.estimatedMicroEUR,0);assert.equal(r.paymentEnabled,false);assert.equal(r.entitlementEnabled,false);assert.equal(r.production,'HOLD');});
+test('batch bound enforced',()=>assert.throws(()=>estimateMeteredUsage(Array(10001).fill(evt))));
+test('receipts and lines are immutable',()=>{let r=estimateMeteredUsage([evt]);assert.ok(Object.isFrozen(r)&&Object.isFrozen(r.lines)&&Object.isFrozen(r.lines[0]));});
