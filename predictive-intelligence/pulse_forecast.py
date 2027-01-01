@@ -9,6 +9,7 @@ import statistics
 import time
 
 from adaptive_forecast import evaluate
+from compact_policy import replay as compact_replay
 from chinese_forecasters import forecast, load_local_predictor
 
 IDS=('voce-web','voce-public-mcp')
@@ -66,6 +67,17 @@ def score_series(data, models):
     baseline_scores=[result['baseline']['mae']]+[result['model_scores'][name]['mae'] for name in ('median-3','median-8','ema-8')]
     result['best_simple_mae']=min(baseline_scores)
     result['policy_beats_best_simple']=result['policy']['mae']<result['best_simple_mae']
+    # Evaluate a lightweight candidate in shadow, on the same completed origins.
+    # Its result never changes selection, quarantines, thresholds or traffic.
+    try:
+        compact=compact_replay(data,min_context=MIN_CONTEXT,calibration=CALIBRATION)
+        compact.pop('trace')
+        compact['beats_current_policy']=compact['mae']<result['policy']['mae']
+        compact['beats_best_simple']=compact['mae']<result['best_simple_mae']
+        compact['promotion_authorized']=False
+        result['compact_shadow']=compact
+    except ValueError:
+        result['compact_shadow']={'status':'insufficient-or-invalid-input','promotion_authorized':False}
     result['next_action']='research-only; do not change traffic or alert thresholds'
     return result
 

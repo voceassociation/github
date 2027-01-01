@@ -69,13 +69,18 @@ def read_response(response, request_id):
 
 
 class Client:
-    def __init__(self, key, protocol=LEGACY, connection_factory=None, *, quota_enabled=False):
+    def __init__(self, key, protocol=LEGACY, connection_factory=None, *, quota_enabled=False, history_enabled=False):
         if not isinstance(key, str) or not key.startswith('pxd_live_') or not re.fullmatch(r'[A-Za-z0-9_-]{20,160}', key):
             raise DiscoveryError('missing-or-invalid-secret')
         if protocol not in (LEGACY, STATELESS):
             raise DiscoveryError('unsupported-protocol')
         self._key, self.protocol, self.session, self.counter = key, protocol, None, 0
+        if quota_enabled is True and history_enabled is True:
+            raise DiscoveryError('mutually-exclusive-read-modes')
         self._quota_enabled = quota_enabled is True and protocol == LEGACY
+        self._history_enabled = history_enabled is True and protocol == LEGACY
+        self._history_ready = False
+        self._history_attempted = False
         self._quota_ready = False
         self._quota_attempted = False
         self._factory = connection_factory or (lambda: http.client.HTTPSConnection(HOST, timeout=12, context=ssl.create_default_context()))
@@ -83,14 +88,20 @@ class Client:
     def request(self, method, params=None, notification=False):
         # No arbitrary RPC or diagnostic calls; only the exact quota query after discovery.
         if method == 'tools/call':
-            if (not self._quota_enabled or not self._quota_ready or self._quota_attempted
-                    or notification or params != {'name': 'pingxd_get_quota', 'arguments': {}}):
+            if notification:
                 raise DiscoveryError('method-not-allowed')
-            self._quota_attempted = True
+            if (self._quota_enabled and self._quota_ready and not self._quota_attempted
+                    and params == {'name': 'pingxd_get_quota', 'arguments': {}}):
+                self._quota_attempted = True
+            elif (self._history_enabled and self._history_ready and not self._history_attempted
+                    and params == {'name': 'pingxd_get_history', 'arguments': {'page': 1, 'limit': 25}}):
+                self._history_attempted = True
+            else:
+                raise DiscoveryError('method-not-allowed')
         elif method not in ('initialize', 'notifications/initialized', 'tools/list'):
             raise DiscoveryError('method-not-allowed')
         self.counter += 1
-        if self.counter > (4 if self._quota_enabled else 3):
+        if self.counter > (4 if self._quota_enabled or self._history_enabled else 3):
             raise DiscoveryError('request-budget-exhausted')
         payload = {'jsonrpc': '2.0', 'method': method}
         if not notification:
@@ -148,6 +159,9 @@ class Client:
         catalog = summarize(result, self.protocol, self._key)
         self._quota_ready = catalog['catalog_complete'] and any(
             t['name'] == 'pingxd_get_quota' and not t['fields'] and not t['required']
+            for t in catalog['tools'])
+        self._history_ready = catalog['catalog_complete'] and any(
+            t['name'] == 'pingxd_get_history' and t['fields'] == ['limit', 'page'] and not t['required']
             for t in catalog['tools'])
         return catalog
 
