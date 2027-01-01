@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
           path: baseline-site
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
       - name: Bind unchanged inventory and exact page bytes
@@ -128,7 +128,7 @@ jobs:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
           path: baseline-site
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
       - name: Bind only 11 public files to exact reviewed blobs
@@ -214,7 +214,7 @@ jobs:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
           path: baseline-site
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
       - name: Bind homepage and three developer routes to exact reviewed blobs
@@ -280,7 +280,7 @@ jobs:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
           path: baseline-site
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.24.0'
       - name: Bind only the 23 Frontier public files to exact reviewed blobs
