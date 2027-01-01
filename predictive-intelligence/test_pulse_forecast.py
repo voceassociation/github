@@ -17,5 +17,9 @@ class PulseTests(unittest.TestCase):
         self.assertEqual(out['model_scores']['timer-base-84m']['mae'],0)
         self.assertFalse(out['policy_beats_best_simple'])
         self.assertEqual(out['quarantined'],[])
+        self.assertEqual(out['compact_shadow']['observations'],16)
+        self.assertAlmostEqual(out['compact_shadow']['mae'],0)
+        self.assertFalse(out['compact_shadow']['promotion_authorized'])
+        self.assertEqual(out['compact_shadow']['model_inference_calls'],0)
 
 if __name__=='__main__':unittest.main()
