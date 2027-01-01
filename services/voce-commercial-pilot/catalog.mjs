@@ -47,3 +47,53 @@ export function releaseStatus() {
     required:['verified-service-capacity','entity-and-tax-approval','cost-evidence','independent-ARGOS-approval',
       'merchant-contract-and-settlement-test','credential-rotation','privacy-and-security-review']});
 }
+
+/* Metered API commercial preview. Synthetic receipts only, no debit, checkout or entitlement. */
+export const meteredOffers = Object.freeze([
+  {id:'mcp-request',unit:'successful-request',microEUR:50000},
+  {id:'payment-intelligence',unit:'completed-analysis',microEUR:20000},
+  {id:'predictive-analysis',unit:'completed-analysis',microEUR:250000},
+  {id:'argos-evidence',unit:'verified-receipt',microEUR:100000},
+  {id:'sdk-cpu-job',unit:'completed-scoped-job',microEUR:1000000},
+  {id:'compliance-check',unit:'completed-technical-check',microEUR:100000},
+  {id:'model-gateway',unit:'successful-request',microEUR:null},
+  {id:'media-generation',unit:'completed-generation',microEUR:null}
+].map(Object.freeze));
+const receiptKeys = ['eventId','offerId','units','outcome'];
+const allowedOutcomes = new Set(['success','failed','cancelled']);
+export function estimateMeteredUsage(events) {
+  if (!Array.isArray(events) || events.length > 10000) throw new RangeError('events');
+  const seen = new Map(), totals = new Map();
+  let duplicates=0, excluded=0, unpricedUnits=0, estimatedMicroEUR=0;
+  for (const event of events) {
+    if (!event || typeof event !== 'object' || Array.isArray(event) ||
+        Object.keys(event).length !== receiptKeys.length ||
+        !receiptKeys.every(k=>Object.hasOwn(event,k))) throw new TypeError('synthetic receipt schema');
+    const {eventId,offerId,units,outcome}=event;
+    if (typeof eventId !== 'string' || !/^sim_[A-Za-z0-9_-]{1,96}$/.test(eventId)) throw new RangeError('synthetic eventId');
+    const offer=meteredOffers.find(x=>x.id===offerId);
+    if (!offer) throw new RangeError('offerId');
+    boundedInt(units,1,100000,'units');
+    if (!allowedOutcomes.has(outcome)) throw new RangeError('outcome');
+    const signature=JSON.stringify([offerId,units,outcome]);
+    if (seen.has(eventId)) {
+      if (seen.get(eventId)!==signature) throw new Error('conflicting eventId');
+      duplicates++; continue;
+    }
+    seen.set(eventId,signature);
+    if(outcome!=='success') {excluded++; continue;}
+    const total=totals.get(offerId)??{offerId,units:0,estimatedMicroEUR:offer.microEUR===null?null:0};
+    total.units+=units;
+    if (offer.microEUR===null) unpricedUnits+=units;
+    else {
+      const amount=units*offer.microEUR;
+      if (!Number.isSafeInteger(amount)||!Number.isSafeInteger(estimatedMicroEUR+amount)) throw new RangeError('amount');
+      total.estimatedMicroEUR+=amount;estimatedMicroEUR+=amount;
+    }
+    totals.set(offerId,total);
+  }
+  return Object.freeze({currency:'EUR',estimatedMicroEUR,unpricedUnits,duplicates,excluded,
+    uniqueEvents:seen.size,lines:Object.freeze([...totals.values()].map(Object.freeze)),
+    status:'SYNTHETIC_NON_BINDING_ESTIMATE',complete:unpricedUnits===0,
+    paymentEnabled:false,entitlementEnabled:false,production:'HOLD'});
+}
