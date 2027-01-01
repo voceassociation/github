@@ -24,7 +24,7 @@ jobs:
       ANTHROPIC_MODEL: claude-sonnet-5-6
       OIDC_AUDIENCE: ${{ vars.ANTHROPIC_OIDC_AUDIENCE }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
