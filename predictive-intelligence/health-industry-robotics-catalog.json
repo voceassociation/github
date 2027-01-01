@@ -1,0 +1,289 @@
+{
+  "schema": "voce.vertical-commercial-catalog.v1",
+  "state": "research-pilot",
+  "productionCustomerExecution": false,
+  "billing": {
+    "active": false,
+    "price": null,
+    "currency": "EUR",
+    "existingLane": "VOCE Compute operator-only payment-before-execution"
+  },
+  "sharedLayers": [
+    "VOCE MCP",
+    "VOCE Predictive",
+    "VOCE Quantum SDK",
+    "IBM Quantum",
+    "VOCE Pulse",
+    "VOCE Compute",
+    "ARGOS (client operations)"
+  ],
+  "products": [
+    {
+      "id": "health-intelligence",
+      "scope": "aggregate hospital operations and equipment utilization",
+      "unit": "site",
+      "initialDeliverable": "offline assessment",
+      "clinicalDecision": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "hospital-robotics-integration",
+        "enterprise-license"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/health"
+    },
+    {
+      "id": "industrial-intelligence",
+      "scope": "equipment maintenance and asset reliability",
+      "unit": "site or asset fleet",
+      "initialDeliverable": "offline benchmark",
+      "physicalControl": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "industrial-pilot",
+        "enterprise-license",
+        "oem-white-label"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/industry"
+    },
+    {
+      "id": "robotics-intelligence",
+      "scope": "simulated fleet workload and throughput",
+      "unit": "fleet",
+      "initialDeliverable": "simulation assessment",
+      "physicalControl": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "industrial-pilot",
+        "hospital-robotics-integration",
+        "enterprise-license",
+        "oem-white-label"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/robotics"
+    },
+    {
+      "id": "autonomous-mobility-remote-guidance",
+      "scope": "fleet demand and digital twins; no driver or guidance commands",
+      "initialDeliverable": "simulation assessment",
+      "unit": "fleet or integration",
+      "physicalControl": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "industrial-pilot",
+        "enterprise-license",
+        "oem-white-label"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/mobility"
+    },
+    {
+      "id": "exoskeleton-rehabilitation",
+      "scope": "aggregate equipment utilisation; no actuation or rehabilitation advice",
+      "initialDeliverable": "equipment assessment",
+      "unit": "centre or equipment fleet",
+      "physicalControl": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "hospital-robotics-integration",
+        "enterprise-license",
+        "oem-white-label"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/exoskeletons"
+    },
+    {
+      "id": "predictive-medicine",
+      "scope": "research study design and non-clinical evidence assessment; no individual risk predictions",
+      "initialDeliverable": "scoped research engagement",
+      "unit": "research engagement",
+      "clinicalDecision": false,
+      "implementation": "research-roadmap-only",
+      "packageIds": [
+        "public-demo",
+        "predictive-audit"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/predictive-medicine"
+    },
+    {
+      "id": "travel-ota-intelligence",
+      "scope": "aggregate booking and occupancy demand",
+      "initialDeliverable": "offline demand benchmark",
+      "unit": "property group or platform",
+      "bookingEnabled": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "enterprise-license",
+        "oem-white-label"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/travel-ota"
+    },
+    {
+      "id": "predictive-energy",
+      "scope": "aggregate energy load forecasting",
+      "initialDeliverable": "offline load forecast",
+      "unit": "site or portfolio",
+      "physicalControl": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "industrial-pilot",
+        "enterprise-license"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/energy"
+    },
+    {
+      "id": "predictive-water",
+      "scope": "aggregate network demand and reliability analysis",
+      "initialDeliverable": "offline demand forecast",
+      "unit": "utility or network",
+      "physicalControl": false,
+      "packageIds": [
+        "public-demo",
+        "predictive-audit",
+        "industrial-pilot",
+        "enterprise-license"
+      ],
+      "discoveryTarget": "https://voce.life/frontier-intelligence/water"
+    }
+  ],
+  "requiredGates": [
+    "independent non-sensitive validation",
+    "approved data handling and statement of work",
+    "approved commercial price and cost cap",
+    "authenticated customer isolation",
+    "existing Compute payment confirmation",
+    "ARGOS client authorization",
+    "signed evidence and rollback plan"
+  ],
+  "candidateExtensions": [
+    "real estate digital twins",
+    "smart cities",
+    "predictive agriculture",
+    "supply-chain resilience",
+    "advanced manufacturing",
+    "renewable storage"
+  ],
+  "commercialPricing": {
+    "state": "owner-approved-indicative",
+    "currency": "EUR",
+    "effectiveDate": "2026-12-31",
+    "bindingQuoteRequired": true,
+    "packages": [
+      {
+        "id": "public-demo",
+        "label": "Public demonstration",
+        "min": 0,
+        "max": 0,
+        "unit": "public evidence demonstration"
+      },
+      {
+        "id": "predictive-audit",
+        "label": "Sector predictive assessment",
+        "min": 2500,
+        "max": 10000,
+        "unit": "scoped engagement"
+      },
+      {
+        "id": "industrial-pilot",
+        "label": "Industrial pilot",
+        "min": 15000,
+        "max": 50000,
+        "unit": "controlled pilot"
+      },
+      {
+        "id": "hospital-robotics-integration",
+        "label": "Hospital or robotics integration",
+        "min": 30000,
+        "max": 150000,
+        "unit": "validated integration"
+      },
+      {
+        "id": "enterprise-license",
+        "label": "Enterprise licence",
+        "min": 2000,
+        "max": 20000,
+        "unit": "month"
+      },
+      {
+        "id": "oem-white-label",
+        "label": "OEM / white-label integration",
+        "min": null,
+        "max": null,
+        "unit": "contract quote"
+      }
+    ]
+  },
+  "distribution": {
+    "mode": "existing Global Affairs review-only allocation",
+    "publicSource": "https://github.com/voceassociation/github/pull/221",
+    "canonicalTarget": "https://voce.life/frontier-intelligence",
+    "regionalPriorities": {
+      "africa-north-west": [
+        "predictive-water",
+        "health-intelligence",
+        "predictive-energy"
+      ],
+      "africa-east-south": [
+        "predictive-water",
+        "health-intelligence",
+        "predictive-energy"
+      ],
+      "gcc-mena": [
+        "predictive-energy",
+        "predictive-water",
+        "health-intelligence",
+        "travel-ota-intelligence"
+      ],
+      "latin-america-caribbean": [
+        "industrial-intelligence",
+        "travel-ota-intelligence",
+        "predictive-water"
+      ],
+      "europe-balkans": [
+        "health-intelligence",
+        "predictive-medicine",
+        "industrial-intelligence",
+        "robotics-intelligence",
+        "exoskeleton-rehabilitation"
+      ],
+      "north-america": [
+        "robotics-intelligence",
+        "predictive-medicine",
+        "autonomous-mobility-remote-guidance",
+        "industrial-intelligence"
+      ],
+      "china": [
+        "industrial-intelligence",
+        "robotics-intelligence",
+        "autonomous-mobility-remote-guidance"
+      ],
+      "south-asia": [
+        "health-intelligence",
+        "industrial-intelligence",
+        "predictive-energy"
+      ],
+      "east-asia": [
+        "robotics-intelligence",
+        "exoskeleton-rehabilitation",
+        "autonomous-mobility-remote-guidance"
+      ],
+      "southeast-asia-oceania": [
+        "travel-ota-intelligence",
+        "predictive-energy",
+        "robotics-intelligence"
+      ]
+    },
+    "channels": [
+      "existing authorised LinkedIn editorial pipeline",
+      "YouTube Studio",
+      "VOCE Academy",
+      "GitHub and Hugging Face public technical evidence",
+      "SEO/GEO/AEO and IndexNow"
+    ],
+    "automaticPublish": false,
+    "additionalBudgetEUR": 0
+  }
+}

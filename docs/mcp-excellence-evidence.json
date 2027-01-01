@@ -9,8 +9,14 @@
     {
       "id": "VerifyMCP",
       "status": "UNVERIFIED",
-      "evidence": [],
-      "observedAt": null
+      "evidence": [
+        {
+          "score": 72,
+          "url": "https://verifymcp.io/servers/voceassociation-voce-research/voce",
+          "scope": "Historical reported scan; not independently verified"
+        }
+      ],
+      "observedAt": "2026-12-15"
     },
     {
       "id": "Glama",
@@ -20,9 +26,18 @@
     },
     {
       "id": "OpenSSF",
-      "status": "UNVERIFIED",
-      "evidence": [],
-      "observedAt": null
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "score": 3.8,
+          "run": 50331074235,
+          "job": 155258560930,
+          "commit": "d7a5be47cb9424c27e443e773205d1ead2e52e3c",
+          "scope": "default branch only",
+          "reportedVulnerabilities": 66
+        }
+      ],
+      "observedAt": "2026-12-18T15:52:37Z"
     },
     {
       "id": "Interop",
@@ -32,9 +47,57 @@
     },
     {
       "id": "Performance",
-      "status": "UNVERIFIED",
-      "evidence": [],
-      "observedAt": null
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "region": "AWS us-west-2",
+          "scope": "production baseline, not candidate or uptime",
+          "run": 50310558538,
+          "job": 155187447889,
+          "n": 12,
+          "p50Ms": 32,
+          "p95Ms": 248,
+          "errors": 0
+        },
+        {
+          "region": "AWS us-west-2",
+          "scope": "production baseline, not candidate or uptime",
+          "run": 50310889571,
+          "job": 155188554463,
+          "n": 12,
+          "p50Ms": 32,
+          "p95Ms": 266,
+          "errors": 0
+        },
+        {
+          "region": "centralus",
+          "scope": "production baseline",
+          "run": 50313706950,
+          "job": 155198220790,
+          "n": 12,
+          "p50Ms": 46,
+          "p95Ms": 359,
+          "errors": 0
+        },
+        {
+          "region": "eastus2",
+          "scope": "production baseline",
+          "run": 50313900604,
+          "job": 155198895736,
+          "n": 12,
+          "p50Ms": 38,
+          "p95Ms": 299,
+          "errors": 0
+        },
+        {
+          "run": 50333888570,
+          "job": 155268427587,
+          "n": 12,
+          "p95Ms": 602,
+          "scope": "production baseline; target exceeded; region unverified"
+        }
+      ],
+      "observedAt": "2026-12-18T14:18:19Z"
     },
     {
       "id": "TrustCenter",
@@ -50,7 +113,7 @@
     },
     {
       "id": "BOTERNITY",
-      "status": "OBSERVED",
+      "status": "UNVERIFIED",
       "observedAt": "2026-12-18",
       "evidence": [
         {
@@ -63,7 +126,8 @@
           "medianMs": 165,
           "tokens": 560,
           "rank": 251,
-          "healthyServers": 40725
+          "healthyServers": 40725,
+          "scope": "Historical reported snapshot; conflicting rank/population with externalMeasurements; not independently verified"
         }
       ]
     }
@@ -73,7 +137,10 @@
     "glamaTdqs": 5,
     "openSSF": 9,
     "p95Ms": 500,
-    "availabilityPercent": 99.9
+    "availabilityPercent": 99.95,
+    "regionalP95Ms": 200,
+    "internationalP95Ms": 300,
+    "internationalP99Ms": 500
   },
   "requirements": {
     "interop": "Native client and version, initialize/list/read-only call, dated evidence; SDK tests separate",
@@ -81,5 +148,161 @@
     "adoption": "Independent voluntary confirmation; no self-listings counted",
     "release": "Exact SHA, CI evidence, independent ARGOS verdict",
     "BOTERNITY": "Compare rank and population at each snapshot. Preserve quality 100 and full availability. Compare median latency before context tokens. Confirm changes only after a fresh external check. Review network-access flag separately."
+  },
+  "externalMeasurements": {
+    "boternity": {
+      "observedAt": "2026-12-17T03:24:00Z",
+      "qualityScore": 100,
+      "securityScore": 80,
+      "rank": 240,
+      "healthyServers": 40143,
+      "checks": 3,
+      "medianMs": 165,
+      "url": "https://boternity.com/mcp-index/server?name=io.github.voceassociation%2Fvoce-research",
+      "scope": "published detail page; signature reported by provider not independently verified; journal also reports back online December 18, availability not established; conflicting historical rank/population; not independently verified"
+    }
+  },
+  "productionSecurity": {
+    "observedAt": "2026-12-18T14:18:19Z",
+    "job": 155198220790,
+    "run": 50313706950,
+    "hsts": "max-age=31536000",
+    "nosniff": true,
+    "cacheControl": "no-store",
+    "tools": [
+      "search",
+      "fetch"
+    ],
+    "readOnly": true,
+    "destructive": false,
+    "parameterDescriptions": true,
+    "parameterExamples": true,
+    "outputSchemas": true,
+    "scope": "observed headers and declared contracts only; not comprehensive security audit"
+  },
+  "dnssec": {
+    "status": "PASS",
+    "observedAt": "2026-12-18T14:19:23Z",
+    "run": 50313900604,
+    "job": 155198895736,
+    "domain": "voce.life",
+    "providers": [
+      "Google",
+      "Cloudflare"
+    ],
+    "authenticatedChecks": 6,
+    "totalChecks": 6,
+    "recordCounts": {
+      "DS": 1,
+      "DNSKEY": 2,
+      "A": 2
+    },
+    "scope": "validating recursive resolvers; not full authoritative audit"
+  },
+  "pythonDependencyAudit": {
+    "status": "PASS",
+    "run": 50330719919,
+    "job": 155257336430,
+    "commit": "26e6e3b5b94c53a88b5c75ade6f8d1ba21bcc98e",
+    "packages": 73,
+    "findings": 0,
+    "previousFindings": 64,
+    "nltk": "3.10.4",
+    "scope": "resolved Python requirements only; not repository-wide or runtime compatibility"
+  },
+  "fuzzRegression": {
+    "status": "PASS",
+    "run": 50333888570,
+    "job": 155268427587,
+    "commit": "ccdfe1e1e6497411658e6527b5abc551521e1a5a",
+    "cases": 39,
+    "scope": "deterministic offline malformed-input corpus; not coverage-guided fuzzing"
+  },
+  "staticAnalysis": {
+    "status": "PASS",
+    "commit": "744a328289f57e64d451cf32cc84e4542d494382",
+    "run": 50341115861,
+    "python": {
+      "job": 155293635523,
+      "findings": 0
+    },
+    "javascript": {
+      "job": 155293635940,
+      "findings": 0,
+      "initialFindings": 4
+    },
+    "scope": "CodeQL configured default queries; not proof of absence of vulnerabilities",
+    "remaining": "Measure authentication CPU and verify branch protection before ARGOS release"
+  },
+  "authenticationRegression": {
+    "status": "PASS",
+    "commit": "680a8c07ee0d3cb654e7feb8aeb7533c1e00940a",
+    "run": 50342725501,
+    "job": 155299258012,
+    "positive": 12,
+    "negative": 3,
+    "p50Ms": 24.332833,
+    "p95Ms": 92.584713,
+    "scope": "isolated loopback HTTP; no provider calls; wall latency not CPU or load test"
+  },
+  "authRateLimit": {
+    "status": "PASS",
+    "commit": "22e946287ba693edf448f8617f5b09856d98010d",
+    "run": 50343474196,
+    "job": 155301857896,
+    "requests": 16,
+    "rateLimited": 5,
+    "cpuMs": 402.018,
+    "wallMs": 394.736345,
+    "baseline": {
+      "run": 50342983358,
+      "cpuMs": 634.538,
+      "wallMs": 627.040223
+    },
+    "scope": "bounded loopback test on separate CI runners; fewer expensive authentications completed, not per-request efficiency or production cost savings",
+    "remaining": "legitimate traffic fairness, sustained load, final SAST and ARGOS"
+  },
+  "asyncAuthentication": {
+    "status": "PASS",
+    "commit": "02733a0ae21d765492973de6f2ac02f3811a9f71",
+    "run": 50344153538,
+    "job": 155304253834,
+    "burst": {
+      "requests": 16,
+      "rateLimited": 14,
+      "cpuMs": 107.172,
+      "wallMs": 57.060179
+    },
+    "sustained": {
+      "requests": 160,
+      "rejected403": 20,
+      "limited429": 140,
+      "cpuMs": 862.037,
+      "eventLoopP99Ms": 11.173887,
+      "recovery": "PASS"
+    },
+    "sequentialAuthP95Ms": 371.969331,
+    "publicMcpBaselineP95Ms": 311,
+    "limitations": "Separate CI runners; reduced completed cryptographic work, not unit cost improvement. Mixed valid traffic also throttled; sequential latency regression requires repeat measurement. No production or DDoS certification. SAST pending. Historical snapshot; subsequent SAST run 50347995540 passed; fairness remains unverified."
+  },
+  "releaseReview": {
+    "pr": 171,
+    "reviewedCandidate": "83e4b30df27a184d6dc24f27260e20fdfb7359fe",
+    "status": "PENDING",
+    "pullRequestChecks": {
+      "successful": 35,
+      "skipped": 8,
+      "failed": 0,
+      "scope": "historical candidate; skipped jobs conditional, not executed"
+    },
+    "regressionRun": 50357913309,
+    "stressRun": 50367401187,
+    "stressScope": "targeted loopback test, not faithful reproduction of model findings; artifact contents and recalculated digests not verified",
+    "modelRuns": [
+      50366245522,
+      50366254478
+    ],
+    "modelScope": "inference and structural evidence validation only; not independent approval",
+    "remaining": "Review new SHA, independent reviewer, branch protection, ARGOS signature; no production authorization"
   }
 }

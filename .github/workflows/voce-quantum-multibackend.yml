@@ -1,7 +1,7 @@
 name: VOCE Quantum multibackend
 on:
   push:
-    branches: [main, voce/quantum-multibackend]
+    branches: [main, voce/quantum-multibackend, codex/quantum-top10-benchmark-20261231]
     paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-multibackend.yml']
   pull_request:
     paths: ['quantum-sdk/**', '.github/workflows/voce-quantum-multibackend.yml']
@@ -21,16 +21,40 @@ jobs:
             package: amazon-braket-sdk==1.128.2
           - provider: cudaq
             package: cudaq==0.17.0
+          - provider: cirq
+            package: cirq-core==1.6.1
+          - provider: tensorcircuit
+            package: tensorcircuit==0.12.0
+          - provider: qibo
+            package: qibo==0.3.7
           - provider: pyqpanda
             package: pyqpanda==3.8.5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          python-version: '3.11'
-      - run: pip install qiskit==2.2.3 "${{ matrix.package }}"
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify evaluated commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.provider == 'qibo' && '3.12' || '3.11' }}
+      - if: matrix.provider == 'cirq' || matrix.provider == 'tensorcircuit'
+        run: pip install 'numpy>=1.26,<2' qiskit==2.2.3 "${{ matrix.package }}"
+      - if: matrix.provider != 'cirq' && matrix.provider != 'tensorcircuit'
+        run: pip install qiskit==2.2.3 "${{ matrix.package }}"
       - run: pip freeze
       - run: python -m unittest -v test_multibackend
         working-directory: quantum-sdk
         env:
           VOCE_PROVIDER: ${{ matrix.provider }}
+      - if: matrix.provider == 'cirq'
+        run: |
+          pip install 'pytest>=8,<10'
+          python -m pytest tests/test_weighted_qaoa.py -q
+          python benchmark_top10.py
+        working-directory: quantum-sdk

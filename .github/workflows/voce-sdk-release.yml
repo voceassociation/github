@@ -1,0 +1,311 @@
+name: VOCE SDK native registry release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Reviewed current main commit (40 hexadecimal characters)
+        required: true
+        type: string
+      target:
+        description: Registry target
+        required: true
+        type: choice
+        options: [npm, pypi, both]
+        default: both
+      publish:
+        description: Publish after protected environment approval (false prepares only)
+        type: boolean
+        default: false
+      npm_version:
+        description: Exact package.json version
+        default: '0.1.1'
+        type: string
+      pypi_version:
+        description: Exact pyproject.toml version
+        default: '0.2.0'
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: voce-sdk-native-registry-release
+  cancel-in-progress: false
+jobs:
+  prepare-npm:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && github.event_name == 'workflow_dispatch' && (inputs.target == 'npm' || inputs.target == 'both')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      manifest: ${{ steps.hash.outputs.manifest }}
+      version: ${{ steps.hash.outputs.version }}
+    steps:
+      - name: Require a protected native release environment
+        if: inputs.publish == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/sdk-npm" | jq -e '(.deployment_branch_policy.protected_branches == true) and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and (.reviewers | length) > 0)' > /dev/null
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - name: Match reviewed main and package identity
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_VERSION: ${{ inputs.npm_version }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const p=JSON.parse(readFileSync('quantum-sdk/package.json'));
+          assert.equal(p.name,'voce-quantum-sdk');
+          assert.equal(p.license,'Apache-2.0');
+          assert.equal(p.version,process.env.EXPECTED_VERSION);
+          assert.match(p.version,/^\d+\.\d+\.\d+$/);
+          assert.equal(p.repository.url,'git+https://github.com/voceassociation/github.git');
+          JS
+      - name: Validate and build npm distribution without publishing
+        working-directory: quantum-sdk
+        run: |
+          set -euo pipefail
+          npm install --global --ignore-scripts npm@11.21.0
+          test "$(npm --version)" = 11.21.0
+          npm test
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const p=JSON.parse(readFileSync('package.json'));
+          const [pack]=JSON.parse(execFileSync('npm',['pack','--dry-run','--ignore-scripts','--json'],{encoding:'utf8'}));
+          const allowed=new Set([...p.files,'package.json']);
+          for(const f of pack.files) assert.ok(allowed.has(f.path),f.path);
+          for(const f of ['LICENSE','NOTICE','voce_quantum_gateway.mjs','voce_quantum_eval.mjs']) assert.ok(pack.files.some(x=>x.path===f),f);
+          JS
+          mkdir -p "$RUNNER_TEMP/npm-release/dist"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/npm-release/dist"
+      - name: Bind artifact to reviewed version
+        id: hash
+        env:
+          VERSION: ${{ inputs.npm_version }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/npm-release"
+          test "$(find dist -maxdepth 1 -type f | wc -l)" = 1
+          test -f "dist/voce-quantum-sdk-$VERSION.tgz"
+          sha256sum dist/* > SHA256SUMS
+          cat SHA256SUMS
+          echo "manifest=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: voce-native-npm
+          path: ${{ runner.temp }}/npm-release/
+          retention-days: 7
+          if-no-files-found: error
+  prepare-pypi:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && github.event_name == 'workflow_dispatch' && (inputs.target == 'pypi' || inputs.target == 'both')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      manifest: ${{ steps.hash.outputs.manifest }}
+      version: ${{ steps.hash.outputs.version }}
+    steps:
+      - name: Require a protected native release environment
+        if: inputs.publish == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/sdk-pypi" | jq -e '(.deployment_branch_policy.protected_branches == true) and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and (.reviewers | length) > 0)' > /dev/null
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Match reviewed main and package identity
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_VERSION: ${{ inputs.pypi_version }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python - <<'PY'
+          import os, re, tomllib
+          with open("quantum-sdk/pyproject.toml","rb") as f:
+              p=tomllib.load(f)["project"]
+          assert p["name"]=="voce-quantum"
+          assert p["license"]=="Apache-2.0"
+          assert p["version"]==os.environ["EXPECTED_VERSION"]
+          assert re.fullmatch(r"\d+\.\d+\.\d+",p["version"])
+          PY
+      - name: Build and validate distributions without publishing
+        env:
+          PIP_CONSTRAINT: ${{ github.workspace }}/quantum-sdk/security-constraints.txt
+          PIP_BUILD_CONSTRAINT: ${{ github.workspace }}/quantum-sdk/security-constraints.txt
+        run: |
+          set -euo pipefail
+          python -m pip install 'build>=1.2,<2' 'twine>=6,<7'
+          mkdir -p "$RUNNER_TEMP/pypi-release/dist"
+          python -m build quantum-sdk --outdir "$RUNNER_TEMP/pypi-release/dist"
+          python -m twine check "$RUNNER_TEMP/pypi-release/dist/"*
+      - name: Bind artifact to reviewed version
+        id: hash
+        env:
+          VERSION: ${{ inputs.pypi_version }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pypi-release"
+          test "$(find dist -maxdepth 1 -type f | wc -l)" = 2
+          test -f "dist/voce_quantum-$VERSION.tar.gz"
+          test "$(find dist -name "voce_quantum-$VERSION-*.whl" | wc -l)" = 1
+          sha256sum dist/* > SHA256SUMS
+          cat SHA256SUMS
+          echo "manifest=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: voce-native-pypi
+          path: ${{ runner.temp }}/pypi-release/
+          retention-days: 7
+          if-no-files-found: error
+  publish-npm:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && github.event_name == 'workflow_dispatch' && inputs.publish == true
+    needs: prepare-npm
+    environment: sdk-npm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: voce-native-npm
+          path: release
+      - name: Verify manifest and exact package
+        working-directory: release
+        env:
+          MANIFEST: ${{ needs.prepare-npm.outputs.manifest }}
+          VERSION: ${{ needs.prepare-npm.outputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = "$MANIFEST"
+          test "$(find dist -maxdepth 1 -type f | wc -l)" = 1
+          test -f "dist/voce-quantum-sdk-$VERSION.tgz"
+          sha256sum -c SHA256SUMS
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - name: Confirm registry ownership and immutable version
+        env:
+          VERSION: ${{ needs.prepare-npm.outputs.version }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const r=await fetch('https://registry.npmjs.org/voce-quantum-sdk',{signal:AbortSignal.timeout(20000),cache:'no-store'});
+          assert.equal(r.status,200);
+          const m=await r.json();
+          assert.equal(m.name,'voce-quantum-sdk');
+          assert.ok(m.maintainers?.some(x=>x.name==='voceassociation'));
+          assert.ok(!m.versions?.[process.env.VERSION],'Version already exists');
+          JS
+      - name: Publish immutable npm tarball using OIDC and provenance
+        env:
+          VERSION: ${{ needs.prepare-npm.outputs.version }}
+        run: |
+          set -euo pipefail
+          npm install --global --ignore-scripts npm@11.21.0
+          test "$(npm --version)" = 11.21.0
+          npm publish "release/dist/voce-quantum-sdk-$VERSION.tgz" --ignore-scripts --provenance --access public
+  publish-pypi:
+    if: github.repository == 'voceassociation/github' && github.ref == 'refs/heads/main' && github.ref_protected && github.event_name == 'workflow_dispatch' && inputs.publish == true
+    needs: prepare-pypi
+    environment: sdk-pypi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: voce-native-pypi
+          path: release
+      - name: Verify manifest and immutable version
+        working-directory: release
+        env:
+          MANIFEST: ${{ needs.prepare-pypi.outputs.manifest }}
+          VERSION: ${{ needs.prepare-pypi.outputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = "$MANIFEST"
+          test "$(find dist -maxdepth 1 -type f | wc -l)" = 2
+          test -f "dist/voce_quantum-$VERSION.tar.gz"
+          test "$(find dist -name "voce_quantum-$VERSION-*.whl" | wc -l)" = 1
+          sha256sum -c SHA256SUMS
+          code=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/voce-quantum/$VERSION/json")
+          test "$code" = 404
+      - name: Publish wheel and sdist using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: release/dist/
+          attestations: true
+  verify-npm:
+    needs: [prepare-npm, publish-npm]
+    if: github.event_name == 'workflow_dispatch' && needs.publish-npm.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+          registry-url: https://registry.npmjs.org
+      - name: Verify public registry and clean installation
+        env:
+          VERSION: ${{ needs.prepare-npm.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/voce-clean"
+          cd "$RUNNER_TEMP/voce-clean"
+          npm install --ignore-scripts --no-fund --no-audit "voce-quantum-sdk@$VERSION"
+          node --input-type=module -e "import {routeQuantum} from 'voce-quantum-sdk'; const r=routeQuantum('local-cpu',{dataClass:'synthetic',vertices:2,edges:[[0,1]]}); if(r.status!=='local-reference-completed'||r.providerCalls!==0) process.exit(1)"
+          npm view "voce-quantum-sdk@$VERSION" version dist.integrity
+  verify-pypi:
+    needs: [prepare-pypi, publish-pypi]
+    if: github.event_name == 'workflow_dispatch' && needs.publish-pypi.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify public registry and clean installation
+        env:
+          VERSION: ${{ needs.prepare-pypi.outputs.version }}
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/voce-clean"
+          "$RUNNER_TEMP/voce-clean/bin/python" -m pip install "voce-quantum==$VERSION"
+          "$RUNNER_TEMP/voce-clean/bin/python" -m pip check
+          "$RUNNER_TEMP/voce-clean/bin/python" -c 'import voce_quantum; import importlib.metadata as m; import os; assert m.version("voce-quantum")==os.environ["VERSION"]; print(voce_quantum.__file__)'

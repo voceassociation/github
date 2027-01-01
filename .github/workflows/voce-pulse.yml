@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - run: node scripts/voce_pulse.mjs --self-test
@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - name: Validate common growth contract coverage
@@ -64,7 +64,7 @@ jobs:
       - name: Allocate regional visibility and cooperation work
         if: always() && hashFiles('voce-pulse-report.json') != ''
         run: node scripts/voce_global_affairs.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && hashFiles('voce-pulse-report.json') != ''
         with:
           name: voce-pulse-report
