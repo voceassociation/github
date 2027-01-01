@@ -1,0 +1,461 @@
+{
+  "schema": "voce.predictive-pulse-benchmark.v1",
+  "publisher": "VOCE Association",
+  "date": "2026-12-30",
+  "scope": "Aggregate results from three successful public endpoint research runs; not raw telemetry, worldwide SLA, or evidence of customer deployment.",
+  "source": "https://github.com/voceassociation/github/pull/209",
+  "implementation": "https://github.com/voceassociation/github/tree/f31e42619bc36ba89212a9db04128d5b2b7ea001/predictive-intelligence",
+  "upstream_models": [
+    {
+      "id": "time-moe-50m",
+      "source": "Maple728/TimeMoE-50M",
+      "revision": "446753ee48ff3726d0606a81d0092d54acee995e",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "timer-base-84m",
+      "source": "thuml/timer-base-84m",
+      "revision": "70077a71acce1b4c00d98332fcaabc694255d8e5",
+      "license": "Apache-2.0"
+    }
+  ],
+  "totals": {
+    "runs": 3,
+    "service_series": 6,
+    "observations": 768,
+    "model_inferences": 384,
+    "heldout_origins": 144,
+    "adaptive_beats_persistence": 6,
+    "adaptive_beats_best_simple": 4
+  },
+  "runs": [
+    {
+      "id": "52793465721",
+      "job": "163412413054",
+      "phase": "pull-request",
+      "commit": "52ec420455cbcc935a74277fab313c42813acd67",
+      "date": "2026-12-30",
+      "source": "https://github.com/voceassociation/github/actions/runs/52793465721/job/163412413054",
+      "report": {
+        "scope": "real public Pulse observations from a single runner; research only",
+        "dataset_sha256": "09e543a329080abb81558f0f4bd222bd92008669aabfeb26adb32e6f8f6eaa52",
+        "interval_seconds": 2,
+        "source_slots": 128,
+        "torch": "2.4.1+cpu",
+        "transformers": "4.40.1",
+        "results": {
+          "voce-web": {
+            "usable_contiguous_points": 128,
+            "edges": {
+              "EWR": 46,
+              "IAD": 82
+            },
+            "observations": 24,
+            "policy": {
+              "mae": 32.533468366152654,
+              "rmse": 38.79007331306894
+            },
+            "baseline": {
+              "mae": 38.79541666666667,
+              "rmse": 46.02099561613156
+            },
+            "empirical_coverage": 0.9166666666666666,
+            "mean_interval_width": 127.28666666666666,
+            "quarantined": [],
+            "reference": "last-value",
+            "model_scores": {
+              "time-moe-50m": {
+                "n": 24,
+                "mae": 27.63678737004598,
+                "rmse": 31.61518601482087,
+                "selections": 5,
+                "inference_calls": 32,
+                "median_inference_ms": 124.88812949999328
+              },
+              "timer-base-84m": {
+                "n": 24,
+                "mae": 32.22104888280233,
+                "rmse": 37.50843933555991,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 21.587317500006975
+              },
+              "median-8": {
+                "n": 24,
+                "mae": 27.657291666666666,
+                "rmse": 35.79219751740594,
+                "selections": 9
+              },
+              "median-3": {
+                "n": 24,
+                "mae": 34.418749999999996,
+                "rmse": 41.08938807648515,
+                "selections": 0
+              },
+              "ema-8": {
+                "n": 24,
+                "mae": 29.052131852862644,
+                "rmse": 34.07247417573288,
+                "selections": 6
+              }
+            },
+            "reference_selections": 4,
+            "best_simple_mae": 27.657291666666666,
+            "policy_beats_best_simple": false,
+            "next_action": "research-only; do not change traffic or alert thresholds",
+            "first_slot": 0,
+            "last_slot": 127,
+            "status": "EXECUTED"
+          },
+          "voce-public-mcp": {
+            "usable_contiguous_points": 128,
+            "edges": {
+              "IAD": 88,
+              "EWR": 40
+            },
+            "observations": 24,
+            "policy": {
+              "mae": 17.049226411931013,
+              "rmse": 22.58802878743037
+            },
+            "baseline": {
+              "mae": 21.68583333333333,
+              "rmse": 27.602361161079436
+            },
+            "empirical_coverage": 0.9583333333333334,
+            "mean_interval_width": 115.82083333333333,
+            "quarantined": [],
+            "reference": "last-value",
+            "model_scores": {
+              "time-moe-50m": {
+                "n": 24,
+                "mae": 18.670172723134357,
+                "rmse": 22.11733531045878,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 126.54005899997856
+              },
+              "timer-base-84m": {
+                "n": 24,
+                "mae": 20.839531930287677,
+                "rmse": 23.05373421339732,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 21.85366300000169
+              },
+              "median-8": {
+                "n": 24,
+                "mae": 16.301875,
+                "rmse": 22.25443179178026,
+                "selections": 23
+              },
+              "median-3": {
+                "n": 24,
+                "mae": 19.184583333333332,
+                "rmse": 24.561593409901835,
+                "selections": 0
+              },
+              "ema-8": {
+                "n": 24,
+                "mae": 16.715372672131778,
+                "rmse": 22.140922970316957,
+                "selections": 1
+              }
+            },
+            "reference_selections": 0,
+            "best_simple_mae": 16.301875,
+            "policy_beats_best_simple": false,
+            "next_action": "research-only; do not change traffic or alert thresholds",
+            "first_slot": 0,
+            "last_slot": 127,
+            "status": "EXECUTED"
+          }
+        }
+      }
+    },
+    {
+      "id": "52794881320",
+      "job": "163417307627",
+      "phase": "pull-request",
+      "commit": "453cffe1d2655d2f0fd7c53810ed137a9b4cedb3",
+      "date": "2026-12-30",
+      "source": "https://github.com/voceassociation/github/actions/runs/52794881320/job/163417307627",
+      "report": {
+        "scope": "real public Pulse observations from a single runner; research only",
+        "dataset_sha256": "7fccdb9922091c5c23850e2943ebfd2452fff7038615b3e7cf3235bbaf11dba5",
+        "interval_seconds": 2,
+        "source_slots": 128,
+        "torch": "2.4.1+cpu",
+        "transformers": "4.40.1",
+        "results": {
+          "voce-web": {
+            "usable_contiguous_points": 128,
+            "edges": {
+              "PDX": 128
+            },
+            "observations": 24,
+            "policy": {
+              "mae": 10.300211989084879,
+              "rmse": 13.081712746082466
+            },
+            "baseline": {
+              "mae": 14.724166666666665,
+              "rmse": 19.34944292910436
+            },
+            "empirical_coverage": 0.9583333333333334,
+            "mean_interval_width": 65.13268524169922,
+            "quarantined": [],
+            "reference": "last-value",
+            "model_scores": {
+              "time-moe-50m": {
+                "n": 24,
+                "mae": 10.639514910380045,
+                "rmse": 13.229411792596444,
+                "selections": 23,
+                "inference_calls": 32,
+                "median_inference_ms": 68.66863449999983
+              },
+              "timer-base-84m": {
+                "n": 24,
+                "mae": 11.23877841949463,
+                "rmse": 13.517764661646076,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 14.12336049992291
+              },
+              "median-8": {
+                "n": 24,
+                "mae": 10.45791666666667,
+                "rmse": 13.381812517368491,
+                "selections": 1
+              },
+              "median-3": {
+                "n": 24,
+                "mae": 10.375416666666666,
+                "rmse": 14.381387421478731,
+                "selections": 0
+              },
+              "ema-8": {
+                "n": 24,
+                "mae": 11.146137171419355,
+                "rmse": 14.443052806746492,
+                "selections": 0
+              }
+            },
+            "reference_selections": 0,
+            "best_simple_mae": 10.375416666666666,
+            "policy_beats_best_simple": true,
+            "next_action": "research-only; do not change traffic or alert thresholds",
+            "first_slot": 0,
+            "last_slot": 127,
+            "status": "EXECUTED"
+          },
+          "voce-public-mcp": {
+            "usable_contiguous_points": 128,
+            "edges": {
+              "PDX": 128
+            },
+            "observations": 24,
+            "policy": {
+              "mae": 8.390616193674694,
+              "rmse": 10.89147318965914
+            },
+            "baseline": {
+              "mae": 10.80375,
+              "rmse": 14.117841401338001
+            },
+            "empirical_coverage": 0.9583333333333334,
+            "mean_interval_width": 48.691024513006504,
+            "quarantined": [],
+            "reference": "last-value",
+            "model_scores": {
+              "time-moe-50m": {
+                "n": 24,
+                "mae": 7.953486652374268,
+                "rmse": 10.342159109519695,
+                "selections": 16,
+                "inference_calls": 32,
+                "median_inference_ms": 67.9381660000331
+              },
+              "timer-base-84m": {
+                "n": 24,
+                "mae": 8.075719807942708,
+                "rmse": 10.178938499653826,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 14.12668199992595
+              },
+              "median-8": {
+                "n": 24,
+                "mae": 10.027291666666667,
+                "rmse": 12.414894826041284,
+                "selections": 5
+              },
+              "median-3": {
+                "n": 24,
+                "mae": 9.352083333333335,
+                "rmse": 12.560097365599255,
+                "selections": 0
+              },
+              "ema-8": {
+                "n": 24,
+                "mae": 9.170643248694681,
+                "rmse": 11.553108702551993,
+                "selections": 3
+              }
+            },
+            "reference_selections": 0,
+            "best_simple_mae": 9.170643248694681,
+            "policy_beats_best_simple": true,
+            "next_action": "research-only; do not change traffic or alert thresholds",
+            "first_slot": 0,
+            "last_slot": 127,
+            "status": "EXECUTED"
+          }
+        }
+      }
+    },
+    {
+      "id": "52795915709",
+      "job": "163420849339",
+      "phase": "main",
+      "commit": "f31e42619bc36ba89212a9db04128d5b2b7ea001",
+      "date": "2026-12-30",
+      "source": "https://github.com/voceassociation/github/actions/runs/52795915709/job/163420849339",
+      "report": {
+        "scope": "real public Pulse observations from a single runner; research only",
+        "dataset_sha256": "2dc108a2776f1445399579f74d1937b44fe24bc115c937579116be4fb7154858",
+        "interval_seconds": 2,
+        "source_slots": 128,
+        "torch": "2.4.1+cpu",
+        "transformers": "4.40.1",
+        "results": {
+          "voce-web": {
+            "usable_contiguous_points": 128,
+            "edges": {
+              "SJC": 128
+            },
+            "observations": 24,
+            "policy": {
+              "mae": 14.549375,
+              "rmse": 26.784866159985445
+            },
+            "baseline": {
+              "mae": 24.077916666666667,
+              "rmse": 39.426704201171404
+            },
+            "empirical_coverage": 0.9166666666666666,
+            "mean_interval_width": 126.77666666666669,
+            "quarantined": [],
+            "reference": "last-value",
+            "model_scores": {
+              "time-moe-50m": {
+                "n": 24,
+                "mae": 16.312410793304444,
+                "rmse": 25.215185362391498,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 121.99940850001667
+              },
+              "timer-base-84m": {
+                "n": 24,
+                "mae": 17.64768269220988,
+                "rmse": 25.602528241999266,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 19.891150999967522
+              },
+              "median-8": {
+                "n": 24,
+                "mae": 14.66875,
+                "rmse": 26.81213908070994,
+                "selections": 23
+              },
+              "median-3": {
+                "n": 24,
+                "mae": 15.15375,
+                "rmse": 28.07777093776024,
+                "selections": 1
+              },
+              "ema-8": {
+                "n": 24,
+                "mae": 17.986875297175313,
+                "rmse": 28.737355438272637,
+                "selections": 0
+              }
+            },
+            "reference_selections": 0,
+            "best_simple_mae": 14.66875,
+            "policy_beats_best_simple": true,
+            "next_action": "research-only; do not change traffic or alert thresholds",
+            "first_slot": 0,
+            "last_slot": 127,
+            "status": "EXECUTED"
+          },
+          "voce-public-mcp": {
+            "usable_contiguous_points": 128,
+            "edges": {
+              "SJC": 128
+            },
+            "observations": 24,
+            "policy": {
+              "mae": 8.823285786310832,
+              "rmse": 13.952817917943845
+            },
+            "baseline": {
+              "mae": 12.416666666666668,
+              "rmse": 18.346174215169043
+            },
+            "empirical_coverage": 0.9583333333333334,
+            "mean_interval_width": 71.22666666666667,
+            "quarantined": [],
+            "reference": "last-value",
+            "model_scores": {
+              "time-moe-50m": {
+                "n": 24,
+                "mae": 9.5561985206604,
+                "rmse": 13.753612474404736,
+                "selections": 2,
+                "inference_calls": 32,
+                "median_inference_ms": 121.71949999998333
+              },
+              "timer-base-84m": {
+                "n": 24,
+                "mae": 12.304445301691691,
+                "rmse": 15.268696206736097,
+                "selections": 0,
+                "inference_calls": 32,
+                "median_inference_ms": 19.754970000008143
+              },
+              "median-8": {
+                "n": 24,
+                "mae": 8.829791666666667,
+                "rmse": 13.948701813848723,
+                "selections": 22
+              },
+              "median-3": {
+                "n": 24,
+                "mae": 9.412083333333333,
+                "rmse": 13.913548403145285,
+                "selections": 0
+              },
+              "ema-8": {
+                "n": 24,
+                "mae": 9.730763893210964,
+                "rmse": 14.145687246689114,
+                "selections": 0
+              }
+            },
+            "reference_selections": 0,
+            "best_simple_mae": 8.829791666666667,
+            "policy_beats_best_simple": true,
+            "next_action": "research-only; do not change traffic or alert thresholds",
+            "first_slot": 0,
+            "last_slot": 127,
+            "status": "EXECUTED"
+          }
+        }
+      }
+    }
+  ]
+}

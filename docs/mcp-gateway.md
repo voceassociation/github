@@ -26,6 +26,14 @@ The registrar and authoritative DNS operator are distinct. On 2026-12-16 the exi
 
 Do not rewrite working tool names to game an evaluator; validate the actual read-only behavior and wait for external scanning and the 30-day stability window.
 
+### Verified DNSSEC propagation — 2026-12-17
+
+The previous DNSSEC check returned `DS_NOT_VISIBLE` on 2026-12-16. An isolated retry on 2026-12-17 at 07:35:29 UTC returned `VALIDATED`: one matching DS record per resolver; both the DS and apex A answers authenticated (AD=true) at Google Public DNS and Cloudflare 1.1.1.1. [Public DNSSEC job](https://github.com/voceassociation/github/actions/runs/49899838441/job/154130397857). This is the observed resolver verdict, not a claim of an independent cryptographic audit. No DNS change was made during this check.
+
+The same workflow's [gateway verification job](https://github.com/voceassociation/github/actions/runs/49899838441/job/154130401335) passed local tests, index generation, SDK and production HTTPS initialization (HTTP 200, HSTS, MCP 2025-11-25, gateway 1.0.1) and a real production SDK citation round-trip. The earlier [OIDC publication job](https://github.com/voceassociation/github/actions/runs/47568084630) also passed official registry verification. Direct current registry API access was unavailable to the reporting client; no second publication attempted.
+
+VerifyMCP's public [report](https://verifymcp.io/servers/voceassociation-voce-research/voce) still showed 73/100 from 2026-12-16, before this DNSSEC confirmation. A new independent scan is required to establish the revised score; the 30-day stability window remains incomplete.
+
 ## Platform connection and review
 
 - ChatGPT: https://chatgpt.com/plugins → + → Add custom MCP server → VOCE Public Research → https://voce.life/mcp → no authentication. Documentation: https://developers.openai.com/plugins/deploy/connect-chatgpt

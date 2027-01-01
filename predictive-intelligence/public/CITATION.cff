@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite VOCE Association and the exact referenced workflow run and dataset digest when citing these aggregate benchmark results."
+title: "VOCE Predictive Pulse Benchmark"
+type: dataset
+authors:
+  - name: "VOCE Association"
+date-released: 2026-12-30
+url: "https://huggingface.co/datasets/Voceassociation/voce-predictive-pulse-benchmark"
+repository-code: "https://github.com/voceassociation/github/tree/f31e42619bc36ba89212a9db04128d5b2b7ea001/predictive-intelligence"
+keywords:
+  - time-series forecasting
+  - MCP
+  - operational latency
+  - model evaluation
