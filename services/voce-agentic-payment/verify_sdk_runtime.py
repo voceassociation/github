@@ -50,7 +50,7 @@ def main():
         download_timer(Path(sys.argv[2]))
     elif component == "tsinghua":
         from intelligence_bridge import timer_forecast
-        values = [100 + i * 2 + (i % 7) * 3 for i in range(32)]
+        values = [100 + i * 2 + (i % 7) * 3 for i in range(160)]
         result = timer_forecast(values, Path(sys.argv[2]), data_class="synthetic")
         forecast = result["forecast"]
         assert len(forecast) == 1 and math.isfinite(forecast[0])
