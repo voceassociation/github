@@ -10,6 +10,7 @@ import time
 
 from adaptive_forecast import evaluate
 from compact_policy import replay as compact_replay
+from benchmark_gate import qualify
 from chinese_forecasters import forecast, load_local_predictor
 
 IDS=('voce-web','voce-public-mcp')
@@ -20,19 +21,26 @@ MIN_EVALUATION=16
 
 def longest_series(report, service):
     interval=report['interval_seconds']
-    if not isinstance(interval,(int,float)) or isinstance(interval,bool) or not 1<=interval<=10:
+    if type(interval) not in (int,float) or not math.isfinite(interval) or not 1<=interval<=10:
         raise ValueError('Invalid interval')
+    rows=report['rows']
+    if not isinstance(rows,list) or len(rows)>144:
+        raise ValueError('Invalid or unbounded observation list')
     best=[]; segment=[]; previous=None
-    for row in report['rows']:
-        slot=row['slot']; values=[v for v in row['services'] if v['id']==service]
+    for row in rows:
+        if not isinstance(row,dict) or type(row.get('slot')) is not int or row['slot']<0:
+            segment=[]; previous=None; continue
+        slot=row['slot']; items=row.get('services'); lag=row.get('lag_ms')
+        values=[v for v in items if isinstance(v,dict) and v.get('id')==service] if isinstance(items,list) else []
         if previous is not None and slot != previous+1: segment=[]
         previous=slot
-        if len(values)!=1 or row['lag_ms']>250*interval:
+        if len(values)!=1 or type(lag) not in (int,float) or not 0<=lag<=250*interval:
             segment=[]; continue
         item=values[0]; number=item.get('latency_ms')
-        if item.get('verified') is not True or type(number) not in (int,float) or not math.isfinite(number) or number<0:
+        if item.get('verified') is not True or type(number) not in (int,float) or not math.isfinite(number) or not 0<=number<=600_000:
             segment=[];continue
-        segment.append((slot,number,item.get('edge',{}).get('cloudflare_edge_code')))
+        edge=item.get('edge')
+        segment.append((slot,number,edge.get('cloudflare_edge_code') if isinstance(edge,dict) else None))
         if len(segment)>len(best):best=segment[:]
     return best
 
@@ -78,21 +86,31 @@ def score_series(data, models):
         result['compact_shadow']=compact
     except ValueError:
         result['compact_shadow']={'status':'insufficient-or-invalid-input','promotion_authorized':False}
+    result['benchmark_gate']=qualify(result,models)
+    result['model_inference_calls']=sum(len(v) for v in calls.values())
     result['next_action']='research-only; do not change traffic or alert thresholds'
     return result
 
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--input',required=True,type=Path);ap.add_argument('--output',required=True,type=Path)
-    ap.add_argument('--models-dir',required=True,type=Path);ap.add_argument('--reviewed-custom-code',action='store_true');args=ap.parse_args()
-    if not args.reviewed_custom_code:ap.error('Explicit reviewed custom code opt-in required')
-    import torch,transformers
-    torch.set_num_threads(2);torch.manual_seed(20261230)
-    raw=args.input.read_bytes();report=json.loads(raw);output={'scope':'real public Pulse observations from a single runner; research only','dataset_sha256':hashlib.sha256(raw).hexdigest(),'interval_seconds':report['interval_seconds'],'source_slots':report['requested_slots'],'torch':torch.__version__,'transformers':transformers.__version__,'results':{}}
+    ap.add_argument('--models-dir',type=Path);ap.add_argument('--reviewed-custom-code',action='store_true')
+    ap.add_argument('--baseline-only',action='store_true',help='Offline statistical comparison; no optional libraries, weights or model calls')
+    args=ap.parse_args()
+    if args.baseline_only and (args.models_dir is not None or args.reviewed_custom_code):
+        ap.error('Baseline-only is mutually exclusive with checkpoint loading')
+    if not args.baseline_only and (args.models_dir is None or not args.reviewed_custom_code):
+        ap.error('Explicit reviewed local checkpoint directory and custom code opt-in required')
+    runtime={'mode':'baseline-only' if args.baseline_only else 'reviewed-local-models'}
+    if not args.baseline_only:
+        import torch,transformers
+        torch.set_num_threads(2);torch.manual_seed(20261230)
+        runtime.update(torch=torch.__version__,transformers=transformers.__version__)
+    raw=args.input.read_bytes();report=json.loads(raw);output={'scope':('Pulse-format input, source provenance not established by scorer; research only' if args.baseline_only else 'real public Pulse observations from a single runner; research only'),'dataset_sha256':hashlib.sha256(raw).hexdigest(),'interval_seconds':report['interval_seconds'],'source_slots':report['requested_slots'],**runtime,'results':{}}
     names={'time-moe-50m':'TimeMoE-50M','timer-base-84m':'timer-base-84m'}
     models={}; status=0
     segments={id:longest_series(report,id) for id in IDS}
-    if any(len(s)>=MIN_CONTEXT+CALIBRATION+MIN_EVALUATION for s in segments.values()):
+    if not args.baseline_only and any(len(s)>=MIN_CONTEXT+CALIBRATION+MIN_EVALUATION for s in segments.values()):
         models={n:load_local_predictor(args.models_dir/f,model=n,reviewed_custom_code=True) for n,f in names.items()}
     for id,segment in segments.items():
         record={'usable_contiguous_points':len(segment),'edges':dict(Counter(str(x[2]) for x in segment))}
@@ -105,3 +123,4 @@ def main():
     args.output.write_text(json.dumps(output,indent=2)+'\n');print(json.dumps(output,indent=2));raise SystemExit(status)
 
 if __name__=='__main__':main()
+
