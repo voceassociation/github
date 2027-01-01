@@ -52,11 +52,11 @@ jobs:
             jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
             jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
@@ -119,11 +119,11 @@ jobs:
             jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
             jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
@@ -171,7 +171,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
@@ -205,11 +205,11 @@ jobs:
             jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
             jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
@@ -271,11 +271,11 @@ jobs:
             jq -e --arg sha "$GITHUB_SHA" '.workflow_runs[0] | .head_sha == $sha and .head_branch == "main" and .conclusion == "success"' >/dev/null
           gh api "repos/$GITHUB_REPOSITORY/environments/voce-site-production" |
             jq -e '.id == 32584628705 and .can_admins_bypass == false and .deployment_branch_policy.protected_branches == true and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == true and [.reviewers[].reviewer.login] == ["Romaineuillet"])' >/dev/null
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: ${{ github.sha }}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           ref: d7a5be47cb9424c27e443e773205d1ead2e52e3c
