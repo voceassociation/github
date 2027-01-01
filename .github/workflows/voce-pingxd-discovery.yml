@@ -17,6 +17,10 @@ on:
         description: Read current free-tier quota only (no diagnostic calls)
         type: boolean
         default: false
+      history:
+        description: Inspect first page of existing history only (no diagnostic calls)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -45,8 +49,13 @@ jobs:
           PINGXD_API_KEY: ${{ secrets.PINGXD_API_KEY }}
           PINGXD_PROTOCOL: ${{ inputs.protocol }}
           PINGXD_QUOTA: ${{ inputs.quota }}
+          PINGXD_HISTORY: ${{ inputs.history }}
         run: |
-          if [ "$PINGXD_QUOTA" = true ]; then
+          if [ "$PINGXD_QUOTA" = true ] && [ "$PINGXD_HISTORY" = true ]; then exit 1; fi
+          if [ "$PINGXD_HISTORY" = true ]; then
+            test "$PINGXD_PROTOCOL" = 2025-11-25
+            python3 integrations/pingxd/history.py
+          elif [ "$PINGXD_QUOTA" = true ]; then
             test "$PINGXD_PROTOCOL" = 2025-11-25
             python3 integrations/pingxd/quota.py
           else
