@@ -13,6 +13,10 @@ on:
           - '2025-11-25'
           - '2026-07-28'
         default: '2025-11-25'
+      quota:
+        description: Read current free-tier quota only (no diagnostic calls)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -40,4 +44,11 @@ jobs:
         env:
           PINGXD_API_KEY: ${{ secrets.PINGXD_API_KEY }}
           PINGXD_PROTOCOL: ${{ inputs.protocol }}
-        run: python3 integrations/pingxd/discover.py --protocol "$PINGXD_PROTOCOL"
+          PINGXD_QUOTA: ${{ inputs.quota }}
+        run: |
+          if [ "$PINGXD_QUOTA" = true ]; then
+            test "$PINGXD_PROTOCOL" = 2025-11-25
+            python3 integrations/pingxd/quota.py
+          else
+            python3 integrations/pingxd/discover.py --protocol "$PINGXD_PROTOCOL"
+          fi
