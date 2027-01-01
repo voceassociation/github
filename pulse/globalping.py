@@ -6,6 +6,11 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+if __package__:
+    from .freshness import check_freshness, stamp, utc_now
+else:
+    from freshness import check_freshness, stamp, utc_now
+
 API = 'https://api.globalping.io/v1/measurements'
 COUNTRIES = ('SG', 'JP', 'IN', 'AE', 'SA', 'QA', 'BH', 'KW', 'OM')
 TIMING_PHASES = ('dns', 'tcp', 'tls', 'firstByte', 'download')
@@ -137,6 +142,7 @@ def require_object(value):
 
 
 def run():
+    started_at = utc_now()
     output = {'provider': 'Globalping', 'scope': 'HTTPS root only; not MCP; selected probes are independent and availability is not guaranteed', 'requested_countries': list(COUNTRIES), 'measurement': None, 'status': 'unknown', 'results': [], 'missing_countries': list(COUNTRIES), 'malformed_probe_count': 0, 'incomplete_probe_count': 0}
     body = json.dumps({'type': 'http', 'target': 'voce.life', 'locations': [{'country': c, 'limit': 1} for c in COUNTRIES]}).encode()
     seen = set()
@@ -185,6 +191,7 @@ def run():
         output['error_type'] = type(exc).__name__
     output['missing_countries'] = [c for c in COUNTRIES if c not in seen]
     add_evidence_verdict(output)
+    output['freshness'] = stamp(started_at, utc_now())
     Path('pulse-globalping.json').write_text(json.dumps(output, indent=2) + '\n')
     print(json.dumps(output, indent=2))
     return output
@@ -192,7 +199,7 @@ def run():
 
 def main():
     report = run()
-    if report['alert_reasons']:
+    if report['alert_reasons'] or check_freshness(report)['status'] != 'fresh':
         raise SystemExit(1)
 
 

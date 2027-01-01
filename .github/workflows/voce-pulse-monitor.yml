@@ -72,9 +72,15 @@ jobs:
           persist-credentials: false
       - name: Observe HTTPS from independent regional probes
         run: python3 pulse/globalping.py
+      - name: Verify regional evidence freshness independently of HTTP status
+        if: always()
+        run: python3 pulse/freshness.py pulse-globalping.json --output pulse-freshness.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always() && hashFiles('pulse-globalping.json') != ''
+        if: always()
         with:
           name: voce-pulse-regional
-          path: pulse-globalping.json
+          path: |
+            pulse-globalping.json
+            pulse-freshness.json
+          if-no-files-found: error
           retention-days: 7
