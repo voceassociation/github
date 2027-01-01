@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-30",
+  "scope": "local CPU pilot, synthetic data, no commercial provider calls; no paid resources added",
+  "runs": [
+    {
+      "scope": "local CPU synthetic one-step smoke pilot, no clinical or real-world validation",
+      "seed": 20261230,
+      "series_length": 160,
+      "python": "3.12.16",
+      "torch": "2.4.1+cpu",
+      "transformers": "4.40.1",
+      "cpu_threads": 2,
+      "models": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 0.4378017483490885,
+          "rmse": 0.5748441715779546,
+          "selections": 24,
+          "load_ms": 2640.082,
+          "inference_calls": 32,
+          "median_inference_ms": 254.15925300012532
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 0.8058719059703984,
+          "rmse": 0.9857096875783169,
+          "selections": 0,
+          "load_ms": 1687.131,
+          "inference_calls": 32,
+          "median_inference_ms": 34.766570999636315
+        },
+        "last-value": {
+          "n": 24,
+          "mae": 0.7651360734355711,
+          "rmse": 0.937171079524184,
+          "selections": 0
+        },
+        "linear-trend": {
+          "n": 24,
+          "mae": 0.7849885619994801,
+          "rmse": 0.8874246926718307,
+          "selections": 0
+        }
+      },
+      "seasonal_selections": 0,
+      "observations": 24,
+      "policy": {
+        "mae": 0.4378017483490885,
+        "rmse": 0.5748441715779546
+      },
+      "baseline": {
+        "mae": 2.9206490931996094,
+        "rmse": 2.9715756670284255
+      },
+      "empirical_coverage": 1,
+      "mean_interval_width": 7.182158630053171,
+      "quarantined": [],
+      "scenario": "trend-seasonal"
+    },
+    {
+      "scope": "local CPU synthetic one-step smoke pilot, no clinical or real-world validation",
+      "seed": 20261230,
+      "scenario": "regime-shift",
+      "series_length": 160,
+      "python": "3.12.16",
+      "torch": "2.4.1+cpu",
+      "transformers": "4.40.1",
+      "cpu_threads": 2,
+      "models": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 1.5645215262368097,
+          "rmse": 3.0736711992631487,
+          "selections": 11,
+          "load_ms": 1675.736,
+          "inference_calls": 32,
+          "median_inference_ms": 241.2323795001612
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 3.506176532692885,
+          "rmse": 4.9494940395544225,
+          "selections": 0,
+          "load_ms": 576.722,
+          "inference_calls": 32,
+          "median_inference_ms": 33.18901149987141
+        },
+        "last-value": {
+          "n": 24,
+          "mae": 1.2651360734355712,
+          "rmse": 2.8617795360173233,
+          "selections": 13
+        },
+        "linear-trend": {
+          "n": 24,
+          "mae": 1.78498856199948,
+          "rmse": 3.7303878631514555,
+          "selections": 0
+        }
+      },
+      "seasonal_selections": 0,
+      "observations": 24,
+      "policy": {
+        "mae": 1.4613005428367165,
+        "rmse": 3.0139473221145283
+      },
+      "baseline": {
+        "mae": 10.920649093199609,
+        "rmse": 12.297880836943845
+      },
+      "empirical_coverage": 0.9583333333333334,
+      "mean_interval_width": 10.79755387845529,
+      "quarantined": []
+    }
+  ]
+}

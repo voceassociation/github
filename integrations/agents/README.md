@@ -101,3 +101,7 @@ VOCE Quantum ran a two-qubit Bell circuit on Quafu’s Shenglian processor. In 7
 ## Hardware execution records
 
 [Device names, run logs and counts for Quafu, IBM and IQM](../../docs/VOCE-QUANTUM-EVALUATION.md#hardware-runs-on-11-december-2026). These runs used dedicated workflows. The shared agent tool runs the CPU evaluation.
+
+## Connected technology discovery
+
+Explore complementary source-linked MCP, Quantum SDK and predictive-intelligence evaluation guides. [VOCE technology discovery](../../docs/VOCE-GROWTH-ENGINE.md) · [Follow VOCE on LinkedIn](https://www.linkedin.com/in/voce-association-0030763b6/). These links are optional documentation, not a change to runtime output or publication policy.

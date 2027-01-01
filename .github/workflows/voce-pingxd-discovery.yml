@@ -1,0 +1,54 @@
+name: VOCE PingXD capability discovery
+on:
+  pull_request:
+    paths:
+      - 'integrations/pingxd/**'
+      - '.github/workflows/voce-pingxd-discovery.yml'
+  workflow_dispatch:
+    inputs:
+      protocol:
+        description: MCP protocol for catalog discovery only
+        type: choice
+        options:
+          - '2025-11-25'
+          - '2026-07-28'
+        default: '2025-11-25'
+      quota:
+        description: Read current free-tier quota only (no diagnostic calls)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: voce-pingxd-discovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s integrations/pingxd -p 'test_*.py' -v
+  connect:
+    needs: offline
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify private MCP connection and list tool schemas
+        env:
+          PINGXD_API_KEY: ${{ secrets.PINGXD_API_KEY }}
+          PINGXD_PROTOCOL: ${{ inputs.protocol }}
+          PINGXD_QUOTA: ${{ inputs.quota }}
+        run: |
+          if [ "$PINGXD_QUOTA" = true ]; then
+            test "$PINGXD_PROTOCOL" = 2025-11-25
+            python3 integrations/pingxd/quota.py
+          else
+            python3 integrations/pingxd/discover.py --protocol "$PINGXD_PROTOCOL"
+          fi
