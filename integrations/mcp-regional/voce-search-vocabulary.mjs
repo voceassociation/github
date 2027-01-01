@@ -31,4 +31,3 @@ export function indexedQuery(value) {
   }
   return terms.trim().replace(/\s+/g, ' ');
 }
-
