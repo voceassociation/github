@@ -1,0 +1,23 @@
+--- a/voce-public-mcp.mjs
++++ b/voce-public-mcp.mjs
+@@ -24,7 +24,7 @@
+  const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','x-robots-tag':'noindex','x-voce-mcp-version':'1.0.1','vary':'Origin'};
+  // HSTS on HTTPS only; no subdomain or preload policy is asserted.
+  if(secure)h['strict-transport-security']='max-age=31536000';
+- if(origin&&ORIGINS.has(origin)){h['access-control-allow-origin']=origin;h['access-control-allow-methods']='POST, OPTIONS';h['access-control-allow-headers']='Content-Type, Accept, MCP-Protocol-Version';}
++ if(origin&&ORIGINS.has(origin)){h['access-control-allow-origin']=origin;h['access-control-allow-methods']='POST, HEAD, OPTIONS';h['access-control-allow-headers']='Content-Type, Accept, MCP-Protocol-Version';}
+  return Object.freeze(h)
+ }
+ // Only fixed allowlisted response header templates are shared; no request data is cached.
+@@ -76,8 +76,10 @@
+ export async function handlePublicMcp(request,env){
+  const origin=request.headers.get('origin'),h=headers(origin,request.url.startsWith('https://'),request);
+  if(origin&&!ORIGINS.has(origin))return fault(null,-32600,'Origin not allowed',403,h);
++ // Transport check only. MCP functionality is verified separately by POST.
++ if(request.method==='HEAD')return new Response(null,{status:204,headers:{...h,allow:'POST, HEAD, OPTIONS'}});
+  if(request.method==='OPTIONS')return reply(null,204,origin&&request.headers.get('access-control-request-method')==='POST'?{...h,'access-control-max-age':'600','vary':'Origin, Access-Control-Request-Method'}:h);
+- if(request.method!=='POST')return reply(null,405,{...h,allow:'POST, OPTIONS'});
++ if(request.method!=='POST')return reply(null,405,{...h,allow:'POST, HEAD, OPTIONS'});
+  const version=request.headers.get('mcp-protocol-version');
+  if(version&&!VERSIONS.has(version))return fault(null,-32600,'Unsupported protocol version',400,h);
+  if((request.headers.get('content-type')||'').split(';',1)[0].trim().toLowerCase()!=='application/json')return fault(null,-32600,'Expected application/json',415,h);
