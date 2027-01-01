@@ -123,4 +123,3 @@ def main():
     args.output.write_text(json.dumps(output,indent=2)+'\n');print(json.dumps(output,indent=2));raise SystemExit(status)
 
 if __name__=='__main__':main()
-
