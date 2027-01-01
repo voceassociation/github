@@ -1,0 +1,90 @@
+{
+  "date": "2027-01-01",
+  "scope": "Retrospective replay of three verified 2026-12-30 single-runner US-edge datasets; not a global or independent prospective validation; no new diagnostic or model call. Symmetric observations at the same 104..127 origins of each series.",
+  "candidate": "compact-discounted-mixture-v1",
+  "observations": 768,
+  "held_out_in_run_origins": 144,
+  "rows": [
+    {
+      "service": "voce-web",
+      "origins": 24,
+      "compact_mae": 29.486495954448483,
+      "compact_rmse": 35.69441973537776,
+      "adaptive_mae": 32.533468366152654,
+      "best_simple_mae": 27.657291666666666,
+      "persistence_mae": 38.79541666666667,
+      "dataset_sha256": "09e543a329080abb81558f0f4bd222bd92008669aabfeb26adb32e6f8f6eaa52",
+      "source_run_id": 52793465721
+    },
+    {
+      "service": "voce-public-mcp",
+      "origins": 24,
+      "compact_mae": 15.748813146758337,
+      "compact_rmse": 21.2753966358624,
+      "adaptive_mae": 17.049226411931013,
+      "best_simple_mae": 16.301875,
+      "persistence_mae": 21.68583333333333,
+      "dataset_sha256": "09e543a329080abb81558f0f4bd222bd92008669aabfeb26adb32e6f8f6eaa52",
+      "source_run_id": 52793465721
+    },
+    {
+      "service": "voce-web",
+      "origins": 24,
+      "compact_mae": 11.023830093470497,
+      "compact_rmse": 14.002193872552,
+      "adaptive_mae": 10.300211989084879,
+      "best_simple_mae": 10.375416666666666,
+      "persistence_mae": 14.724166666666665,
+      "dataset_sha256": "7fccdb9922091c5c23850e2943ebfd2452fff7038615b3e7cf3235bbaf11dba5",
+      "source_run_id": 52794881320
+    },
+    {
+      "service": "voce-public-mcp",
+      "origins": 24,
+      "compact_mae": 8.544143261690445,
+      "compact_rmse": 11.348081012818016,
+      "adaptive_mae": 8.390616193674694,
+      "best_simple_mae": 9.170643248694681,
+      "persistence_mae": 10.80375,
+      "dataset_sha256": "7fccdb9922091c5c23850e2943ebfd2452fff7038615b3e7cf3235bbaf11dba5",
+      "source_run_id": 52794881320
+    },
+    {
+      "service": "voce-web",
+      "origins": 24,
+      "compact_mae": 15.743992275384755,
+      "compact_rmse": 27.590698573267876,
+      "adaptive_mae": 14.549375,
+      "best_simple_mae": 14.66875,
+      "persistence_mae": 24.077916666666667,
+      "dataset_sha256": "2dc108a2776f1445399579f74d1937b44fe24bc115c937579116be4fb7154858",
+      "source_run_id": 52795915709
+    },
+    {
+      "service": "voce-public-mcp",
+      "origins": 24,
+      "compact_mae": 9.046402453261214,
+      "compact_rmse": 14.043986123559483,
+      "adaptive_mae": 8.823285786310832,
+      "best_simple_mae": 8.829791666666667,
+      "persistence_mae": 12.416666666666668,
+      "dataset_sha256": "2dc108a2776f1445399579f74d1937b44fe24bc115c937579116be4fb7154858",
+      "source_run_id": 52795915709
+    }
+  ],
+  "mean_mae_ms": {
+    "compact_mae": 14.932279530835622,
+    "adaptive_mae": 15.274363957859013,
+    "best_simple_mae": 14.500628041449113,
+    "persistence_mae": 20.417291666666667
+  },
+  "last_run_mean_mae_ms": {
+    "compact_mae": 12.395197364322986,
+    "adaptive_mae": 11.686330393155416,
+    "best_simple_mae": 11.749270833333334,
+    "persistence_mae": 18.24729166666667
+  },
+  "promotion_authorized": false,
+  "new_network_calls": 0,
+  "new_foundation_model_inferences": 0
+}
