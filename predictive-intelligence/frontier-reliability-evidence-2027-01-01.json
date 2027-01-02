@@ -1,0 +1,2144 @@
+{
+  "additional_check_seeds": [
+    137,
+    167,
+    199
+  ],
+  "clinical_decisions": 0,
+  "control_commands": 0,
+  "data_class": "synthetic-only",
+  "development_seeds": [
+    17,
+    31,
+    59,
+    83,
+    103
+  ],
+  "domains": {
+    "autonomous-mobility": {
+      "scenarios": {
+        "clean": {
+          "additional_seed_check": {
+            "abstained": 116,
+            "acceptance_fraction": 0.6777777777777778,
+            "accepted": 244,
+            "accepted_mae": 0.9005018142284659,
+            "empirical_band_coverage": 0.9180327868852459,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.9433201055328495,
+            "persistence_mae_same_origins": 0.9386194795081971,
+            "reason_counts": {
+              "accepted": 244,
+              "calibration": 45,
+              "context-after-outlier": 56,
+              "regime-change": 15
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 29,
+            "acceptance_fraction": 0.9194444444444444,
+            "accepted": 331,
+            "accepted_mae": 0.9022797364326006,
+            "empirical_band_coverage": 0.9123867069486404,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.884053453782569,
+            "persistence_mae_same_origins": 0.9395159063444112,
+            "reason_counts": {
+              "accepted": 331,
+              "regime-change": 29
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "776d7d9be520a2d0c552e2d6cec3bca75643665fe28b02b0a0a1f8c89ce6acce",
+            "987232ab74a4454122b4f518ac07f5f835c9e8623489b1049b65f276b753e591",
+            "932bad6e35438809a352b1ff1cb3d205cd981ef89aecf801e76985706ddb675a",
+            "f1c32b632acfb0369572fe40cd65f2dff2e71a1a8dd8255d3457bcb61873e2b6",
+            "973d1a8f56cf9c9befe4d10dff886fac865173b8ab4dea819c6b0089fc3383f8",
+            "1674a527934365453d853a2f0b21a2d35310f96b1c85006263ea6786d9a0edee",
+            "14a2a7b112eb0408da74e923ccc3ef9790247cb514756cf8a9f9c76493c7ffe2",
+            "d2f0071dfebde4366356b1b1cc605f763f84a7e1f5445e6e0c4bbeb22b577864"
+          ],
+          "summary": {
+            "abstained": 183,
+            "acceptance_fraction": 0.809375,
+            "accepted": 777,
+            "accepted_mae": 0.9163947339820308,
+            "empirical_band_coverage": 0.9202059202059202,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 4.150368102306434,
+            "persistence_mae_same_origins": 0.9493235521235523,
+            "reason_counts": {
+              "accepted": 777,
+              "calibration": 61,
+              "context-after-outlier": 72,
+              "regime-change": 50
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 68,
+            "acceptance_fraction": 0.9291666666666667,
+            "accepted": 892,
+            "accepted_mae": 0.9143127006631415,
+            "empirical_band_coverage": 0.9170403587443946,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 4.107851805815944,
+            "persistence_mae_same_origins": 0.9466810392376682,
+            "reason_counts": {
+              "accepted": 892,
+              "regime-change": 68
+            },
+            "requests": 960
+          }
+        },
+        "clock_fault": {
+          "additional_seed_check": {
+            "abstained": 258,
+            "acceptance_fraction": 0.2833333333333333,
+            "accepted": 102,
+            "accepted_mae": 0.8936007457923933,
+            "empirical_band_coverage": 0.8823529411764706,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 3.783544251284511,
+            "persistence_mae_same_origins": 0.9159101274509807,
+            "reason_counts": {
+              "accepted": 102,
+              "calibration": 121,
+              "context-after-invalid": 96,
+              "context-after-outlier": 40,
+              "regime-change": 1
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 204,
+            "acceptance_fraction": 0.43333333333333335,
+            "accepted": 156,
+            "accepted_mae": 0.9069690575380321,
+            "empirical_band_coverage": 0.9038461538461539,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 4.030184785892746,
+            "persistence_mae_same_origins": 0.934491570512821,
+            "reason_counts": {
+              "accepted": 156,
+              "calibration": 96,
+              "context-after-invalid": 96,
+              "regime-change": 12
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "68dc6717098d4bbb5fe01f0e43c890476ad5d8c9791e8e39a4e4ac760d152a08",
+            "87fff5fc0758dbe492c039e0793b76f43e69a8bd09c3522e717d598cb27f03b9",
+            "99a4707b39dfa769cf15591e54808b9e8afbd1fb99806751126e7e6f599717dc",
+            "035e033b936ec4ba01458a842505d0fee35f67c2f7cd74b1ede7ec7f12ac9a48",
+            "473f79b2111644904a59cb25d100fd0f04a5899bf632115fe9ea4e22aec6eac6",
+            "443c78a12683014225794b6a23d9ce2b1af755beedad71962d87568ec5b6cfdb",
+            "48fdf969a62a2b4eed8b0dd7b250edbd00a7a6a67e859a39a13249125fd20a6d",
+            "09378d437ad60e24408f3dd3389210cfae4e442fe84f359249f9a429feab9608"
+          ],
+          "summary": {
+            "abstained": 599,
+            "acceptance_fraction": 0.37604166666666666,
+            "accepted": 361,
+            "accepted_mae": 0.9179720475693618,
+            "empirical_band_coverage": 0.8947368421052632,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 3.93988809018542,
+            "persistence_mae_same_origins": 0.9361067340720223,
+            "reason_counts": {
+              "accepted": 361,
+              "calibration": 277,
+              "context-after-invalid": 256,
+              "context-after-outlier": 47,
+              "regime-change": 19
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 543,
+            "acceptance_fraction": 0.434375,
+            "accepted": 417,
+            "accepted_mae": 0.9218745127322397,
+            "empirical_band_coverage": 0.9016786570743405,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 4.020465571726382,
+            "persistence_mae_same_origins": 0.9389882973621104,
+            "reason_counts": {
+              "accepted": 417,
+              "calibration": 256,
+              "context-after-invalid": 256,
+              "regime-change": 31
+            },
+            "requests": 960
+          }
+        },
+        "corrupt": {
+          "additional_seed_check": {
+            "abstained": 304,
+            "acceptance_fraction": 0.15555555555555556,
+            "accepted": 56,
+            "accepted_mae": 0.7901734508840322,
+            "empirical_band_coverage": 0.9464285714285714,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 192,
+            "mean_band_width": 3.8599036456744997,
+            "persistence_mae_same_origins": 0.8222250892857145,
+            "reason_counts": {
+              "accepted": 56,
+              "calibration": 88,
+              "context-after-invalid": 96,
+              "context-after-outlier": 120
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 167,
+            "acceptance_fraction": 0.5361111111111111,
+            "accepted": 193,
+            "accepted_mae": 0.9932691981808668,
+            "empirical_band_coverage": 0.9689119170984456,
+            "fault_context_accepted": 60,
+            "fault_context_requests": 192,
+            "mean_band_width": 7.538478834318561,
+            "persistence_mae_same_origins": 1.0705905803108813,
+            "reason_counts": {
+              "accepted": 193,
+              "calibration": 60,
+              "context-after-invalid": 96,
+              "regime-change": 11
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "a5f4aea342348110d60b1968190d9971862cb0e326d5ce1f11ca62ff85bdeb60",
+            "d65d215ab4229f60f456271c2b3226599abe6804b579cfde81f95265ef3d1d99",
+            "3b61c366fccce80d28528af8028b308316d87af18eb9cdd8b0422afb37c3feb5",
+            "5784015cb7bd04bd832ccf4e4c603819234bde1bab018678a161af13e3ac0477",
+            "d04a59952695f2a591895f429d4cac2f540b161577d948500753dd48567c53f9",
+            "85021e3e4c23d0521668a49fa77b9571529e45f9ee91e0dce1712e11b00efe96",
+            "05ca49d44159808bd8586eeb3ede85fb12f2c2fc962cb4499cadfcfb3184cccc",
+            "56caed600a5f2c6a404bb2a765d37733a022c5715c6a860eabd741141e20abe7"
+          ],
+          "summary": {
+            "abstained": 767,
+            "acceptance_fraction": 0.20104166666666667,
+            "accepted": 193,
+            "accepted_mae": 0.9014690305556418,
+            "empirical_band_coverage": 0.9119170984455959,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 512,
+            "mean_band_width": 4.016121987866296,
+            "persistence_mae_same_origins": 0.9329137823834199,
+            "reason_counts": {
+              "accepted": 193,
+              "calibration": 228,
+              "context-after-invalid": 256,
+              "context-after-outlier": 280,
+              "regime-change": 3
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 445,
+            "acceptance_fraction": 0.5364583333333334,
+            "accepted": 515,
+            "accepted_mae": 0.9641490537830438,
+            "empirical_band_coverage": 0.9631067961165048,
+            "fault_context_accepted": 155,
+            "fault_context_requests": 512,
+            "mean_band_width": 7.281049519891244,
+            "persistence_mae_same_origins": 1.0297377902912623,
+            "reason_counts": {
+              "accepted": 515,
+              "calibration": 160,
+              "context-after-invalid": 256,
+              "regime-change": 29
+            },
+            "requests": 960
+          }
+        },
+        "missing": {
+          "additional_seed_check": {
+            "abstained": 259,
+            "acceptance_fraction": 0.28055555555555556,
+            "accepted": 101,
+            "accepted_mae": 0.853586202026664,
+            "empirical_band_coverage": 0.9306930693069307,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 3.9797806370087514,
+            "persistence_mae_same_origins": 0.9057861386138617,
+            "reason_counts": {
+              "accepted": 101,
+              "calibration": 110,
+              "context-after-invalid": 105,
+              "context-after-outlier": 40,
+              "regime-change": 4
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 216,
+            "acceptance_fraction": 0.4,
+            "accepted": 144,
+            "accepted_mae": 0.8899780025940842,
+            "empirical_band_coverage": 0.9305555555555556,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 4.254556003308122,
+            "persistence_mae_same_origins": 0.941538430555556,
+            "reason_counts": {
+              "accepted": 144,
+              "calibration": 96,
+              "context-after-invalid": 105,
+              "regime-change": 15
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "ef0290f50b888507397d1fbbc2ffce62a0af6f0af3ca1a0d7ace00d8ff2893ca",
+            "40ea143b64c83d44fef1e4d488892b2629ef7a6168490d39b1d4b6c1e4ebd90a",
+            "bed873c2a2ee88dd23727547d7c4c288a93f5f65b9c519d5bc87acc829470a05",
+            "2d739b3b164172d830560ec3fdc613dfc4dde9e327998a32a2fdf258b090b987",
+            "47e2e523e6f295c538621588f08858530ca36602700c575b109ecfd7ed95d6ef",
+            "6b70419579634fe76f1f9673a06705160ba9defaa21db4aac2771f57ab56a1cc",
+            "f5619e72122e61927095af82a777a32a1610d2d1c396fdda71048fc0163c5c8a",
+            "fa4d3a5b81c6dc3ce17b96617e723a290a49fb9bc9969bb8d86bff0724b0a94a"
+          ],
+          "summary": {
+            "abstained": 620,
+            "acceptance_fraction": 0.3541666666666667,
+            "accepted": 340,
+            "accepted_mae": 0.926476226998858,
+            "empirical_band_coverage": 0.9058823529411765,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 4.087248066199665,
+            "persistence_mae_same_origins": 0.9539173647058825,
+            "reason_counts": {
+              "accepted": 340,
+              "calibration": 265,
+              "context-after-invalid": 280,
+              "context-after-outlier": 56,
+              "regime-change": 19
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 570,
+            "acceptance_fraction": 0.40625,
+            "accepted": 390,
+            "accepted_mae": 0.9299435658297232,
+            "empirical_band_coverage": 0.9102564102564102,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 4.180687652190657,
+            "persistence_mae_same_origins": 0.9591391487179489,
+            "reason_counts": {
+              "accepted": 390,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "regime-change": 34
+            },
+            "requests": 960
+          }
+        },
+        "regime_shift": {
+          "additional_seed_check": {
+            "abstained": 176,
+            "acceptance_fraction": 0.5111111111111111,
+            "accepted": 184,
+            "accepted_mae": 1.0058223477048611,
+            "empirical_band_coverage": 0.9130434782608695,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.9242046319811883,
+            "persistence_mae_same_origins": 1.0433967717391308,
+            "reason_counts": {
+              "accepted": 184,
+              "calibration": 77,
+              "context-after-outlier": 88,
+              "regime-change": 11
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 51,
+            "acceptance_fraction": 0.8583333333333333,
+            "accepted": 309,
+            "accepted_mae": 1.024713506804075,
+            "empirical_band_coverage": 0.9288025889967637,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 4.262907507188631,
+            "persistence_mae_same_origins": 1.0203242362459548,
+            "reason_counts": {
+              "accepted": 309,
+              "regime-change": 51
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "a564554b29dd222064c35ffbe971b7cf0abd55c5141139e035ec715785219325",
+            "84c40a98190eb4877773175d894db57d745814f9d30d71f45780a86cbbd533d2",
+            "618a841a1dd6506ae4a398409ede49d66e334211e56079dc7aa1ba630c798e36",
+            "a67f0b1e55bf2dba0984c1420380f3622610302aa4beafe6b7e001f2cd55e7fb",
+            "45cc7de231306d2b1cb2ee8cacf89ab98708a22de3df99c70bad299731a932cc",
+            "394976f1951c7a79ae078e779f0cae59f7cef1ed9ea02a241d957b061dce6b2e",
+            "fb8162b5249aa583d0b51d2d70cdee177b8e29d742baa57f4261f2971ef3b098",
+            "b736003d374acca8f8cd514826eb6b9d918a95f3b7321e0e707b102b9b211cfd"
+          ],
+          "summary": {
+            "abstained": 385,
+            "acceptance_fraction": 0.5989583333333334,
+            "accepted": 575,
+            "accepted_mae": 1.0532895567444476,
+            "empirical_band_coverage": 0.9165217391304348,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 4.176741147546593,
+            "persistence_mae_same_origins": 1.0880102539130436,
+            "reason_counts": {
+              "accepted": 575,
+              "calibration": 164,
+              "context-after-outlier": 184,
+              "regime-change": 37
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 126,
+            "acceptance_fraction": 0.86875,
+            "accepted": 834,
+            "accepted_mae": 1.0630731462733591,
+            "empirical_band_coverage": 0.9232613908872902,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 4.519810139187012,
+            "persistence_mae_same_origins": 1.050969521582734,
+            "reason_counts": {
+              "accepted": 834,
+              "regime-change": 126
+            },
+            "requests": 960
+          }
+        }
+      },
+      "signal": "simulated sensor pipeline delay",
+      "unit": "ms"
+    },
+    "civil-drone": {
+      "scenarios": {
+        "clean": {
+          "additional_seed_check": {
+            "abstained": 61,
+            "acceptance_fraction": 0.8305555555555556,
+            "accepted": 299,
+            "accepted_mae": 0.3740474758967945,
+            "empirical_band_coverage": 0.9297658862876255,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.6459823722505582,
+            "persistence_mae_same_origins": 0.3667581137123744,
+            "reason_counts": {
+              "accepted": 299,
+              "calibration": 16,
+              "context-after-outlier": 18,
+              "regime-change": 27
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 32,
+            "acceptance_fraction": 0.9111111111111111,
+            "accepted": 328,
+            "accepted_mae": 0.3734228699183676,
+            "empirical_band_coverage": 0.926829268292683,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.639425742585946,
+            "persistence_mae_same_origins": 0.36817002743902416,
+            "reason_counts": {
+              "accepted": 328,
+              "regime-change": 32
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "e2fd3a1cbf6bd2e12e5216e6be77e594dc923a8ef29bbf253e40fbcb19afc350",
+            "04531fa7b40f32ca4e8527a870f8f65e981cd7356f85c60aa6b6d4fcff372d2e",
+            "4dc6be9cc4a3847f934773b4557a5933e626ce71c476c4bdb7aea0b4dadebb20",
+            "a8a8043600c4fd87096735a12d2481aeac86f197b17f816a191143f66ec7b8e2",
+            "7d9799db967c7c07857f46095b64501b1db3339fc4de6162d89367a25e9e660b",
+            "23e64874fef68453ce24d2320850589430d1b2df9735b8b7ac63044490408b3a",
+            "471df8e51931fb0b8c627ad1873797ca2e9d56ffad78ddb810ebe093de3e2b47",
+            "c91d6f4b66a0bc8166638de05bea0f0285aa0fec97fde41ec360f6d08c2c881c"
+          ],
+          "summary": {
+            "abstained": 158,
+            "acceptance_fraction": 0.8354166666666667,
+            "accepted": 802,
+            "accepted_mae": 0.38345262127756863,
+            "empirical_band_coverage": 0.9177057356608479,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.6407181835099396,
+            "persistence_mae_same_origins": 0.3838438740648376,
+            "reason_counts": {
+              "accepted": 802,
+              "calibration": 32,
+              "context-after-outlier": 26,
+              "regime-change": 100
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 114,
+            "acceptance_fraction": 0.88125,
+            "accepted": 846,
+            "accepted_mae": 0.38236147114324615,
+            "empirical_band_coverage": 0.91725768321513,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.6443295925328993,
+            "persistence_mae_same_origins": 0.3822935307328602,
+            "reason_counts": {
+              "accepted": 846,
+              "regime-change": 114
+            },
+            "requests": 960
+          }
+        },
+        "clock_fault": {
+          "additional_seed_check": {
+            "abstained": 220,
+            "acceptance_fraction": 0.3888888888888889,
+            "accepted": 140,
+            "accepted_mae": 0.3602705065248821,
+            "empirical_band_coverage": 0.9357142857142857,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 1.6262436421201372,
+            "persistence_mae_same_origins": 0.34959796428571427,
+            "reason_counts": {
+              "accepted": 140,
+              "calibration": 95,
+              "context-after-invalid": 96,
+              "context-after-outlier": 6,
+              "regime-change": 23
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 217,
+            "acceptance_fraction": 0.3972222222222222,
+            "accepted": 143,
+            "accepted_mae": 0.3618934486451382,
+            "empirical_band_coverage": 0.9370629370629371,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 1.6326095667137344,
+            "persistence_mae_same_origins": 0.35519945454545443,
+            "reason_counts": {
+              "accepted": 143,
+              "calibration": 96,
+              "context-after-invalid": 96,
+              "regime-change": 25
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "1a48096a54b11ceb74fe8db16b24c0156315f757d379002b35a16e546463b10c",
+            "607d12cc50f7749c3c0eddbf9146a96af8bc2c194777a71dd99f83258d0b9fe6",
+            "cc19289a3098db878d8b2f4db5463658d87242d25e694b9b2de35449f0bc5602",
+            "25361609c9d0c78afef37947bd44ac1fdbe854211759883d15ef96b9c4e11597",
+            "a292c792b80ce0c7f2e8aea0b7180c14dec7c782d30bd83b7e2d71f6c66a6c81",
+            "7d977eebc4663905d04bc265fd4e24906b2dbed43ff40255eed7157eeb2f0a6e",
+            "be8a0352f5e58bab5269d5aacc625eb90ea898bd1db527a06bb8ea3790d449a4",
+            "d6997c09c6458119a505d200fff0abab565a60450d6c75f2d14c32879ded4f70"
+          ],
+          "summary": {
+            "abstained": 598,
+            "acceptance_fraction": 0.3770833333333333,
+            "accepted": 362,
+            "accepted_mae": 0.3922755501295422,
+            "empirical_band_coverage": 0.9005524861878453,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 1.6164867253836874,
+            "persistence_mae_same_origins": 0.39288907458563527,
+            "reason_counts": {
+              "accepted": 362,
+              "calibration": 271,
+              "context-after-invalid": 256,
+              "context-after-outlier": 14,
+              "regime-change": 57
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 580,
+            "acceptance_fraction": 0.3958333333333333,
+            "accepted": 380,
+            "accepted_mae": 0.39109416370496275,
+            "empirical_band_coverage": 0.9,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 1.6257703589016064,
+            "persistence_mae_same_origins": 0.3909318394736841,
+            "reason_counts": {
+              "accepted": 380,
+              "calibration": 256,
+              "context-after-invalid": 256,
+              "regime-change": 68
+            },
+            "requests": 960
+          }
+        },
+        "corrupt": {
+          "additional_seed_check": {
+            "abstained": 270,
+            "acceptance_fraction": 0.25,
+            "accepted": 90,
+            "accepted_mae": 0.36015223856972733,
+            "empirical_band_coverage": 0.9555555555555556,
+            "fault_context_accepted": 4,
+            "fault_context_requests": 192,
+            "mean_band_width": 1.905279878450461,
+            "persistence_mae_same_origins": 0.34817492222222246,
+            "reason_counts": {
+              "accepted": 90,
+              "calibration": 80,
+              "context-after-invalid": 96,
+              "context-after-outlier": 82,
+              "regime-change": 12
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 174,
+            "acceptance_fraction": 0.5166666666666667,
+            "accepted": 186,
+            "accepted_mae": 0.3932587229194228,
+            "empirical_band_coverage": 0.978494623655914,
+            "fault_context_accepted": 60,
+            "fault_context_requests": 192,
+            "mean_band_width": 3.0312190425100956,
+            "persistence_mae_same_origins": 0.3982025430107525,
+            "reason_counts": {
+              "accepted": 186,
+              "calibration": 60,
+              "context-after-invalid": 96,
+              "regime-change": 18
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "e08065158ef3f8ed16d5ad7d78674ecb90e38126917a6e307e6db612ec104c44",
+            "065f6acdb3d84002ee6e0628c4d971192ec7fec5f85651fd731f30d6fe198a16",
+            "5a69ac519315a2d9ea53695102f9972356ffd752bd82d8e87dd3cb8f841ad07a",
+            "fb9d0ce5d61f7b954417b22cdae6f2481a09982ef6a6194a29f9dedaae9ef34b",
+            "39ae10897c006e008468a8496b92335a5b1c1ed8455be539bf3788698755b4b1",
+            "c69f15eea2db218426d27c6fa5d4721117a3bf3608ec86e52c57d97423d6f95c",
+            "138c6470f4b296f8aa41a632ec98bd19dfac5333f6aef3c1e7d9672f01961dce",
+            "f1d9dd08bc4443e1848f10063df07b3a0dd2451369cd7c8ef9be0269ebab75e1"
+          ],
+          "summary": {
+            "abstained": 753,
+            "acceptance_fraction": 0.215625,
+            "accepted": 207,
+            "accepted_mae": 0.3976821918526923,
+            "empirical_band_coverage": 0.9033816425120773,
+            "fault_context_accepted": 8,
+            "fault_context_requests": 512,
+            "mean_band_width": 1.8585512638607773,
+            "persistence_mae_same_origins": 0.39403921256038676,
+            "reason_counts": {
+              "accepted": 207,
+              "calibration": 232,
+              "context-after-invalid": 256,
+              "context-after-outlier": 234,
+              "regime-change": 31
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 471,
+            "acceptance_fraction": 0.509375,
+            "accepted": 489,
+            "accepted_mae": 0.41189695187263564,
+            "empirical_band_coverage": 0.9550102249488752,
+            "fault_context_accepted": 152,
+            "fault_context_requests": 512,
+            "mean_band_width": 2.990121275451982,
+            "persistence_mae_same_origins": 0.4252350184049079,
+            "reason_counts": {
+              "accepted": 489,
+              "calibration": 160,
+              "context-after-invalid": 256,
+              "regime-change": 55
+            },
+            "requests": 960
+          }
+        },
+        "missing": {
+          "additional_seed_check": {
+            "abstained": 233,
+            "acceptance_fraction": 0.3527777777777778,
+            "accepted": 127,
+            "accepted_mae": 0.3585800915419267,
+            "empirical_band_coverage": 0.9448818897637795,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 1.590763483073508,
+            "persistence_mae_same_origins": 0.3553747716535435,
+            "reason_counts": {
+              "accepted": 127,
+              "calibration": 93,
+              "context-after-invalid": 105,
+              "context-after-outlier": 16,
+              "regime-change": 19
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 224,
+            "acceptance_fraction": 0.37777777777777777,
+            "accepted": 136,
+            "accepted_mae": 0.35674398405125524,
+            "empirical_band_coverage": 0.9485294117647058,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 1.611121133626956,
+            "persistence_mae_same_origins": 0.357142080882353,
+            "reason_counts": {
+              "accepted": 136,
+              "calibration": 96,
+              "context-after-invalid": 105,
+              "regime-change": 23
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "42db084280f41ca74a2c62cdea9cd11b8a2b91bdcd6c6f184d314a368aa62b2b",
+            "bc25be4a040cddfb01dde2c8bb855a2e22601e4d3e08aa8a88f62f7d4d4c58c9",
+            "6e7c9ea18807adbfb3bbcc95299cf8d86ab2fc5917034234bccccd3e695c7736",
+            "070bb9fffad0b721f828ed286fd4300c601a5a7576a3a691c4ffc9f307579fe0",
+            "2ffff4fb339017109e8832e4406aa4a28da1f5a5d4690387a1f61843d1a2e286",
+            "77f08fb45872ed8925bac44a942135a0a77a861a4151e08c6ff5688eb3aa9f58",
+            "de69a0a909edfe3157c720aca372f79a36449d54f5c711e2a1e88ade42eefe3f",
+            "5d61b9a79e7b0542c6995519db0c563e0e9997965ed7dc76507bc53ea9328c8f"
+          ],
+          "summary": {
+            "abstained": 625,
+            "acceptance_fraction": 0.3489583333333333,
+            "accepted": 335,
+            "accepted_mae": 0.3847752656349235,
+            "empirical_band_coverage": 0.9104477611940298,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 1.6376712699049696,
+            "persistence_mae_same_origins": 0.3870392179104479,
+            "reason_counts": {
+              "accepted": 335,
+              "calibration": 269,
+              "context-after-invalid": 280,
+              "context-after-outlier": 24,
+              "regime-change": 52
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 601,
+            "acceptance_fraction": 0.37395833333333334,
+            "accepted": 359,
+            "accepted_mae": 0.38210686632608826,
+            "empirical_band_coverage": 0.9108635097493036,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 1.6505316737926636,
+            "persistence_mae_same_origins": 0.38321813927576603,
+            "reason_counts": {
+              "accepted": 359,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "regime-change": 65
+            },
+            "requests": 960
+          }
+        },
+        "regime_shift": {
+          "additional_seed_check": {
+            "abstained": 150,
+            "acceptance_fraction": 0.5833333333333334,
+            "accepted": 210,
+            "accepted_mae": 0.4226765273454864,
+            "empirical_band_coverage": 0.9047619047619048,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.6189274061880619,
+            "persistence_mae_same_origins": 0.41793629523809517,
+            "reason_counts": {
+              "accepted": 210,
+              "calibration": 58,
+              "context-after-outlier": 66,
+              "regime-change": 26
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 57,
+            "acceptance_fraction": 0.8416666666666667,
+            "accepted": 303,
+            "accepted_mae": 0.415829436989997,
+            "empirical_band_coverage": 0.9306930693069307,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.7717811580238456,
+            "persistence_mae_same_origins": 0.394448118811881,
+            "reason_counts": {
+              "accepted": 303,
+              "regime-change": 57
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "277d6c3ea1a3e196aa480711ebe2dbad441d6a1a6dc4107404c1fca57b9537cb",
+            "81f2add27ec9eb10dba663af9381a4050f13ef66b5c71085320e98c7a5bc4f27",
+            "21759bfda5be8dd56eccd8eb6c1b32b3f9d1e0d7b0b7eebe5605e1afd70198c2",
+            "a2bbf47d62417ec4c81284fb7f3c14b58087a093d799f80b5d0c88e94bc82dc2",
+            "2abd165aaba6a920f3b4d15dc03f5728c5cabb53454221fe3d0da72cd9bca9bc",
+            "358fd32c49353ee2611e3933470968219396302a09ed29edc82e5647710404ba",
+            "caadde9c07f3d997d065c322aeb96151509277d54659acbf6977bd482a8b9be9",
+            "b59c274e1aa89959f02d9c20925dabf37b77fde992d66966c54e4efbef1e6732"
+          ],
+          "summary": {
+            "abstained": 388,
+            "acceptance_fraction": 0.5958333333333333,
+            "accepted": 572,
+            "accepted_mae": 0.42798209563367484,
+            "empirical_band_coverage": 0.8986013986013986,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.632139805357404,
+            "persistence_mae_same_origins": 0.42809149650349626,
+            "reason_counts": {
+              "accepted": 572,
+              "calibration": 154,
+              "context-after-outlier": 154,
+              "regime-change": 80
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 177,
+            "acceptance_fraction": 0.815625,
+            "accepted": 783,
+            "accepted_mae": 0.42689818124127676,
+            "empirical_band_coverage": 0.9118773946360154,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.7588828578137703,
+            "persistence_mae_same_origins": 0.4123717573435501,
+            "reason_counts": {
+              "accepted": 783,
+              "regime-change": 177
+            },
+            "requests": 960
+          }
+        }
+      },
+      "signal": "battery bench capacity proxy",
+      "unit": "synthetic capacity units"
+    },
+    "education-avatar": {
+      "scenarios": {
+        "clean": {
+          "additional_seed_check": {
+            "abstained": 84,
+            "acceptance_fraction": 0.7666666666666667,
+            "accepted": 276,
+            "accepted_mae": 2.5062383325648767,
+            "empirical_band_coverage": 0.9130434782608695,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 10.850350969513906,
+            "persistence_mae_same_origins": 2.4192213260869564,
+            "reason_counts": {
+              "accepted": 276,
+              "regime-change": 84
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 84,
+            "acceptance_fraction": 0.7666666666666667,
+            "accepted": 276,
+            "accepted_mae": 2.5062383303282703,
+            "empirical_band_coverage": 0.9130434782608695,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 10.85033879891777,
+            "persistence_mae_same_origins": 2.4192213260869564,
+            "reason_counts": {
+              "accepted": 276,
+              "regime-change": 84
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "628a70ee0ef560c35253946886155ff57041cf3f83845c379321f12335a875c9",
+            "0992d79e699e18d4e7287bcf24565cd0a342eb1db4a2ea62205ca1bd9b971e22",
+            "f18c2746874bd8d16d4f8ccea42d7e96abca7773a06eae66b5fce647b1c42e0d",
+            "1ebf2dac2667c41e01731c8821a99af766b2f72762873d45d41c4e87490ddf04",
+            "c9184b28dedc6c6715ffe3e799599ecb22471e6f511085b2a55adbc809e95b8a",
+            "91b5e7195f06013e322bab03ac26174997d882a4d133006613ef4db22b499e6f",
+            "711d8134f09f1b32d696a09e382e7b221f5c25ec62df4ff455ee8e91651bb1fb",
+            "866a868ba7694aef970b652f958ee715af7e0f8c963e98d4411cec2cba82c8a0"
+          ],
+          "summary": {
+            "abstained": 186,
+            "acceptance_fraction": 0.80625,
+            "accepted": 774,
+            "accepted_mae": 2.5465438998770944,
+            "empirical_band_coverage": 0.9198966408268734,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 10.791708736826068,
+            "persistence_mae_same_origins": 2.452276958656331,
+            "reason_counts": {
+              "accepted": 774,
+              "calibration": 16,
+              "context-after-outlier": 16,
+              "regime-change": 154
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 169,
+            "acceptance_fraction": 0.8239583333333333,
+            "accepted": 791,
+            "accepted_mae": 2.553122719621927,
+            "empirical_band_coverage": 0.9216182048040455,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 10.818216267520809,
+            "persistence_mae_same_origins": 2.450037201011378,
+            "reason_counts": {
+              "accepted": 791,
+              "regime-change": 169
+            },
+            "requests": 960
+          }
+        },
+        "clock_fault": {
+          "additional_seed_check": {
+            "abstained": 220,
+            "acceptance_fraction": 0.3888888888888889,
+            "accepted": 140,
+            "accepted_mae": 2.5660510217683914,
+            "empirical_band_coverage": 0.9071428571428571,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 10.89342903340691,
+            "persistence_mae_same_origins": 2.5417777142857143,
+            "reason_counts": {
+              "accepted": 140,
+              "calibration": 96,
+              "context-after-invalid": 96,
+              "regime-change": 28
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 220,
+            "acceptance_fraction": 0.3888888888888889,
+            "accepted": 140,
+            "accepted_mae": 2.5660510196449926,
+            "empirical_band_coverage": 0.9071428571428571,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 10.89340533222918,
+            "persistence_mae_same_origins": 2.5417777142857143,
+            "reason_counts": {
+              "accepted": 140,
+              "calibration": 96,
+              "context-after-invalid": 96,
+              "regime-change": 28
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "b9794ac69f63d4736071838294ccc859f319388dd171af7b7af50c905301eae1",
+            "b0d2a2a038386d3ab46a9152d63724915856b757fbd8c56c2f57b9f2872888b4",
+            "0798b98e49c79f0a776db5e3ef431ab9b5be5fa99c06a72cd209080a107b896f",
+            "cefb939e295d792bae93038069890f64b76059972cd06fcbf09f845e840ae516",
+            "09be983e8928c9872af78186b768273ec989e8e52ca112e6491732bfc083a746",
+            "1a9b4b549f495a8181e38859b8988e9addad3194fccaa4ab87bca4a6d839cf89",
+            "44d33effd1bbe3202339e46781db635980cc8298744fc680f8cff40eb5fe96f2",
+            "60a5d2452ee5362946228304b2b4dc1590911587249b746cbf819bf41985d5f0"
+          ],
+          "summary": {
+            "abstained": 576,
+            "acceptance_fraction": 0.4,
+            "accepted": 384,
+            "accepted_mae": 2.5926622206332106,
+            "empirical_band_coverage": 0.921875,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 10.913165698368324,
+            "persistence_mae_same_origins": 2.5174380755208334,
+            "reason_counts": {
+              "accepted": 384,
+              "calibration": 243,
+              "context-after-invalid": 256,
+              "context-after-outlier": 16,
+              "regime-change": 61
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 573,
+            "acceptance_fraction": 0.403125,
+            "accepted": 387,
+            "accepted_mae": 2.590400300135288,
+            "empirical_band_coverage": 0.9224806201550387,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 10.91244584887007,
+            "persistence_mae_same_origins": 2.5105831059431525,
+            "reason_counts": {
+              "accepted": 387,
+              "calibration": 256,
+              "context-after-invalid": 256,
+              "regime-change": 61
+            },
+            "requests": 960
+          }
+        },
+        "corrupt": {
+          "additional_seed_check": {
+            "abstained": 277,
+            "acceptance_fraction": 0.23055555555555557,
+            "accepted": 83,
+            "accepted_mae": 2.5015433532395197,
+            "empirical_band_coverage": 0.927710843373494,
+            "fault_context_accepted": 4,
+            "fault_context_requests": 192,
+            "mean_band_width": 13.219825645799428,
+            "persistence_mae_same_origins": 2.399151060240963,
+            "reason_counts": {
+              "accepted": 83,
+              "calibration": 80,
+              "context-after-invalid": 96,
+              "context-after-outlier": 80,
+              "regime-change": 21
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 187,
+            "acceptance_fraction": 0.48055555555555557,
+            "accepted": 173,
+            "accepted_mae": 2.8381890270271706,
+            "empirical_band_coverage": 0.9653179190751445,
+            "fault_context_accepted": 54,
+            "fault_context_requests": 192,
+            "mean_band_width": 20.045639749147995,
+            "persistence_mae_same_origins": 2.8916166127167626,
+            "reason_counts": {
+              "accepted": 173,
+              "calibration": 60,
+              "context-after-invalid": 96,
+              "regime-change": 31
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "48a9237c4ac392b0213b49594c7f61966b6f29c7b8dc0e53f544f8e701fc9892",
+            "0859645fd0c5f0290845e10daa0ffa897dcf86c46e8e167cf662e3314089a383",
+            "e70d05aa031d2a9e808882d886cf66c6079a14527e375289b226699727e16417",
+            "e89bac051f323ec9cea5245e8712b6b912cc5e4a28b8b42f2bd30ac80d794abc",
+            "05fa4643c95410e7f997f46ed9f5963251d32e18411674d151c19b847f9c032b",
+            "38585f817cb2e3f2f9def2e34b6f342f0d611553a5bab06d5c9fbbb4dd6ceccc",
+            "32ffb470915793998e9b7a7179c122d41ed4e6566de38d70bbd443b4b4e6c084",
+            "b74a15b0482bae272e28835127431f67c6835d78ada7db36834fd4b227b410c1"
+          ],
+          "summary": {
+            "abstained": 716,
+            "acceptance_fraction": 0.25416666666666665,
+            "accepted": 244,
+            "accepted_mae": 2.604165823315173,
+            "empirical_band_coverage": 0.9385245901639344,
+            "fault_context_accepted": 12,
+            "fault_context_requests": 512,
+            "mean_band_width": 13.55963852033684,
+            "persistence_mae_same_origins": 2.475369631147541,
+            "reason_counts": {
+              "accepted": 244,
+              "calibration": 209,
+              "context-after-invalid": 256,
+              "context-after-outlier": 211,
+              "regime-change": 40
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 474,
+            "acceptance_fraction": 0.50625,
+            "accepted": 486,
+            "accepted_mae": 2.7968792155351583,
+            "empirical_band_coverage": 0.9691358024691358,
+            "fault_context_accepted": 153,
+            "fault_context_requests": 512,
+            "mean_band_width": 20.27991303020404,
+            "persistence_mae_same_origins": 2.7994560246913576,
+            "reason_counts": {
+              "accepted": 486,
+              "calibration": 160,
+              "context-after-invalid": 256,
+              "regime-change": 58
+            },
+            "requests": 960
+          }
+        },
+        "missing": {
+          "additional_seed_check": {
+            "abstained": 236,
+            "acceptance_fraction": 0.34444444444444444,
+            "accepted": 124,
+            "accepted_mae": 2.5118017986467702,
+            "empirical_band_coverage": 0.9032258064516129,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 11.254005280515186,
+            "persistence_mae_same_origins": 2.470430241935484,
+            "reason_counts": {
+              "accepted": 124,
+              "calibration": 96,
+              "context-after-invalid": 105,
+              "regime-change": 35
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 236,
+            "acceptance_fraction": 0.34444444444444444,
+            "accepted": 124,
+            "accepted_mae": 2.511801796249385,
+            "empirical_band_coverage": 0.9032258064516129,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 11.253978521120976,
+            "persistence_mae_same_origins": 2.470430241935484,
+            "reason_counts": {
+              "accepted": 124,
+              "calibration": 96,
+              "context-after-invalid": 105,
+              "regime-change": 35
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "6e6eb5d5325c2a00f8400c725ad4540fa449342ecae587c14ab4c75d3b0a540b",
+            "aecc0de8ba6f780e3e84b604a23270d81e384d9fd2d89f543205db866f53a100",
+            "6a63134d64198b456230c71202c309363e291be17c179b5866e651d02d0dbe71",
+            "751201e550216653cb785035989361904083eb499ee4bedb7b12111b4e84a7e9",
+            "1eab3904ee2dd1e7af2858b81a7a1401125d371ebbc45ff17af014ad6d118dda",
+            "6be3e22b5126e9b442ed61b07223e98d06dc56522abed8d5f240a1bb465d4eb2",
+            "5e6fc2ed2dd15c60fbffb8304b26096e9e485a05b6fb88ae1929fc9e61ec488a",
+            "0b639fb9c5a51cbaf2982a4fa069781aff5dd6e4e96c3dbf4a040d4e9297985a"
+          ],
+          "summary": {
+            "abstained": 609,
+            "acceptance_fraction": 0.365625,
+            "accepted": 351,
+            "accepted_mae": 2.523006866232818,
+            "empirical_band_coverage": 0.9259259259259259,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 11.09041915315151,
+            "persistence_mae_same_origins": 2.452528749287749,
+            "reason_counts": {
+              "accepted": 351,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "regime-change": 73
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 609,
+            "acceptance_fraction": 0.365625,
+            "accepted": 351,
+            "accepted_mae": 2.5230068328795223,
+            "empirical_band_coverage": 0.9259259259259259,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 11.090390969274218,
+            "persistence_mae_same_origins": 2.452528749287749,
+            "reason_counts": {
+              "accepted": 351,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "regime-change": 73
+            },
+            "requests": 960
+          }
+        },
+        "regime_shift": {
+          "additional_seed_check": {
+            "abstained": 152,
+            "acceptance_fraction": 0.5777777777777777,
+            "accepted": 208,
+            "accepted_mae": 2.900638358850872,
+            "empirical_band_coverage": 0.8846153846153846,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 10.630723885502828,
+            "persistence_mae_same_origins": 2.841411711538462,
+            "reason_counts": {
+              "accepted": 208,
+              "calibration": 48,
+              "context-after-outlier": 48,
+              "regime-change": 56
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 93,
+            "acceptance_fraction": 0.7416666666666667,
+            "accepted": 267,
+            "accepted_mae": 2.8820930287239954,
+            "empirical_band_coverage": 0.8913857677902621,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 11.33764176533406,
+            "persistence_mae_same_origins": 2.753158599250937,
+            "reason_counts": {
+              "accepted": 267,
+              "regime-change": 93
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "bcaba8fac17fd7028d9c4e661dc4624e548f8e611afcc1b79c64768f09dc3806",
+            "5b053f48f5c48411cbad425c92601b39c9f70824449ba074d46902253efb92f3",
+            "9616cc6b40206ee3d96a4f90515a93018ba80586ca976c4543f2922c0fcf17bf",
+            "ebc971e80afd3e5ee66bba964213acf117db95af70a2064d95803c21753c2ace",
+            "aa7a74d5653b6298668d366abbb81a0d3dbbe987ae8385bef556c5182f595f99",
+            "d4fa9f8c170e4df0fd957d4cc750084ed0a5facf4305853f49d048e277cfc798",
+            "f0be6315eaf3ca0455accc9f453860435d1f99ced654e3047114d5bedb600b22",
+            "49b811ea67c787321ef012840b12b9775c57dbe5764bee4c95cf163a2797e39d"
+          ],
+          "summary": {
+            "abstained": 356,
+            "acceptance_fraction": 0.6291666666666667,
+            "accepted": 604,
+            "accepted_mae": 2.8346802350982383,
+            "empirical_band_coverage": 0.902317880794702,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 10.621119411357046,
+            "persistence_mae_same_origins": 2.7627473096026494,
+            "reason_counts": {
+              "accepted": 604,
+              "calibration": 128,
+              "context-after-outlier": 128,
+              "regime-change": 100
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 201,
+            "acceptance_fraction": 0.790625,
+            "accepted": 759,
+            "accepted_mae": 2.84706477817501,
+            "empirical_band_coverage": 0.9104084321475626,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 11.337227246962069,
+            "persistence_mae_same_origins": 2.686165877470356,
+            "reason_counts": {
+              "accepted": 759,
+              "regime-change": 201
+            },
+            "requests": 960
+          }
+        }
+      },
+      "signal": "synthetic avatar delivery delay",
+      "unit": "ms"
+    },
+    "exoskeleton": {
+      "scenarios": {
+        "clean": {
+          "additional_seed_check": {
+            "abstained": 89,
+            "acceptance_fraction": 0.7527777777777778,
+            "accepted": 271,
+            "accepted_mae": 0.44562356128355063,
+            "empirical_band_coverage": 0.9040590405904059,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.9520641194289,
+            "persistence_mae_same_origins": 0.4509914206642066,
+            "reason_counts": {
+              "accepted": 271,
+              "calibration": 20,
+              "context-after-outlier": 23,
+              "regime-change": 46
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 54,
+            "acceptance_fraction": 0.85,
+            "accepted": 306,
+            "accepted_mae": 0.4395990816882423,
+            "empirical_band_coverage": 0.9117647058823529,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.8994923128521173,
+            "persistence_mae_same_origins": 0.44058811437908496,
+            "reason_counts": {
+              "accepted": 306,
+              "regime-change": 54
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "2e058be2fb7d61b70637921c92c342350b436118fac912b343a1b049d85a64d4",
+            "3d9d23957c350abf5340da5afd25f7cda283ed533a21339064971ceb8d621cbe",
+            "ac8da69e5880fdb641b979b4b3e9a200a82dd79223c62262f59809c4e4abbb10",
+            "206cce90cebc64b2751c6f713e6749c512879d335355d3b086510e84fc69783a",
+            "1c96a82cddfe98fd0f54099a94ee998d0d785e3cc5289191372705584d332cf1",
+            "9310a8a241b996ecfdc8c9f15b6d914b0fdad9d2d888a5124b44525ade6aa370",
+            "8b508e9fa3dc8a61eae62601612d3e17983f8c3df55d29791ea498b12f5b791f",
+            "5102a38a99c0f4f29a3c99e480c17bde51fcff65276541f36619f8761bd3fca2"
+          ],
+          "summary": {
+            "abstained": 138,
+            "acceptance_fraction": 0.85625,
+            "accepted": 822,
+            "accepted_mae": 0.45251845704139604,
+            "empirical_band_coverage": 0.9075425790754258,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.9761075590346973,
+            "persistence_mae_same_origins": 0.4524639647201947,
+            "reason_counts": {
+              "accepted": 822,
+              "calibration": 20,
+              "context-after-outlier": 23,
+              "regime-change": 95
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 103,
+            "acceptance_fraction": 0.8927083333333333,
+            "accepted": 857,
+            "accepted_mae": 0.450085838267061,
+            "empirical_band_coverage": 0.9101516919486581,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 1.9566633311240524,
+            "persistence_mae_same_origins": 0.4486892263710619,
+            "reason_counts": {
+              "accepted": 857,
+              "regime-change": 103
+            },
+            "requests": 960
+          }
+        },
+        "clock_fault": {
+          "additional_seed_check": {
+            "abstained": 242,
+            "acceptance_fraction": 0.3277777777777778,
+            "accepted": 118,
+            "accepted_mae": 0.42948534141349826,
+            "empirical_band_coverage": 0.9152542372881356,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 2.0219698473398964,
+            "persistence_mae_same_origins": 0.4419982966101695,
+            "reason_counts": {
+              "accepted": 118,
+              "calibration": 100,
+              "context-after-invalid": 96,
+              "context-after-outlier": 22,
+              "regime-change": 24
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 224,
+            "acceptance_fraction": 0.37777777777777777,
+            "accepted": 136,
+            "accepted_mae": 0.42661697158329853,
+            "empirical_band_coverage": 0.9264705882352942,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 1.9852955568903492,
+            "persistence_mae_same_origins": 0.43075422794117646,
+            "reason_counts": {
+              "accepted": 136,
+              "calibration": 96,
+              "context-after-invalid": 96,
+              "regime-change": 32
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "53d183d932b9b36d7c29033b5ab6a8a068b89730a6dac80b55e9c2f25558f16b",
+            "2715b96212513b3ea87b94953513a9e80d1c2c4ee1a0948436fa363c7ad695b0",
+            "9d049c3377e2b140585f69bfebc64691b9d1f3a60fb85523d8f37b5ded9542c7",
+            "f115b9855ece93fafc8325e909c16f57cda1f30efc93d4da5596b22289eb4bb1",
+            "8844bbd27f9baa77ed46885a42bc9d797ee89b78b465932b3ac4c99ad700dd8f",
+            "ea54167962be11ce72061733a40d12f0416b658664791dd5506bae0d9cb8a58d",
+            "37cf9c6e6adf4f308b29d3da788d928dd717e7354883e10adb0625867dd7673a",
+            "1ea1e1a78a9b07784b99e77bd3ccac112edafd3c8e6408e75f716e2d598d8fa1"
+          ],
+          "summary": {
+            "abstained": 579,
+            "acceptance_fraction": 0.396875,
+            "accepted": 381,
+            "accepted_mae": 0.44799485193386934,
+            "empirical_band_coverage": 0.9238845144356955,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 2.07709258284404,
+            "persistence_mae_same_origins": 0.4475810236220472,
+            "reason_counts": {
+              "accepted": 381,
+              "calibration": 260,
+              "context-after-invalid": 256,
+              "context-after-outlier": 22,
+              "regime-change": 41
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 561,
+            "acceptance_fraction": 0.415625,
+            "accepted": 399,
+            "accepted_mae": 0.4461822952276222,
+            "empirical_band_coverage": 0.9273182957393483,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 2.062758869550059,
+            "persistence_mae_same_origins": 0.4434966065162907,
+            "reason_counts": {
+              "accepted": 399,
+              "calibration": 256,
+              "context-after-invalid": 256,
+              "regime-change": 49
+            },
+            "requests": 960
+          }
+        },
+        "corrupt": {
+          "additional_seed_check": {
+            "abstained": 291,
+            "acceptance_fraction": 0.19166666666666668,
+            "accepted": 69,
+            "accepted_mae": 0.43454277901383515,
+            "empirical_band_coverage": 0.9420289855072463,
+            "fault_context_accepted": 4,
+            "fault_context_requests": 192,
+            "mean_band_width": 2.279211381219459,
+            "persistence_mae_same_origins": 0.43466642028985475,
+            "reason_counts": {
+              "accepted": 69,
+              "calibration": 84,
+              "context-after-invalid": 96,
+              "context-after-outlier": 102,
+              "regime-change": 9
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 187,
+            "acceptance_fraction": 0.48055555555555557,
+            "accepted": 173,
+            "accepted_mae": 0.44606862534890906,
+            "empirical_band_coverage": 0.9710982658959537,
+            "fault_context_accepted": 59,
+            "fault_context_requests": 192,
+            "mean_band_width": 3.377537070049287,
+            "persistence_mae_same_origins": 0.46981632369942183,
+            "reason_counts": {
+              "accepted": 173,
+              "calibration": 60,
+              "context-after-invalid": 96,
+              "regime-change": 31
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "f339ed6f58a3b599112d7722b4dc2ca8243d1f2ea7ffbb129241e5b21900fed1",
+            "da5dd881019afde80b8544075423290423245314188feaa90a341e26bb24a3fc",
+            "68249892385fd395b52bc8805a89fff0c588fe64f9cdf416c3a4cd2347facedd",
+            "fa3124730ccc5bfb17edd49c19f731b10dc3d2fb216567d8bd515b0d1e660747",
+            "446dfb521aebad76334542ba8ed53ad214d552ba63517b79db8d67f9f08ae00f",
+            "831c6c6d545212d89e2c89376956b83cdcb705f3ba80ecc12f909b87f63b0f76",
+            "d01e2e957c3373013ee499cac86a5b735ddbfa8145c28bb3f16105cc39b2e086",
+            "61df0268c482e375dac6b09e0affcd30d5a6a1dabaeabce21a8b2047a40a0755"
+          ],
+          "summary": {
+            "abstained": 747,
+            "acceptance_fraction": 0.221875,
+            "accepted": 213,
+            "accepted_mae": 0.447470905564617,
+            "empirical_band_coverage": 0.9342723004694836,
+            "fault_context_accepted": 8,
+            "fault_context_requests": 512,
+            "mean_band_width": 2.17673121048034,
+            "persistence_mae_same_origins": 0.4360382347417839,
+            "reason_counts": {
+              "accepted": 213,
+              "calibration": 220,
+              "context-after-invalid": 256,
+              "context-after-outlier": 246,
+              "regime-change": 25
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 465,
+            "acceptance_fraction": 0.515625,
+            "accepted": 495,
+            "accepted_mae": 0.4687099034410087,
+            "empirical_band_coverage": 0.9696969696969697,
+            "fault_context_accepted": 157,
+            "fault_context_requests": 512,
+            "mean_band_width": 3.4487705083091047,
+            "persistence_mae_same_origins": 0.48616270101010084,
+            "reason_counts": {
+              "accepted": 495,
+              "calibration": 160,
+              "context-after-invalid": 256,
+              "regime-change": 49
+            },
+            "requests": 960
+          }
+        },
+        "missing": {
+          "additional_seed_check": {
+            "abstained": 249,
+            "acceptance_fraction": 0.30833333333333335,
+            "accepted": 111,
+            "accepted_mae": 0.4427446689396867,
+            "empirical_band_coverage": 0.918918918918919,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 2.0350730065270497,
+            "persistence_mae_same_origins": 0.4516996396396393,
+            "reason_counts": {
+              "accepted": 111,
+              "calibration": 100,
+              "context-after-invalid": 105,
+              "context-after-outlier": 22,
+              "regime-change": 22
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 231,
+            "acceptance_fraction": 0.35833333333333334,
+            "accepted": 129,
+            "accepted_mae": 0.43787051240962044,
+            "empirical_band_coverage": 0.9302325581395349,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 1.9945802905076147,
+            "persistence_mae_same_origins": 0.43849175193798423,
+            "reason_counts": {
+              "accepted": 129,
+              "calibration": 96,
+              "context-after-invalid": 105,
+              "regime-change": 30
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "78f749bdb8150ab9191342d0674c6d1de002c7b68b558fd75529415bbcbded11",
+            "85fae7171188de07934e322d1e636f6c1fb70e6843463ea40ee87d131a9a6ef5",
+            "db9ffb4c62ff4edb6f1b631bd1d4e6842e6ad3a2343fbbbe278f37dd1f48a2e6",
+            "564741a133dca35a35e0a97f8d4c911ac7db301762baa13fefec361567d443b5",
+            "ae16da458e0989af0b7594b454450232283552bd275f4eee7667676677500c31",
+            "c47526e9c2316c46c4632b6c4011c79e6498f8d48de212aea28e3c16cdbe7731",
+            "c331858f19dd142e5dd680e263c3ec45f75555b5bc9c884b8be0298ad65525f9",
+            "c57f013110cbf5841fab35cfb47e9747bc7a1721c1b7f479fb859a195b15c786"
+          ],
+          "summary": {
+            "abstained": 607,
+            "acceptance_fraction": 0.36770833333333336,
+            "accepted": 353,
+            "accepted_mae": 0.4476262511704792,
+            "empirical_band_coverage": 0.9178470254957507,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 2.044327177176101,
+            "persistence_mae_same_origins": 0.44600198300283284,
+            "reason_counts": {
+              "accepted": 353,
+              "calibration": 260,
+              "context-after-invalid": 280,
+              "context-after-outlier": 22,
+              "regime-change": 45
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 589,
+            "acceptance_fraction": 0.38645833333333335,
+            "accepted": 371,
+            "accepted_mae": 0.4456947813266744,
+            "empirical_band_coverage": 0.921832884097035,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 2.0305013704314225,
+            "persistence_mae_same_origins": 0.44168591913746624,
+            "reason_counts": {
+              "accepted": 371,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "regime-change": 53
+            },
+            "requests": 960
+          }
+        },
+        "regime_shift": {
+          "additional_seed_check": {
+            "abstained": 157,
+            "acceptance_fraction": 0.5638888888888889,
+            "accepted": 203,
+            "accepted_mae": 0.49034312736486346,
+            "empirical_band_coverage": 0.9113300492610837,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 2.0679218030580495,
+            "persistence_mae_same_origins": 0.4956347290640393,
+            "reason_counts": {
+              "accepted": 203,
+              "calibration": 56,
+              "context-after-outlier": 71,
+              "regime-change": 30
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 76,
+            "acceptance_fraction": 0.7888888888888889,
+            "accepted": 284,
+            "accepted_mae": 0.5288302654442827,
+            "empirical_band_coverage": 0.9014084507042254,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 2.0832375131316607,
+            "persistence_mae_same_origins": 0.5065134612676055,
+            "reason_counts": {
+              "accepted": 284,
+              "regime-change": 76
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "65baceaffbde9e926a2048b6a211d97b65b057f720fdad6a70c0215cf7df6092",
+            "271fe140ed0cc82f391c46297ef2637c975ed3046d212c1599bf3280d4a0ce26",
+            "90822202b65ce36d3789e2a213450e8629e456d4a830b92eda49dec0d222dc94",
+            "24400da4ec2151112a5ab082bc8a8c5c6559dd70a805b7723c7bb0aa64864037",
+            "6ebdbe659b501173e4a74b3ac2ffff1a4574efe62eacad4ce9885285a0461d94",
+            "ce2f30af8c2507177bdf8914bed86737cd3e3e1073d607ec64356670651f8931",
+            "c44307db12e849a889ee7e93db24c305dc6e43677cf2545f4a4889a22243cb73",
+            "b1699f7e7ae590fdc5b69539785e0c2acb622ae27ecd118a3144490dfaa54121"
+          ],
+          "summary": {
+            "abstained": 357,
+            "acceptance_fraction": 0.628125,
+            "accepted": 603,
+            "accepted_mae": 0.49745375703397954,
+            "empirical_band_coverage": 0.9021558872305141,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 2.01405696310568,
+            "persistence_mae_same_origins": 0.49673741293532325,
+            "reason_counts": {
+              "accepted": 603,
+              "calibration": 136,
+              "context-after-outlier": 151,
+              "regime-change": 70
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 163,
+            "acceptance_fraction": 0.8302083333333333,
+            "accepted": 797,
+            "accepted_mae": 0.5092428007889315,
+            "empirical_band_coverage": 0.9096612296110415,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 2.078230556413704,
+            "persistence_mae_same_origins": 0.4921426988707653,
+            "reason_counts": {
+              "accepted": 797,
+              "regime-change": 163
+            },
+            "requests": 960
+          }
+        }
+      },
+      "signal": "device bench thermal proxy",
+      "unit": "synthetic thermal units"
+    },
+    "predictive-medicine": {
+      "scenarios": {
+        "clean": {
+          "additional_seed_check": {
+            "abstained": 75,
+            "acceptance_fraction": 0.7916666666666666,
+            "accepted": 285,
+            "accepted_mae": 0.6850031266465648,
+            "empirical_band_coverage": 0.9368421052631579,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.1397729562718717,
+            "persistence_mae_same_origins": 0.6853322807017543,
+            "reason_counts": {
+              "accepted": 285,
+              "calibration": 16,
+              "context-after-outlier": 16,
+              "regime-change": 43
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 53,
+            "acceptance_fraction": 0.8527777777777777,
+            "accepted": 307,
+            "accepted_mae": 0.6813602517103862,
+            "empirical_band_coverage": 0.9315960912052117,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.0814031372868986,
+            "persistence_mae_same_origins": 0.675392306188925,
+            "reason_counts": {
+              "accepted": 307,
+              "regime-change": 53
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "5bb034e5a81ab75cbceecb602dabc04f9e10b2d698a262dbbbf6c48a46511266",
+            "0cd0eb3d1aa18e2e2a7d65068c128544ef7bdac448e77ba98fd3e9f21d140867",
+            "ea192429c37a6c01799914bdf036c56ffe00c72b967aa5d85fa18c3e262ed1bc",
+            "02d369c812ccfa42408c2dda7ac15c3851e1b12b256e66d024e4552a3c3e3581",
+            "2d45c355fed230ad56ec56bbfd9a813cfb52b86c0fc196884ea1b51b516b8c65",
+            "09572ad2736955faa17520949bfb2bdf95c4848890b7d3079dc4420a7ff1c7b9",
+            "38e0e637cea1667c3f70809a328fc63d59cf334d1b6814958617ecc857b57d99",
+            "01f0ee27fdc3dbb8b594469fa162e7409babc044ca44f71592f8ee1dc1417392"
+          ],
+          "summary": {
+            "abstained": 164,
+            "acceptance_fraction": 0.8291666666666667,
+            "accepted": 796,
+            "accepted_mae": 0.6854898196675968,
+            "empirical_band_coverage": 0.9271356783919598,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.1249218655053883,
+            "persistence_mae_same_origins": 0.7009492135678392,
+            "reason_counts": {
+              "accepted": 796,
+              "calibration": 42,
+              "context-after-outlier": 46,
+              "regime-change": 76
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 104,
+            "acceptance_fraction": 0.8916666666666667,
+            "accepted": 856,
+            "accepted_mae": 0.6848959086960101,
+            "empirical_band_coverage": 0.9228971962616822,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.099132588628117,
+            "persistence_mae_same_origins": 0.6989380210280375,
+            "reason_counts": {
+              "accepted": 856,
+              "regime-change": 104
+            },
+            "requests": 960
+          }
+        },
+        "clock_fault": {
+          "additional_seed_check": {
+            "abstained": 225,
+            "acceptance_fraction": 0.375,
+            "accepted": 135,
+            "accepted_mae": 0.6135777351673333,
+            "empirical_band_coverage": 0.9481481481481482,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 3.2258093185886083,
+            "persistence_mae_same_origins": 0.6230624888888892,
+            "reason_counts": {
+              "accepted": 135,
+              "calibration": 84,
+              "context-after-invalid": 96,
+              "context-after-outlier": 15,
+              "regime-change": 30
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 222,
+            "acceptance_fraction": 0.38333333333333336,
+            "accepted": 138,
+            "accepted_mae": 0.6081584106708029,
+            "empirical_band_coverage": 0.9492753623188406,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 96,
+            "mean_band_width": 3.2213071500499453,
+            "persistence_mae_same_origins": 0.6149334565217394,
+            "reason_counts": {
+              "accepted": 138,
+              "calibration": 96,
+              "context-after-invalid": 96,
+              "regime-change": 30
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "000499be2536490687b1fa60851422d0e39a111d5a199705b84695cfb1a822e1",
+            "a7d438110f7dab79cd54acd5528e5682767d22d012a9e568452e0986097f395c",
+            "e33e821c79e3d89cdecf9894f12e5638ad854cd27528b2533755401d86686e66",
+            "98fb52f16a8f1f4248e14a06ce242ca3687a51f25f1036e0a54fa317ff637165",
+            "d7bb06a07c2f6a22052e5bdd1f667fd4c76b015f123757251197923a2e55deb4",
+            "81bb1d68d2320ca152c49be0eff60e803c3f22b0b7fc4abce3579b76c256f916",
+            "9d7de56cdf8f14ff5356fc8054333165131fdbdd86692c1d491e1d9886c79d67",
+            "0cebf73e07e219bfa5f1ff6cf2727976f64a231ea3e37091213acfec198803b3"
+          ],
+          "summary": {
+            "abstained": 583,
+            "acceptance_fraction": 0.3927083333333333,
+            "accepted": 377,
+            "accepted_mae": 0.6911854036204329,
+            "empirical_band_coverage": 0.9310344827586207,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 3.2337702440231473,
+            "persistence_mae_same_origins": 0.722401307692308,
+            "reason_counts": {
+              "accepted": 377,
+              "calibration": 241,
+              "context-after-invalid": 256,
+              "context-after-outlier": 45,
+              "regime-change": 41
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 558,
+            "acceptance_fraction": 0.41875,
+            "accepted": 402,
+            "accepted_mae": 0.6964750308409227,
+            "empirical_band_coverage": 0.9253731343283582,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 256,
+            "mean_band_width": 3.2177281018886483,
+            "persistence_mae_same_origins": 0.7313090547263684,
+            "reason_counts": {
+              "accepted": 402,
+              "calibration": 256,
+              "context-after-invalid": 256,
+              "regime-change": 46
+            },
+            "requests": 960
+          }
+        },
+        "corrupt": {
+          "additional_seed_check": {
+            "abstained": 286,
+            "acceptance_fraction": 0.20555555555555555,
+            "accepted": 74,
+            "accepted_mae": 0.6172796224780956,
+            "empirical_band_coverage": 0.9459459459459459,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 192,
+            "mean_band_width": 3.1619057384005758,
+            "persistence_mae_same_origins": 0.6342855675675678,
+            "reason_counts": {
+              "accepted": 74,
+              "calibration": 84,
+              "context-after-invalid": 96,
+              "context-after-outlier": 96,
+              "regime-change": 10
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 180,
+            "acceptance_fraction": 0.5,
+            "accepted": 180,
+            "accepted_mae": 0.6844671261493382,
+            "empirical_band_coverage": 0.9777777777777777,
+            "fault_context_accepted": 58,
+            "fault_context_requests": 192,
+            "mean_band_width": 5.80092809242784,
+            "persistence_mae_same_origins": 0.7228697777777779,
+            "reason_counts": {
+              "accepted": 180,
+              "calibration": 60,
+              "context-after-invalid": 96,
+              "regime-change": 24
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "cacab70dd91568f8089ac723d52756b4a2625e58e3461a7a8cd1c1777a69436a",
+            "2e4fd3f680aac0d0560384d9edf08a286639669f645bfddab7ec83c85d12627f",
+            "ff2a84396484b41f5c54ddb0739aa3c5f394e21ef92adf9e347f44dfcb7acb20",
+            "1beb0c260617e89145ef4b98f44a58988f95d6b8c77fe24244321f4e89507c8c",
+            "b742699c97df52319a66909b5d730806c4245ce67dfd74c0bc5019a71e0ab535",
+            "9b3c5111ea171203825a8c686b2ff5e68f86e7f69a7cc24439512a987ae512f2",
+            "66e30acf2efc31b5466f366357dff345d7b271fef5b5eec7363ea8e8af24a73f",
+            "1f8fe34045dc8161505f5b498584b09c53b7daa4b536073cce76a478565ff97a"
+          ],
+          "summary": {
+            "abstained": 758,
+            "acceptance_fraction": 0.21041666666666667,
+            "accepted": 202,
+            "accepted_mae": 0.6805909638769425,
+            "empirical_band_coverage": 0.9455445544554455,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 512,
+            "mean_band_width": 3.3119274726529317,
+            "persistence_mae_same_origins": 0.7148828613861391,
+            "reason_counts": {
+              "accepted": 202,
+              "calibration": 220,
+              "context-after-invalid": 256,
+              "context-after-outlier": 272,
+              "regime-change": 10
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 455,
+            "acceptance_fraction": 0.5260416666666666,
+            "accepted": 505,
+            "accepted_mae": 0.7249904153295914,
+            "empirical_band_coverage": 0.9722772277227723,
+            "fault_context_accepted": 157,
+            "fault_context_requests": 512,
+            "mean_band_width": 5.90978356308613,
+            "persistence_mae_same_origins": 0.7866472059405943,
+            "reason_counts": {
+              "accepted": 505,
+              "calibration": 160,
+              "context-after-invalid": 256,
+              "regime-change": 39
+            },
+            "requests": 960
+          }
+        },
+        "missing": {
+          "additional_seed_check": {
+            "abstained": 234,
+            "acceptance_fraction": 0.35,
+            "accepted": 126,
+            "accepted_mae": 0.6181836167586032,
+            "empirical_band_coverage": 0.9444444444444444,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 3.147070081491396,
+            "persistence_mae_same_origins": 0.6427132857142858,
+            "reason_counts": {
+              "accepted": 126,
+              "calibration": 91,
+              "context-after-invalid": 105,
+              "context-after-outlier": 16,
+              "regime-change": 22
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 229,
+            "acceptance_fraction": 0.3638888888888889,
+            "accepted": 131,
+            "accepted_mae": 0.615868786030652,
+            "empirical_band_coverage": 0.9465648854961832,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 105,
+            "mean_band_width": 3.1349546182494414,
+            "persistence_mae_same_origins": 0.6357268549618321,
+            "reason_counts": {
+              "accepted": 131,
+              "calibration": 96,
+              "context-after-invalid": 105,
+              "regime-change": 28
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "d7d0e09a6b695ced801c9a7c363f600268a41441edb7a24891d4e674c7f5bdfe",
+            "49ee1e6e0246be5b46f582eb5c498092eacf0ee91b099f8023c9b3fa9c25b189",
+            "069efee735470597d93c2235127763e46e92c53aa7190ad24c828e7ce9a847dd",
+            "bf5cfbfb391dcc01f0a206067f0f1069a2904077fc0293fa00e4ee06a159ba98",
+            "0d5a342f6548841fb94b54e7c9ff68743f853cf7b66e74eec900a2e8fc714946",
+            "828095361de5764a239e39309f3fdc6d3c5761056c98178638439451027f8114",
+            "7c85a10339d2c400c2ddaefeb59685341e3080a1385745b38f8c39ebdb665b15",
+            "6ccde8d265f6b991abb8fce42f8b51111fa2dd260df0078ec70b13ea9887760c"
+          ],
+          "summary": {
+            "abstained": 616,
+            "acceptance_fraction": 0.35833333333333334,
+            "accepted": 344,
+            "accepted_mae": 0.6782640166893011,
+            "empirical_band_coverage": 0.9418604651162791,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 3.289854703148829,
+            "persistence_mae_same_origins": 0.705044162790698,
+            "reason_counts": {
+              "accepted": 344,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "context-after-outlier": 46,
+              "regime-change": 34
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 585,
+            "acceptance_fraction": 0.390625,
+            "accepted": 375,
+            "accepted_mae": 0.6823285802306852,
+            "empirical_band_coverage": 0.936,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 280,
+            "mean_band_width": 3.297123897029227,
+            "persistence_mae_same_origins": 0.7120881440000003,
+            "reason_counts": {
+              "accepted": 375,
+              "calibration": 256,
+              "context-after-invalid": 280,
+              "regime-change": 49
+            },
+            "requests": 960
+          }
+        },
+        "regime_shift": {
+          "additional_seed_check": {
+            "abstained": 136,
+            "acceptance_fraction": 0.6222222222222222,
+            "accepted": 224,
+            "accepted_mae": 0.7377644534152751,
+            "empirical_band_coverage": 0.9107142857142857,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.020123443403584,
+            "persistence_mae_same_origins": 0.7319796875,
+            "reason_counts": {
+              "accepted": 224,
+              "calibration": 48,
+              "context-after-outlier": 48,
+              "regime-change": 40
+            },
+            "requests": 360
+          },
+          "additional_seed_check_without_guard": {
+            "abstained": 75,
+            "acceptance_fraction": 0.7916666666666666,
+            "accepted": 285,
+            "accepted_mae": 0.769372003565967,
+            "empirical_band_coverage": 0.9263157894736842,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.26641687408933,
+            "persistence_mae_same_origins": 0.7200893087719299,
+            "reason_counts": {
+              "accepted": 285,
+              "regime-change": 75
+            },
+            "requests": 360
+          },
+          "fixture_sha256": [
+            "c2bd451dc208ed1a1f5397f62114c93880b031573be751d83e5243839c5ae38f",
+            "302b763a5085eacdd5b10b2e1a7a657570da998f6da05289c81a1a2d2eec6a4e",
+            "a8e1221e3804247f9c93cee32bc956fddb49bacf7f6a0ad38c24bfbd12dc4a22",
+            "87e866cec093a2c01abb0c6c65a3bcca53574c0b56faeab210fc0eeb5a955ad0",
+            "21e98e4ce361af04c1567601f8f6c41a198875bb204226ed197927ea10b6153f",
+            "85e6556c3bc9d99b083866c29f70b3ef2efc0541bcb226160305208545b19674",
+            "87230f4b1a28bc11db52b4683ee0c4cfab0df41375aa1c788891a6a2608fd693",
+            "ff186f85f6347f041ea269bd7a21947bf3dc63a2904e2f3800204c0d9cd678ef"
+          ],
+          "summary": {
+            "abstained": 345,
+            "acceptance_fraction": 0.640625,
+            "accepted": 615,
+            "accepted_mae": 0.7752359569335467,
+            "empirical_band_coverage": 0.9138211382113821,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.1233046762644316,
+            "persistence_mae_same_origins": 0.7891649317073172,
+            "reason_counts": {
+              "accepted": 615,
+              "calibration": 138,
+              "context-after-outlier": 142,
+              "regime-change": 65
+            },
+            "requests": 960
+          },
+          "without_outlier_guard": {
+            "abstained": 167,
+            "acceptance_fraction": 0.8260416666666667,
+            "accepted": 793,
+            "accepted_mae": 0.8037485869629998,
+            "empirical_band_coverage": 0.9167717528373266,
+            "fault_context_accepted": 0,
+            "fault_context_requests": 0,
+            "mean_band_width": 3.2904310862224473,
+            "persistence_mae_same_origins": 0.7789215674653217,
+            "reason_counts": {
+              "accepted": 793,
+              "regime-change": 167
+            },
+            "requests": 960
+          }
+        }
+      },
+      "signal": "fictional cohort aggregate biomarker index",
+      "unit": "dimensionless synthetic index"
+    }
+  },
+  "evaluation_requests_per_fixture": 120,
+  "experiment_date": "2027-01-01",
+  "fixtures": 200,
+  "foundation_model_calls": 0,
+  "full_replay_sha256": "4120e276775985cbe2dd20d9d1e49fc5d69673ce824d601126802e8960682e32",
+  "learner_decisions": 0,
+  "policies_per_fixture": 2,
+  "promotion_authorized": false,
+  "provider_calls": 0,
+  "schema": "voce.frontier.reliability.v1",
+  "scope": "non-actuating offline research; no patients, learners, real devices or safety thresholds"
+}

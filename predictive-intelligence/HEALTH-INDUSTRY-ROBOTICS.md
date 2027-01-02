@@ -85,3 +85,7 @@ Commercial activation is denied until all relevant gates are documented. No new 
 ## Frontier expansion roadmap
 
 Treat predictive medicine (oncology, longitudinal biomarkers, longevity) as a separate science and validation track; aggregate hospital operations is not disease prediction. Treat autonomous mobility and remote guidance as digital-twin/teleoperation research under manufacturer safeguards, never as remote-driving functionality in this release. Exoskeleton integration is limited to utilisation research until a device-specific validation plan exists. Tourism OTA means online travel agency/inventory demand, not over-the-air firmware updates. Candidate extensions include digital twins for real estate and smart cities, predictive agriculture, supply-chain resilience, advanced manufacturing and renewable storage. No claim of market uniqueness without independent competitive research. Prioritize reusable data contracts, deployment validation and attributable customer value, not the number of sectors.
+
+## Frontier Reliability qualification layer (2027-01-01)
+
+The [selective forecasting experiment](FRONTIER-RELIABILITY.md) extends the research program to civil-drone battery proxies, simulated mobility sensor delivery, avatar media quality, exoskeleton bench telemetry and fictional cohort biomarker indices. It is a distinct synthetic data-quality benchmark, not a new product line, commercial activation or autonomous/clinical controller. See the fixed evidence JSON and tests; the existing predictive model and customer safety gates remain in place.
