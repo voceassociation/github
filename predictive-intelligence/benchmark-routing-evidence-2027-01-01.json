@@ -1,0 +1,795 @@
+{
+  "schema": "voce.benchmark-routing-research.v1",
+  "evidence_date": "2027-01-01",
+  "scope": "Reanalysis of archived aggregate real Pulse/MCP run reports and separately submitted external benchmark scores. No raw traces, new model inference, or deployment approval. Gate designed after inspecting these data: descriptive, not held-out evidence.",
+  "operational_reanalysis": [
+    {
+      "run_id": "52793465721",
+      "commit": "52ec420455cbcc935a74277fab313c42813acd67",
+      "dataset_sha256": "09e543a329080abb81558f0f4bd222bd92008669aabfeb26adb32e6f8f6eaa52",
+      "service": "voce-web",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 27.63678737004598,
+          "rmse": 31.61518601482087,
+          "selections": 5,
+          "inference_calls": 32,
+          "median_inference_ms": 124.88812949999328
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 32.22104888280233,
+          "rmse": 37.50843933555991,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 21.587317500006975
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 27.657291666666666,
+          "rmse": 35.79219751740594,
+          "selections": 9
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 34.418749999999996,
+          "rmse": 41.08938807648515,
+          "selections": 0
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 29.052131852862644,
+          "rmse": 34.07247417573288,
+          "selections": 6
+        }
+      },
+      "baseline": {
+        "mae": 38.79541666666667,
+        "rmse": 46.02099561613156
+      },
+      "policy": {
+        "mae": 32.533468366152654,
+        "rmse": 38.79007331306894
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": 0.0007413703723346821,
+              "rmse": 0.07211945185542579
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.165010994971573,
+              "rmse": -0.10084284287972833
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 27.657291666666666,
+          "rmse": 34.07247417573288
+        },
+        "simple_reference_model": {
+          "mae": "median-8",
+          "rmse": "ema-8"
+        },
+        "status": "simple-reference-recommended"
+      }
+    },
+    {
+      "run_id": "52793465721",
+      "commit": "52ec420455cbcc935a74277fab313c42813acd67",
+      "dataset_sha256": "09e543a329080abb81558f0f4bd222bd92008669aabfeb26adb32e6f8f6eaa52",
+      "service": "voce-public-mcp",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 18.670172723134357,
+          "rmse": 22.11733531045878,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 126.54005899997856
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 20.839531930287677,
+          "rmse": 23.05373421339732,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 21.85366300000169
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 16.301875,
+          "rmse": 22.25443179178026,
+          "selections": 23
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 19.184583333333332,
+          "rmse": 24.561593409901835,
+          "selections": 0
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 16.715372672131778,
+          "rmse": 22.140922970316957,
+          "selections": 1
+        }
+      },
+      "baseline": {
+        "mae": 21.68583333333333,
+        "rmse": 27.602361161079436
+      },
+      "policy": {
+        "mae": 17.049226411931013,
+        "rmse": 22.58802878743037
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.1452776274590719,
+              "rmse": 0.001065342212237419
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.27835184175364347,
+              "rmse": -0.04122733475492946
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 16.301875,
+          "rmse": 22.140922970316957
+        },
+        "simple_reference_model": {
+          "mae": "median-8",
+          "rmse": "ema-8"
+        },
+        "status": "simple-reference-recommended"
+      }
+    },
+    {
+      "run_id": "52794881320",
+      "commit": "453cffe1d2655d2f0fd7c53810ed137a9b4cedb3",
+      "dataset_sha256": "7fccdb9922091c5c23850e2943ebfd2452fff7038615b3e7cf3235bbaf11dba5",
+      "service": "voce-web",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 10.639514910380045,
+          "rmse": 13.229411792596444,
+          "selections": 23,
+          "inference_calls": 32,
+          "median_inference_ms": 68.66863449999983
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 11.23877841949463,
+          "rmse": 13.517764661646076,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 14.12336049992291
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 10.45791666666667,
+          "rmse": 13.381812517368491,
+          "selections": 1
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 10.375416666666666,
+          "rmse": 14.381387421478731,
+          "selections": 0
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 11.146137171419355,
+          "rmse": 14.443052806746492,
+          "selections": 0
+        }
+      },
+      "baseline": {
+        "mae": 14.724166666666665,
+        "rmse": 19.34944292910436
+      },
+      "policy": {
+        "mae": 10.300211989084879,
+        "rmse": 13.081712746082466
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.02545423014786996,
+              "rmse": 0.011388645938227193
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.08321224877664002,
+              "rmse": -0.010159471603800263
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 10.375416666666666,
+          "rmse": 13.381812517368491
+        },
+        "simple_reference_model": {
+          "mae": "median-3",
+          "rmse": "median-8"
+        },
+        "status": "simple-reference-recommended"
+      }
+    },
+    {
+      "run_id": "52794881320",
+      "commit": "453cffe1d2655d2f0fd7c53810ed137a9b4cedb3",
+      "dataset_sha256": "7fccdb9922091c5c23850e2943ebfd2452fff7038615b3e7cf3235bbaf11dba5",
+      "service": "voce-public-mcp",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 7.953486652374268,
+          "rmse": 10.342159109519695,
+          "selections": 16,
+          "inference_calls": 32,
+          "median_inference_ms": 67.9381660000331
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 8.075719807942708,
+          "rmse": 10.178938499653826,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 14.12668199992595
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 10.027291666666667,
+          "rmse": 12.414894826041284,
+          "selections": 5
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 9.352083333333335,
+          "rmse": 12.560097365599255,
+          "selections": 0
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 9.170643248694681,
+          "rmse": 11.553108702551993,
+          "selections": 3
+        }
+      },
+      "baseline": {
+        "mae": 10.80375,
+        "rmse": 14.117841401338001
+      },
+      "policy": {
+        "mae": 8.390616193674694,
+        "rmse": 10.89147318965914
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "replicate-in-shadow",
+            "relative_gain": {
+              "mae": 0.1327231431114343,
+              "rmse": 0.1048159092249179
+            }
+          },
+          "timer-base-84m": {
+            "status": "replicate-in-shadow",
+            "relative_gain": {
+              "mae": 0.11939439917781347,
+              "rmse": 0.11894376122286665
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 9.170643248694681,
+          "rmse": 11.553108702551993
+        },
+        "simple_reference_model": {
+          "mae": "ema-8",
+          "rmse": "ema-8"
+        },
+        "status": "shadow-replication-recommended"
+      }
+    },
+    {
+      "run_id": "52795915709",
+      "commit": "f31e42619bc36ba89212a9db04128d5b2b7ea001",
+      "dataset_sha256": "2dc108a2776f1445399579f74d1937b44fe24bc115c937579116be4fb7154858",
+      "service": "voce-web",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 16.312410793304444,
+          "rmse": 25.215185362391498,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 121.99940850001667
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 17.64768269220988,
+          "rmse": 25.602528241999266,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 19.891150999967522
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 14.66875,
+          "rmse": 26.81213908070994,
+          "selections": 23
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 15.15375,
+          "rmse": 28.07777093776024,
+          "selections": 1
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 17.986875297175313,
+          "rmse": 28.737355438272637,
+          "selections": 0
+        }
+      },
+      "baseline": {
+        "mae": 24.077916666666667,
+        "rmse": 39.426704201171404
+      },
+      "policy": {
+        "mae": 14.549375,
+        "rmse": 26.784866159985445
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.11205186490358376,
+              "rmse": 0.05956084717863386
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.20308020057672804,
+              "rmse": 0.04511429823146529
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 14.66875,
+          "rmse": 26.81213908070994
+        },
+        "simple_reference_model": {
+          "mae": "median-8",
+          "rmse": "median-8"
+        },
+        "status": "simple-reference-recommended"
+      }
+    },
+    {
+      "run_id": "52795915709",
+      "commit": "f31e42619bc36ba89212a9db04128d5b2b7ea001",
+      "dataset_sha256": "2dc108a2776f1445399579f74d1937b44fe24bc115c937579116be4fb7154858",
+      "service": "voce-public-mcp",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 9.5561985206604,
+          "rmse": 13.753612474404736,
+          "selections": 2,
+          "inference_calls": 32,
+          "median_inference_ms": 121.71949999998333
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 12.304445301691691,
+          "rmse": 15.268696206736097,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 19.754970000008143
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 8.829791666666667,
+          "rmse": 13.948701813848723,
+          "selections": 22
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 9.412083333333333,
+          "rmse": 13.913548403145285,
+          "selections": 0
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 9.730763893210964,
+          "rmse": 14.145687246689114,
+          "selections": 0
+        }
+      },
+      "baseline": {
+        "mae": 12.416666666666668,
+        "rmse": 18.346174215169043
+      },
+      "policy": {
+        "mae": 8.823285786310832,
+        "rmse": 13.952817917943845
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.08226772288818451,
+              "rmse": 0.011494977708518483
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.3935147924431994,
+              "rmse": -0.09739771367629468
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 8.829791666666667,
+          "rmse": 13.913548403145285
+        },
+        "simple_reference_model": {
+          "mae": "median-8",
+          "rmse": "median-3"
+        },
+        "status": "simple-reference-recommended"
+      }
+    },
+    {
+      "run_id": "53148221087",
+      "commit": "e6680c36c2ec0968e79dfba93b6fa57f40dfd291",
+      "dataset_sha256": "b3697a6464e5cbc86860bc0ac128b3749caef88354970a9251cf89a720cfe355",
+      "service": "voce-web",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 9.864635251363119,
+          "rmse": 12.395585266558218,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 90.01763250003592
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 10.09384277979533,
+          "rmse": 12.55852930971768,
+          "selections": 2,
+          "inference_calls": 32,
+          "median_inference_ms": 17.595591999992166
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 9.408333333333333,
+          "rmse": 12.539423830463665,
+          "selections": 16
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 11.045000000000002,
+          "rmse": 14.84156185626477,
+          "selections": 6
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 9.904337394061216,
+          "rmse": 12.537498238910807,
+          "selections": 0
+        }
+      },
+      "baseline": {
+        "mae": 12.995000000000001,
+        "rmse": 16.692344053487517
+      },
+      "policy": {
+        "mae": 10.883009707132976,
+        "rmse": 14.567747255192563
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.04849976099519426,
+              "rmse": 0.011319082136510672
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.07286194293661596,
+              "rmse": -0.0016774535402606094
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 9.408333333333333,
+          "rmse": 12.537498238910807
+        },
+        "simple_reference_model": {
+          "mae": "median-8",
+          "rmse": "ema-8"
+        },
+        "status": "simple-reference-recommended"
+      }
+    },
+    {
+      "run_id": "53148221087",
+      "commit": "e6680c36c2ec0968e79dfba93b6fa57f40dfd291",
+      "dataset_sha256": "b3697a6464e5cbc86860bc0ac128b3749caef88354970a9251cf89a720cfe355",
+      "service": "voce-public-mcp",
+      "source_observations": 128,
+      "evaluated_origins": 24,
+      "model_scores": {
+        "time-moe-50m": {
+          "n": 24,
+          "mae": 8.77617509841919,
+          "rmse": 11.758281626798016,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 90.64739049998138
+        },
+        "timer-base-84m": {
+          "n": 24,
+          "mae": 9.23970293045044,
+          "rmse": 12.269174743003466,
+          "selections": 0,
+          "inference_calls": 32,
+          "median_inference_ms": 17.592202000003
+        },
+        "median-8": {
+          "n": 24,
+          "mae": 7.171666666666666,
+          "rmse": 10.39064362780285,
+          "selections": 24
+        },
+        "median-3": {
+          "n": 24,
+          "mae": 8.892499999999998,
+          "rmse": 11.478230845096874,
+          "selections": 0
+        },
+        "ema-8": {
+          "n": 24,
+          "mae": 9.800895282146639,
+          "rmse": 12.70301577219997,
+          "selections": 0
+        }
+      },
+      "baseline": {
+        "mae": 14.479999999999999,
+        "rmse": 20.406825655484326
+      },
+      "policy": {
+        "mae": 7.171666666666666,
+        "rmse": 10.39064362780285
+      },
+      "gate": {
+        "policy": "dual-metric-research-gate-v1",
+        "observations": 24,
+        "margin": 0.05,
+        "promotion_authorized": false,
+        "network_calls": 0,
+        "additional_model_calls": 0,
+        "candidates": {
+          "time-moe-50m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.22372880758808145,
+              "rmse": -0.1316220676971056
+            }
+          },
+          "timer-base-84m": {
+            "status": "keep-simple-reference",
+            "relative_gain": {
+              "mae": -0.2883620167953205,
+              "rmse": -0.18079064035784276
+            }
+          }
+        },
+        "simple_reference": {
+          "mae": 7.171666666666666,
+          "rmse": 10.39064362780285
+        },
+        "simple_reference_model": {
+          "mae": "median-8",
+          "rmse": "median-8"
+        },
+        "status": "simple-reference-recommended"
+      }
+    }
+  ],
+  "external_reference": {
+    "source": "https://huggingface.co/spaces/Salesforce/GIFT-Eval/tree/0e128720eab9dab9444bc00847e2f8a50b839430/results",
+    "revision": "0e128720eab9dab9444bc00847e2f8a50b839430",
+    "method": "geometric mean of per-configuration MASE ratios relative to Seasonal_Naive; 97 common configurations; external submissions, not executed by VOCE",
+    "results": [
+      {
+        "model": "Lingjiang2.0",
+        "org": "Alibaba Cloud",
+        "type": "zero-shot",
+        "replication": "API",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.6663813968855428,
+        "comparison_eligible": true
+      },
+      {
+        "model": "Granite-FlowState-r1.1",
+        "org": "IBM TSFM",
+        "type": "zero-shot",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.7013905146823993,
+        "comparison_eligible": true
+      },
+      {
+        "model": "Granite-PatchTST-FM-r2",
+        "org": "IBM TSFM & Rensselaer Polytechnic Institute",
+        "type": "zero-shot",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.6845957518588889,
+        "comparison_eligible": true
+      },
+      {
+        "model": "TTM-R3-PT",
+        "org": "IBM TSFM",
+        "type": "pretrained",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.7239552862293387,
+        "comparison_eligible": true
+      },
+      {
+        "model": "TTM-R2-Pretrained",
+        "org": "IBM Research",
+        "type": "pretrained",
+        "replication": "Yes",
+        "declared_testdata_leakage": "Yes",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 1.0196079948654793,
+        "comparison_eligible": false
+      },
+      {
+        "model": "Timer-S1",
+        "org": "Tsinghua & ByteDance",
+        "type": "pretrained",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.6933502965151072,
+        "comparison_eligible": true
+      },
+      {
+        "model": "sundial_base_128m",
+        "org": "Tsinghua University",
+        "type": "zero-shot",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.7502214897954586,
+        "comparison_eligible": true
+      },
+      {
+        "model": "Seasonal_Naive",
+        "type": "statistical",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 1,
+        "comparison_eligible": true
+      },
+      {
+        "model": "TimesFM-3",
+        "org": "Google Research",
+        "type": "zero-shot",
+        "replication": "Yes",
+        "declared_testdata_leakage": "No",
+        "configurations": 97,
+        "common": 97,
+        "normalized_mase": 0.666826151849217,
+        "comparison_eligible": true
+      }
+    ]
+  },
+  "new_provider_calls": 0,
+  "new_model_inferences": 0,
+  "promotion_authorized": false
+}
