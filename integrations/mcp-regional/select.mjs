@@ -12,17 +12,27 @@ export function choose(scores){
  if(primary&&primary.median-ranked[0].median<5)return canonical;
  return ranked[0].url;
 }
-function check(url){
+function check(url,trace){
  const id=randomUUID();
  const body=JSON.stringify({jsonrpc:'2.0',id,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'voce-route',version:'1'}}});
  const t=performance.now();
  return new Promise(resolve=>{
-  const done=value=>{clearTimeout(timer);resolve(value)};
+  let settled=false;
+  const done=value=>{
+    if(settled)return;
+    settled=true;
+    trace.elapsedMs=performance.now()-t;
+    trace.valid=value!==null;
+    clearTimeout(timer);resolve(value);
+  };
   const req=request(url,{method:'POST',agent:new Agent({keepAlive:false,maxCachedSessions:0,proxyEnv:process.env}),headers:{'content-type':'application/json',accept:'application/json, text/event-stream','content-length':Buffer.byteLength(body)}},res=>{
+   trace.status=res.statusCode;
+   trace.headersMs=performance.now()-t;
+   trace.edge=res.headers['cf-ray']?.match(/-([A-Z]{3})$/)?.[1]??null;
    let data='';
    res.setEncoding('utf8');
    res.on('error',()=>done(null));
-   res.on('data',s=>{data+=s;if(data.length>32768)req.destroy()});
+   res.on('data',s=>{data+=s;if(data.length>32768){done(null);req.destroy()}});
    res.on('end',()=>{
     try{
      const d=JSON.parse(data);
@@ -31,18 +41,31 @@ function check(url){
    });
   });
   const timer=setTimeout(()=>{req.destroy();done(null)},12000);
+  req.on('socket',socket=>{
+    socket.once('lookup',()=>{trace.lookupEventMs=performance.now()-t});
+    socket.once('connect',()=>{trace.connectEventMs=performance.now()-t});
+    socket.once('secureConnect',()=>{trace.tlsEventMs=performance.now()-t});
+  });
   req.on('error',()=>done(null));
   req.end(body);
  });
+}
+export async function sampleEndpoint(url,probe=check){
+ const ms=[],samples=[];
+ for(let n=0;n<3;n++){
+  const trace={};
+  const value=await probe(url,trace);
+  samples.push(trace);
+  ms.push(value);
+  // One failure already disqualifies this endpoint for the session.
+  if(!Number.isFinite(value)||value<=0)break;
+ }
+ return {url,ms,samples};
 }
 export async function select(approved){
  // Supply only operator-reviewed VOCE hosts, never URLs obtained from requests.
  const hosts=[...new Set([canonical,...approved])];
  if(hosts.length>4||hosts.some(s=>!/^https:\/\/[a-z0-9.-]+\/mcp$/.test(s)||new URL(s).href!==s))throw Error('Invalid endpoint list');
- const scores=await Promise.all(hosts.map(async url=>{
-  const ms=[];
-  for(let n=0;n<3;n++)ms.push(await check(url));
-  return {url,ms};
- }));
+ const scores=await Promise.all(hosts.map(url=>sampleEndpoint(url)));
  return {endpoint:choose(scores),scores};
 }

@@ -34,3 +34,12 @@ assert.equal(test([61,62,60],[57,58,59]),canonical);
 assert.equal(test([61,62,60],[2,null,2]),canonical);
 assert.equal(test([null,null,null],[null,2,2]),null);
 console.log('4 route selection checks passed');
+import {sampleEndpoint} from './select.mjs';
+for(const stop of [0,1,2,3]){
+ let calls=0;
+ const result=await sampleEndpoint(alt,async()=>calls++===stop?null:35);
+ assert.equal(calls,Math.min(stop+1,3));
+ assert.equal(result.samples.length,calls);
+ assert.equal(choose([result]),stop===3?alt:null);
+}
+console.log('4 early termination checks passed');
