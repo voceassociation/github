@@ -1,0 +1,57 @@
+name: VOCE Agentic Payment Sandbox
+
+on:
+  pull_request:
+    paths:
+      - 'services/voce-agentic-payment/**'
+      - '.github/workflows/voce-agentic-payment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test services/voce-agentic-payment/gateway.test.mjs
+      - run: python3 -m py_compile services/voce-agentic-payment/intelligence_bridge.py services/voce-agentic-payment/verify_sdk_runtime.py
+  public-sdk-evidence:
+    if: github.repository == 'voceassociation/github' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [modelscope, ibm, tsinghua]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: ModelScope public hub metadata (no token or inference)
+        if: matrix.component == 'modelscope'
+        run: |
+          python -m pip install --disable-pip-version-check modelscope==1.40.3
+          python services/voce-agentic-payment/verify_sdk_runtime.py modelscope
+      - name: IBM Qiskit local VOCE SDK simulation
+        if: matrix.component == 'ibm'
+        run: |
+          python -m pip install --disable-pip-version-check -c quantum-sdk/security-constraints.txt ./quantum-sdk
+          sudo -n unshare --net -- runuser -u "$(id -un)" -- env VOCE_OFFLINE_REVIEWED=1 "$(command -v python)" services/voce-agentic-payment/verify_sdk_runtime.py ibm
+      - name: THUML Timer pinned local CPU inference
+        if: matrix.component == 'tsinghua'
+        run: |
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu 'torch==2.4.1'
+          python -m pip install --disable-pip-version-check -r predictive-intelligence/requirements-cpu-pilot.lock.txt
+          python services/voce-agentic-payment/verify_sdk_runtime.py download-timer "$RUNNER_TEMP/voce-timer"
+          sudo -n unshare --net -- runuser -u "$(id -un)" -- env VOCE_OFFLINE_REVIEWED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "$(command -v python)" services/voce-agentic-payment/verify_sdk_runtime.py tsinghua "$RUNNER_TEMP/voce-timer"
