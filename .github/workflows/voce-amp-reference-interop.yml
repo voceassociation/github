@@ -1,0 +1,30 @@
+name: VOCE AMP Reference Interop
+
+on:
+  pull_request:
+    paths:
+      - 'services/voce-agentic-payment/**'
+      - '.github/workflows/voce-amp-reference-interop.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  amp-catalog-checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ant-intl/AMP
+          ref: a4fe50c74a8071c0714d410fbc53106b57e25378
+          path: amp-upstream
+          persist-credentials: false
+          sparse-checkout: |
+            src/python/common
+            samples/python/shopping_agent
+      - run: python3 -m pip install --disable-pip-version-check httpx==0.28.1
+      - run: AMP_UPSTREAM_DIR="$PWD/amp-upstream" python3 services/voce-agentic-payment/amp_reference_test.py
